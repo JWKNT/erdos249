@@ -53,3 +53,24 @@ python3 -m venv .venv
 ```
 
 To rerun other cases in `runs` and `strong`, use the scale and method recorded in the JSON. For example `BKZ30x6` means `--block 30 --loops 6`. The beam script writes to `experiments/beam` by default.
+
+## Exact optima on narrower intervals
+
+With exactly $2K$ columns starting at $K+3$, the [recorded minima](exact.jsonl) for $K=2,3,\ldots,20$, in order, are
+
+$$
+1,2,4,5,3,4,3,5,4,4,5,6,6,6,6,7,7,8,8.
+$$
+
+For example, depth 20 requires height 8 with 40 columns. With 100 columns the minimum is 1. Thus an estimate of the minimum needs to specify the interval. The general verifier checks the exhibited vectors. Reproduce the **lower** bounds separately with `.venv/bin/python experiments/exact.py` or select one case with `.venv/bin/python experiments/exact.py 20:40`.
+
+[exact.py](exact.py) constructs a kernel basis by row Hermite normal form, checks the transformation is unimodular, and checks the subsequent LLL basis change is unimodular as well. Only the enumeration order depends on the reduction. If the current best peak is $H$, every strictly better integer vector has squared Euclidean norm at most $m(H-1)^2$. Enumerate that closed ball, reducing the bound whenever a better odd witness is found. The sign of the last nonzero coordinate in the lattice basis can be fixed because negation preserves oddness and height.
+
+For the bounds, write $b_i$ for the basis rows numbered from zero, $\mu_{ji}$ for their Gram–Schmidt coefficients, and $\Delta_i$ for the Gram determinant of the first $i$ rows, with $\Delta_0=1$. Once coordinates $z_j$ with $j>i$ are fixed, let $r/\Delta_{i+1}$ be the squared length already assigned to the corresponding orthogonal directions. The next contribution for $z_i=t$ is
+
+$$
+ \frac{(u+t\Delta_{i+1})^2}{\Delta_i\Delta_{i+1}},\qquad
+ u=\sum_{j>i}z_j\mu_{ji}\Delta_{i+1}.
+$$
+
+The script computes the allowed interval for $t$ with integer square roots. It checks integrality of the scaled coefficients and of every updated numerator. This search uses no floating-point pruning. It checks both the odd pairing and the actual peak at the leaves.

@@ -33,6 +33,13 @@ def load():
         if value != (1,s['cost'],s['pairing']):
             raise ValueError(f'incorrect ternary metadata at K={k}')
         yield k, m, value, 'ones.jsonl'
+    for line in (ROOT/'exact.jsonl').read_text().splitlines():
+        s = json.loads(line)
+        k, m = s['k'], s['m']
+        value = check(k,m,k+3,s['y'])
+        if value[0] != s['minimum']:
+            raise ValueError(f'incorrect peak metadata at K={k}')
+        yield k, m, value, 'exact.jsonl'
     for directory in ['runs','strong','beam']:
         for p in sorted((ROOT/directory).glob('*.json')):
             info = json.loads(p.read_text())
