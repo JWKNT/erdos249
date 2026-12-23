@@ -28,6 +28,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Two-column search with exact pairing one](experiments/unit_pairs/README.md) exhausts $4\le K\le 2^{22}$ at the quadratic modulus. Exactly 21 depths work, the last observed at $61{,}670$. Of the 9,258,594 endpoint and depth combinations giving the weighted residue with opposite signs, 9,113,493 are at $K\ge65536$. None in that range gives a unit.
 
+[Three signed columns past half precision](centers.md) give the midpoint and exactly one odd current entry unconditionally. With $s=\log_2 X$, the range $s/2\le m\le s/2+0.7688\sqrt s$ works simultaneously for almost all depths $K\in[X,1.05X]$ in the five classes $0,1,2,4,5\bmod8$. This still has $2^m=o(K)$.
+
 [Eight signed columns with $(1+o(1))\log_2 X$ bits](eight-split.md) give an equivalent test if the precision can vary just above $\log_2(X\ln\ln X)$. It uses the number of distinct totients on a proportional interval and replaces a doubled label at two different precisions simultaneously.
 
 [Six signed columns](paired-records.md) suffice for an equivalent test with maximum precision $o(X^{1/4})$. Two rows each contain a prime-related endpoint and two independent auxiliary endpoints. The combined record determines the choices at high precision, so just one row of a collision suffices.
