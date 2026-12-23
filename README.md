@@ -12,6 +12,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Nine signed columns correct every integer error up to $0.99K$](eleven-test.md#1-an-unconditional-correction-by-nine-columns) for all sufficiently large $K$. Combining this with the two-column approximation reduces the previous [thirteen-column bound](thirteen.md) to eleven. The proof uses [three-term progressions](eleven.md) and [overlapping prime triples](colors.md) to handle repeated labels. Finding the initial approximation infinitely often is still open.
 
+[Many independent solutions](disjoint-nine.md) follow from the same proof. If $S$ is irrational, at unbounded depths there are $K^{1-o(1)}$ independent eleven-term solutions with two common columns supplying the odd pairing and disjoint supports elsewhere. Unconditionally we can prescribe $K^{1-o(1)}$ simultaneous corrections of size at most $0.99K$, each using its own nine columns.
+
 [Sparse exact interpolation](sparse-interpolation.md) gives **$F_0=1$ and $F_1=\cdots=F_d=0$ unconditionally** on every fixed proportional interval $[aX,bX]$ for large $X$. For fixed $d$, the number of signed columns is bounded independently of $X$. For $d\le\exp(c\ln\ln X/\ln\ln\ln X)$ with $0<c<(\ln 2)/2$, at most $(\ln X)^{4c/\ln 2+o(1)}$ suffice. In fact any integer target list of size $O(X)$ per coordinate is possible.
 
 [Adding the halfway residue](sparse-halfway.md) on the original $K$ columns gives an equivalent irrationality test with the same support bounds. The adjustment from any pair within $O(K)$ of the midpoint works at selected depths. Finding such a pair there at unbounded scales remains open.

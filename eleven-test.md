@@ -21,6 +21,10 @@ In the second assertion we can require exactly one odd entry
 $a_n$. We can also require the same signed endpoints $n+K$ to
 work at $\gg K/\ln K$ depths in an interval of length $O(K)$.
 
+[Avoiding previously used columns](disjoint-nine.md) gives
+$K^{1-o(1)}$ independent solutions at a common depth under
+irrationality.
+
 This improves the [thirteen-column test](thirteen.md). The
 irrationality problem remains open. The missing step is to find
 solutions at unbounded depths without assuming irrationality.
