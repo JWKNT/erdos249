@@ -142,49 +142,68 @@ $|u|\le\eta K$. The remaining integer $z-a_e-u$ has magnitude
 $\le0.99K$. Use [nine even positions](even-nine.md) for it,
 avoiding these three. This proves the first row.
 
-## 4. Nine terms with a larger adjustment range
+## 4. Nine terms with the same three initial positions
 
-Again take $z\ge0$ and use the exact setting in Section 1.
-Take the first endpoint from Section 2 with $a_e/K\in B$.
-The two other endpoint values will come from prime or
-twice-prime arguments, using either sign. Their possible
-open ranges include
-$$
-          B-B,\quad \pm(B-A),\quad \pm(A+A),\quad
-                   \pm(A+B),\quad \pm(B+B).
-$$
-Here $B-B$ already includes its negative. These cover $(-3,3)$
-apart from $-1.5,-1,1,1.5$. For $0\le z/K<4.5$ we can choose
-$v\in B$ so that $z/K-v$ is interior to one of the ranges.
-As before a finite list of subintervals for $v$ and choices
-of signs and types works, with uniform margins for
-$z/K\le4.5-\epsilon$.
+In the second row we can prescribe a **list** of at most
+$Q^{1/200}$ nonnegative targets up to $(4.5-\epsilon)K$, where
+$Q=\exp(CV^2\ln V)$ for a sufficiently large fixed $C$.
+Three of the nine positions with their signs can be held fixed
+on the whole list. One of the three is the unique odd entry,
+with positive sign, if odd pairing is desired. All other
+positions in all solutions can be made disjoint. In particular
+the same three work for the midpoints of **all** powers of two
+$M'\le (9-\epsilon)K$ by taking targets $M'/2$ for $M'\ge2$
+and using the result with $\epsilon/2$.
 
-Write $f=b_1p_1,g=b_2p_2$, where the $b_i$ are one or two,
-and let $s_1,s_2$ be the selected signs. The equation is
+Use the exact setting in Section 1. We may decrease $\epsilon$
+to be below $0.1$. Choose a fixed subinterval strictly inside
+$(1.5-\epsilon/2,1.5-\epsilon/4)\subset B$ for the first
+endpoint $e$ of Section 2. For any target $z$ in the list
+the residual $(z-a_e)/K$ lies in a fixed compact subinterval
+of $(-3,3)$. We fill this using two primes with signs.
+For $f=b_1p_1$ and $g=b_2p_2$ we have
+$2a_f=p_1-1$ when $b_1=1,2$ and $2a_g=q(p_2-1)$ with
+$q=\varphi(b_2)$ for $b_2=1,2,3,6$. Types $3,6$ have the
+respective open ranges $J_3=(2/3,1)$ and $J_6=(1/3,1/2)$
+for $a_g/K$ in the limit. The ranges
 $$
-            p_1+s_1s_2 p_2=s_1(2(z-a_e)+s_1+s_2).
+          B-B,\quad B-A,\quad A+J_6,\quad A+J_3,\quad
+                           A+B,\quad B+B
 $$
-The right side is even. The margin gives overlap of length
+and their negatives cover $(-3,3)$. Thus we may choose the
+types and signs from a fixed finite menu, with uniform positive
+margins by compactness. For signs $s_1,s_2$ the prime equation is
+$$
+       p_1+s_1s_2 q p_2=s_1(2(z-a_e)+s_1+q s_2).
+$$
+The right side has parity $1+q\bmod2$. The overlap has length
 $\gg_\epsilon K$ for the prime intervals, which can be trimmed
 by a fixed small proportion inside the allowed window.
-Apply [the second prime pair estimate](even-nine.md#1-prime-pairs-with-four-even-current-entries)
-with $R=Q=\exp(CV^2\ln V)$. The possible exceptional right sides
-discard $O(KQ^{-1/40}\exp(O(V^2\ln V)))=o(K/\ln K)$ first
-endpoints by the multiplicity bound, for $C$ sufficiently large.
-Omit zero in the difference case as well. Fix a surviving
-first endpoint. Of the $\gg KQ^{-1/1000}$ complementary pairs,
-the bad endpoints from (1) cost $o(KQ^{-1/1000})$ pairs since
-each prime fixes the other. Omit the bounded forbidden list
-and any coincident right columns. Coincidence $f=g$ for
-different types is impossible for large primes, and for the
-same type there is at most one such pair after the zero
-difference was excluded.
 
-Now keep the three right columns and replace the three
-doubles successively, each time forbidding all three right
-columns and the previously used replacements. At most seven
-blockers are needed in addition to the starting exclusions.
-This gives exactly nine positions, with the prescribed parity
-of the first entry and all others even. Reduction to smaller
-powers of two completes both assertions.
+Apply [the second prime pair estimate](even-nine.md#1-prime-pairs-with-four-even-current-entries)
+with $R=Q$. For each target and choice of types and signs,
+the possible exceptional right sides discard
+$O(KQ^{-1/40}\exp(O(V^2\ln V)))$ first endpoints by the
+multiplicity bound. Omit zero in the ordinary difference
+case as well. The union over the list still costs $o(K/\ln K)$,
+on choosing $C$ large. Fix a surviving good first endpoint and
+replace $2L_e$ on two even entries avoiding $R_e$. This gives
+the common three positions.
+
+For each target there are $\gg KQ^{-1/1000}$ complementary
+prime pairs supplying four even current entries. The bad
+endpoints in (1) cost $o(KQ^{-1/1000})$ pairs since each
+prime fixes the other. Coincidence $f=g$ for different types
+is impossible for large primes, and for the same type there
+is at most one such pair after the zero difference was excluded.
+To avoid all positions already used, one additional detail is
+needed. In Section 1 allow $10+6\lceil Q^{1/200}\rceil$ blockers
+instead of ten. The factor 21 in the independent set argument
+then becomes $O(Q^{1/200})$ and (1) holds after decreasing
+$\sigma$, since $\ln Q=o((\ln K)^{1/9})$. Use this stronger
+version throughout. Excluding the earlier supports and the
+prescribed positions from both right columns costs only
+$O(Q^{1/200})$ pairs. Keep the two right columns and replace
+the two doubles on fresh even entries in turn. This proves the
+list assertion. For a single negative target reverse signs.
+Reduction to smaller powers of two completes both rows.
