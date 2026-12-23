@@ -128,6 +128,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Eight signed columns with $(1+o(1))\log_2 X$ bits](eight-split.md) give an equivalent test if the precision can vary just above $\log_2(X\ln\ln X)$. It uses the number of distinct totients on a proportional interval and replaces a doubled label at two different precisions simultaneously.
 
+[Optimizing the six-position test](tilted-records.md) gives upper precision $X^{1/4}(\ln X)^{-(2\ln2-1)/4}\exp((0.574673\ldots+o(1))\sqrt{\ln\ln X})$. Only three entries of the two records need extra divisibility. A simultaneous estimate at the predecessor of a prime allows a rarer pattern with a larger power of two.
+
 [Six signed columns](paired-records.md) suffice for an equivalent test with maximum precision $o(X^{1/4})$. Two rows each contain a prime-related endpoint and two independent auxiliary endpoints. The combined record determines the choices at high precision, so just one row of a collision suffices.
 
 [The obstruction at six columns](six.md) forces $|A|\ll M(L/h)^2$ and $|A\pm A|\ll ML/h$ for the usable endpoint labels at a separated scale, while $A-2\cdot A$ must contain many more distinct values than either pair set. Here $M$ is the starting modulus, $h$ the number of extra bits and $L=\ln\ln X$.
