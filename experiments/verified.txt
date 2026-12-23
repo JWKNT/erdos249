@@ -10,7 +10,7 @@
  96 288   192    28        89
 112 336   224    47       109
 128 384   256    96       117
-833 witness records verified at 31 depths.
+835 witness records verified at 33 depths.
   K   m  height     cost   pairing    log2(cost/2^K)  file
   1   5       1       20         1              3.32  ones.jsonl
   2   4       1       22         1              2.46  exact.jsonl
@@ -32,6 +32,8 @@
  18  90       1     3849       -13             -6.09  ones.jsonl
  19  95       1     5417       -27             -6.60  ones.jsonl
  20 100       1     4465        21             -7.88  ones.jsonl
+ 21 117       1     4988        17             -8.72  ones.jsonl
+ 22 111       1     4673         5             -9.81  ones.jsonl
  24 120       2     6348         5            -11.37  beam/024_0120.json
  32 128       2    12534        39            -18.39  beam/032_0128.json
  40 120       4    23931       -27            -25.45  profiles/040_0120.json
