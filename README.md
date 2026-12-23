@@ -6,6 +6,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Three consecutive columns](three-columns.md) suffice to test irrationality. Take any prime $P\equiv3\bmod4$ with $P\ge7$ and start at $d=P-1$ with depth $d$. A relation with odd pairing always exists on $d,d+1,d+2$. If $S$ is rational the minimum peak coefficient has $d+O(\log d)$ bits. If $S$ is irrational it has $d/2+o(d)$ bits along an unbounded sequence, and adding $o(d)$ columns preserves this rate. The proof uses $\varphi(2P)=\varphi(P)$ to make a two-by-two matrix invertible with odd determinant. Section 4 gives an unconditional relation between the costs of the two parity choices at every width from 3 through $d$.
 
+[The height product](height-product.md) bounds the product of the odd minimum and the even minimum with odd first digit between $d2^d/(8g)$ and $3d2^d/g$, where $g$ is the gcd of the three weighted columns. At almost all these primes, every nonzero relation has height above $\exp(c\sqrt{\ln d})$. An improvement beyond every constant times $d^2$ along any unbounded sequence would prove irrationality.
+
 [Spacing of starts](spacing.md) gives an unconditional lower bound of $2^{(1/2-o(1))d}$ for the peak coefficient at almost every prime start $P\equiv3\bmod4$ in $(X,2X]$, for widths $o(\ln X)$ and $\ln X=o(d)$ with $d\le X$. This also applies at the [first feasible width](first-odd.md) for a prescribed depth in that range.
 
 ## A height-one criterion
@@ -31,6 +33,8 @@ $$
  \qquad (0<c<(\log 2)/2)
 $$
 for all sufficiently large $K$. The proof uses signed sets of points with equal counts on lines of many slopes. Multiplicativity then isolates a single term. A weighted condition on the remaining shifts would still be needed for irrationality.
+
+[Lifting to prime squares](prime-squares.md) goes beyond the endpoint $c=(\ln 2)/2$ in the preceding construction. One may use more than $2^{R/2}$ consecutive shifts, where $R$ is the largest number of initial odd primes whose product is at most $\ln K$. The proof counts projections modulo prime squares and controls all rational approximations by a common denominator. Section 5 treats a growing number of additional arbitrary shifts.
 
 [The earlier construction](compressed-cube.md) uses a different encoding of the same multiplicative identities. On any fixed proportional interval $[aK,bK]$ with $0<a<b$, one can achieve $F_0=1$ and $F_j=0$ for $1\le j\le d(K)$ **unconditionally at height one**, where $d(K)$ grows faster than every fixed power of $\log\log K$. This number of cancelled shifts is still far too small relative to the column indices for an irrationality proof.
 
