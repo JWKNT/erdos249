@@ -18,7 +18,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 The following arguments study what could make every odd witness expensive.
 
-* [Dual lattice structure](dual_structure.md) shows that exponentially accurate approximations to integer rows share a recurrence of degree $O(\log K)$. The recurrence $2-x$ remains possible.
+* [Dual lattice structure](dual_structure.md) shows that exponentially accurate approximations to integer rows share a recurrence of degree $O(\log K)$. The recurrence $2-x$ remains possible asymptotically.
+* [Testing the binary factor](binary-factor.md) reduces its occurrence to one rational approximation with polynomial losses. The finite certificate excludes exact relations containing $2-x$ for $32\le K\le499900$ with denominator degree at most $4\lceil\log_2 K\rceil$ and the explicit $K^6$ size bounds of Section 3. Through depth 9,600 the polynomial coefficients can be arbitrarily large. Through 3,900 the degree bound can also be relaxed to $K$.
 * [Persistence across scales](cross-scale.md) characterizes recurring fixed factors. A factor can supply the parity constraint at its optimal rate if it persists and has even constant term. Even sporadic occurrences of $2-x$ at infinitely many depths with a fixed positive rate would force $S$ to be rational or Liouville.
 * [Dilated carries](dilations.md) uses averages over arithmetic progressions to separate direct combinations of dilated tails from the original shifted rows, even when the first tail is included in the span.
 * [Parity from one occurrence](finite-parity.md) shows how an even constant term in a single factor forces expensive odd witnesses later on the remaining interval. Section 5 expresses the limiting growth of the minimum peak coefficient above a fixed threshold in terms of the factors, for all but countably many interval exponents $A>4$.
@@ -40,4 +41,4 @@ by bounding the tail with $\sum_{j\ge1}(N+j)2^{-j}=N+2$. The script searches for
 $$
  0<ut-2^Nv<u(t+N+2)-2^Nv<2^{N-1{,}000{,}000}.
 $$
-Thus $0<uS-v<2^{-1{,}000{,}000}$. If $S=a/b$, multiplying by $b>0$ gives a positive integer, so $b>2^{1{,}000{,}000}$. The search algorithm needs no accuracy assumption because the final verification checks both integer endpoints. The finite bound alone cannot decide irrationality.
+Thus $0<uS-v<2^{-1{,}000{,}000}$. If $S=a/b$, multiplying by $b>0$ gives a positive integer, so $b>2^{1{,}000{,}000}$. The search algorithm needs no accuracy assumption because the final verification checks both integer endpoints. The script also checks $\gcd(u,v)=1$ and the size of $u$. This gives $|qS-p|>2^{-1000050}$ whenever $1\le q\le2^{999999}$, by the [determinant argument](binary-factor.md). These finite bounds leave irrationality open.

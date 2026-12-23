@@ -5,3 +5,6 @@ v | 1000050 bits | SHA-256 60fa36de1fe7f62755c0b89dbbeb8b3380e15893457ea8eea5ca9
 sign of u*S-v = +
 max absolute endpoint numerator has 1000075 bits
 Verified. If S = a/b with b positive, then b > 2^1000000.
+Verified |q*S-p| > 2^(-1000050) for 1 <= q <= 2^999999.
+Excluded the bounded relations in binary-factor.md for 32 <= K <= 499900.
+Verified both ranges in Section 4 without polynomial coefficient bounds.
