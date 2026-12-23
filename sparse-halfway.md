@@ -31,6 +31,10 @@ one can prescribe **every** list of integer targets of magnitude
 at most $K$ in place of the first $d+1$ values in (1), with a
 separate vector for each list.
 
+[Small exact searches](experiments/unit_halfway/README.md) give
+the minimum number of terms with the unit pairing at 22 choices
+of depth and number of cancellations.
+
 Without the last congruence the [sparse interpolation theorem](sparse-interpolation.md)
 is unconditional. For just an odd pairing and the congruence,
 the [thirteen-column criterion](thirteen.md) has a much smaller
