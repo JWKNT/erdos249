@@ -30,6 +30,9 @@ each sufficiently large $Y$, one of the following holds.
       |S-p/q|\le 2^{-2.2R Z+o(Z)}.                         \tag{2}
   $$
 
+For two positions the [first outcome can require almost every depth](short-prime.md#3-two-positions-and-the-liouville-alternative)
+in the specified interval.
+
 In (2), $u$ can even be taken to be a sum of $O_{R,t}(1)$ signed
 powers of two. Thus if $S$ is irrational with finite irrationality exponent,
 then **some fixed power gain** holds at unbounded scales, by

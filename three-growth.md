@@ -33,6 +33,10 @@ $$
 $$
 simultaneously for $D(K)\le m\le K$.
 
+[Placing the prime in the short interval](short-prime.md) gives
+the same bound for almost every depth in those intervals for
+$+,+,+$ and $+,+,-$.
+
 **Six signed positions.** If $\alpha>6/25$, irrationality is
 also equivalent to existence at unbounded integer $X$ of
 $K\in[X,1.05X]$, $r(X)<m\le D(X)$ and a balanced vector
