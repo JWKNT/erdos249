@@ -121,11 +121,12 @@ $$
        \sum_{\substack{x\bmod[b,W]\\(x,[b,W])=1\\x\equiv r\bmod W}}
                          e(ax/b).                             \tag{3}
 $$
-Here $[b,W]$ is the least common multiple. In fact (7) of
+Here $[b,W]$ is the least common multiple. In fact the proof of (7) of
 [the major arc calculation](bootstrap.md#32-major-and-minor-arcs)
 applies to each translated rational $a/b+j/W$ of reduced
 denominator $b_0\le bW$. The progression moduli still lie below
-$R^2$, even after including a conductor $D\le R^{1/10}$.
+$R^2$, even after including a conductor $D\le R^{1/10}$ since
+$[b_0,D]\le R^{1.1}W<R^2$.
 Averaging the main terms gives the reduced-class average in (3)
 by character orthogonality on $\mathbb Z/W\mathbb Z$.
 

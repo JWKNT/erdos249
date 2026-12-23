@@ -16,7 +16,8 @@ Here $c>0$ is an absolute constant. In the second row one may
 instead require **all** current entries even. Both rows allow
 any fixed bounded number of forbidden positions. In particular
 **nine** signed positions with odd pairing cover every residue
-at every large $K$ for all powers of two $M\le(9-\epsilon)K$.
+at every large $K$ for all powers of two $M\le(9-\epsilon)K$
+by applying the second row with $\epsilon/2$.
 
 The ratio $M/K$ in the second row can go to infinity, but the
 range of targets divided by $K$ stays bounded. Thus this result
