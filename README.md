@@ -8,6 +8,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Exact signed witnesses and minimum counts](experiments/halfway.md) use two terms at five of the 17 powers of two from $64$ through $4{,}194{,}304$ and three at the other twelve. Only the last $\lfloor2\log_2 K\rfloor$ totients per column enter this test. Proving even a sublinear count at unbounded depths would settle the problem.
 
+[Two columns within $0.99K$ of the midpoint](folded-pair.md) give an equivalent test at the same quadratic modulus. The previous approximation allowed $4.2K$ of error. Following one close pair backwards through changes of precision gives the stronger bound and allows gap at most $0.502K$ between columns.
+
 [Sparse exact interpolation](sparse-interpolation.md) gives **$F_0=1$ and $F_1=\cdots=F_d=0$ unconditionally** on every fixed proportional interval $[aX,bX]$ for large $X$. For fixed $d$, the number of signed columns is bounded independently of $X$. For $d\le\exp(c\ln\ln X/\ln\ln\ln X)$ with $0<c<(\ln 2)/2$, at most $(\ln X)^{4c/\ln 2+o(1)}$ suffice. In fact any integer target list of size $O(X)$ per coordinate is possible.
 
 [Adding the halfway residue](sparse-halfway.md) on the original $K$ columns gives an equivalent irrationality test with the same support bounds. The adjustment from any pair within $O(K)$ of the midpoint works at selected depths. Finding such a pair there at unbounded scales remains open.

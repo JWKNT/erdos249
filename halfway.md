@@ -64,6 +64,8 @@ This proves (2) and gives half its bound at peak two.
 
 ## 2. Two positions within $4.2K$ of the target
 
+The [backward argument](folded-pair.md) sharpens the bound in this section to $0.99K$.
+
 Assume $S$ irrational. Call a large integer $X$ admissible if
 $\lfloor 2\log_2 K\rfloor$ is constant for all integers
 $X\le K\le1.01X$. Write $m,M$ for the common values. Consecutive
