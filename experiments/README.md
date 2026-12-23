@@ -1,5 +1,7 @@
 # Small odd witnesses
 
+For the stronger normalization $F_0=1$, see [exact unit pairing](unit.md) and its [independent verification](verify_unit.py).
+
 Run `python3 experiments/verify.py` from the project root. This uses standard Python to count coprimes directly and check each recorded witness with integer arithmetic. Its table minimizes the largest absolute coefficient, with weighted cost as a tiebreaker, among the saved vectors for that depth. The check covers coefficients, the odd pairing, all cancellations, and costs. The search logs include diagnostic counts of reduced rows, which are not part of the certificates.
 
 Each record uses $B=K+3$ and $m$ available columns. With $a_n=\varphi(n)/2$, an array $y$ of length $m$ gives

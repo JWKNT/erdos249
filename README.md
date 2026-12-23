@@ -36,6 +36,8 @@ The proofs leave the approximation exponents of the actual $S$ undetermined.
 
 ## Current experiments
 
+[Exact unit pairing](experiments/unit.md) gives ternary vectors with $F_0=1$ and every shift through $K$ zero at all depths through 20. At $K=128$ the verified peak is 126. Leaving shifts 1–8 free, the two opposite residue targets each have a verified peak of 97 on the same 384 columns. The larger heights are upper bounds.
+
 [Exact minimum widths](experiments/minwidth.md) for the weighted equation with height one are **less than $K$** at all ten tested powers of two from $128$ to $65536$. For $K=65536$ the shortest interval starting at $K+3$ has **65,508 columns**. The [verifier](experiments/minwidth.py) checks the vectors and excludes every shorter interval by enumerating a two-dimensional lattice and optimizing over all signed expansions.
 
 [Exhaustive scan](experiments/outliers/README.md) over $50\le K\le5000$ shows the largest saving $K-m$ is 31 columns at $K=4281$. Relative to the benchmark $K-2\log_2 K$, depth $2149$ has the largest saving, about 7.86 columns. An autocorrelation calculation proves a parity effect in the quadratic bound used for the test.

@@ -1,0 +1,68 @@
+# Exactly one at the current shift
+
+For $K\ge1$, take $m$ columns from $B=K+3$ and put
+$$
+ F_j=\sum_{i=0}^{m-1}y_i\varphi(B+i+j)/2.
+$$
+We require **$F_0=1$** in every calculation. The
+[recorded vectors](unit) are checked in [this table](unit.txt).
+All heights are upper bounds. At height one, optimality of the
+peak follows from the nonzero target. We have no minimality claim
+for the number of columns here.
+
+* **All.** Every $F_j$ for $1\le j\le K$ is zero. Verified ternary
+  vectors cover every depth from 1 through 20.
+* **Low and high.** Leave the indicated consecutive shifts $u,\ldots,g$
+  free, setting the rest of $F_1,\ldots,F_K$ to zero. Additionally
+  require $\sum_{j=0}^K 2^{-j-1}F_j$ to be integral in the low case
+  and half-integral with odd numerator in the high case. These are
+  precisely the two targets of [the gap result](../gap-residue.md).
+  The table lists low cost first in rows with two costs.
+
+Cost is $\sum_i |y_i|(2K+5+i)$. The experiment uses short gaps and
+much smaller support than the asymptotic theorem. The low and high
+searches give similar finite bounds at the sampled depths. This
+does not determine their minima or asymptotic growth.
+
+## Check
+
+Run from the repository root with standard Python.
+
+~~~sh
+python3 -B experiments/verify_unit.py
+~~~
+
+The verifier counts coprimes directly, computes every pairing, and
+uses exact rational arithmetic for the residue. The search uses a
+totient sieve and a modular equation. The verifier needs neither
+the search packages nor the basis produced during reduction.
+
+## Search
+
+[unit.py](unit.py) uses the packages in [requirements.txt](requirements.txt).
+Use the following commands for representative searches from the
+recorded data. On a repeated search at the same dimensions, only
+improvements in peak height and then cost are written. Pass a
+different output directory with the option shown below to leave
+the certificates unchanged.
+
+~~~sh
+.venv/bin/python -B experiments/unit.py --out scratch/repeat 8:40 12:64 16:88 20:108 24:120 32:144 48:174 64:192 80:240 96:288 112:336 128:384
+.venv/bin/python -B experiments/unit.py --out scratch/repeat --block 16 16:88:1:5 20:108:1:6 24:120:1:6 32:144:1:6 48:174:1:7 64:192:1:7 80:240:1:8 96:288:1:8 112:336:1:8 128:384:1:8
+.venv/bin/python -B experiments/unit.py --out scratch/repeat --block 26 --loops 5 --width 5000 --seed 55 18:98
+.venv/bin/python -B experiments/unit.py --out scratch/repeat --block 26 --loops 5 --width 5000 --seed 56 19:104
+.venv/bin/python -B experiments/unit.py --out scratch/repeat --block 26 --loops 5 --width 5000 --seed 57 20:110
+~~~
+
+The lattice embedding records the coefficients $y$, a weighted
+auxiliary variable $t$, and a much more heavily weighted discrepancy
+from the requested target multiplied by $t$. For a residue constraint
+one additional generator adds the modulus to that discrepancy.
+We use FLINT reduction to find rows of zero discrepancy with $t=0$
+and a particular row with $t=1$ up to sign. BKZ reduces the rows
+with $t=0$. Their integer combinations may be added freely to
+the particular solution. The search considers the two nearest
+integers on each successive orthogonal projection, keeping a bounded
+set of candidates and penalizing coordinates exceeding the target
+height. It verifies every accepted solution by integer arithmetic.
+Floating-point decisions in this heuristic can vary by platform.
