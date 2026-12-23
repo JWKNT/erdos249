@@ -8,6 +8,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Counting parity tests](parity.md) gives a short odd witness at every sufficiently large depth if we leave just $\lceil(1+\epsilon)\log_2 K\rceil$ intervening shifts free. Section 4 reduces this to **one free shift** when the future equations are combined with their binary weights. Section 5 gives a cheap construction for that weaker problem and explains why the remaining residue modulo four matters.
 
+[Successive minima](minima.md) gives a necessary condition for rationality. The geometric mean of the coefficient heights needed to span the integer kernel modulo two is at most $K^{1/2+o(1)}$, yet rationality would force a jump between consecutive heights by a factor of at least $2^{(1/2-o(1))K/\log_2 K}$. [Rank certificates](experiments/profiles) test how small a set of independent directions can be in finite examples.
+
 ## Where to continue
 
 [Integer interpolation](interpolation.md) proves full integer span of length-$k$ shifted normalized totient vectors already on a nearly linear interval. [Determinants](determinants.md) improves the corresponding coefficient estimate and derives a bound across integer bases. For the binary question, the key gap is the cost of an integer combination that cancels the next $K$ shifts and has odd pairing at the current position. An absolute weighted cost $o(2^K)$ for unbounded $K$ would suffice. Our upper bound is $K^{(1+o(1))K}$.

@@ -23,8 +23,8 @@ These are snapshots of the search. The two rightmost columns can come from diffe
 | 24 | 120 | 2 | 5 | 6,348 | 5,821 |
 | 32 | 128 | 2 | 39 | 12,534 | 12,534 |
 | 48 | 168 | 5 | 109 | 47,592 | 43,654 |
-| 64 | 208 | 8 | 93 | 130,507 | 108,882 |
-| 80 | 240 | 14 | 61 | 307,159 | 234,152 |
+| 64 | 192 | 8 | 51 | 115,757 | 108,882 |
+| 80 | 240 | 14 | -333 | 276,538 | 234,152 |
 | 96 | 288 | 23 | 295 | 617,340 | 537,976 |
 | 112 | 312 | 37 | 171 | 1,106,549 | 1,088,028 |
 | 128 | 384 | 62 | 207 | 2,383,059 | 2,084,651 |
@@ -74,3 +74,9 @@ $$
 $$
 
 The script computes the allowed interval for $t$ with integer square roots. It checks integrality of the scaled coefficients and of every updated numerator. This search uses no floating-point pruning. It checks both the odd pairing and the actual peak at the leaves.
+
+## Spanning the kernel modulo two
+
+[profile.py](profile.py) collects both even and odd candidates, orders them by maximum coefficient and then cost, and takes independent rows by binary Gaussian elimination. The [profile files](profiles) record the resulting vectors. Reproduce a case with `.venv/bin/python experiments/profile.py 64:192`. The experiment uses $3K$ available columns throughout. See [the minima argument](../minima.md) for the connection to irrationality.
+
+The first table printed by `verify.py` checks the $K$ future rows have full rank modulo two, then checks all $2K$ supplied kernel vectors for exact cancellation and independence modulo two. The maximum coefficient across these rows gives a simultaneous upper bound for every possible parity test that is nonzero on this kernel. These are certificates of an upper bound. They do not prove the displayed height is necessary.

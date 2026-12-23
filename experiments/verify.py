@@ -13,16 +13,46 @@ def a(n):
     return sum(gcd(n,j) == 1 for j in range(1,n+1)) // 2
 
 
-def check(k, m, start, y):
+def independent(rows):
+    """Greedily choose independent rows over F_2, returning original vectors."""
+    pivots = {}
+    for row in rows:
+        mask = sum((x & 1) << i for i,x in enumerate(row))
+        while mask:
+            pos = mask.bit_length()-1
+            if pos not in pivots:
+                pivots[pos] = mask
+                yield row
+                break
+            mask ^= pivots[pos]
+
+
+def check(k, m, start, y, need_odd=True):
     if (start != k+3 or len(y) != m or k < 1 or m < 1
             or any(type(x) is not int for x in y)):
         raise ValueError('invalid dimensions or coefficients')
     values = [a(i) for i in range(start,start+m+k)]
     pairings = [sum(c*x for c,x in zip(y, values[j:])) for j in range(k+1)]
-    if pairings[0] % 2 != 1 or any(pairings[1:]):
+    if (need_odd and pairings[0] % 2 != 1) or any(pairings[1:]):
         raise ValueError(f'bad pairing or cancellation at K={k}: {pairings}')
     cost = sum(abs(c)*(start+i+k+2) for i,c in enumerate(y))
     return max(map(abs,y)), cost, pairings[0]
+
+
+def profiles():
+    for path in sorted((ROOT/'profiles').glob('*.json')):
+        info = json.loads(path.read_text())
+        k, m, rows = info['k'],info['m'],info['rows']
+        b = k+3
+        future = [[a(b+i+j) for i in range(m)] for j in range(1,k+1)]
+        if len(list(independent(future))) != k:
+            raise ValueError(f'future rows deficient modulo two in {path}')
+        if len(rows) != m-k or len(list(independent(rows))) != m-k:
+            raise ValueError(f'kernel rows deficient modulo two in {path}')
+        values = [check(k,m,b,y,False) for y in rows]
+        if not any(p % 2 for h,c,p in values):
+            raise ValueError(f'current row has even pairing throughout {path}')
+        yield k,m,values,str(path.relative_to(ROOT))
 
 
 def load():
@@ -58,6 +88,11 @@ def load():
 
 def main():
     results = list(load())
+    print('  K   m  rank  peak  odd rows  (verified independent kernel rows)')
+    for k,m,values,path in profiles():
+        odd = [v for v in values if v[2]%2]
+        print(f'{k:3} {m:3} {len(values):5} {max(v[0] for v in values):5} {len(odd):9}')
+        results.extend((k,m,v,path) for v in odd)
     depths = sorted({k for k,*_ in results})
     print(f'{len(results)} witness records verified at {len(depths)} depths.')
     print('  K   m  height     cost   pairing    log2(cost/2^K)  file')
