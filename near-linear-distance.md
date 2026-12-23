@@ -13,7 +13,7 @@ $$
  \asymp N^{3/2}/\sqrt K .}
  \tag{2}
 $$
-All logarithms are natural. The upper bound is the [short-interval estimate](short-distance.md). We improve the length required for the [quadratic-interval lower bound](quadratic-distance.md). A matching lower bound on the $3K$ experimental columns remains open.
+All logarithms are natural. The upper bound is the [short-interval estimate](short-distance.md). We improve the length required for the [quadratic-interval lower bound](quadratic-distance.md). [A refinement](shorter-sampling.md) reduces the eighth power of the logarithm to a third power. A matching lower bound on the $3K$ experimental columns remains open.
 
 We prove a more general estimate. Put $e(x)=\exp(2\pi i x)$, and use normalized Lebesgue measure on the circle $\mathbb R/\mathbb Z$. For any polynomial $W$ of degree at most $K+1$, set
 $$
