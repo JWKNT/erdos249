@@ -21,6 +21,10 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 
 [A limit on aligning arguments](affine-limit.md) shows that cancelling proportional arguments within each class cannot on its own yield the short odd witnesses above. For polynomial indices and cost $2^{(1-\delta)K}$ or less, at least $\gg_\delta K/\log\log K$ classes must cancel against other classes in the weighted sum. The proof still applies if all arguments with a bounded number of prime factors are treated separately.
 
+## Individual cancellations at height one
+
+[A small nonzero pairing](ternary-kernel.md) gives exponentially many ternary vectors with **every** $F_1,\ldots,F_K$ zero and $1\le F_0\ll_\epsilon K\log K$. Each fits in a translated block of length at most $(1+\epsilon)K\log_2 K$ on columns from $K+3$ through $(4+\epsilon)K\log_2 K$. The argument guarantees an odd pairing somewhere at or before the current position. It leaves open whether the pairing at the current position can be odd. Section 6 reaches $F_0=1$ with a gap of $\lceil\log_2 K\rceil+O(1)$ and weighted cost $o(2^K)$ on linear support, without prescribing the remaining binary residue.
+
 ## Individual cancellations with a prescribed gap
 
 [Exact interpolation with a prescribed residue](gap-residue.md) gives an unconditional vector with $F_0=1$ and **every** $F_1,\ldots,F_K$ zero outside a gap of $\lceil(\log K)^2\rceil$ shifts. Its peak coefficient is at most $\exp(O(K/\log K))$ and it satisfies the binary congruence forced by rationality. Changing just the highest bit of that congruence has sharply different costs depending on $S$. If rational, it requires $2^K$ up to polynomial factors. If irrational, the subexponential bound works at infinitely many depths. The argument identifies a rational approximation to $S$ whenever the latter target is expensive.
