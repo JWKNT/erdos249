@@ -19,6 +19,8 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 
 [Consecutive shifts](compressed-cube.md) uses a more economical encoding of the same multiplicative identities. On any fixed proportional interval $[aK,bK]$ with $0<a<b$, one can achieve $F_0=1$ and $F_j=0$ for $1\le j\le d(K)$ **unconditionally at height one**, where $d(K)$ grows faster than every fixed power of $\log\log K$. This number of cancelled shifts is still far too small relative to the column indices for an irrationality proof.
 
+[A limit on aligning arguments](affine-limit.md) shows that cancelling proportional arguments within each class cannot on its own yield the short odd witnesses above. For polynomial indices and cost $2^{(1-\delta)K}$ or less, at least $\gg_\delta K/\log\log K$ classes must cancel against other classes in the weighted sum. The proof still applies if all arguments with a bounded number of prime factors are treated separately.
+
 ## Individual cancellations with a prescribed gap
 
 [Exact interpolation with a prescribed residue](gap-residue.md) gives an unconditional vector with $F_0=1$ and **every** $F_1,\ldots,F_K$ zero outside a gap of $\lceil(\log K)^2\rceil$ shifts. Its peak coefficient is at most $\exp(O(K/\log K))$ and it satisfies the binary congruence forced by rationality. Changing just the highest bit of that congruence has sharply different costs depending on $S$. If rational, it requires $2^K$ up to polynomial factors. If irrational, the subexponential bound works at infinitely many depths. The argument identifies a rational approximation to $S$ whenever the latter target is expensive.
@@ -87,6 +89,8 @@ The following arguments study what could make every odd witness expensive.
 [Isolating one value](isolated-residues.md) classifies the sums of bounded integer functions of the lowest $o(\log n)$ bits, with functions fixed on each dyadic block. The extension to growing observations uses [primes with prescribed neighboring divisibility](prime-center.md). It permits consecutive offsets in the linear independence theorem for truncations at $\lfloor c\sqrt{\lfloor\log_2 n\rfloor}\rfloor+j$, $0<c<13/(15\sqrt2)$ and $j\ge0$.
 
 [Growing truncations](truncations.md) proves irrationality and linear independence for families retaining a growing number of low bits. Its last section shows the exact obstruction to extending that argument to all bits. [Möbius approximants](mobius.md) bounds how well two classes of finite Lambert sums can approximate the full value even after denominator reduction.
+
+[Omitting primes in the Möbius sums](omissions.md) gives an unconditional separation estimate. For either normalization of the Möbius sum, omitting the multiples of a large prime $p$ changes the value by a number whose distance after multiplication by any $1\le q\le\exp(c2^p)$ from the nearest integer is at least $\exp(-Cp2^p)$. Section 5 proves algebraic independence for the differences between the two normalizations across primes. These conclusions still allow rationality of the original sum.
 
 ## Reproduce the finite exclusion
 
