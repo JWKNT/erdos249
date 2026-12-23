@@ -10,6 +10,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Two columns within $0.99K$ of the midpoint](folded-pair.md) give an equivalent test at the same quadratic modulus. The previous approximation allowed $4.2K$ of error. Following one close pair backwards through changes of precision gives the stronger bound and allows gap at most $0.502K$ between columns.
 
+[Eleven signed columns under a multiplicity condition](shifts.md) suffice if the labels immediately before the prime or twice-prime endpoints rarely repeat more than $\exp(\sigma(\ln K)^{1/9})$ times at a depth in one of the long approximation intervals. [Three-term progressions](eleven.md) replace duplicated terms using distinct columns. The multiplicity condition is open. The unconditional bound remains thirteen.
+
 [Sparse exact interpolation](sparse-interpolation.md) gives **$F_0=1$ and $F_1=\cdots=F_d=0$ unconditionally** on every fixed proportional interval $[aX,bX]$ for large $X$. For fixed $d$, the number of signed columns is bounded independently of $X$. For $d\le\exp(c\ln\ln X/\ln\ln\ln X)$ with $0<c<(\ln 2)/2$, at most $(\ln X)^{4c/\ln 2+o(1)}$ suffice. In fact any integer target list of size $O(X)$ per coordinate is possible.
 
 [Adding the halfway residue](sparse-halfway.md) on the original $K$ columns gives an equivalent irrationality test with the same support bounds. The adjustment from any pair within $O(K)$ of the midpoint works at selected depths. Finding such a pair there at unbounded scales remains open.
