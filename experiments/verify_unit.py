@@ -36,8 +36,8 @@ if __name__=='__main__':
             raise ValueError('duplicate key')
         rows[k,m,u,g][mode]=(h,cost)
     units={k for (k,m,u,g),items in rows.items() if items.get('all',(0,))[0]==1}
-    if not set(range(1,22)).issubset(units):
-        raise ValueError('missing ternary unit pairing through depth 21')
+    if not set(range(1,23)).issubset(units):
+        raise ValueError('missing ternary unit pairing through depth 22')
     print('   K    m     gap   all  low high      cost(s)')
     for (k,m,u,g),items in sorted(rows.items()):
         if set(items)!=({'low','high'} if g else {'all'}):

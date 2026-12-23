@@ -58,7 +58,7 @@ The proofs leave the approximation exponents of the actual $S$ undetermined.
 
 ## Current experiments
 
-[Exact unit pairing](experiments/unit.md) gives ternary vectors with $F_0=1$ and every shift through $K$ zero at all depths through 21. At $K=22$ a verified unit pairing uses a single coefficient of magnitude two, with all others ternary. At $K=128$ the verified peak is 126. Leaving shifts 1–8 free, the two opposite residue targets each have a verified peak of 97 on the same 384 columns. The larger heights are upper bounds.
+[Exact unit pairing](experiments/unit.md) gives ternary vectors with $F_0=1$ and every shift through $K$ zero at all depths through **22**. At $K=22$ only 63 digits are nonzero. At $K=23$ a verified unit pairing uses a single $-2$, with all other digits ternary. At $K=128$ the verified peak is 126. Leaving shifts 1–8 free, the two opposite residue targets each have a verified peak of 97 on the same 384 columns. The larger heights are upper bounds.
 
 [Exact minimum widths](experiments/minwidth.md) for the weighted equation with height one are **less than $K$** at all ten tested powers of two from $128$ to $65536$. For $K=65536$ the shortest interval starting at $K+3$ has **65,508 columns**. The [verifier](experiments/minwidth.py) checks the vectors and excludes every shorter interval by enumerating a two-dimensional lattice and optimizing over all signed expansions.
 

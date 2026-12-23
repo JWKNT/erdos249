@@ -78,7 +78,7 @@ def ternary_loss(values, remaining, beta, tau, eta):
     return table[index, np.arange(values.shape[1])].sum(axis=1)
 
 
-def beam(basis, start, width, aim, penalty, ternary=None):
+def beam(basis, start, width, aim, penalty, ternary=None, snap=None):
     """Explore the two nearest branches and penalize projected overshoots."""
     d, m = basis.shape
     q, r = np.linalg.qr(basis.T)
@@ -95,7 +95,16 @@ def beam(basis, start, width, aim, penalty, ternary=None):
         v = np.tile(v,(2,1))+step[:,None]*q[i]
         sq = np.tile(sq,2)+step**2
         if len(sq)>width:
-            if ternary:
+            if snap:
+                # Near the last projections, prefer coordinates near any digit.
+                beta, threshold, weight = snap
+                x = np.abs(v)
+                over = np.maximum(0., x-threshold)
+                dist = np.minimum(x, np.abs(x-1.))
+                scale = np.maximum(0., 1.-5.*available[i])
+                score = sq+np.sum((over**2+weight*scale*dist**2)
+                                  *(beta/(.006+available[i])), axis=1)
+            elif ternary:
                 score = sq+ternary_loss(v, available[i], *ternary)
             else:
                 over = np.maximum(0.,np.abs(v)-aim)
@@ -108,27 +117,34 @@ def beam(basis, start, width, aim, penalty, ternary=None):
     return np.rint(v).astype(np.int64)
 
 
-def search(k, m, u, g, mode, seed=0, block=18, loops=3, width=512, ternary=None):
-    if not (1 <= u <= g < k or mode == 'all') or k<1 or m<=k+1:
+def search(k, m, u, g, mode, seed=0, block=18, loops=3, width=512, ternary=None,
+           snap=None, tail=()):
+    if not (1 <= u <= g < k or mode == 'all') or k<1 or m-len(tail)<=k+1:
         raise ValueError('invalid dimensions')
     if mode=='all':
         u,g=1,0
     rows, target, modulus = equations(k,m,u,g,mode)
-    basis, start = affine_lattice(rows,target,modulus,seed,block,loops)
+    free = m-len(tail)
+    # Move the prescribed digits to the right-hand side before reduction.
+    goal = [t-sum(c*r[j] for c,r in zip(tail,rows[free:])) for j,t in enumerate(target)]
+    basis, start = affine_lattice(rows[:free],goal,modulus,seed,block,loops)
     weights = np.arange(2*k+5,2*k+5+m)
     best = None
-    for ratio in ((0.,1.) if ternary else (0.,.66,.44)):
+    for ratio in ((0.,1.) if ternary or snap else (0.,.66,.44)):
         if ratio and (width<=1 or best[0]==1):
             break
         aim = max(1.,ratio*best[0]) if ratio else 1.
-        results = beam(basis,start,width if ratio else 1,aim,5.,ternary)
+        results = beam(basis,start,width if ratio else 1,aim,5.,ternary,snap)
+        if tail:
+            results = np.hstack((results, np.tile(tail,(len(results),1))))
         peaks = np.max(np.abs(results),axis=1)
         costs = np.abs(results) @ weights
-        i = np.lexsort((costs,peaks))[0]
-        candidate = (int(peaks[i]),int(costs[i]),results[i].tolist())
+        excess = np.maximum(np.abs(results)-1,0).sum(axis=1) if snap else np.zeros_like(peaks)
+        i = np.lexsort((costs,excess,peaks))[0]
+        candidate = (int(peaks[i]),int(excess[i]),int(costs[i]),results[i].tolist())
         if best is None or candidate<best:
             best = candidate
-    height,cost,y = best
+    height,_,cost,y = best
     for j,t in enumerate(target):
         delta = sum(v*row[j] for v,row in zip(y,rows))-t
         if delta and (not modulus or not modulus[j] or delta % modulus[j]):
@@ -143,29 +159,46 @@ def main():
     ap.add_argument('--block',type=int,default=18)
     ap.add_argument('--loops',type=int,default=3)
     ap.add_argument('--width',type=int,default=512)
-    ap.add_argument('--ternary', type=float, nargs=3, metavar=('BETA','TAU','ETA'),
+    ap.add_argument('--tail',default='',help='fix trailing digits, using 0, 1, - for 0, 1, -1')
+    scoring=ap.add_mutually_exclusive_group()
+    scoring.add_argument('--ternary', type=float, nargs=3, metavar=('BETA','TAU','ETA'),
                     help='prefer ternary digits during beam search')
+    scoring.add_argument('--snap', type=float, nargs=3, metavar=('BETA','THRESHOLD','WEIGHT'),
+                    help='penalize distance to the nearest ternary digit late in search')
     ap.add_argument('--out',type=Path,default=HERE/'unit')
     args=ap.parse_args()
+    if any(ch not in '01-' for ch in args.tail):
+        ap.error('tail must use 0, 1, or -')
+    tail = tuple(-1 if ch=='-' else int(ch) for ch in args.tail)
     if args.ternary and not (args.ternary[0]>0 and .1<=args.ternary[1]<=5
                              and args.ternary[2]>=0):
         ap.error('ternary scoring needs beta > 0, tau in [0.1, 5] and eta >= 0')
+    if args.snap and not (args.snap[0]>0 and args.snap[1]>0 and args.snap[2]>=0):
+        ap.error('snap scoring needs beta > 0, threshold > 0 and weight >= 0')
     args.out.mkdir(exist_ok=True,parents=True)
     for case in args.cases:
         params=list(map(int,case.split(':')))
         k,m=params[:2]
         u,g=(params[2:] or [1,0])
         for mode in (('low','high') if g else ('all',)):
-            row=search(k,m,u,g,mode,args.seed,args.block,args.loops,args.width,args.ternary)
+            row=search(k,m,u,g,mode,args.seed,args.block,args.loops,args.width,args.ternary,
+                       args.snap,tail)
             path=args.out/f'{k:03d}_{m:04d}_{u:03d}_{g:03d}_{mode}.json'
             print(case,mode,row['height'],row['cost'],flush=True)
             if path.exists():
                 prev=json.loads(path.read_text())
-                if (prev['height'],prev['cost'])<=(row['height'],row['cost']):
+                def key(candidate):
+                    excess = sum(max(0,abs(x)-1) for x in candidate['y']) if args.snap else 0
+                    return candidate['height'],excess,candidate['cost']
+                if key(prev)<=key(row):
                     continue
             row.update(seed=args.seed,block=args.block,loops=args.loops,width=args.width)
             if args.ternary:
                 row['ternary']=args.ternary
+            if args.snap:
+                row['snap']=args.snap
+            if tail:
+                row['tail']=args.tail
             path.write_text(json.dumps(row)+'\n')
 
 
