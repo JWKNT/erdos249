@@ -19,7 +19,14 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 
 [Corrections inside the interval](inside-width.md) proves the equivalence with width $K-2\log_2 K+O(1)$ at height two. One can keep all but $O((\log K)^{10})$ digits ternary while saving $\log_2 K$ columns. For height one, the same method works for all but a vanishing fraction of the possible binary moments that encode the signed digits, provided the phase condition holds. The exceptional set could contain all moments meeting that condition.
 
-[Consecutive shifts](compressed-cube.md) uses a more economical encoding of the same multiplicative identities. On any fixed proportional interval $[aK,bK]$ with $0<a<b$, one can achieve $F_0=1$ and $F_j=0$ for $1\le j\le d(K)$ **unconditionally at height one**, where $d(K)$ grows faster than every fixed power of $\log\log K$. This number of cancelled shifts is still far too small relative to the column indices for an irrationality proof.
+[Quadratic residues](quadratic-residues.md) give a larger **unconditional height-one** construction. On any fixed interval $[aK,bK]$ with $0<a<b$ we can attain $F_0=1$ and cancel every individual shift through
+$$
+ d(K)=\left\lfloor\exp\left(c\frac{\log\log K}{\log\log\log K}\right)\right\rfloor
+ \qquad (0<c<(\log 2)/2)
+$$
+for all sufficiently large $K$. The proof uses signed sets of points with equal counts on lines of many slopes. Multiplicativity then isolates a single term. A weighted condition on the remaining shifts would still be needed for irrationality.
+
+[The earlier construction](compressed-cube.md) uses a different encoding of the same multiplicative identities. On any fixed proportional interval $[aK,bK]$ with $0<a<b$, one can achieve $F_0=1$ and $F_j=0$ for $1\le j\le d(K)$ **unconditionally at height one**, where $d(K)$ grows faster than every fixed power of $\log\log K$. This number of cancelled shifts is still far too small relative to the column indices for an irrationality proof.
 
 [A limit on aligning arguments](affine-limit.md) shows that cancelling proportional arguments within each class cannot on its own yield the short odd witnesses above. For polynomial indices and cost $2^{(1-\delta)K}$ or less, at least $\gg_\delta K/\log\log K$ classes must cancel against other classes in the weighted sum. The proof still applies if all arguments with a bounded number of prime factors are treated separately.
 
