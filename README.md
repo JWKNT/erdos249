@@ -38,6 +38,8 @@ The following arguments study what could make every odd witness expensive.
 
 [A single selected bit](single-bit.md) can come from any position, including the top bit, if its position is fixed within each dyadic interval. With unit weight, the resulting series is irrational whenever the selected bits are nonzero infinitely often. [Bounded valuation errors](rough-endpoint.md) prove linear independence for some families of growing truncations spaced a fixed number of bits apart.
 
+[Isolating one value](isolated-residues.md) classifies the sums of bounded integer functions of the lowest $o(\log n)$ bits, with functions fixed on each dyadic block. The extension to growing observations uses [primes with prescribed neighboring divisibility](prime-center.md). It permits consecutive offsets in the linear independence theorem for truncations at $\lfloor c\sqrt{\lfloor\log_2 n\rfloor}\rfloor+j$, $0<c<13/(15\sqrt2)$ and $j\ge0$.
+
 [Growing truncations](truncations.md) proves irrationality and linear independence for families retaining a growing number of low bits. Its last section shows the exact obstruction to extending that argument to all bits. [Möbius approximants](mobius.md) bounds how well two classes of finite Lambert sums can approximate the full value even after denominator reduction.
 
 ## Reproduce the finite exclusion
