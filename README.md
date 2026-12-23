@@ -11,6 +11,8 @@ $$
 $$
 The proof uses multiplication by two and three and an exact two-dimensional subset sum result.
 
+[Prescribing the pairing](width-unit.md) strengthens the criterion to **$F_0=1$**. The same depths and width $K+o(K)$ suffice for every prescribed odd value $|F_0|\le K^{7/4}$ and every allowed partition in the compressed cube result below, with a separate vector for each. Even targets in this range are achievable unconditionally at every large depth. All limiting width formulas for odd pairings below also hold with the target fixed to one.
+
 [Several weighted blocks](aligned-blocks.md) gives the same equivalence with **any fixed number of blocks** and **at most $(1+\epsilon)K$ consecutive columns** for any fixed $\epsilon>0$. Split the $K$ shifts into equal blocks and impose the weighted equation separately on each. A Vandermonde identity for translations isolates individual totient values using their multiplicativity. [Four nearby dilations](tight-support.md) gives a direct proof for one block.
 
 [A growing number of blocks](growing-blocks.md) reaches $d\asymp\log K/\log\log K$ separately cancelled blocks, each of length $K/d$, with support ending at $(2+d^{-\nu})K$ for any fixed $\nu>0$. [Arbitrary cuts](cube.md) permits every partition into at most $(1/2-\epsilon)\log_2\log K$ blocks at the same unbounded depths, with a separate vector for each partition. In particular, one can require the first few shifts to vanish individually. The remaining step is to exhibit witnesses at unbounded depths without assuming irrationality.
@@ -26,6 +28,8 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 ### Counting ordinary subsets
 
 [Binary subset sums](binary-sums.md) counts distinct pairs $(F_0,W_{0,K})$ from ordinary subsets of the columns $K+3,\ldots,N$, where $N=K^4$. For rational $S$ the count is $N^{6+o(1)}$. For irrational $S$ it is of order $2^K N^4$ at unbounded depths, with **every** lattice point in any fixed central contraction of the convex hull attained. Subtracting two adjacent points gives $F_0=1$ and weighted sum zero at height one. Which growth rate holds is open.
+
+[Several blocks on shorter intervals](dense-blocks.md) proves the full counting asymptotic for any fixed number of weighted blocks on columns $K+3,\ldots,N$ with $N=\lceil K(\ln K)^C\rceil$, with $C$ sufficiently large. Under irrationality the missing fraction of lattice points tends to zero at unbounded depths. Every lattice point in a fixed contraction of the difference body then has a ternary representation. With finite irrationality exponent, the binary sums themselves cover the contracted convex hull at all large depths. [A direct proof of full coverage](shorter-binary.md) for one block works at unbounded depths with $N=\lceil K^{5/3+\epsilon}\rceil$ under irrationality alone.
 
 ## Individual cancellations at height one
 
