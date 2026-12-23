@@ -1,5 +1,7 @@
 # Consecutive large prime factors break the three-quarter exponent
 
+The [weighted counting refinement](popular-edges.md) improves both exponents below.
+
 Fix $2.1<\alpha<\beta<3$, and take $X\le K\le1.05X$.
 Use the [column notation](four-count.md) and a power of two
 $X\le M\le 2^K$. At endpoints $\alpha X<j<\beta X$ put
