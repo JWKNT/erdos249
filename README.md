@@ -66,6 +66,8 @@ The proofs leave the approximation exponents of the actual $S$ undetermined.
 
 [Rounding the columns](rounded-local.md) gives a different test using only $(1+o(1))\log_2 n$ consecutive totients. It also explains a limitation. On windows just below length $\log_2 n$, identical values and any fixed finite set of prime laws permit both rational and irrational completions along a subsequence.
 
+[Joint high words](high-words.md) proves that one can read $\gg\ln X/\ln\ln X$ bits from a list of nearby tails and get a joint distribution approaching uniform in total variation. With a fixed spacing the entropy reaches $\gg\ln X$ bits. A high word of length $\lfloor c\sqrt{\ln X}\rfloor$ is asymptotically independent of the weighted prefix modulo the large common divisor in the repetitions argument. The proof varies prime factors at many shifts simultaneously.
+
 [Entropy of middle bits](middle-entropy.md) proves that any sufficiently long consecutive $w$-bit window of the integer part of an actual tail has at least $w/2-o(w)$ bits of entropy at a random start. Two adjacent tails have at least $w-o(w)$ jointly. This applies also to the bottom windows of the local weighted sums. It leaves the fractional part undetermined.
 
 ## Current experiments
