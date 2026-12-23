@@ -172,7 +172,7 @@ def gauge(v, faces):
     return Fraction(num, den)
 
 
-def solve(d, h, phi):
+def solve(d, h, phi, track=False):
     a, w, z = triples(d, h, phi)
     b, lifts, rows = basis(a, w, z, d)
     vs, ys, gram = reduce_plane(b, lifts, z)
@@ -182,9 +182,10 @@ def solve(d, h, phi):
     faces = planes(z) if h > 4 else []
     # Every real lift is within twice_cover/2 of an integer one.
     twice_cover = max((sum(map(abs, col)) for col in zip(*rows)), default=0)
-    extra = (twice_cover+1)//2 if h == 4 else 0
+    extra = (twice_cover+1)//2 if h == 4 or track else 0
     for kind in ('odd', 'even'):
         best = None
+        classes = []
         for i, j, v in candidates(a, h, vs, gram, kind, extra):
             if h <= 4:
                 y = combine(i, ys[0], j, ys[1])
@@ -198,6 +199,8 @@ def solve(d, h, phi):
                 low = (r.numerator+r.denominator-1)//r.denominator
                 high = (2*r.numerator+twice_cover*r.denominator)//(2*r.denominator)
                 item = (low, high, ())
+            if track:
+                classes.append((item[0], v if v[0] >= 0 else tuple(-x for x in v)))
             if best is None or item < best:
                 best = item
         low, high, y = best
@@ -205,6 +208,8 @@ def solve(d, h, phi):
             check(y, a, d, kind)
             assert max(map(abs, y)) == high
         result[kind] = best
+        if track:
+            result[kind+'_triples'] = [v for peak, v in classes if peak <= high]
     if h <= 4:
         cols = [u*w-(aa << d)+bb for u, aa, bb in z]
         result["g"] = gcd(*cols)

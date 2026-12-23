@@ -40,6 +40,26 @@ For larger widths it certifies intervals for the heights. In all
 the reported cases both ends of each interval have the same bit
 length. At $P=1031$, width 64, the bounds on $H_{64}$ differ by 31.
 
+![Certified coefficient bit lengths at depth 1030](height_curve.svg)
+
+From width 17 through width 32 the odd minimum has **one and the
+same** triple $(U,A,B)$ up to sign, defined in Section 1. The
+bit lengths of these three numbers are 519, 527 and 528. At each
+of these widths the even minimum also determines a unique triple
+up to sign. In $(U,A)$ coordinates the two give a determinant of
+magnitude one. In particular they form an integer basis of the
+whole projected lattice. At both widths 16 and 33 the minimizing
+odd triple is different.
+
+To verify this run `python3 -B experiments/height_curve.py`.
+The [plot script](height_curve.py) enlarges the search radius at
+all widths by the covering allowance of Section 3, so it includes
+every integer minimum. For each parity it retains all triples
+whose rounded-up real minimum is no larger than the certified
+integer upper bound. A single surviving triple up to sign
+therefore certifies uniqueness of the projection. The digit
+vectors themselves need not be unique.
+
 ## 1. Why the fourth column helps both minima together
 
 Use the [coordinates of the projection](../height-product.md#2-the-exact-index-for-every-width)
@@ -156,8 +176,9 @@ put $C=\frac12\max_i\sum_j |(b_j)_i|$. The difference between
 a real lift and any integer lift of the same triple lies in
 the real span of these rows. Rounding the coefficients in that
 basis shows the true height lies in
-$[\lceil\mu_0\rceil,\lfloor\mu_0+C\rfloor]$. Basis reduction
-only improves this bound. Its changes are checked to be unimodular.
+$[\lceil\mu_0\rceil,\lfloor\mu_0+C\rfloor]$. The covering bound
+is computed from the reduced basis. Only unimodularity is needed
+for this basis change, and the script checks it.
 
 ## 4. Reproduction and independent check
 

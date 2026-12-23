@@ -793,3 +793,112 @@ of stabilized residues. For the converse implication about a
 nondividing prime first restrict to depths with a fixed nonzero
 residue. Finally factorial depths realize the all-zero residues.
 This proves (13) and the asserted characterization.
+
+## 6. The height at unbounded depths for an irrational value
+
+There is an unconditional finite description using the shortest
+vector **without** a parity restriction. Define
+$$
+ A=(N\epsilon)^{-1/2}\asymp_{c,C}\frac{2^{(K-h)/2}}K,\qquad
+ Q=\sqrt{N/\epsilon}\asymp_{c,C}\frac{2^{(K+h)/2}}K,
+$$
+$$
+ \sigma=\min_{\substack{q,p\in\mathbb Z\\q\ge1}}
+       \max\{q/Q,\ Q|q\alpha-p|\}.
+$$
+Take any minimizing pair $(q,p)$ with $q$ positive integral.
+It is primitive, and $\sigma\le2$ by pigeonhole with
+$\lfloor Q\rfloor$ for large $K$. The height obeys the
+pointwise estimates
+$$
+ \boxed{
+ H\asymp_{c,C}
+ \begin{cases}
+    1+A\sigma,&q\ \mathrm{even},\\
+    1+A/\sigma,&q\ \mathrm{odd}.
+ \end{cases}}
+ \tag{15}
+$$
+In particular the two extremes can both be recognized from
+one shortest vector.
+
+Indeed the definitions and (9) imply
+$$
+ A\sigma/2\le R\le2A/\sigma.
+ \tag{16}
+$$
+For the lower bound use $q'=2|U|$ in $\sigma$ when $U\ne0$,
+changing the sign of the numerator if necessary. If $U=0$
+the cost is at least $1/\epsilon=AQ$. For the upper bound use
+$$
+ \gamma A=\min_{q'\ge1\ {\rm odd}}
+  \left(2Q\|q'\alpha\|_{\mathbb R/\mathbb Z}+q'/Q\right)\ge\sigma .
+$$
+For even $q$, taking $U=q/2$ and the odd $p$ gives $R\le A\sigma$.
+For odd $q$, $\gamma A\le3\sigma$ implies $R\ge A/(3\sigma)$.
+Use (2), (8) and $H\ge1$ to conclude (15).
+
+When $\sigma\le1/3$ the even case in fact has
+$R=A\max(q/(2Q),Q|q\alpha-p|)$. Any competing pair of no
+larger cost has denominator $q'=2U$ with $|q'|\le2\sigma Q$
+and residual at most $\sigma/Q$, so its determinant with
+$(q,p)$ has absolute value at most $3\sigma^2<1$. It is thus
+an integral multiple of the primitive pair. In the odd case
+$\gamma A=q/Q+2Q|q\alpha-p|$ by the same argument with
+bounds $3\sigma Q$ and $3\sigma/(2Q)$ for a competitor.
+Here $R=(1+O(\sigma^2))/\gamma$ by (9) since
+$\eta=(A/R)^2\le9\sigma^2$.
+
+**The same depths for both bounds.** Fix any increasing
+unbounded sequence of depths with bounded gaps. At each depth
+choose a width $cK\le h(K)\le CK$ with bounded jumps between
+successive chosen depths, for example $h(K)=\lfloor rK\rfloor$
+for fixed $r>0$, choosing $c<r<C$. Then $S$ is irrational
+if and only if at unbounded depths of this sequence,
+$$
+ \boxed{\displaystyle
+ H\asymp 1+\frac{2^{(K-h(K))/2}}K .}
+ \tag{17}
+$$
+The comparison constants may depend on $c,C$ and the gap and
+jump bounds. For the proof suppose $\sigma<\delta$ eventually
+for a sufficiently small fixed $\delta>0$. For successive
+depths $K'=K+l$ the corresponding $Q'/Q$ and $Q/Q'$ are
+bounded by the hypotheses and (8). The shortest pairs obey
+$$
+ |2^l p q'-p'q|
+ \le\delta^2(2^l Q'/Q+Q/Q')<1 .
+$$
+Thus $p/(2^{K+1}q)$ is eventually constant, with limit $S$.
+If $S$ is irrational, $\sigma\ge\delta$ at unbounded depths.
+Now (16) gives both sides of (17) there. Conversely the
+rational asymptotic of Section 4.3 excludes (17).
+
+**Algebraic irrationals.** If $S$ is algebraic irrational,
+uniformly for all the linear widths,
+$$
+ \frac{\log_2 H}{K}=\frac{(1-h/K)_+}{2}+o(1).
+ \tag{18}
+$$
+In fact $\sigma\ge 2^{-o(K)}$. Otherwise $\sigma<2^{-\delta K}$
+for some fixed $\delta>0$ along a sequence. Put $m=2^{K+1}q$.
+For the corresponding numerator $p$,
+$$
+ |m|_2\,|S-p/m|
+ \le\frac{2^{-K-1}\sigma}{Qm}
+ \le\frac{\sigma^2}{m^2}.
+$$
+Here $|m|_2=2^{-v_2(m)}$ and $q/Q\le\sigma$.
+Since $\log_2 m=O_C(K)$ this is at most $m^{-2-\delta'}$
+for a fixed $\delta'>0$. Reduction by a common divisor $g$
+increases the left side by at most $g$ and the right by
+$g^{2+\delta'}$. The reduced fractions converge to $S$, so
+infinitely many are distinct. This contradicts
+[Ridout's theorem, Adamczewski and Bell, Theorem 4.7](https://adamczewski.perso.math.cnrs.fr/Chapter25.pdf#page=14)
+with prime set $\{2\}$, since the additional numerator factor
+is at most one. Equation (18) now follows from (16), (8) and (2).
+
+For example, at $h=K-2\log_2 K+O(1)$ with bounded jumps, (17)
+gives bounded height along an unbounded subsequence assuming
+irrationality. The exact ternary question at these widths is
+more delicate, as discussed in [the moment hull test](ternary-hull.md).
