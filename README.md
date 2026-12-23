@@ -94,6 +94,12 @@ The following arguments study what could make every odd witness expensive.
 
 [Omitting primes in the Möbius sums](omissions.md) gives an unconditional separation estimate. For either normalization of the Möbius sum, omitting the multiples of a large prime $p$ changes the value by a number whose distance after multiplication by any $1\le q\le\exp(c2^p)$ from the nearest integer is at least $\exp(-Cp2^p)$. Section 5 proves algebraic independence for the differences between the two normalizations across primes. These conclusions still allow rationality of the original sum.
 
+## Deleting prime powers
+
+[Finite prime supports](smooth.md) proves algebraic independence of the sums over integers with a prescribed finite nonempty set of prime divisors, including polynomial weights. The complementary totient sums retain a density-one set of terms. They are jointly algebraically independent over $\overline{\mathbb Q}(S)$ with at most one exception. If $S$ is algebraic there is no exception. Section 7 gives an elementary effective bound for prime powers alone.
+
+[A test via a single deletion](deleted-powers.md) puts $C_p=S-1/2-\sum_{r\ge1}\varphi(p^r)2^{-p^r}$. Then $S$ is irrational with finite irrationality exponent if and only if **some** prime $p\ge3$ gives irrational $C_p$ with $\mu(C_p)<p$. For $p=5$, rational $S$ would give $\mu(C_5)=5$ and algebraic irrational $S$ would give $\mu(C_5)\le7/2$. The actual exponent remains unknown.
+
 ## Reproduce the finite exclusion
 
 Run `python3 certificate.py 1000000` from this directory. It uses only the standard library. The recorded [output](certificate.txt) identifies the integers by their bit lengths and SHA-256 digests of the unsigned big-endian bytes.
