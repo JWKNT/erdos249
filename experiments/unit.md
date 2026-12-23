@@ -11,7 +11,9 @@ peak follows from the nonzero target. We have no minimality claim
 for the number of columns here.
 
 * **All.** Every $F_j$ for $1\le j\le K$ is zero. Verified ternary
-  vectors cover every depth from 1 through 20.
+  vectors cover every depth from 1 through 21.
+  At depth 22 the 115-column vector has one coefficient of magnitude
+  two and all other coefficients ternary. This gives no lower bound.
 * **Low and high.** Leave the indicated consecutive shifts $u,\ldots,g$
   free, setting the rest of $F_1,\ldots,F_K$ to zero. Additionally
   require $\sum_{j=0}^K 2^{-j-1}F_j$ to be integral in the low case
@@ -52,6 +54,8 @@ the certificates unchanged.
 .venv/bin/python -B experiments/unit.py --out scratch/repeat --block 26 --loops 5 --width 5000 --seed 55 18:98
 .venv/bin/python -B experiments/unit.py --out scratch/repeat --block 26 --loops 5 --width 5000 --seed 56 19:104
 .venv/bin/python -B experiments/unit.py --out scratch/repeat --block 26 --loops 5 --width 5000 --seed 57 20:110
+.venv/bin/python -B experiments/unit.py --out scratch/repeat --seed 822653 --block 27 --loops 4 --width 3600 --ternary .75 .75 .03 21:117
+.venv/bin/python -B experiments/unit.py --out scratch/repeat --seed 728817 --block 27 --loops 3 --width 2400 --ternary 1 .667 .015 22:115
 ~~~
 
 The lattice embedding records the coefficients $y$, a weighted
@@ -64,5 +68,9 @@ with $t=0$. Their integer combinations may be added freely to
 the particular solution. The search considers the two nearest
 integers on each successive orthogonal projection, keeping a bounded
 set of candidates and penalizing coordinates exceeding the target
-height. It verifies every accepted solution by integer arithmetic.
+height. With the optional `--ternary` scoring, the penalty uses three
+Gaussian peaks centered at $-1,0,1$. The remaining projection
+length of each coordinate determines their widths. Near the end of
+the search this favors coordinates already close to a ternary digit.
+The program verifies every accepted solution by integer arithmetic.
 Floating-point decisions in this heuristic can vary by platform.

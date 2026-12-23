@@ -66,7 +66,19 @@ def affine_lattice(rows, target, modulus, seed, block, loops):
     return np.array(homogeneous,dtype=float), np.array(particular[0],dtype=float)
 
 
-def beam(basis, start, width, aim, penalty):
+def ternary_loss(values, remaining, beta, tau, eta):
+    """Lookup a smooth preference for 0, 1 or -1 at each coordinate."""
+    x = np.arange(256)[:, None]/64
+    h = np.maximum(.035, remaining+eta)
+    density = np.exp(-x*x/(2*tau*h))
+    for sign in (-1, 1):
+        density += np.exp((1-(x+sign)**2/h)/(2*tau))
+    table = -2*tau*beta*np.log(density/density[0])
+    index = np.minimum(255, (64*np.abs(values)+.5).astype(int))
+    return table[index, np.arange(values.shape[1])].sum(axis=1)
+
+
+def beam(basis, start, width, aim, penalty, ternary=None):
     """Explore the two nearest branches and penalize projected overshoots."""
     d, m = basis.shape
     q, r = np.linalg.qr(basis.T)
@@ -83,8 +95,11 @@ def beam(basis, start, width, aim, penalty):
         v = np.tile(v,(2,1))+step[:,None]*q[i]
         sq = np.tile(sq,2)+step**2
         if len(sq)>width:
-            over = np.maximum(0.,np.abs(v)-aim)
-            score = sq+np.sum(over**2*(penalty/(.01+available[i])),axis=1)
+            if ternary:
+                score = sq+ternary_loss(v, available[i], *ternary)
+            else:
+                over = np.maximum(0.,np.abs(v)-aim)
+                score = sq+np.sum(over**2*(penalty/(.01+available[i])),axis=1)
             idx = np.argpartition(score,width)[:width]
             v, sq = v[idx], sq[idx]
             f = f[idx % len(f),:i]+z[idx,None]*r[i,:i]
@@ -93,7 +108,7 @@ def beam(basis, start, width, aim, penalty):
     return np.rint(v).astype(np.int64)
 
 
-def search(k, m, u, g, mode, seed=0, block=18, loops=3, width=512):
+def search(k, m, u, g, mode, seed=0, block=18, loops=3, width=512, ternary=None):
     if not (1 <= u <= g < k or mode == 'all') or k<1 or m<=k+1:
         raise ValueError('invalid dimensions')
     if mode=='all':
@@ -102,11 +117,11 @@ def search(k, m, u, g, mode, seed=0, block=18, loops=3, width=512):
     basis, start = affine_lattice(rows,target,modulus,seed,block,loops)
     weights = np.arange(2*k+5,2*k+5+m)
     best = None
-    for ratio in (0.,.66,.44):
+    for ratio in ((0.,1.) if ternary else (0.,.66,.44)):
         if ratio and (width<=1 or best[0]==1):
             break
         aim = max(1.,ratio*best[0]) if ratio else 1.
-        results = beam(basis,start,width if ratio else 1,aim,5.)
+        results = beam(basis,start,width if ratio else 1,aim,5.,ternary)
         peaks = np.max(np.abs(results),axis=1)
         costs = np.abs(results) @ weights
         i = np.lexsort((costs,peaks))[0]
@@ -128,15 +143,20 @@ def main():
     ap.add_argument('--block',type=int,default=18)
     ap.add_argument('--loops',type=int,default=3)
     ap.add_argument('--width',type=int,default=512)
+    ap.add_argument('--ternary', type=float, nargs=3, metavar=('BETA','TAU','ETA'),
+                    help='prefer ternary digits during beam search')
     ap.add_argument('--out',type=Path,default=HERE/'unit')
     args=ap.parse_args()
+    if args.ternary and not (args.ternary[0]>0 and .1<=args.ternary[1]<=5
+                             and args.ternary[2]>=0):
+        ap.error('ternary scoring needs beta > 0, tau in [0.1, 5] and eta >= 0')
     args.out.mkdir(exist_ok=True,parents=True)
     for case in args.cases:
         params=list(map(int,case.split(':')))
         k,m=params[:2]
         u,g=(params[2:] or [1,0])
         for mode in (('low','high') if g else ('all',)):
-            row=search(k,m,u,g,mode,args.seed,args.block,args.loops,args.width)
+            row=search(k,m,u,g,mode,args.seed,args.block,args.loops,args.width,args.ternary)
             path=args.out/f'{k:03d}_{m:04d}_{u:03d}_{g:03d}_{mode}.json'
             print(case,mode,row['height'],row['cost'],flush=True)
             if path.exists():
@@ -144,6 +164,8 @@ def main():
                 if (prev['height'],prev['cost'])<=(row['height'],row['cost']):
                     continue
             row.update(seed=args.seed,block=args.block,loops=args.loops,width=args.width)
+            if args.ternary:
+                row['ternary']=args.ternary
             path.write_text(json.dumps(row)+'\n')
 
 
