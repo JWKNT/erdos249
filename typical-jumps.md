@@ -11,7 +11,7 @@ As in [the minima argument](minima.md), write $L_i(t),H_i(t)$ for
 the least heights needed for $i$ independent vectors over the reals and
 modulo two respectively. Height means maximum absolute coefficient.
 In the original odd-witness problem this is depth $K=t+1$ on columns
-$n-1$ for $n\in I_t$, with current pairing against $a_{n-1}$.
+$n-1$ for $n\in I_t$, with current pairing against $a_{n-1}$. The first such column is $K+1$, which is sufficient for the interpolation and carry arguments.
 All logarithms below are natural.
 
 **Theorem.** There is a set $\mathcal E$ of logarithmic density zero

@@ -16,6 +16,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Jumps at typical depths](typical-jumps.md) strengthens the [selected-depth result](slope-jump.md). For every fixed $A>1$ take the full interval $t+3\le n\le t^A$ with shifts $0,\ldots,t$. Rationality would force both the ordinary and mod-two successive minima to have an adjacent ratio with logarithm $\gg_A t\sqrt{\log\log t}/\log t$, at the same index, for all $t$ outside a set of logarithmic density zero.
 
+[The cost of the odd pairing](typical-parity.md) identifies the exponential growth rate of the least peak coefficient at the same depths, up to an error tending to zero outside a set of logarithmic density zero. For any fixed $A>1$ it is the largest $\log M(R)/\deg R$ among the even-constant irreducible factors of the accurate dual approximations defined there, or zero if absent. Including odd constant terms as well gives the rate for spanning the entire kernel. Rationality would give the permitted factor $2-x$.
+
 The following arguments study what could make every odd witness expensive.
 
 * [Smith normal form of the carry rows](carry-lattice.md) gives an exact consequence of rationality. On long enough intervals the integral carry would map the cancellation lattice onto $\mathbb Z$. The note determines the invariant factors for arbitrary subsets of the shifted rows and carry rows.
