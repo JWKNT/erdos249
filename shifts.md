@@ -33,6 +33,9 @@ composite, endpoint. We use that endpoint as a free adjustment.
 An estimate for almost all differences of two primes is given
 in Section 3 to make the rate of the exceptional set explicit.
 
+[A three-color restriction](colors.md) constrains which repetitions
+can occur together if an adjustment fails.
+
 ## 1. A supply of free adjustments
 
 We may assume $0\le z\le0.99K$ by reversing signs. Retain
