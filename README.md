@@ -12,6 +12,10 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Prescribing the low bits at gap two](gap-two-labels.md) gives every residue modulo $2^d$ with coefficients $+1,-1$, odd current pairing and $0<|s_p-s_{p-2}|\le X2^{-d}$, where $d=\lfloor c\sqrt{\ln X}\rfloor$. For **each** residue and either sign there are at least $X^{0.99}$ prime endpoints at every sufficiently large scale. This gives the exact midpoint at any chosen precision through $d$, with different pairs allowed.
 
+[Short gaps with either orientation](experiments/adjacent/free_gap.md) gave $|s_e-s_f|/2^m<0.000604$ at every tested $X=2^j$, $11\le j\le25$, with $m\le j$ and gap $\le j^2$. At gap one, 14 of the 15 winners for $m=1$ had $f=2p$ for a prime $p\equiv3\bmod4$ and $e=f+1$ divisible by three. All 135 winning pairs and their current parities were checked by direct summation and trial division.
+
+[A limitation of transfer by small conductors](transfer-limit.md) shows why it is difficult to push the prime argument to smaller real errors. Even exact uniform character averages through conductor $\exp(c_\epsilon\ln^2 T)$ are compatible with zero hits in $T^{1-\epsilon}$ prescribed windows of radius $1/T$ for the finite Euler products. This rules out a class of lower bounds based on those averages alone.
+
 [Checking short gaps](experiments/adjacent/close_one.md) found unit coefficients with absolute tail error below one at all 15 powers $X=2^j$, $11\le j\le25$, with gap $\le j^2$ and the one-bit midpoint. With gap $\le j$ the count drops to six scales. Height three raises it to nine, including three successes on adjacent positions. All 90 minima and counts were independently verified.
 
 [A gap of two](gap-two.md) suffices unconditionally for the exact one-bit midpoint, odd pairing, and $|s_p-s_{p-2}|\le X\exp(-c\sqrt{\ln X})$. There are $\gg X\exp(-c\sqrt{\ln X})/\ln X$ such primes with each sign of the difference. The proof gives a smooth limiting density strictly positive at zero, using a [comparison of Euler factor records at prime arguments](prime-transfer.md). With a later prime, gap one is impossible at this error scale.
