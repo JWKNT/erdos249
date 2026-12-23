@@ -14,9 +14,13 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Three positions at almost every depth](typical-four.md) give at least $(K/\ln K)\exp((0.8178146\ldots+o(1))(\ln\ln\ln K)^2)$ distinct residues unconditionally, with signs $+,+,-$ and just the positive prime entry odd. This holds simultaneously for dyadic $4K\le M\le 2^K$. If $S$ is irrational the four-position growth bound below holds at all but $o(X)$ depths in $[X,1.05X]$ for unbounded $X$.
 
+[Controlling the exceptional depths](exceptional-depths.md) reduces both exceptional sets to $O_A(X/(\ln X)^A)$ for every fixed $A$. The three-position result extends to all dyadic $K\le M\le 2^K$. The argument limits how often any position can be used in each role of a triple.
+
 [Four positions give a growth criterion](four-growth.md). The ratio of the number of distinct residues modulo the quadratic power of two to $K$ is unbounded if and only if $S$ is irrational. Here the signs are $+,+,-,-$ and the first position is a prime $3\bmod4$, with all other current entries even. Under irrationality the gain over $K$ is at least $\exp((0.8178146\ldots+o(1))(\ln\ln\ln K)^2)$ along a sequence. The proof puts the odd prime in the three-term correction so that the separated position can be even.
 
 [What prime spacing would imply about the digits](prime-spacing.md) distinguishes large subsets of prime labels from the full set. Irrationality alone gives arbitrarily many mutually separated prime labels at some depths. Failure to find large enough dispersed subsets for the four-column bound forces a fixed period outside a sparse set of binary digits.
+
+[A local four-column bound](local-four.md) shows that a linear upper bound forces almost all distinct odd labels into boundedly many arcs of length about $K/20$. At most $o(\ln K)$ distinct odd labels can be outside those arcs. The local estimate also controls prescribed low digits in short intervals near translates of a cluster.
 
 [How far apart are the prime labels?](four-count.md#6-a-quantitative-gain-from-separated-prime-labels) At every tested power of two from $128$ through $8{,}388{,}608$, all labels at prime anchors are distinct modulo $K^2$ and every arc of length $2K$ contains at most four. Proving that even the fraction of close pairs tends to zero at unbounded depths would give superlinear growth for the four-column count.
 
