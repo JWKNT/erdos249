@@ -2,6 +2,12 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+## How many signed columns are needed?
+
+[One prescribed residue](halfway.md) gives a bounded-support test. Put $M=2^{\lfloor2\log_2 K\rfloor}$. At depth $K$, use the $K$ columns beginning at $K+3$ and require an odd current pairing. The series is irrational if and only if at unbounded depths at most **23** distinct columns with coefficients $\pm1$ can give $M/2\bmod M$ in the weighted sum. At height two, eight positions suffice for the equivalent test. Under rationality with odd denominator part $q$, the number of positions at height one would eventually exceed $K^2/(2q(3K+4))$.
+
+[Exact signed witnesses and minimum counts](experiments/halfway.md) use two terms at five of the 17 powers of two from $64$ through $4{,}194{,}304$ and three at the other twelve. Only the last $\lfloor2\log_2 K\rfloor$ totients per column enter this test. Proving even a sublinear count at unbounded depths would settle the problem.
+
 ## How the minimum coefficient changes with width
 
 [A bounded absolute drop](target-step.md#4-a-bounded-absolute-drop) suffices. At depth $K$ start at $K+3$ and let $M_j$ be the minimum peak coefficient for an odd current pairing and zero weighted sum on $j$ columns. Irrationality is equivalent to having unbounded $K$ with
