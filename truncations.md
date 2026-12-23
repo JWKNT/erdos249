@@ -10,11 +10,11 @@ $$
 $$
 
 Both series converge since $0\le A_k(n)\le\varphi(n)\le n$.
-The following results concern $F(k)$. They leave the irrationality of $S$ open.
+The truncation results below leave the irrationality of $S$ open.
 
 * **Individual irrationality.** If $A_k(n)$ is nonzero infinitely often and
-  $\limsup k(n)/\sqrt{\log_2 n}<\sqrt{5/6}$, then $F(k)$ is irrational.
-* **Linear independence.** For each $0<c<\sqrt5/3$ choose any one $k_c$
+  $\limsup k(n)/\sqrt{\log_2 n}<\sqrt{13/15}$, then $F(k)$ is irrational.
+* **Linear independence.** For each $0<c<\sqrt{143/246}$ choose any one $k_c$
   with $k_c(n)/\sqrt{\log_2 n}\to c$. The numbers $1$ and all $F(k_c)$
   are linearly independent over $\mathbb Q$. In particular this works for
   $k_c(n)=\lfloor c\sqrt{\log_2 n}\rfloor$.
@@ -22,6 +22,15 @@ The following results concern $F(k)$. They leave the irrationality of $S$ open.
   scale for large $n$, the respective bounds are $\sqrt 2$ and $1$.
   The proofs for this scale require no estimates for primes in progressions
   or exponential sums.
+* **Cost of forcing a block.** Even allowing cancellation between terms,
+  forcing $\sum_{j=1}^K 2^{-j}\varphi(N+j)$ to be integral throughout
+  an arithmetic progression of step $M$ requires
+  $\log_2 M\ge K^2/2-O(K\log K)$. Section 7 gives a finite bound.
+
+The first two bounds use the prime-power estimate of Chen, Gupta and Li
+(preprint, see Section 1 below). The second also uses Irving's estimate
+for short Kloosterman sums (Section 5.1). The alternatives below let
+one use either improvement independently.
 
 An infinite family is independent when every finite subfamily is independent.
 The second assertion implies that all but countably many of the indicated
@@ -73,7 +82,7 @@ each fixed $\gamma>0$.
 | Construction | $f(n)$ for large $n$ | $W(K)$ | $B$ |
 |---|---|---|---|
 | Elementary | $\sqrt{\log_2 n/\log_2\log_2 n}$ | $K^2\log_2(K^2)$ | $1/2$ |
-| Primes in progressions | $\sqrt{\log_2 n}$ | $K^2$ | $6/5$ |
+| Primes in progressions | $\sqrt{\log_2 n}$ | $K^2$ | $15/13$ |
 
 **Elementary construction.** Take $K(K+1)/2$ distinct primes greater than
 $K+1$ and at most $K^2(\log K)^2$, and group them into products $m_j$ of
@@ -99,7 +108,28 @@ $$
 
 They exceed $K+1$ and are distinct because $v_2(m_j-1)=j+s$.
 The estimate is uniform for $1\le j\le K$ since $s\to\infty$.
-Summing gives $\log_2 M\le(6/5+o(1))K^2$.
+Summing gives $\log_2 M\le(6/5+o(1))K^2$. This already gives the
+individual range $c<\sqrt{5/6}$.
+
+**Improved prime input.** Use the same residue class with
+$q=2^{j+s+1}$, $a_j=1+q/2$. For any fixed $\lambda>30/13$, put
+$x=q^\lambda$. Apply [Chen, Gupta and Li, Corollary 1.5
+(arXiv v2)](https://arxiv.org/pdf/2507.08296v2#page=4) with $h=x$.
+The underlying prime is $2$, the class is odd, and we can fix
+$0<\epsilon<13/30-1/\lambda$. Thus
+
+$$
+ \frac{x}{\varphi(q)}=2x^{1-1/\lambda}\ge x^{17/30+\epsilon}.
+$$
+
+The von Mangoldt weight in this class on $(x,2x]$ is asymptotic to
+$x/\varphi(q)$. Higher prime powers contribute at most
+$O(\sqrt{x}\log^2 x)$ even without the congruence, so the interval
+contains a prime. Taking the least prime in each class gives
+$\log_2 m_j\le (30/13+o(1))(j+s+1)$, uniformly since $s\to\infty$.
+The distinct valuations are unchanged. Summing gives the table entry
+$B=15/13$. In both prime constructions $M$ is squarefree with
+$\log_2 M\gg K^2$ and every prime factor has logarithm $O(K)$.
 
 ## 2. Individual irrationality
 
@@ -154,8 +184,9 @@ and its sign chosen this way. Set $c_0=0$.
 
 Choose $\gamma$ with $2B<\gamma<1/c_d^2$. This is possible for
 $c_d<1/\sqrt{2B}$, giving $c_d<1$ in the elementary row and
-$c_d<\sqrt{5/12}$ in the other. Section 5 below improves the latter
-range by allowing $\gamma>3B/2$ in place of $\gamma>2B$.
+$c_d<\sqrt{13/30}$ in the other. For the prime construction, Sections 5
+and 5.1 successively reduce the required lower bound on $\gamma$ to
+$3B/2$ and $82B/55$.
 
 Set $X=2^{\gamma W(K)}$, choose a real $\theta$ strictly between
 $c_{d-1}\sqrt\gamma$ and $c_d\sqrt\gamma$, and put
@@ -311,7 +342,80 @@ For the error term one can use
 $M^{3/2+o(1)}\log Y/Y\le Y^{-\delta}\log Y$ for a fixed $\delta>0$.
 This proves (3) in the larger range. In Section 3 we can now choose
 $3B/2<\gamma<1/c_d^2$ whenever $c_d<\sqrt{2/(3B)}$.
-For $B=6/5$ this is exactly $c_d<\sqrt5/3$.
+For $B=6/5$ this gives $c_d<\sqrt5/3$. For $B=15/13$ it gives
+$c_d<\sqrt{26/45}$.
+
+### 5.1. Using the factorization of the CRT modulus
+
+We show that $Y\ge M^{82/55+\varepsilon}$ suffices for (3) in either
+prime construction. The translation by $D^{-1}$ in Section 5 leaves
+an interval of residues. We apply [A. J. Irving, Theorem 1.3 and
+Section 2](https://arxiv.org/pdf/1403.8031#page=3) to intervals directly.
+A bound for the usual divisor summatory function alone would not cover
+this translation.
+
+Write $q=M$. Since $q$ is squarefree with largest prime factor $q^{o(1)}$,
+we can split its primes into four groups with products
+
+$$
+ q_i=q^{\alpha_i+o(1)},\qquad
+ (\alpha_0,\alpha_1,\alpha_2,\alpha_3)=(20,10,12,13)/55.
+$$
+
+For the first three groups stop when the product reaches the target.
+Each overshoot is at most a factor of one prime. Use the remaining
+primes for the fourth.
+
+Consider a rectangle in Section 5 with both lengths below $q$. Write
+$I,J$ for integer intervals representing the residues, exchanging them
+so $U=|I|\le |J|=V$. Then $U\ll\sqrt Y$. With $b'=bD^{-1}\bmod q$,
+expand only the indicator of $J$. The zero frequency contributes at
+most $UV/q$. The absolute error is bounded by
+
+$$
+ \frac1q\sum_{k=1}^{q-1}|\widehat J(k)|
+ \left|\sum_{\substack{x\in I\\(x,q)=1}}e_q(kb'\bar x)\right|,
+$$
+
+where the bar denotes multiplicative inversion. Group by $g=(k,q)$,
+and put $Q=q/g>1$. The total weight $q^{-1}\sum|\widehat J(k)|$
+in this group is $O(\log(2q)/g)$ by the geometric series bound.
+The phase now has modulus $Q$. Since $(g,Q)=1$, inclusion-exclusion
+for $(x,g)=1$ gives sums over $e\mid g$ with $x=ez$ and phase
+$e_Q(c\bar z)$ for the unit $c=(k/g)b'\bar e\bmod Q$.
+
+Each complete period over units in $z$ contributes $\mu(Q)$ by the
+Ramanujan sum, so the complete periods cost $O(U/Q+1)$ per divisor.
+On the remaining interval of length at most $\min(U,Q)$ apply Irving's
+Theorem 1.3 with $\ell=3$ and factors $Q_i=q_i/(q_i,g)$. In the first
+four terms we may enlarge $Q,Q_i$ to $q,q_i$ and drop the weight $1/g$.
+For the last use $Q_0\ge q_0/g$, giving
+$g^{-1}Q^{1/2}Q_0^{-1/16}\le q^{1/2}q_0^{-1/16}$.
+The total error is therefore bounded by
+
+$$
+ q^{o(1)}\left(
+ 1+\frac{\sqrt Y}{q}
+ +Y^{1/4}q_3^{1/2}
+ +Y^{1/8}q^{1/4}q_2^{1/4}
+ +Y^{1/16}q^{3/8}(q_1^{1/8}+q_0^{1/16})
+ +q^{1/2}q_0^{-1/16}\right).
+$$
+
+Here $q^{o(1)}$ absorbs the logarithm, divisor counts and the arbitrarily
+small exponent in Irving's estimate. At $Y=q^{82/55}$ the four terms
+involving a positive power of $Y$ and a factor $q_i$ each have exponent
+$27/55$ in $q$, equal to that of $Y/q$. The last term has exponent
+$21/44<27/55$. Every power of $Y$ in the bound is at most $1/2$.
+Consequently $Y\ge q^{82/55+\varepsilon}$ gives a power saving relative
+to $Y/q$, even after summing over the $O(\log Y)$ rectangles.
+The main terms sum to $O(Y\log Y/(qD))=o(Y/q)$, including the
+rectangles with a side at least $q$ as in Section 5. This proves (3).
+
+We can now take $82B/55<\gamma<1/c_d^2$ in Section 3, since
+$Y=2^{\gamma K^2-O(K)}$. With Chang's input this gives
+$c_d<\sqrt{275/492}$. With Chen, Gupta and Li it gives
+$c_d<\sqrt{143/246}$.
 
 ## 6. Consequences and the remaining gap
 
@@ -336,3 +440,83 @@ $\varphi(p^e)\ge\sqrt{p^e}$ except for $p^e=2$. Thus estimating this
 positive tail by its size cannot give the small nonzero quantity used
 in (1). One would have to control its fractional part or obtain
 additional cancellation.
+
+## 7. A lower bound for any progression forcing a whole block
+
+Could a much shorter CRT modulus suffice if terms in a block were
+allowed to cancel? Suppose $K,M\ge1$ and for every sufficiently large
+$N\equiv a\pmod M$ we have
+
+$$
+ \sum_{j=1}^K 2^{-j}\varphi(N+j)\in\mathbb Z .
+$$
+
+Then
+
+$$
+ \boxed{\displaystyle
+ M(K-1)!\ \ge\ 2^{\sum_{j=1}^K\max(0,j-2)} .} \tag{5}
+$$
+
+Thus $\log_2 M\ge K^2/2-O(K\log K)$ even for a single weighted
+congruence. For example, at $K=128$ we get $M\ge 2^{8001}/127!>2^{7291}$.
+No factorization of $M$ into separate moduli for the different shifts
+is assumed.
+
+**Isolating one shift.** Fix $j$, and put $d_j=\gcd(a+j,M)$.
+There are arbitrarily large $N\equiv a\pmod M$ for which
+
+$$
+ 2^K\mid\varphi(N+i)\quad(1\le i\le K,\ i\ne j),\qquad
+ v_2(\varphi(N+j))\le v_2(\varphi(d_j))+2 .
+$$
+
+Indeed, for each $i\ne j$ choose a distinct prime $r_i>K$ coprime
+to $M$ with $r_i\equiv1\pmod{2^K}$, by Dirichlet's theorem.
+Impose $N\equiv-i\pmod{r_i}$ as well. These congruences give the
+required divisibilities. Write $N+j=d_j u$. The constraints on $u$ are
+
+$$
+ u\equiv (a+j)/d_j\pmod{M/d_j},\qquad
+ u\equiv (j-i)d_j^{-1}\pmod{r_i}\quad(i\ne j).
+$$
+
+They specify a unit class $c$ modulo $H=(M/d_j)\prod_{i\ne j}r_i$,
+since $0<|j-i|<r_i$. Every such class contains arbitrarily large
+products of at most two distinct primes congruent to $3\bmod4$.
+We may avoid all primes dividing $d_j$.
+
+* If $4\nmid H$ or $c\equiv3\pmod4$, the conditions $p\equiv c\pmod H$
+  and $p\equiv3\pmod4$ are compatible and give a reduced class.
+  Take $u=p$ using Dirichlet's theorem.
+* Otherwise $4\mid H$ and $c\equiv1\pmod4$. Choose distinct primes
+  $p\equiv-1\pmod H$ and $p'\equiv-c\pmod H$ by the same theorem.
+  Both are $3\bmod4$ and $u=pp'$ works.
+
+Multiplicativity now gives the claimed valuation bound. When $M$ is
+odd the first case always applies and the loss is only one.
+
+**Cost.** At these $N$ all terms except the $j$th are integral,
+so the hypothesis forces $2^j\mid\varphi(N+j)$. It follows that
+$d_j\ge\varphi(d_j)\ge 2^{\max(0,j-2)}$. To account for shared
+factors, for each prime power $p^e\mid M$ at most
+$1+\lfloor(K-1)/p^e\rfloor$ indices satisfy $p^e\mid d_j$, since they
+are all congruent to $-a\bmod p^e$. Summing over $e$ gives
+
+$$
+ v_p\left(\prod_{j=1}^K d_j\right)
+ \le v_p(M)+v_p((K-1)!).
+$$
+
+Hence $\prod_j d_j$ divides $M(K-1)!$, proving (5). For odd $M$
+the exponent on the right can be increased to $K(K-1)/2$.
+
+The same argument applies to a fixed integer linear combination
+$\sum_j w_j\varphi(N+j)\equiv0\pmod{2^t}$ for $t\ge1$. Choose the
+auxiliary primes modulo $2^t$ and replace $j-2$ in (5) by
+$t-v_2(w_j)-2$, omitting zero weights.
+
+This limits arguments that force the congruence along an entire
+progression. It gives no lower bound on the first successful $N$,
+and does not exclude isolated blocks or other ways of controlling
+the fractional part of the tail.
