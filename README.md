@@ -10,6 +10,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Fixing one of three endpoints at $5X/2$](experiments/fixed_center/README.md) still gives the quadratic midpoint and odd pairing at 13 of 19 scales $X=2^s$, $8\le s\le26$. All 29 hits work at some $K\in[X,X+20]$.
 
+[Two labels cover all allowed residues in a free phase model](pair-cover.md) outside probability $\exp(-\Omega(D))$, where $D=(\ln K)^{2\ln 2-o(1)}$ is a common divisor of most labels. For a prescribed target the probability of missing it is $\exp(-\Theta(D))$. The model gives exact divided labels at the input $S$, which could be exceptional.
+
 [An odd-frequency fourth moment](spectral.md) gives a sufficient condition for four distinct columns at the quadratic modulus. In a comparison with a free binary phase, the measure of the exceptional set is at most $\exp(-K^{1/2+o(1)})$. The estimate leaves the actual phase of the totient sum unresolved.
 
 [Two columns within $0.99K$ of the midpoint](folded-pair.md) give an equivalent test at the same quadratic modulus. The previous approximation allowed $4.2K$ of error. Following one close pair backwards through changes of precision gives the stronger bound and allows gap at most $0.502K$ between columns.
