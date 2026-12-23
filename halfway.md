@@ -1,5 +1,9 @@
 # A single prescribed residue with at most 23 signed columns
 
+[The improved adjustment](fifteen.md) reduces the bound below from 23
+to 15 at the same modulus. The original construction here also
+gives the eight-position result for height two.
+
 Let $S=\sum_{n\ge1}\varphi(n)2^{-n}$ and $a_n=\varphi(n)/2$ for $n\ge3$.
 Use the $K$ positions $I_K=[K+3,2K+2]\cap\mathbb Z$ and set
 $$

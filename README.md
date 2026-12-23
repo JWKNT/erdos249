@@ -4,7 +4,7 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 ## How many signed columns are needed?
 
-[One prescribed residue](halfway.md) gives a bounded-support test. Put $M=2^{\lfloor2\log_2 K\rfloor}$. At depth $K$, use the $K$ columns beginning at $K+3$ and require an odd current pairing. The series is irrational if and only if at unbounded depths at most **23** distinct columns with coefficients $\pm1$ can give $M/2\bmod M$ in the weighted sum. At height two, eight positions suffice for the equivalent test. Under rationality with odd denominator part $q$, the number of positions at height one would eventually exceed $K^2/(2q(3K+4))$.
+[One prescribed residue](fifteen.md) gives a bounded-support test. Put $M=2^{\lfloor2\log_2 K\rfloor}$. At depth $K$, use the $K$ columns beginning at $K+3$ and require an odd current pairing. The series is irrational if and only if at unbounded depths at most **15** distinct columns with coefficients $\pm1$ can give $M/2\bmod M$ in the weighted sum. At height two, [eight positions](halfway.md) suffice for the equivalent test. Under rationality with odd denominator part $q$, the number of positions at height one would eventually exceed $K^2/(2q(3K+4))$.
 
 [Exact signed witnesses and minimum counts](experiments/halfway.md) use two terms at five of the 17 powers of two from $64$ through $4{,}194{,}304$ and three at the other twelve. Only the last $\lfloor2\log_2 K\rfloor$ totients per column enter this test. Proving even a sublinear count at unbounded depths would settle the problem.
 
