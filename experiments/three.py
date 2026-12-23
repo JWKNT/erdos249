@@ -27,9 +27,12 @@ def combine(i, b, j, c):
     return tuple(i*x+j*y for x, y in zip(b, c))
 
 
-def triples(d, h, phi):
-    assert d >= 6 and d % 4 == 2 and phi[d+1] == d and 3 <= h <= d
-    a = [v//2 for v in phi[d:2*d+h]]
+def triples(d, h, phi, shift=0):
+    assert d >= 6 and 3 <= h <= d and shift in (0, 3)
+    if shift == 0:
+        assert d % 4 == 2 and phi[d+1] == d
+    a = [v//2 for v in phi[d+shift:2*d+h+shift]]
+    assert len(a) == d+h
     w = 0
     for v in a[1:d+1]:
         w = 2*w+v
@@ -156,7 +159,8 @@ def planes(z):
     out = []
     for v, w in combinations(z, 2):
         n = cross(v, w)
-        width = sum(abs(dot(n, x)) for x in z)
+        a, b, c = n
+        width = sum(abs(a*u+b*r+c*s) for u, r, s in z)
         if width:
             out.append((n, width))
     return out
@@ -165,15 +169,16 @@ def planes(z):
 def gauge(v, faces):
     # Exact polytope norm, avoiding intermediate Fraction reductions.
     num, den = 0, 1
-    for n, width in faces:
-        r = abs(dot(n, v))
+    x, y, z = v
+    for (a, b, c), width in faces:
+        r = abs(a*x+b*y+c*z)
         if r*den > num*width:
             num, den = r, width
     return Fraction(num, den)
 
 
-def solve(d, h, phi, track=False):
-    a, w, z = triples(d, h, phi)
+def solve(d, h, phi, track=False, shift=0):
+    a, w, z = triples(d, h, phi, shift)
     b, lifts, rows = basis(a, w, z, d)
     vs, ys, gram = reduce_plane(b, lifts, z)
     if h == 3:

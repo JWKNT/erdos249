@@ -4,7 +4,11 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 ## How the minimum coefficient changes with width
 
+[One extra column](relative-saving.md#4-a-test-using-just-one-additional-column) gives an equivalent test for irrationality. Use depth $K$ and start at $K+3$. Let $M_j$ be the minimum peak coefficient for zero weighted sum and odd current pairing on $j$ columns. It suffices that for unbounded $K$ there is some $K/2\le j<\lfloor3K/4\rfloor$ with $5M_j\ge6M_{j+1}$. Under irrationality at least $K/200$ such steps occur simultaneously at unbounded depths. Rationality would force the ratios to tend uniformly to one. [Finite checks](experiments/steps.md) classify every step in this range at depths 96, 128 and 160.
+
 [Three consecutive columns](three-columns.md) suffice to test irrationality. Take any prime $P\equiv3\bmod4$ with $P\ge7$ and start at $d=P-1$ with depth $d$. A relation with odd pairing always exists on $d,d+1,d+2$. If $S$ is rational the minimum peak coefficient has $d+O(\log d)$ bits. If $S$ is irrational it has $d/2+o(d)$ bits along an unbounded sequence, and adding $o(d)$ columns preserves this rate. The proof uses $\varphi(2P)=\varphi(P)$ to make a two-by-two matrix invertible with odd determinant. Section 4 gives an unconditional relation between the costs of the two parity choices at every width from 3 through $d$.
+
+[The relative saving](dual-saving.md) from three to $d$ columns reaches at least $0.32163d$ bits at unbounded depths if the sum is irrational. Under rationality it saves only $O(\log d)$ bits. The proof follows one rational approximation at a time between depths where the wider minimum is small.
 
 [The height product](height-product.md) bounds the product of the odd minimum and the even minimum with odd first digit between $d2^d/(8g)$ and $3d2^d/g$, where $g$ is the gcd of the three weighted columns. At almost all these primes, every nonzero relation has height above $\exp(c\sqrt{\ln d})$. An improvement beyond every constant times $d^2$ along any unbounded sequence would prove irrationality.
 
