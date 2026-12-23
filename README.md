@@ -10,6 +10,8 @@ $$
 $$
 [Under rationality](gap.md) each drop at linear widths would eventually be at most one or at least a constant times $2^K/K^6$. [The distribution of the increments](step-law.md) puts all but an arbitrarily small fraction on the scale $2^K/K^3$ in that case.
 
+[Nine exact triples](experiments/folding.md) give $4\to2\to1$ on three consecutive widths, through depth 65,630. All three witnesses in each triple share a binary moment. [The shortening theorem](folding.md) proves this pattern for the same moment at all sufficiently large linear widths when the starting ternary witness has moment between three quarters and a fixed fraction below full capacity. The global minimum also requires excluding other moments.
+
 [A second test uses the rounding error](gap.md#3-rounding-when-a-small-odd-denominator-is-available). If $S$ is rational, a minimum one unit above the rounded relaxation can eventually occur only when the real optimum is within $O_\epsilon(K^{-1+\epsilon})$ of its ceiling. The [certified examples](experiments/rounding.md) have much larger slack than $K^{-2/3}$ at three finite depths. Proving that this happens infinitely often would settle the problem.
 
 [One extra column](relative-saving.md#4-a-test-using-just-one-additional-column) gives an equivalent test for irrationality. It suffices that for unbounded $K$ there is some $K/2\le j<\lfloor3K/4\rfloor$ with $5M_j\ge6M_{j+1}$. Under irrationality at least $K/200$ such steps occur simultaneously at unbounded depths. Rationality would force the ratios to tend uniformly to one. [Finite checks](experiments/steps.md) classify every step in this range at depths 96, 128 and 160.
