@@ -32,6 +32,8 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 
 The proofs leave the approximation exponents of the actual $S$ undetermined.
 
+[Bounding the remaining values](bounded-gap.md) also keeps all gap pairings $O(K^2\log^2 K)$. With **no gap** it gives a nonzero current pairing of magnitude $O(K\log K)$ and peak coefficient $\exp(O(\sqrt K\log K))$ at every sufficiently large depth. Its parity is unknown. Section 3 gives a single divisor governing which small current pairings can be attained at each precision, up to polynomial factors in the peak bound.
+
 ## Current experiments
 
 [Exact minimum widths](experiments/minwidth.md) for the weighted equation with height one are **less than $K$** at all ten tested powers of two from $128$ to $65536$. For $K=65536$ the shortest interval starting at $K+3$ has **65,508 columns**. The [verifier](experiments/minwidth.py) checks the vectors and excludes every shorter interval by enumerating a two-dimensional lattice and optimizing over all signed expansions.
