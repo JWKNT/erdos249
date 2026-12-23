@@ -1,0 +1,89 @@
+# Small coefficients with a gap of logarithmic length
+
+Write $a_n=\varphi(n)/2$ for $n\ge3$, and put
+
+$$
+ F_j(y)=\sum_{n\ge B}y_n a_{n+j},\qquad B=K+3,
+$$
+
+for finitely supported integers $y_n$. We want $F_0(y)$ odd, $F_1(y)=\cdots=F_K(y)=0$, and $\sum_n(n+K+2)|y_n|=o(2^K)$ along an unbounded sequence. See [the binary criterion](interpolation.md).
+
+**Partial result.** For any fixed $\epsilon>0$, set $g=\lceil(1+\epsilon)\log_2 K\rceil$. There are integers $y_n$ supported between $B$ and $K^{1+o(1)}$ with
+
+$$
+ F_0(y)\text{ odd},\qquad
+ F_{g+1}(y)=\cdots=F_{g+K}(y)=0,\qquad
+ \sum_n (n+K+g+2)|y_n|\le 2^{(1/(1+\epsilon)+o(1))K}.
+$$
+
+This is the desired size with $g$ intervening shifts left free. If we allow $g=K$, the maximum coefficient can be bounded by $K^{2+o(1)}$. The proof uses exact integer cancellations and an elementary counting argument that retains information modulo two.
+
+## 1. Counting parity conditions by coefficient size
+
+Let $A$ be an integer $k\times m$ matrix of rank $k$, $L=\ker(A)\cap\mathbb Z^m$, and $d=m-k$. Reduction of $L$ modulo two has dimension $d$ since $L$ is saturated. Indeed $\mathbb Z^m/L\simeq A\mathbb Z^m$ is free, so a basis of $L$ extends to an integer basis of $\mathbb Z^m$. For $t\ge1$ let
+
+$$
+ V_t=\operatorname{span}_{\mathbb F_2}
+ \{y\bmod 2:y\in L,\ \|y\|_\infty<2^t\},\qquad
+ h_t=d-\dim V_t .
+$$
+
+Thus $h_t$ counts independent parity tests on $L$ that vanish on every vector of height less than $2^t$. Write $A_J$ for the square submatrix with columns indexed by $J$ and $D(A)=\sum_{|J|=k}|\det A_J|$. Then
+
+$$
+ \boxed{\displaystyle \sum_{t\ge1} h_t\le\log_2 D(A).} \tag{1}
+$$
+
+**Proof.** Fix $T\ge1$ and consider the integer box $0\le x_i<2^T$. A fiber of $x\mapsto Ax$ meets at most $2^{d-h_T}$ parity classes, since all differences in the fiber are in the defining set of $V_T$. Inside each such class, subtract its common binary digit vector and divide by two. This gives a subset of a single fiber on the box of side $2^{T-1}$. Iterating bounds the size of the original fiber by $2^{Td-\sum_{t=1}^T h_t}$. Consequently the number of distinct images is at least
+
+$$
+ 2^{Tk+\sum_{t=1}^T h_t}.
+$$
+
+All images are integer points in $2^T Z$ for $Z=A[0,1]^m$. Their number is at most $2^{Tk}(\operatorname{vol}_k Z+o(1))$ as $T\to\infty$ with $A$ fixed, by Riemann sums for the polytope $Z$.
+
+For completeness, the volume of this sum of line segments is $D(A)$. Adding the segment $[0,v]$, $v\ne0$, increases the volume by $\|v\|_2$ times the volume of the previous body's orthogonal projection onto $v^\perp$, by integrating along parallel lines. The projection is the sum of the projected segments. Induction on the number of segments and the dimension gives exactly the sum of the absolute determinants involving the new column $v$ as the increment. Zero columns change neither side and the one-dimensional formula is the sum of lengths. This proves (1) by taking $T\to\infty$.
+
+Since $h_t$ is nonincreasing, $h_t\le(\log_2 D(A))/t$. More generally, for independent parity tests on $L$, the sum of the floors of the base-two logarithms of the **minimum** witnessing heights is at most $\log_2 D(A)$. At each level $t$ the tests whose minimum is at least $2^t$ lie in the annihilator of $V_t$.
+
+## 2. Translating the test while keeping one fixed matrix
+
+Take any $0\le g\le K$ and let $R$ be the endpoint in [the interpolation theorem](interpolation.md) for $B$ and length $K+2g+1$. On columns $B\le n\le R$, take as $A$ the $k=K+g$ future rows at shifts $g+1,\ldots,K+2g$. The $g+1$ tests
+
+$$
+ F_0,F_1,\ldots,F_g\pmod 2
+$$
+
+are independent on $L$. In fact the augmented matrix maps onto $\mathbb Z^{K+2g+1}$, so every assignment of these $g+1$ values can be made while the future rows vanish exactly.
+
+By (1) some test $F_i$ has a witness $z$ of height less than $2D(A)^{1/(g+1)}$. Shift its indices forward by $i$, setting $y_{n+i}=z_n$ on the columns and zero elsewhere. Then $F_0(y)=F_i(z)$ is odd. For $g+1\le j\le g+K$ the index $i+j$ is in the rows of $A$, so $F_j(y)=0$.
+
+By the [determinant bound](determinants.md), the largest absolute minor is at most $K^{(1+o(1))(K+g)}$. Also $R=K^{1+o(1)}$ implies $\binom{R-B+1}{k}\le(eR/k)^k=K^{o(k)}$. We obtain
+
+$$
+ \log_2\|y\|_\infty\le 1+(1+o(1))\frac{K+g}{g+1}\log_2 K. \tag{2}
+$$
+
+The weighted cost loses only a factor $K^{2+o(1)}$, which proves the stated results. In particular the sum of (1) over heights can leave at most $(1/c+o(1))\log_2 K$ independent hard parity tests at height $2^{cK}$ when $g=o(K)$ and $c>0$ is fixed.
+
+**Extension to a block of parities.** One may prescribe all parities $F_0,\ldots,F_{w-1}$ for $1\le w\le K$, leave a gap of $g$ shifts, and require exact cancellations at $w+g,\ldots,w+g+K-1$. Replace the rows of $A$ by $w+g,\ldots,w+K+2g-1$, and apply interpolation at length $w+K+2g$. For every nonzero test $\sum_{j<w}c_j F_j$ over $\mathbb F_2$, its translates by $0,\ldots,g$ are independent on $L$. This follows from the independent earlier rows and the distinct leading degrees of the translates of the nonzero polynomial $\sum c_j x^j$. As above, some short shifted vector realizes a nonzero value of this test. Hence all the short parity patterns together span $\mathbb F_2^w$. Adding at most $w$ of the witnesses realizes any prescribed vector with at most a factor $w$ loss in (2)'s height bound.
+
+## 3. Why this stops short of irrationality
+
+With a gap, rationality of $S$ and a small enough cost would force
+
+$$
+ 2^g F_0(y)+2^{g-1} F_1(y)+\cdots+F_g(y)
+ \equiv0\pmod{2^{g+1}}. \tag{3}
+$$
+
+Indeed let $q$ be the odd part of a hypothetical reduced denominator. For large $K$, $qT_n$ is an integer congruent to $-2qa_n$ modulo four, where $T_n=\sum_{j\ge1}\varphi(n+j)2^{-j}$. The cancellations give
+
+$$
+ q\sum_n y_n T_n
+ = 2q\sum_{j=1}^g 2^{-j} F_j(y) + q2^{-g-K}\sum_n y_n T_{n+g+K}.
+$$
+
+Multiplying by $2^g$ makes the remainder an integer of absolute value below one for our logarithmic gap, hence zero. Reducing the remaining equation modulo $2^{g+2}$ gives (3).
+
+Odd $F_0$ alone does not contradict (3) when $g>0$. For example $F_0=1,F_1=-2$ and all subsequent entries zero satisfy it. Moreover translating the weighted test by one place, while the next row is zero, multiplies its value by two modulo $2^{g+1}$. Its translations therefore fail to give the independent tests used in Section 2. A useful next target is to exclude this particular congruence for one short gap witness, or to control the single adjacent parity test directly.
