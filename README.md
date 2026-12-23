@@ -9,7 +9,9 @@ $$
  F_0(y)\text{ odd},\qquad \sum_{j=1}^K 2^{K-j}F_j(y)=0,
  \qquad F_j(y)=\sum_n y_n\varphi(n+j)/2 .
 $$
-The proof uses multiplication by two and three and an exact two-dimensional subset sum result. The open step is to construct witnesses at unbounded depths without assuming irrationality. The experiments immediately below impose the stronger condition that each future $F_j$ vanish separately.
+The proof uses multiplication by two and three and an exact two-dimensional subset sum result.
+
+[Several weighted blocks](aligned-blocks.md) gives the same equivalence with **any fixed number of blocks** and **at most $(1+\epsilon)K$ consecutive columns** for any fixed $\epsilon>0$. Split the $K$ shifts into equal blocks and impose the weighted equation separately on each. A Vandermonde identity for translations isolates individual totient values using their multiplicativity. The remaining step is to exhibit witnesses at unbounded depths without assuming irrationality.
 
 ## Current experiments
 

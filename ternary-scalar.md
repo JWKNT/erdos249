@@ -257,3 +257,48 @@ $$
 $$
 for any ternary witness on the stated interval at large $K$.
 This contradiction proves the equivalence.
+
+## 4. Only $K$ free digits are needed at unbounded depths
+
+Here is a sharper version of the approximation step, useful when
+the adjustment pairs occupy thin bands. Let $\mathcal K$ be any
+unbounded sequence of positive integers with bounded successive gaps.
+If $S$ is irrational, then for infinitely many $K\in\mathcal K$
+the points
+$$
+ \{2^{K+1} US\bmod1:0\le U<2^K\}
+$$
+come within $O(K2^{-K})$ of **every** point of the circle.
+
+Indeed write $x_K=2^{K+1}S$. Choose a reduced fraction $p_K/q_K$
+with $1\le q_K\le2^K$ and
+$|q_K x_K-p_K|<2^{-K}$ by pigeonhole. If $q_K\ge2^K/K$, the
+grid modulo $q_K$ and this estimate prove the assertion, by using
+$U<q_K$. Suppose instead that $q_K<2^K/K$ eventually along the
+sequence. For successive $K,K'=K+h$, the integer
+$$
+ |2^h p_K q_{K'}-p_{K'}q_K|
+ < 2^{h-K}q_{K'}+2^{-K'}q_K=o(1)
+$$
+must vanish. Thus $p_K/(2^{K+1}q_K)$ is eventually constant along
+the sequence and converges to $S$, a contradiction.
+
+Use this grid after fixing the higher digits as in Section 2. Then
+(7) holds with $|\tau|=O(K2^{-K})$, costing $O(K)$ at the second
+target. Moreover we can arrange for the free digits to contribute
+only $O(K^{3/2})$ to the two-dimensional target by using **signed**
+digits and at most one additional position. Scan the $K$ ordinary
+bits of $U$ from low to high with incoming carry zero or one, initially
+zero. If the bit plus carry is even take signed digit zero. Otherwise
+take $1$ or $-1$ with equal probabilities. The outgoing carry is
+$(\text{bit}+\text{carry}-\text{digit})/2$. Append the final carry.
+This still represents $U$. Each of the first $K$ signed digits has
+conditional mean zero given the previous choices. Consequently the
+expected squared norm of their contribution to
+$\sum y_n(s_n,s_{n+K})$ is $O(K^3)$ by orthogonality. Some choice
+has norm $O(K^{3/2})$, and the extra digit costs $O(K)$.
+
+Thus the construction works whenever the pairs are disjoint from
+$[B,B+K]$, end at $O(K)$, and have the subset sum conclusion (1)
+with radius $cK^2$ for some fixed $c>0$. The depth progression may
+be any fixed bounded-gap sequence on which that conclusion holds.
