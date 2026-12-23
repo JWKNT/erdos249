@@ -12,12 +12,14 @@ struct Test {
     const U all;
     std::vector<int> heads, next, counts;
     std::vector<U> odd, even{0}; // paired sign choices at indices 2i-1, 2i
-    Test(int k, const std::vector<int>& a, const std::vector<U>& label):
+    Test(int k, const std::vector<int>& a, const std::vector<U>& label, bool prime_only):
         K(k), d(63-__builtin_clzll(U(k)*k)), l(std::min(d,33-__builtin_clz(k))),
         N(1<<l), all((U(1)<<d)-1), heads(N,-1), counts(2*N) {
         for(int n=k+3;n<=2*k+2;++n) {
             U w=label[k+n];
-            if (a[n]&1) odd.push_back(w);
+            if (a[n]&1) {
+                if(!prime_only || ((n&3)==3 && a[n]==(n-1)/2)) odd.push_back(w);
+            }
             else { even.push_back(w);even.push_back(-w); }
         }
         for(int i=0;i<int(even.size());++i) {
@@ -84,5 +86,6 @@ int main(int argc,char** argv) {
         label[n]=2*label[n-1]+a[n];
     }
     std::cout<<"K\td\todd\tmissing2\tmissing3\tprefix\tshared\n";
-    for(int k=4;k<=X;++k) Test(k,a,label).run();
+    bool prime_only=argc>2 && std::string(argv[2])=="prime";
+    for(int k=4;k<=X;++k) Test(k,a,label,prime_only).run();
 }

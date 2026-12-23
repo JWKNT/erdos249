@@ -7,13 +7,16 @@ from pathlib import Path
 import sys
 
 
-def direct(k, a):
+def direct(k, a, prime_only):
     d = (k*k).bit_length()-1
     mask = (1 << d)-1
     odds, evens = [], []
     for n in range(k+3, 2*k+3):
         w = sum(a[n+k-j] << j for j in range(d)) & mask
-        (odds if a[n] % 2 else evens).append(w)
+        if not a[n] % 2:
+            evens.append(w)
+        elif not prime_only or (n % 4 == 3 and all(n % j for j in range(2, int(n**.5)+1))):
+            odds.append(w)
     pairs, unknown = 0, [mask]*len(odds)
     # Independent residue counts at each precision. For a signed first
     # even term y, delete both signs of its own column when seeking z.
@@ -48,8 +51,8 @@ def direct(k, a):
     return k, d, len(odds), mask ^ pairs, missing, prefix, shared
 
 
-def summarize(rows, key):
-    file = Path(__file__).with_name("midpoints.tsv")
+def summarize(rows, key, prime_only):
+    file = Path(__file__).with_name("prime-midpoints.tsv" if prime_only else "midpoints.tsv")
     with file.open("w") as f:
         print("d", "lo", "hi", "pairs", "triples", "shared", "first", "max_rank",
               "earliest_max", "max_prefix", sep="\t", file=f)
@@ -69,6 +72,7 @@ def summarize(rows, key):
 
 if __name__ == "__main__":
     src = Path(sys.argv[1])
+    prime_only = sys.argv[2:] == ["prime"]
     with src.open() as f:
         rows = [tuple(map(int, r.values())) for r in csv.DictReader(f, delimiter="\t")]
     assert [r[0] for r in rows] == list(range(4, 65537))
@@ -92,6 +96,6 @@ if __name__ == "__main__":
     checks = set(range(4, 129)) | {187, 255, 256, 401, 512, 1024}
     a = [halfphi(n) for n in range(3*max(checks)+3)]
     for k in sorted(checks):
-        assert direct(k, a) == rows[k-4], k
+        assert direct(k, a, prime_only) == rows[k-4], k
     print("Direct count checks passed at", len(checks), "depths.")
-    summarize(rows, hashlib.sha256(src.read_bytes()).hexdigest())
+    summarize(rows, hashlib.sha256(src.read_bytes()).hexdigest(), prime_only)
