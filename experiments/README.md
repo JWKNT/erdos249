@@ -102,6 +102,11 @@ At $K=128$ the verified result is $0.790574937241538\le R_K/K\le0.79057493724153
 
 ## One weighted equation
 
+[Exact minima and proof](minwidth.md) gives the shortest widths for
+all ten depths. Run `python3 -B experiments/minwidth.py --self-test` to
+verify the upper and lower bounds. The following shorter check uses
+a weaker lower bound that takes only an odd multiplier.
+
 Here we impose $W_K=\sum_{j=1}^K 2^{K-j}F_j=0$ and $F_0$ odd on the
 same columns starting at $B=K+3$. The individual $F_j$ may be nonzero.
 The [height-one criterion](../ternary-scalar.md) explains why this

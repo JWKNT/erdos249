@@ -4,6 +4,7 @@ Run from erdos249 with Python 3, e.g.
     python3 -B experiments/scalar.py 128 512 1024
 Each output in experiments/scalar/K.json is checked using integer arithmetic.
 This search is heuristic. It does not impose K separate zero pairings.
+See minwidth.md for the construction and the independent width certificates.
 """
 import argparse
 from itertools import combinations
@@ -81,7 +82,7 @@ def boundary_digits(k, u, residual, tails):
 
     Write b_i for the bits of U. All signed expansions have digits
     b_i+t_{i-1}-2t_i with binary carries t_i, zero before and after the
-    expansion. If b_i=t_{i-1} that bit forces t_i; otherwise either is legal.
+    expansion. If b_i=t_{i-1} that bit forces t_i. Otherwise either is legal.
     Use two-state dynamic programming for a linear objective and vary its slope.
     """
     digits = [int(x) for x in reversed(bin(u)[2:])]
@@ -210,7 +211,7 @@ def search(k, columns, seed, trials, verbose=False):
         raise ValueError('need k>=16, positive column limit and trial count')
     B = k+3
     # Truncate the tails at a common right endpoint. Q/2**bits is
-    # (a_B+s_B)/2 modulo 1 with s_B=sum_{h>=1} 2^{-h} a_{B+h}.
+    # (a_B+s_B)/2 modulo 1 for the finite tail ending at len(a)-1.
     a = [v//2 for v in totients(B+columns+k+63)[B:]]
     bits = len(a)
     Q = numerator([0]+a) % (1 << bits)
