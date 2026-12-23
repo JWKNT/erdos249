@@ -67,7 +67,7 @@ other endpoints, which does not affect the proof below.
 
 ## 2. When the equality persists
 
-Take $s_n=\sum_{t\ge1}2^{-t}a_{n+t}$. Then
+Take $s_n=\sum_{t\ge1}2^{-t}a_{n+t}$ for $n\ge3$. Then
 $$
  A_i(d)\equiv 2^d s_{i-d}-s_i\pmod{2^d},
  \qquad s_n\equiv2^{n-1}S\pmod1 .
@@ -106,8 +106,7 @@ $p/(2^{b-D_*-1}u)$ would eventually be identical and converge to
 $S$, a contradiction.
 
 At any such scale, for $i<j$ the
-integer $u=2^{j-b}-2^{i-b}$ satisfies $1\le u<N_*$. By (1) at
-these modified parameters,
+integer $u=2^{j-b}-2^{i-b}$ satisfies $1\le u<N_*$. By (1),
 $$
  |A_j(D_*)-A_i(D_*)|_{2^{D_*}}
  \ \ge\ 2^{D_*}/(20N_*)-|s_j-s_i|>0
@@ -136,3 +135,21 @@ $r=\lceil\log_2(X\ell^\beta)\rceil$ for any fixed
 $\alpha,\beta>0$ with $\alpha+\beta<2\ln2$. The first step uses
 exactly this inequality. In the determinant step use
 $h=\lfloor X/(\log_2 X)^\alpha\rfloor$.
+
+## 5. Two prime endpoints
+
+One can even restrict both $i+1$ and $j+1$ to primes if
+$\alpha,\beta>0$ and $\alpha+\beta<2\ln2-1$ in the generalization
+above. For example $\alpha=\beta=1/6$ works.
+
+Indeed the [prime number theorem with a logarithmic
+saving](https://kskedlaya.org/ant/chapter-11.html) gives
+$(1+o(1))H/\ln X$ candidate endpoints, by subtraction at the
+two ends of the interval with error $O(X/(\ln X)^3)$. In Section 1
+use the prime-center version of the same sieve ($s=1$). Its
+rounding error is unchanged, and the failure bound at one shift
+is $O(H L^{-40}/\ln Y)$ with $\ln Y\asymp(\ln X)/L$ as in the
+linked proof. Thus all but $o(H/\ln X)$ candidates still have
+labels divisible by $2^{k-1}$. Their possible labels number
+$O(X(\ln X)^{\beta-2\ln2+o(1)})=o(H/\ln X)$ by the new
+condition. All the remaining arguments apply to any such pair.
