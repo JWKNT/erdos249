@@ -422,7 +422,8 @@ $$
         \ll L e^{-2J}+L/\sqrt Y+x^{-\sigma}=o(\Delta/L).        \tag{13}
 $$
 
-Apply the [lower linear sieve, Theorem 2 and (13)](https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/)
+Apply Friedlander and Iwaniec, *Opera de Cribro*, Theorem 11.12,
+in the [lower linear sieve formulation of Tao, Theorem 2 and (13)](https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/)
 to the nonnegative prime weights defining $\mathcal P(G)$,
 with level $D=z^s$, $s>2$ fixed. The forbidden event is
 $r\mid(p-1)/2$. It is empty for $r\le Y$ by $I=1$, including
