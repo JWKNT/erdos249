@@ -34,6 +34,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Forcing oddness with two columns](experiments/bounded_pairs/odd.md) gives a fixed odd $F_0=r$ and fixed gap at the same lower precision. One construction gives equal cototients with $r=2^d-1$ and column gap $2r$. A second attains the smallest possible worst-case $r$, namely $2^{47}+1$, for a method that must handle every pair in a 50-form tuple.
 
+[Three columns with a prescribed pairing](experiments/prime_frames/three.md) give any integer $|F_0|\le X/100$, including **exactly one**, at $\lfloor c\sqrt{\log_2 X}\rfloor$ bits for $0<c<0.64030$. Each endpoint triple works at $\gg X/(\ln X)^3$ depths $K\asymp X$. At the full quadratic modulus, the [three-column experiment](experiments/three_shapes/README.md) finds 581 exact units at 581 depths below $2^{19}$. Just 21 different endpoint patterns supply them.
+
 [Translated prime pairs](experiments/prime_frames/README.md) give 208,631 four-term solutions with $F_0=1$ through $K=32767$ at the quadratic modulus. Multipliers at most four cover every $K=28281,\ldots,32767$. One fixed set of endpoints works at 20 different depths.
 
 [Four prime columns at lower precision](experiments/prime_frames/large-sieve.md) give $F_0=1$ and the midpoint unconditionally for $m=\lfloor c\sqrt{\log_2 X}\rfloor$ bits at many depths $K\asymp X$. The [four separate blocks](experiments/prime_frames/translated.md) allow $c<0.59034$ with $\gg X/(\ln X)^4$ depths per endpoint set. A [bounded middle prime gap](experiments/prime_frames/triples.md) allows $c<0.64030$ with fewer guaranteed translations. Both bounds average the auxiliary prime choices. [A simpler argument](experiments/prime_frames/averaging.md) averages over prime gaps alone.
