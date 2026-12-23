@@ -8,6 +8,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Exact signed witnesses and minimum counts](experiments/halfway.md) use two terms at five of the 17 powers of two from $64$ through $4{,}194{,}304$ and three at the other twelve. Only the last $\lfloor2\log_2 K\rfloor$ totients per column enter this test. Proving even a sublinear count at unbounded depths would settle the problem.
 
+[Fixing one of three endpoints at $5X/2$](experiments/fixed_center/README.md) still gives the quadratic midpoint and odd pairing at 13 of 19 scales $X=2^s$, $8\le s\le26$. All 29 hits work at some $K\in[X,X+20]$.
+
 [An odd-frequency fourth moment](spectral.md) gives a sufficient condition for four distinct columns at the quadratic modulus. In a comparison with a free binary phase, the measure of the exceptional set is at most $\exp(-K^{1/2+o(1)})$. The estimate leaves the actual phase of the totient sum unresolved.
 
 [Two columns within $0.99K$ of the midpoint](folded-pair.md) give an equivalent test at the same quadratic modulus. The previous approximation allowed $4.2K$ of error. Following one close pair backwards through changes of precision gives the stronger bound and allows gap at most $0.502K$ between columns.
