@@ -22,8 +22,8 @@ in the sense of infinitely many members of that progression.
 The weighted sum of (1) with weights $2^{K-(i+1)H}$ gives the
 [single equation](ternary-scalar.md). Thus the reverse implication
 is immediate. One may let $d$ tend to infinity and $\epsilon$ to zero
-along a subsequence by diagonal selection. The proof gives no rate
-for this and does not reach $d=K$.
+along a subsequence by diagonal selection. The [quantitative argument](growing-blocks.md)
+gives $d\asymp\log K/\log\log K$. Reaching $d=K$ remains open.
 
 ## 1. Endpoint adjustments
 
