@@ -16,6 +16,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [A construction modulo powers of three](three-lifts.md) forces all three lifts of a single residue to occur in bounded clusters of composite positions, for every starting state of the prefix recurrence. Under rationality the actual tails would give integer differences of any prescribed fixed 3-adic valuation at such positions.
 
+[One subset sum modulo $2^g-1$](mersenne.md) gives two adjacent copies of the same ternary pattern with opposite signs. A match is guaranteed since there is one more mask than residues. A split by bit $g$ at unbounded scales is equivalent to irrationality, and an even reduced denominator certifies a split. [The first matches](experiments/mersenne.txt) split within five bits at every tested power of two from $2^{10}$ through $2^{27}$.
+
 [Matching subsets](modular-masks.md) lets the initial precision be just one bit by imposing two more congruences. The reduced denominator of a fraction computed from a match on $(2+o(1))\log_2 X$ consecutive totients is unbounded if and only if $S$ is irrational.
 
 ## How the minimum coefficient changes with width
