@@ -30,6 +30,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Eight signed columns with $(1+o(1))\log_2 X$ bits](eight-split.md) give an equivalent test if the precision can vary just above $\log_2(X\ln\ln X)$. It uses the number of distinct totients on a proportional interval and replaces a doubled label at two different precisions simultaneously.
 
+[Six signed columns](paired-records.md) suffice for an equivalent test with maximum precision $o(X^{1/4})$. Two rows each contain a prime-related endpoint and two independent auxiliary endpoints. The combined record determines the choices at high precision, so just one row of a collision suffices.
+
 [The obstruction at six columns](six.md) forces $|A|\ll M(L/h)^2$ and $|A\pm A|\ll ML/h$ for the usable endpoint labels at a separated scale, while $A-2\cdot A$ must contain many more distinct values than either pair set. Here $M$ is the starting modulus, $h$ the number of extra bits and $L=\ln\ln X$.
 
 [Two columns suffice when the modulus can vary](pair-split.md). At scale $X$ scan the endpoint labels with $r=\lceil\log_2(X\sqrt{\lfloor\log_2 X\rfloor})\rceil$ bits. A repetition is guaranteed within $H=\lfloor X/\sqrt{\lfloor\log_2 X\rfloor}\rfloor$ positions for all large $X$. Irrationality is equivalent to the first repeated pair differing by precision $2H$ at unbounded scales. Its first differing bit gives the halfway residue with coefficients $+1,-1$ and we can arrange an odd current pairing. [Twelve finite checks](experiments/pair_split.md) needed just one to eight extra bits.
