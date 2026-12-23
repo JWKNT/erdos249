@@ -8,6 +8,10 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Exact signed witnesses and minimum counts](experiments/halfway.md) use two terms at five of the 17 powers of two from $64$ through $4{,}194{,}304$ and three at the other twelve. Only the last $\lfloor2\log_2 K\rfloor$ totients per column enter this test. Proving even a sublinear count at unbounded depths would settle the problem.
 
+[Sparse exact interpolation](sparse-interpolation.md) gives **$F_0=1$ and $F_1=\cdots=F_d=0$ unconditionally** on every fixed proportional interval $[aX,bX]$ for large $X$. For fixed $d$, the number of signed columns is bounded independently of $X$. For $d\le\exp(c\ln\ln X/\ln\ln\ln X)$ with $0<c<(\ln 2)/2$, at most $(\ln X)^{4c/\ln 2+o(1)}$ suffice. In fact any integer target list of size $O(X)$ per coordinate is possible.
+
+[Adding the halfway residue](sparse-halfway.md) on the original $K$ columns gives an equivalent irrationality test with the same support bounds. The adjustment from any pair within $O(K)$ of the midpoint works at selected depths. Finding such a pair there at unbounded scales remains open.
+
 [Two columns suffice when the modulus can vary](pair-split.md). At scale $X$ scan the endpoint labels with $r=\lceil\log_2(X\sqrt{\lfloor\log_2 X\rfloor})\rceil$ bits. A repetition is guaranteed within $H=\lfloor X/\sqrt{\lfloor\log_2 X\rfloor}\rfloor$ positions for all large $X$. Irrationality is equivalent to the first repeated pair differing by precision $2H$ at unbounded scales. Its first differing bit gives the halfway residue with coefficients $+1,-1$ and we can arrange an odd current pairing. [Twelve finite checks](experiments/pair_split.md) needed just one to eight extra bits.
 
 [Using the odd prime divisors too](short-split.md) shortens the guaranteed search window to $X\exp(-(1+o(1))L\ln L)$ positions, where $L=\ln\ln X$. The two positions become two copies of the same binary pattern with opposite signs. One can require prime centers. The [common-divisor calculation](common-profile.md) gives the typical log gcd of $\asymp L\ln L$ consecutive totients up to $o(L)$, including the constant in its term of order $L$.
