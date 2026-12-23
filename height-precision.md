@@ -5,10 +5,10 @@ $a_n=\varphi(n)/2$, $s_n=\sum_{j\ge1}2^{-j}a_{n+j}$ and
 $A_m(n)=\sum_{j=0}^{m-1}2^j a_{n-j}\bmod 2^m$.
 Use endpoints in $[2.4X,2.7X]$. The test at precision $m$ asks
 for two endpoints $i<t$ and coprime positive integers $A,B$
-such that
+with a starting parameter $h\ge0$ such that
 $$
     A A_m(t)-B A_m(i)=2^{m-1}\pmod{2^m},\qquad
-                |A s_t-B s_i|\le \epsilon 2^{m-1}.              \tag{1}
+                |A s_t-B s_i|\le \epsilon 2^h,\qquad m>h.              \tag{1}
 $$
 At least one coefficient is odd. Choose that endpoint for the
 prime position. By [the two-position sieve](pair-split.md#4-obtaining-the-odd-pairing)
@@ -21,7 +21,7 @@ Put $\ell=\lceil\log_2 X\rceil$. The following tests, each
 required at unbounded integer scales, are equivalent to
 irrationality.
 
-* With $X^{-1}\le\epsilon=o(1)$ and any prescribed
+* With $h=0$, $X^{-1}\le\epsilon=o(1)$ and any prescribed
   $1\le M\le\ell$, use $1\le m\le M$ and height
   $$
                    \max(A,B)\ll X^2/(2^M\epsilon).
@@ -29,7 +29,8 @@ irrationality.
   The anchor $t$ may be **any** prime $3\bmod4$ in
   $[2.55X,2.6X]$, and $a_i$ is even. This includes the
   [one-bit height](two-heights.md) and costs $O(X/\epsilon)$
-  at $M=\ell$.
+  at $M=\ell$. The error bound here is **absolute** $\epsilon$,
+  even if the successful precision is larger than one.
 * Fix $0<\alpha<1$. With $h=\lfloor c_\alpha\sqrt{\ln\ln X}\rfloor$
   and $\epsilon=2^{-h/2}$ one can use
   $$
@@ -152,7 +153,7 @@ under irrationality, provided eligible lists exist.
 Conversely, for rational $S$ with odd denominator part $q$,
 $qA_m(i)\equiv-q s_i\bmod2^m$ at the indicated endpoints
 by [the tail identity](prescribed-pair.md#1-the-digit-at-a-position).
-Thus (1) implies $q\epsilon\ge1$, impossible at large scales.
+Thus (1) implies $q\epsilon\ge2^{m-1-h}\ge1$, impossible at large scales.
 
 ## 3. Producing the indices by multiplicativity
 

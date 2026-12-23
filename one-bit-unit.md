@@ -222,3 +222,68 @@ for large $X$. The perturbation vanishes, so equality $1/q$ is
 attained. Conversely $q(A s_p-B s_i)$ is an odd integer for
 every allowed pair at large $X$, which proves the lower bound
 in (2).
+
+## 5. An absolute bound of one at linear height with a choice of bits
+
+Allow a precision $1\le m\le M\le\ell=\lceil\log_2 X\rceil$
+and require
+$$
+         A A_m(p)-B A_m(i)=2^{m-1}\pmod {2^m}
+$$
+with the [usual labels](height-precision.md).
+Use the same endpoints, gap bound and coprime positive coefficients
+as above, now allowing either coefficient to be odd. At one bit
+$A$ must still be odd. At a higher bit put the prime current
+position on whichever coefficient is odd.
+
+**Corollary.** For every sufficiently large $X$ and every such $M$
+there is a pair satisfying the displayed midpoint with
+$$
+               \max(A,B)\ll X^2/2^M,\qquad |A s_p-B s_i|\le1 .     \tag{7}
+$$
+The error can be made strictly less than one for nondyadic $S$.
+In particular $M=\ell$ gives **linear height**. At the opposite
+end $M=1$ recovers (1).
+
+Suppose no pair gives error **strictly** below one with height
+$$
+ Q=16X,\qquad T=\left\lceil 2^{10} Q\max(1,X2^{8-M})\right\rceil
+$$
+where $T$ is the height cap and $Q$ is auxiliary. Repeat Section 2
+with this $T$, $h=0$ and $J=4$ in
+[the determinant argument](height-precision.md#2-a-determinant-divisible-by-the-full-modulus).
+Its local calculation needs only the gaps between the tested
+indices, and the approximation errors used there are strictly
+less than one for $\epsilon=1$. Thus (3) holds with this $T$
+and we also have
+$$
+                 h_j+D A_M(j)\equiv0\bmod 2^M
+$$
+at every tested index. This extends forward to the intervening
+indices by the recurrence. Dividing out the common gcd with $D$
+preserves it since $D$ is odd. All of Section 3 now applies as
+before. Take $p,r$ from (5) and put $i=r-1$.
+
+The remaining issue is the height of the Bézout solutions.
+Apply [the small approximants and congruence](height-precision.md#1-a-list-of-test-indices)
+to this very pair, with anchor $p$. The same failure assumption
+gives coprime positive $u,v\le Q$ with
+$$
+      |u s_p-v s_i|\le8X/T,\qquad
+                   u A_M(p)=v A_M(i)\pmod {2^M}.
+$$
+Consequently $u b_p-v c_r$ is an integer multiple of $2^M$ with
+absolute value at most
+$$
+       (32Q\cdot8+2Q\cdot128)X/T<2^M.
+$$
+It vanishes, so $b_p/g=v$ and $c_r/g=u$. Thus the Bézout
+coefficients in Section 4 are at most $Q$. The perturbation
+in (6) is still $o(1)$ by the buffer of $20\log_2 X$.
+If nonzero, choosing the opposite sign contradicts failure.
+If zero, then $D s_p$ is integral and $g/D\le1$, proving (7).
+Failure of the strict version additionally forces $g=D$,
+hence $D=1$ by (5). An integral $s_p$ implies that $S$ is
+dyadic. Conversely an eventual dyadic tail precludes strict
+improvement by the rational lower bound in
+[the precision test](height-precision.md#2-a-determinant-divisible-by-the-full-modulus).
