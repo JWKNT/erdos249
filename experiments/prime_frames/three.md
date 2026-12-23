@@ -1,5 +1,8 @@
 # Three signed columns with an exact prescribed pairing
 
+**Precision update.** The [near-frequency count](precision.md) extends this theorem
+to $0<c<0.6711763498\ldots$ with the same counts.
+
 The two positive columns will be twice primes and the negative one
 a prime. The identity $\varphi(2p)=\varphi(p)=p-1$ lets us prescribe
 the current pairing by the displacement of the middle column from

@@ -1,5 +1,8 @@
 # Averaging CRT prime assignments for translated units
 
+**Precision update.** The [near-frequency count](precision.md) extends the three-block row below
+to $0<c<0.6711763498\ldots$ with the same counts.
+
 Put $\theta=0.4736$, $L=\ln X$ and $m=\lfloor c\sqrt{\log_2 X}\rfloor$.
 The following results use the notation and the prime translations of
 [the four-block proof](translated.md)

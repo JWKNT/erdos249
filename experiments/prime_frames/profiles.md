@@ -1,5 +1,8 @@
 # Prescribing the sizes and signs of the first shifts of a unit
 
+**Precision update.** The [near-frequency count](precision.md) extends this theorem
+to $0<c<0.6711763498\ldots$ with the same counts.
+
 In the [three-column construction](three.md) take
 $$
  x=2v,\quad y=2w,\quad p=v+w-3,\qquad

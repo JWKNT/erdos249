@@ -1,5 +1,8 @@
 # Which prime multipliers admit a translated three-column unit?
 
+**Precision update.** The [near-frequency count](precision.md) extends the weighted midpoint in Section 2
+to $0<c<0.6711763498\ldots$ with the same counts.
+
 Write $d(A)=\varphi(A)/A$ and $\operatorname{rad}(A)=\prod_{p\mid A}p$.
 Consider three columns of the form $Av,Bw,Cp$, where $A,B,C$
 are fixed positive integers and $v,w,p$ are large primes.
