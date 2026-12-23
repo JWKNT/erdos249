@@ -1,5 +1,8 @@
 # Thirty-nine signed columns at a linear modulus
 
+**Update.** [Combining three different steps](full.md) recovers all 20 bits
+on a different fixed progression of depths.
+
 Put $a_n=\varphi(n)/2$ for $n\ge3$ and
 $$
  F_0(y)=\sum_n y_na_n,\qquad
