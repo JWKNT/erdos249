@@ -8,6 +8,10 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [The height product](height-product.md) bounds the product of the odd minimum and the even minimum with odd first digit between $d2^d/(8g)$ and $3d2^d/g$, where $g$ is the gcd of the three weighted columns. At almost all these primes, every nonzero relation has height above $\exp(c\sqrt{\ln d})$. An improvement beyond every constant times $d^2$ along any unbounded sequence would prove irrationality.
 
+[The third and fourth columns](experiments/three.md) compares exact minima at every eligible prime through 4,096 and measures the cost through width 64. At depth 1,030 the best pair costs 1,039 bits, all three columns cost 520 bits, four cost 510 and 64 cost 477. The combined improvement for the two parities at the fourth column is governed by a ratio of lattice areas.
+
+[One-unit rounding](one-unit.md) determines the minimum peak coefficient at any linear width to within one for all sufficiently large depths $K$, on the original columns starting at $K+3$. Keep the two integer parameters for the binary moment and the odd numerator, then allow real digits in the remaining constraints. If the resulting minimum is $R_*$, the true minimum is either $\lceil R_*\rceil$ or $\lceil R_*\rceil+1$. The last unit matters when testing height one.
+
 [Spacing of starts](spacing.md) gives an unconditional lower bound of $2^{(1/2-o(1))d}$ for the peak coefficient at almost every prime start $P\equiv3\bmod4$ in $(X,2X]$, for widths $o(\ln X)$ and $\ln X=o(d)$ with $d\le X$. This also applies at the [first feasible width](first-odd.md) for a prescribed depth in that range.
 
 ## A height-one criterion
