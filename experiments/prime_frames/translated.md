@@ -17,7 +17,8 @@ $$
 This permits selecting endpoint differences, their common translation,
 and the depths separately. The [experiment](README.md) uses the full
 quadratic modulus. The following unconditional result applies to
-smaller moduli.
+smaller moduli. A [variant with a bounded middle gap](triples.md)
+raises the constant to $0.46018\ldots$ with fewer prime translations.
 
 **Theorem.** Let $\theta=0.4736$, fix
 
