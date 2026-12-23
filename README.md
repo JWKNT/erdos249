@@ -34,6 +34,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Forcing oddness with two columns](experiments/bounded_pairs/odd.md) gives a fixed odd $F_0=r$ and fixed gap at the same lower precision. One construction gives equal cototients with $r=2^d-1$ and column gap $2r$. A second attains the smallest possible worst-case $r$, namely $2^{47}+1$, for a method that must handle every pair in a 50-form tuple.
 
+[Forty-two signed columns at logarithmic precision](experiments/translated_unit/README.md) give $F_0=1$ with **any prescribed residue** modulo $2^{\lfloor\alpha\log_2 K\rfloor}$ for $0<\alpha<0.0146459$ at unbounded depths. Two short identities isolate three prime contributions to the current pairing while leaving only 14 endpoint terms in the weighted sum. Disjoint pairs replace all repeated columns at no extra cost.
+
 [Three columns with a prescribed pairing](experiments/prime_frames/three.md) give any integer $|F_0|\le X/100$, including **exactly one**, at $\lfloor c\sqrt{\log_2 X}\rfloor$ bits for $0<c<0.64030$. Each endpoint triple works at $\gg X/(\ln X)^3$ depths $K\asymp X$. At the full quadratic modulus, the [three-column experiment](experiments/three_shapes/README.md) finds 581 exact units at 581 depths below $2^{19}$. Just 21 different endpoint patterns supply them.
 
 [Classification of three-column prime multipliers](experiments/prime_frames/multipliers.md) shows exactly which ones can preserve a unit under common translations. In addition to powers of two, pairs such as $(6,3)$ and $(14,21)$ work. Every family in the classification admits the same lower-precision midpoint theorem.
