@@ -155,3 +155,87 @@ both $u',v'$ and $w'=2v'-u'$ are positive. The two labels
 $uC+va$ and $u'C+v'a$ cannot both vanish modulo $2^M$,
 as the determinant is a unit and $2^M\nmid a$.
 Either gives (1) when nonzero. This proves the assertion.
+
+## 4. An unconditional construction at powers of two
+
+Let $n=2^j$, $k=j-2$, $C=A_{k+1}(n-1)$, and put
+$t=\min(k,v_2(C))$ with $v_2(0)=\infty$. Then $a=2^k$.
+For every sufficiently large $j$ there are coprime positive
+coefficients giving (1) with odd current pairing and
+$$
+ m=j-1,\qquad |D|/2^m\le 1/2,\qquad
+ \max(v,w)\ll n/2^{\min(t,\lfloor j/3\rfloor)}.                \tag{8}
+$$
+For each fixed $H$ and every arithmetic progression of exponents
+there is a subprogression on which $t\ge H$. In particular,
+(8) gives **sublinear height** along an infinite sequence of
+exponents. The error bound is sharp if $S$ is dyadic. If $S$
+is rational with odd denominator part $q$, the exact minimum
+$1/(2q)$ is attained with the implied height constant allowed
+to depend on $q$.
+
+Indeed, for any $0\le h\le t$ and positive integer $\ell$ take
+$$
+ u=\ell 2^{k-h},\qquad
+ v\equiv 1-\ell C/2^h\pmod2,\qquad
+ v\ \text{nearest in this class to }\ \ell x/2^h,\qquad w=2v-u.
+$$
+By (3) the label is $2^k\bmod 2^{k+1}$. Moreover (4) gives
+the exact identity before reducing the weights
+$$
+ R_\ell=\frac{|D|}{2^{k+1}}
+       =\frac12|\ell x/2^h-v|
+       =\left\|\ell\,2^{n-h-3}S-\tfrac12\right\|.               \tag{9}
+$$
+At $h=\min(t,\lfloor j/3\rfloor)$, $w=\ell s_n/2^h+O(1)$
+is positive for all large $j$ since $s_n\gg\sqrt n$.
+Taking $\ell=2$ gives odd $v$, even $w$ and in fact
+$\gcd(v,w)=1$ since $u$ is a power of two. This proves (8).
+The bound is strict for nondyadic $S$. Under rationality
+$\ell=2,4,\ldots,2q$ visits every residue divided by $q$
+in (9) for large $j$. The smallest distance is $1/(2q)$.
+Any common factor at the minimum would be odd and could
+be divided out at this precision, contradicting (6).
+
+Here is the divisibility argument for $t$. Fix $H\ge1$ and
+the progression of $j$. For every $1\le i\le H$, the odd part
+of $2^j-i$ tends to infinity since $v_2(2^j-i)=v_2(i)$
+eventually. Fix one sufficiently large $j_0$ in the progression.
+For every odd prime power $p^b$ exactly dividing any $2^{j_0}-i$,
+keep $j\equiv j_0$ modulo the order of two modulo $p^{b+1}$.
+This preserves all those exact exponents simultaneously. At
+sufficiently large $j$ in the refined progression each integer
+$2^j-i$ must then have an additional odd prime divisor. Iterate
+$H+1$ times, each time discarding a finite initial segment.
+Now every $2^j-i$ has at least $H+1$ distinct odd prime divisors,
+so $2^H\mid a_{2^j-i}$ by multiplicativity. This gives $t\ge H$.
+The construction works for any fixed finite list of shifts of
+$j$ simultaneously by including all the corresponding integers.
+
+The [certified scan](experiments/adjacent/dyadic.md) also uses
+odd $\ell$ and $h=t$. If a common divisor $g$ occurs, divide
+both coefficients by $g$ and reduce the precision by $v_2(g)$.
+The midpoint persists, the normalized error is divided by the
+odd part of $g$, and the reduced pair admits odd current pairing.
+
+## 5. Trading precision for absolute error at the same endpoints
+
+When $t\le j/3$ one can instead obtain unconditionally
+$$
+ t+1\le m\le k,\qquad |D|\le2^t,\qquad
+ \max(v,w)\ll n/2^t,\qquad |D|/2^m\le 1/2.                    \tag{10}
+$$
+Indeed, set $L=2^{k-t}$ and place the $L$ points
+$i x/a\bmod1$, $0\le i<L$, on a circle. Two are at distance
+at most $1/L$. Thus $1\le u<L$ and some $v$ give
+$|ux-va|\le a/L=2^t$. Reduce to a primitive pair.
+The bound $s_n\gg\sqrt n$ again makes $v,w=2v-u$ positive,
+and $x/a=O(1)$ gives the stated height. Since $v_2(u)+t<k$,
+the valuation of $uC+va$ is exactly $v_2(u)+t$, giving (10).
+
+The constraint on $t$ in (10) matters. For instance $t=0$
+would give absolute error at most one, but requires a Mersenne
+prime. More generally (9) shows that many available multipliers
+can still all miss small errors when $2^{n-h-3}S$ is very close
+to an integer. The divisibility argument controls $h$ and the
+height. It gives no separation of this real phase from integers.
