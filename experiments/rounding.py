@@ -113,8 +113,11 @@ def verify(k, h, cap, i, j, changes):
     weights = [dot(normal, t) for t in z]
     width = sum(map(abs, weights))
     assert width and {l for l, x in enumerate(weights) if not x} == {i, j}
-    feasible = [v for v in rectangle(k, w, z, cap)
-                if (a[0]*v[0]+v[1]) % 2 and abs(dot(v, normal)) <= cap*width]
+    # Check uniqueness even on a larger real box, rounding outwards.
+    den = 10 if k == 256 else 2
+    enlarged = cap+(cap+den-1)//den
+    feasible = [v for v in rectangle(k, w, z, enlarged)
+                if (a[0]*v[0]+v[1]) % 2 and abs(dot(v, normal)) <= enlarged*width]
     assert len(feasible) == 1
     v, = feasible
     target = dot(normal, v)

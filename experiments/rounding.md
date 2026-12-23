@@ -56,7 +56,10 @@ This gives a short complete enumeration up to sign.
 For the third strip take $n=z_i\times z_j$ for the two indices
 listed in the script, $w_k=n\cdot z_k$ and $T=\sum|w_k|$.
 Impose $|n\cdot v|\le DT$ and the odd condition. Exactly one
-point remains up to sign. Orient $n$ to have $n\cdot v>0$.
+point remains up to sign. In fact the script expands **all three
+strips** by replacing $D$ with $\lceil 1.1 D\rceil$ at depth 256
+and $\lceil 1.5 D\rceil$ at depths 512 and 1536. The point stays
+unique up to sign. Orient $n$ to have $n\cdot v>0$.
 Then $R_* \ge r=(n\cdot v)/T>D-1$. To attain this take
 $y_k=r\operatorname{sgn}(w_k)$ off $i,j$ and solve the remaining
 two coordinates by cross products. The script checks all three
