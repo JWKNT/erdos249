@@ -84,3 +84,18 @@ The script computes the allowed interval for $t$ with integer square roots. It c
 [profile.py](profile.py) collects both even and odd candidates, orders them by maximum coefficient and then cost, and takes independent rows by binary Gaussian elimination. The [profile files](profiles) record the resulting vectors. Reproduce a case with `.venv/bin/python experiments/profile.py 64:192`. The experiment uses $3K$ available columns throughout. At $K=128$, 117 of 256 independent rows give odd pairings and the largest coefficient across all rows is 96. See [the minima argument](../minima.md) for the connection to irrationality.
 
 The first table printed by `verify.py` checks the $K$ future rows have full rank modulo two, then checks all $2K$ supplied kernel vectors for exact cancellation and independence modulo two. The maximum coefficient across these rows gives a simultaneous upper bound for every possible parity test that is nonzero on this kernel. These are certificates of an upper bound. They do not prove the displayed height is necessary.
+
+
+## Real prediction on the same columns
+
+For $T_u=\sum_{j\ge1}2^{-j}\varphi(u+j)$, define the least Euclidean residual
+$$
+ R_K=\min_{v\in\mathbb R^K}
+ \left(\sum_{n=K+3}^{4K+2}
+ \left(T_{n+K}-\sum_{j=1}^K v_j a_{n+j}\right)^2\right)^{1/2}.
+$$
+The [short-interval proof](../short-distance.md) gives $R_K\ll K$ for all depths. The [certified intervals](distance.txt) suggest a matching order on these columns. They do not establish an asymptotic lower bound.
+
+Run `python3 experiments/distance.py` to verify [the certificates](distance.jsonl) with the standard library. Each record gives an upper bound via one real predictor with dyadic coefficients. For the lower bound a combination $y$ of the profile rows, checked to annihilate the $K$ shifts, gives $R_K\ge|\sum y_n T_{n+K}|/\|y\|_2$ by Cauchy–Schwarz. Both bounds use 96 exact terms per tail with a rigorous remainder interval and integer square roots for outward rounding. NumPy is used only in the optional search step.
+
+At $K=128$ the verified result is $0.790574937241538\le R_K/K\le0.790574937241539$. The real minimization is separate from minimizing the height of an odd integer witness.
