@@ -23,6 +23,10 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 
 [Exact interpolation with a prescribed residue](gap-residue.md) gives an unconditional vector with $F_0=1$ and **every** $F_1,\ldots,F_K$ zero outside a gap of $\lceil(\log K)^2\rceil$ shifts. Its peak coefficient is at most $\exp(O(K/\log K))$ and it satisfies the binary congruence forced by rationality. Changing just the highest bit of that congruence has sharply different costs depending on $S$. If rational, it requires $2^K$ up to polynomial factors. If irrational, the subexponential bound works at infinitely many depths. The argument identifies a rational approximation to $S$ whenever the latter target is expensive.
 
+[Bounding the remaining values](bounded-gap.md) also keeps all gap pairings $O(K^2\log^2 K)$. With **no gap** it gives a nonzero current pairing of magnitude $O(K\log K)$ and peak coefficient $\exp(O(\sqrt K\log K))$ at every sufficiently large depth. Its parity is unknown. Section 3 gives a single divisor governing which small current pairings can be attained at each precision, up to polynomial factors in the peak bound.
+
+[Shifting backward](backward.md) recovers the **full constant term** of the common denominator as the divisor, including repeated prime factors, at all but $O(K\log K)$ starting positions from $K+3$ through $K^4/3$. At fixed positive exponential rate the upper and lower heights differ by a polynomial factor. The proof gives exact intermediate divisors for the underlying congruences and leaves the parity of that constant term open.
+
 ## What the minimum width would tell us
 
 [Width versus rational approximation](width-rate.md) gives exact expressions for the lower and upper limits of the shortest width divided by $K$. These limits agree across three problems, from one weighted equation with coefficients up to $2^{o(K)}$ to ternary solutions for every partition into a slowly growing number of blocks.
@@ -31,8 +35,6 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 * If $S$ is algebraic irrational, the minimum width divided by $K$ tends to one. A fixed positive percentage saving infinitely often would imply transcendence.
 
 The proofs leave the approximation exponents of the actual $S$ undetermined.
-
-[Bounding the remaining values](bounded-gap.md) also keeps all gap pairings $O(K^2\log^2 K)$. With **no gap** it gives a nonzero current pairing of magnitude $O(K\log K)$ and peak coefficient $\exp(O(\sqrt K\log K))$ at every sufficiently large depth. Its parity is unknown. Section 3 gives a single divisor governing which small current pairings can be attained at each precision, up to polynomial factors in the peak bound.
 
 ## Current experiments
 
