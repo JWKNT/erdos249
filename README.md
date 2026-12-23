@@ -1,0 +1,23 @@
+# Erdős #249 · Research checkpoint
+
+The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
+
+## Where to continue
+
+[Integer interpolation](interpolation.md) proves full integer span of length-$k$ shifted normalized totient vectors already on a nearly linear interval. [Determinants](determinants.md) improves the corresponding coefficient estimate and derives a bound across integer bases. For the binary question, the key gap is the cost of an integer combination that cancels the next $K$ shifts and has odd pairing at the current position. An absolute weighted cost $o(2^K)$ for unbounded $K$ would suffice. Our upper bound is $K^{(1+o(1))K}$.
+
+[Growing truncations](truncations.md) proves irrationality and linear independence for families retaining a growing number of low bits. Its last section shows the exact obstruction to extending that argument to all bits. [Möbius approximants](mobius.md) bounds how well two classes of finite Lambert sums can approximate the full value even after denominator reduction.
+
+## Reproduce the finite exclusion
+
+Run `python3 certificate.py 1000000` from this directory. It uses only the standard library. The recorded [output](certificate.txt) identifies the integers by their bit lengths and SHA-256 digests of the unsigned big-endian bytes.
+
+For $N=2{,}000{,}128$ let $t=\sum_{n=1}^N\varphi(n)2^{N-n}$. Then
+$$
+ t<2^N S<t+N+2
+$$
+by bounding the tail with $\sum_{j\ge1}(N+j)2^{-j}=N+2$. The script searches for integers $u>0,v$ and verifies by integer arithmetic that
+$$
+ 0<ut-2^Nv<u(t+N+2)-2^Nv<2^{N-1{,}000{,}000}.
+$$
+Thus $0<uS-v<2^{-1{,}000{,}000}$. If $S=a/b$, multiplying by $b>0$ gives a positive integer, so $b>2^{1{,}000{,}000}$. The search algorithm needs no accuracy assumption because the final verification checks both integer endpoints. The finite bound alone cannot decide irrationality.

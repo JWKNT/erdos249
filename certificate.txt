@@ -1,0 +1,7 @@
+terms = 2000128
+prefix numerator | 2000129 bits | SHA-256 98ac085ea08402473366573b2f42c42ad88b6c14a1883d865c1b19683cedd117
+u | 1000049 bits | SHA-256 29fabe10be3c0439f26e3533429ba70d7958f7dfdf079f2f06608c44f179a7ab
+v | 1000050 bits | SHA-256 60fa36de1fe7f62755c0b89dbbeb8b3380e15893457ea8eea5ca95afe03a3b90
+sign of u*S-v = +
+max absolute endpoint numerator has 1000075 bits
+Verified. If S = a/b with b positive, then b > 2^1000000.
