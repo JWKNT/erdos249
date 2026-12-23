@@ -36,6 +36,59 @@ without Z3. The lower bounds come from the real lifts allowing
 a discrete choice of the projection. No solver status or
 floating-point tolerance enters the checks.
 
+## A real optimum that rounds one short
+
+At depth $96$, width $69$, the true odd height is **434**, while the
+[real optimum with integer moment and numerator](../one-unit.md) is
+$$
+ R_*=\frac{80484582627417718784667114}{185955305074034276372713}
+     =432.81681367\ldots .
+$$
+So rounding this real answer up loses exactly one unit here.
+The lower bound of 434 has a separate integer certificate.
+
+Use the [three-coordinate projection](three.md#1-why-the-fourth-column-helps-both-minima-together)
+$Z(y)=\sum_i y_i z_i$ translated to the start $K+3$. The index
+of the projected integer relations in $(U,A)$ coordinates is one
+in this case. The variables $(U,p)$ in the real optimum differ
+from $(U,A)$ by an integral shear, so no classes are omitted.
+Enumerating all projected candidates as in
+[the wider interval check](three.md#3-bounding-the-heights-on-wider-intervals)
+leaves just one triple up to sign whose real minimum is at most
+433. The enumeration includes the rounding allowance in its
+search radius. The triple with positive first coordinate is
+$$
+ v=\begin{pmatrix}
+ 134960226312766153866406\\
+ 3959348512272725138481155\\
+ 7913220874229319598033920
+ \end{pmatrix}.
+$$
+For a supporting normal $n$ at this triple put
+$w_i=n\cdot z_i$. We need the score $\sum_i w_i y_i=n\cdot v$.
+Even discarding the last two coordinate constraints, the
+**maximum** score at the specified first coordinate $U=v_0$
+with integer digits of magnitude at most 433 is
+$$
+ 724213675120386208247389242
+ <724361243646759469062004026=n\cdot v.
+$$
+The vector of height 434 proves the upper bound.
+
+Here is how the script maximizes the score. At step $i$ the
+remaining quotient is $\lfloor U/2^i\rfloor+x$ for an integer
+state $x$, initially zero. For outgoing state $t$, the current
+digit must be $b_i+x-2t$, where $b_i$ is bit $i$ of $U$.
+Both states stay in $[-433,433]$ by the recurrence. Store the
+best score $D_i(x)$ so far for each reachable state. Then
+$$
+ D_{i+1}(t)=w_i(b_i-2t)+
+ \max_{|b_i+x-2t|\le433}\big(D_i(x)+w_i x\big).
+$$
+A deque keeps the maximum as the permitted interval in $x$
+slides to the right. At the end require the remaining quotient
+to vanish. This fixes $t=-\lfloor U/2^{69}\rfloor$.
+
 ## Reproduce
 
 Run with python-flint installed from the repository root.
@@ -56,11 +109,10 @@ uses the full two-row lattice of the endpoints, so its first
 two generators need not be independent. An explicit witness
 improves the upper bound to its peak whenever smaller.
 
-The fast check covers the nine widths with saved witnesses. The
-first eight exact values in the table follow when these peaks meet
-the lower bounds. The other vector, for $K=96,h=69$, gives a
-peak of 434 against a lower bound of 433. Even at 434 the step
-fails, since $M_{70}\ge365$. The full check certifies each step
+The fast check covers the nine widths with saved witnesses.
+The first eight exact values in the table follow when these peaks
+meet the lower bounds. The ninth uses the additional score
+certificate above. The full check certifies each step
 from the two intervals. If the lower endpoint at width $h$ times
 five is at least the upper endpoint at $h+1$ times six, the step
 passes. Interchanging upper and lower with a strict reverse

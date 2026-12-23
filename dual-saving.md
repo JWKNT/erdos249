@@ -32,8 +32,9 @@ $$
 For $h=3$, $k=d$, this gives the root of $2-6g-g^2+g^3=0$ in
 $(0,1/2)$, approximately $0.3216371743$. Rationality gives zero
 limsup, so for instance savings of $0.32d$ bits at unbounded depths
-are equivalent to irrationality. Establishing such savings for the
-totient remains open here.
+are equivalent to irrationality. For these widths, [three successive intervals](successive-intervals.md)
+raise the lower bound to $0.326$. Establishing such savings
+for the totient remains open here.
 
 ## 1. The constant
 

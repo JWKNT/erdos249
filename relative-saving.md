@@ -21,7 +21,8 @@ $$
 $$
 In particular a saving of $0.3d$ bits infinitely often is equivalent
 to irrationality. [Using both parities](dual-saving.md) raises the constant to
-about $0.32164$. The proof does not establish such savings for
+about $0.32164$ and [tracking three intervals](successive-intervals.md)
+raises it to $0.326$. The proof does not establish such savings for
 unbounded $d$.
 
 More generally suppose $3\le h(d)\le k(d)\le d$ and

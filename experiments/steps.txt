@@ -20,7 +20,7 @@ depth width lower upper step_to_next_column
 96 66 1830 1850 pass
 96 67 915 936 pass
 96 68 495 516 fail
-96 69 433 434 fail
+96 69 434 434 fail
 96 70 365 387 pass
 96 71 198 220 fail
 96 72 198 220 -

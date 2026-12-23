@@ -55,7 +55,8 @@ since the zero vector does not have an odd $p$.
 The theorem decides the height to within one, including for
 exponential coefficient sizes. It does not decide whether the
 last unit can be dropped. In particular the result at $R_*\le1$
-alone gives height two.
+alone gives height two. A [finite example at depth 96](experiments/steps.md#a-real-optimum-that-rounds-one-short)
+has $\lceil R_*\rceil=433$ and $H=434$.
 
 ## 1. Two alternatives for a direction
 
