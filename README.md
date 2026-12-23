@@ -8,6 +8,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Matching the small prime divisors](matched-gaps.md) lowers the absolute midpoint error to $O_\eta(X/\ln\ln X)$ at the first precision, conditional on irrationality. The same pair with gap $\le X^\eta$, $0<\eta<1$, has mean error $O_\eta(X/\ln X)$ across a logarithmic list of precisions with the depth moving in step. Requiring a common residue modulo a product of small primes gives an equivalent test even at a modulus $o(X)$.
 
+[Exact tests with primorial gaps](experiments/adjacent/gap_scan.md) found matches at the lower precision at all 22 powers of two from $2^{11}$ through $2^{32}$ and at the original precision at 21 of them. At $2^{32}$ both tests have witnesses separated by multiples of 30,030 with verified odd pairing.
+
 [Prescribing every prime at the first precision](experiments/adjacent/prescribed.md) gives 191,904,958 prime–depth cases at $X=2^{20}$. The median best error is 10 and the worst is 208. About 9.75% of cases have an exact midpoint.
 
 [Two positions with any prescribed prime](prescribed-pair.md) give an approximate midpoint test equivalent to irrationality. If $S$ is irrational, at unbounded scales $X$ every depth in $[X,1.05X]$ admits a list of $O(\ln\ln X)$ even partners serving every prime $3\bmod4$ in an interior interval. The relative error is $O(1/\ln\ln X)$ at some $r+1\le m\le r+\sqrt{\ln X}$. At $m=r+1$ every such prime in a common interval works in every block of $\lceil\sqrt{\ln X}\rceil$ depths with absolute error $O(X)$. [Nine extra even columns](prescribed-pair.md#5-an-exact-consequence-with-nine-correcting-positions) give exactness for every prescribed prime in every block of length $(\ln X)^C$ for a fixed $C$.
