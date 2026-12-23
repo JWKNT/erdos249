@@ -245,3 +245,59 @@ by at least $K/2$ and at most $2K$. The translated intervals
 are disjoint inside $[0,M)$, proving the bound after addition
 of the common odd entry. For $K\le M<8K$ the four- or
 five-position result by itself suffices.
+
+## 6. A quantitative gain from separated prime labels
+
+Let $M\ge K$ be as in the theorem. Take **all distinct** labels
+$W(p)$ at available prime anchors $p\equiv3\bmod4$, or any
+nonempty subset of these labels. Write $R$ for their count,
+$C$ for the number of **ordered** pairs of these labels at
+circular distance $\le2K$ modulo $M$, including the diagonal,
+and $\sigma$ for the [doubling lemma constant](six-count.md).
+Then
+$$
+ \frac{N_4(K,M)}K\gg
+   \min\left(\exp(\sigma L^{1/9}),
+                  \frac{R^2}{C+R L B^6}\right).              \tag{6}
+$$
+Indeed if the available even difference set exceeds
+$K\exp(\sigma L^{1/9})$, add one positive prime anchor.
+Otherwise the entire construction of Sections 2–4 applies.
+There is no need to restrict the anchor to the first interval,
+since each of the three positions giving $x_f$ has even
+current entry. A collision between sums with two anchor labels
+requires their distance to be at most $2K$ by $0<x_f<2K$.
+The collision bound becomes $O((C+R L B^6)T^2/K)$ by (5),
+which proves (6).
+
+In particular $C=o(R^2)$ at unbounded depths with **all** distinct
+prime labels would give superlinear growth by Section 1. Even
+without the four-position calculation one sees the direct
+rational obstruction. With fixed odd denominator part $q$ the
+labels are $jM/q-s_{K+p}\bmod M$ for integers $j$ at all large
+depths, by the [tail identity](seven.md#3-the-two-growth-laws).
+They lie in at most $q$ arcs of length $2K$, giving $C\ge R^2/q$.
+The value of (6) is the quantitative conclusion for four terms at a
+single depth, with no rationality assumption.
+
+For the [spacing experiment](experiments/support/spacing.tsv) use
+$M=K^2$ at the 17 powers of two $128\le K\le8{,}388{,}608$ with
+no exclusions. All prime labels are distinct on every row and
+no arc of length $2K$ contains more than four of them. At the
+last depth, $R=256856$ and there are 15,872 **unordered** close
+pairs off the diagonal. Thus $C=288600$ there. These finite
+data leave open whether $C/R^2$ ever tends to zero along a sequence.
+
+From the repository root run
+
+~~~sh
+c++ -O3 -std=c++17 experiments/support/spacing.cpp -o /tmp/erdos249-spacing
+/tmp/erdos249-spacing > experiments/support/spacing.tsv
+python3 -B experiments/support/spacing.py
+~~~
+
+The [scanner](experiments/support/spacing.cpp) sorts the distinct
+labels and appends their translates by $M$ to count pairs
+including wraparound. The [independent check](experiments/support/spacing.py)
+uses trial division, direct column sums and all unordered pairs
+through $K=4096$.
