@@ -1,5 +1,7 @@
 # Exact minimum support at the halfway residue
 
+The [consecutive-depth scan](../unit_scan/README.md) also covers intermediate values of $K$.
+
 Take $K$ a power of two and $a_n=\varphi(n)/2$ for $n\ge3$.
 Each entry is the smallest support of a ternary vector on
 $K+3\le n\le2K+2$ with
