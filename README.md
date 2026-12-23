@@ -60,6 +60,8 @@ The proofs leave the approximation exponents of the actual $S$ undetermined.
 
 [Unconditional separation](local-injective.md) gives distinct subset sums modulo $2^D$ at almost every start $n$ for the first $\lfloor c\sqrt{\ln X}\rfloor$ weighted columns of the local test, with a fixed small $c>0$ and the length fixed on each dyadic interval $[X,2X)$. The proof varies one large prime factor after the last occupied digit. The test for irrationality needs a longer list of order $\log n$.
 
+[The smallest signed sum](tail-minimum.md) identifies the exponential rate on these shorter lists. With $h=\lfloor c\sqrt{\ln X}\rfloor$ consecutive tails normalized by the starting index, the smallest absolute nonzero-vector ternary sum is $3^{-h+o(h)}$ at almost every start. This remains true with the binary moment restricted to multiples of any fixed odd integer. Rationality would force this rate for the smallest modular gap too. [Exact experiments](experiments/tail-min.md) check 960 minima through $h=20$.
+
 [Rounding the columns](rounded-local.md) gives a different test using only $(1+o(1))\log_2 n$ consecutive totients. It also explains a limitation. On windows just below length $\log_2 n$, identical values and any fixed finite set of prime laws permit both rational and irrational completions along a subsequence.
 
 [Entropy of middle bits](middle-entropy.md) proves that any sufficiently long consecutive $w$-bit window of the integer part of an actual tail has at least $w/2-o(w)$ bits of entropy at a random start. Two adjacent tails have at least $w-o(w)$ jointly. This applies also to the bottom windows of the local weighted sums. It leaves the fractional part undetermined.
