@@ -25,7 +25,8 @@ The truncation results below leave the irrationality of $S$ open.
 * **Cost of forcing a block.** Even allowing cancellation between terms,
   forcing $\sum_{j=1}^K 2^{-j}\varphi(N+j)$ to be integral throughout
   an arithmetic progression of step $M$ requires
-  $\log_2 M\ge K^2/2-O(K\log K)$. Section 7 gives a finite bound.
+  $\log_2 M\ge K^2/2-2K\log\log K-O(K)$. Sections 7–8 give finite
+  bounds and count the union of such progressions with bounded step.
 
 The first two bounds use the prime-power estimate of Chen, Gupta and Li
 (preprint, see Section 1 below). The second also uses Irving's estimate
@@ -443,6 +444,14 @@ additional cancellation.
 
 ## 7. A lower bound for any progression forcing a whole block
 
+The [Erdős research notes on windows, Lemma B](https://erdosproblems.ai/wiki/research/leads/totient_binary_series/window_cost)
+already give a quadratic lower bound for termwise divisibility. Their
+[weighted isolation theorem and Corollary 3](https://erdosproblems.ai/wiki/research/leads/totient_binary_series/arithmetical_windows)
+also give the per-shift obstruction with cancellation. Combining those
+arguments gives the same leading term. We include the short proof for
+the factorial version and then sharpen the shared-factor estimate.
+Unsubscripted logarithms in Sections 7–8 are natural.
+
 Could a much shorter CRT modulus suffice if terms in a block were
 allowed to cancel? Suppose $K,M\ge1$ and for every sufficiently large
 $N\equiv a\pmod M$ we have
@@ -516,7 +525,195 @@ $\sum_j w_j\varphi(N+j)\equiv0\pmod{2^t}$ for $t\ge1$. Choose the
 auxiliary primes modulo $2^t$ and replace $j-2$ in (5) by
 $t-v_2(w_j)-2$, omitting zero weights.
 
-This limits arguments that force the congruence along an entire
-progression. It gives no lower bound on the first successful $N$,
-and does not exclude isolated blocks or other ways of controlling
-the fractional part of the tail.
+**A smaller loss from shared factors.** Put $v(u)=v_2(\varphi(u))$,
+including $v(1)=0$. We have
+
+$$
+ \sum_{j=1}^K\max(0,j-2)
+ \le\sum_{j=1}^K v(d_j)
+ \le v(M)+\sum_{i=1}^{K-1}v(i). \tag{6}
+$$
+
+Indeed $v(u)$ counts one for each $2^h\mid u$ with $h\ge2$, and
+$v_2(p-1)$ for each odd prime $p\mid u$. For each such divisor of $M$
+the first occurrence is covered by $v(M)$. All additional occurrences
+are covered by the corresponding multiples up to $K-1$.
+
+For $Y\ge3$,
+
+$$
+ \sum_{2<p\le Y}\frac{v_2(p-1)}p
+ =\sum_{1\le e\le\log_2 Y}
+   \sum_{\substack{p\le Y\\p\equiv1\bmod 2^e}}\frac1p
+ =2\log\log Y+O(1).
+$$
+
+Here and below $p$ denotes a prime. The uniform estimate of Norton
+and Pomerance, as stated in [Lebowitz-Lockard, Pollack and Singha Roy,
+Lemma 2.3](https://www.pollack-math.net/equidistributionphis.pdf#page=4),
+gives $(\log\log Y)/2^{e-1}+O((e+1)2^{-e})$ for each inner sum,
+since the least prime in the class is at least $2^e+1$.
+The floor errors in summing $v(i)$ cost
+$O(\sum_{p\le Y}\log p)=O(Y)$ by Chebyshev, and powers of two
+contribute $O(Y)$. Thus $\sum_{i\le Y}v(i)=2Y\log\log Y+O(Y)$.
+Since $v(M)\le\log_2 M$, (6) proves
+
+$$
+ \boxed{\log_2 M\ge K^2/2-2K\log\log K-O(K).}
+$$
+
+## 8. How many positions can these progressions cover?
+
+Fix $\gamma>15/13$ and $X=2^{\gamma K^2}$. Let $C_K(X)$ count the
+integers $N\in[X,2X)$ lying in **at least one** progression of step
+$M\le X$ on which the weighted block of Section 7 is integral for
+all sufficiently large starting points. The progression can depend on
+$N$. Then for some constants $c,C>0$ depending on $\gamma$ and all
+sufficiently large $K$,
+
+$$
+ cK^{3/2}\ \le\ \log_2(C_K(X)/X)+K^2/2
+ \ \le\ CK^{3/2}\sqrt{\log K}. \tag{7}
+$$
+
+This builds on [JWKNT's count of high-divisibility blocks](https://github.com/JWKNT/erdos249/blob/b135f66bce6333e2a4b3a5c84476f4593fad4b92/crt-density.md).
+The lower bound already holds with $2^j\mid\varphi(N+j)$ forced
+separately. The upper bound allows cancellation. It does **not**
+bound the number of isolated solutions with no progression of the
+indicated size.
+
+### 8.1. Upper bound over all the progressions
+
+For any counted $N$, let $d_j=\gcd(N+j,M)$ for a witnessing $M$.
+By Section 7 we have $\min(K,v(d_j))\ge\max(0,j-2)$ for every $j$.
+The powers of two can account for at most
+$\sum_{h=2}^{K+1}(1+K/2^h)=O(K)$ of this capped sum. The odd
+primes $p\le K$ account for at most
+
+$$
+ \sum_{2<p\le K}(1+K/p)v_2(p-1)=O(K\log\log K)
+$$
+
+by Section 7. The remaining primes divide at most one $N+j$ each.
+Consequently some squarefree $D\le X$, formed of primes $p>K$
+dividing $M$ and hitting one of the shifts, satisfies
+
+$$
+ v(D)\ge V=K^2/2-O(K\log\log K).
+$$
+
+For each possible $D$, there are at most $K^{\omega(D)}$ choices
+of the hit shifts, each giving one class modulo $D$ and at most
+$2X/D$ positions. Here $\omega$ counts distinct prime factors.
+For $0<\delta<1/2$, weight each qualifying $D$ by
+$2^{(1-\delta)(v(D)-V)}\ge1$. Dropping the product-size restriction
+after counting gives
+
+$$
+ \frac{C_K(X)}{2X}
+ \le 2^{-(1-\delta)V}
+ \prod_{K<p\le X}\left(1+\frac{K\,2^{(1-\delta)v_2(p-1)}}p\right).
+$$
+
+For $q=2^e$, $e\ge1$, we use
+$\sum_{p\le X,\ p\equiv1\bmod q}1/p\ll(\log\log X)/q$.
+Indeed at most $q+1$ can occur up to $2q$, and in
+$(2^i q,2^{i+1}q]$, $i\ge1$, the
+[Brun–Titchmarsh inequality](https://encyclopediaofmath.org/wiki/Brun-Titchmarsh_theorem)
+gives $O(2^i/i)$ primes, as in the counting note. The logarithm of
+the product is therefore
+
+$$
+ \ll K(\log\log X)\sum_{e\ge1}2^{-\delta e}
+ \ll_\gamma K(\log K)/\delta .
+$$
+
+Take $\delta=\sqrt{(\log K)/K}$ to obtain the upper bound in (7).
+
+### 8.2. Splitting the valuation at a shift
+
+Fix $30/13<\alpha<\beta<2\gamma$. Put
+$s=\lceil6\log_2 K\rceil$. For each $s\le e\le K+s$, let
+$q=2^{e+1}$ and use the prime pool
+
+$$
+ \mathcal P_e=\{q^\alpha<p\le q^\beta:\ p\equiv1+q/2\bmod q\}.
+$$
+
+These pools are disjoint. For some fixed $c_0>0$ each has reciprocal
+sum at least $c_0 2^{-e}$, even if $K^2$ primes have been removed.
+Indeed each full dyadic interval $(x,2x]$ in that range has
+$\gg x/(q\log x)$ primes in the class by
+[Chen, Gupta and Li, Corollary 1.5, v2](https://arxiv.org/pdf/2507.08296v2#page=4),
+with fixed $\epsilon<13/30-1/\alpha$ and the prime-power error
+absorbed as in Section 1 of the counting note. There are
+$\gg_{\alpha,\beta}\log q$ disjoint such intervals. Removing primes
+costs at most $K^2q^{-\alpha}=o(1/q)$, uniformly in $e$.
+
+For $1\le j<K/2$ take one prime from $\mathcal P_{j+s}$. For each
+$K/2\le j\le K$ set
+
+$$
+ r=\lfloor\tau\sqrt K\rfloor,\qquad H=\lfloor K/(8r)\rfloor ,
+$$
+
+where $\tau>0$ is a sufficiently small fixed constant. Choose an
+ordered list of $r$ integers $e_i\in[H,2H)$ and set
+$e_*=j-\sum_i e_i$. We have $e_*\ge K/4>2H$ and $H\ge s$
+eventually. Take a prime from each $\mathcal P_{e_i}$ and one from
+$\mathcal P_{e_*}$. Use distinct primes throughout, across all shifts.
+Fewer than $K^2$ primes are chosen.
+
+Weight each choice by the reciprocal of the product of its primes.
+At a large shift, after forgetting the order of the first $r$ primes,
+the total available weight, uniformly in all earlier choices, is at
+least
+
+$$
+ \frac{H^r}{r!}c_0^{r+1}2^{-j}
+ \ \ge\ c_0\,2^{-j}\left(\frac{c_0 H}{r}\right)^r .
+$$
+
+Indeed the last prime is distinguished by its valuation and the
+others determine their exponents, so at most $r!$ ordered lists
+produce a given set. Choose $\tau$ so that $c_0 H/r\ge2$ eventually.
+The smaller shifts contribute at least $c_0 2^{-j-s}$ each.
+Multiplying the bounds gives a total reciprocal weight at least
+$2^{-K^2/2+\Omega_\gamma(K^{3/2})}$ since the loss
+$O(K\log K)$ is absorbed.
+
+### 8.3. From reciprocal weights to distinct positions
+
+Write $M$ for the product of all selected primes. They force
+$N\equiv-j\bmod p$ for each prime assigned to $j$, giving one
+class modulo $M$ on which every $2^j\mid\varphi(N+j)$.
+Moreover
+
+$$
+ \log_2 M\le\beta\big(K(K+1)/2+O(K\log K+Kr)\big),
+$$
+
+so $M\le X^{1-\epsilon_0}$ for some fixed $\epsilon_0>0$. Each
+class supplies $(1+o(1))X/M$ positions. To avoid counting a position
+twice, discard it if **any unused prime in any pool** hits one of
+the $K$ shifts.
+
+For a fixed selection the discarded proportion is at most
+
+$$
+ O\left(K\sum_{p\in\bigcup_e\mathcal P_e}1/p
+    + K\,\left|\bigcup_e\mathcal P_e\right|M/X\right)=o(1).
+$$
+
+In fact each unused prime is coprime to $M$, so the cost for one
+shift is $O(1/p+M/X)$. Each pool has reciprocal sum $O(2^{-e})$
+by the same Brun–Titchmarsh dyadic bound, now summed from
+$i\asymp(\alpha-1)\log q$ to $i\asymp(\beta-1)\log q$.
+Thus the first term is $O(K2^{-s})$. The total number of pool
+primes is at most $2^{O_\gamma(K)}$, which handles the second.
+
+Every remaining position identifies the whole selection. All pool
+primes hitting the shifts must be selected, and each exceeds $K$
+so it identifies its assigned shift uniquely. The order within
+each shift was already removed. Summing the surviving counts proves
+the lower bound in (7).
