@@ -56,6 +56,14 @@ The proofs leave the approximation exponents of the actual $S$ undetermined.
 
 [Choosing the depths in advance](deleted-width.md) shows that for any increasing sequence with $R=\limsup K_{i+1}/K_i<\infty$, irrationality is equivalent to $\liminf_i m(S,K_i)/K_i\le 2R-1$. In particular, one can look just at powers of two and allow width $(3+o(1))K$ along a subsequence. The same note relates widths after deleting prime powers to the arithmetic of $S$.
 
+## What can be proved on logarithmic intervals
+
+[Unconditional separation](local-injective.md) gives distinct subset sums modulo $2^D$ at almost every start $n$ for the first $\lfloor c\sqrt{\ln X}\rfloor$ weighted columns of the local test, with a fixed small $c>0$ and the length fixed on each dyadic interval $[X,2X)$. The proof varies one large prime factor after the last occupied digit. The test for irrationality needs a longer list of order $\log n$.
+
+[Rounding the columns](rounded-local.md) gives a different test using only $(1+o(1))\log_2 n$ consecutive totients. It also explains a limitation. On windows just below length $\log_2 n$, identical values and any fixed finite set of prime laws permit both rational and irrational completions along a subsequence.
+
+[Entropy of middle bits](middle-entropy.md) proves that any sufficiently long consecutive $w$-bit window of the integer part of an actual tail has at least $w/2-o(w)$ bits of entropy at a random start. Two adjacent tails have at least $w-o(w)$ jointly. This applies also to the bottom windows of the local weighted sums. It leaves the fractional part undetermined.
+
 ## Current experiments
 
 [A test on a logarithmic interval](experiments/local.md) drops the parity condition entirely. Irrationality is equivalent to **absence** of nonzero ternary relations modulo $2^D$ for the indicated weighted columns at unbounded starts $n$. The test uses only $(3+o(1))\log_2 n$ neighboring totients. At $n=10^{12}$, 146 totients certify distinct residues for all $2^{46}$ ordinary subsets modulo $2^{100}$ by a two-dimensional lattice calculation.
