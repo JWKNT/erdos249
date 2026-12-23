@@ -12,6 +12,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [The height product](height-product.md) bounds the product of the odd minimum and the even minimum with odd first digit between $d2^d/(8g)$ and $3d2^d/g$, where $g$ is the gcd of the three weighted columns. At almost all these primes, every nonzero relation has height above $\exp(c\sqrt{\ln d})$. An improvement beyond every constant times $d^2$ along any unbounded sequence would prove irrationality.
 
+[Bounded runs of consecutive primes](prime-clusters.md) give an unconditional power bound at selected starts. For any fixed number of columns $h\ge3$, every nonzero relation has peak above $X^c$ at each prime of many such runs in $(X,2X]$, for some $c>0$. The odd minimum there is at most a constant times $2^d X^{1-c(h-2)}/g_h$. The proof eliminates two tails using three nearby primes, then separates the remaining totients by varying a prime divisor.
+
 [The experiment on three and four columns](experiments/three.md) compares exact minima at every eligible prime through 4,096 and measures the cost through width 64. At depth 1,030 the best pair costs 1,039 bits, all three columns cost 520 bits, four cost 510 and 64 cost 477. The combined improvement for the two parities at the fourth column is governed by a ratio of lattice areas.
 
 [A drop in the gcd of the minors](four-columns.md) shows that adding the fourth column increases the index of the old two-column endpoint lattice in the new one by more than $X^{0.138}$ at a positive proportion of primes in $(X,2X]$. The gcd of the weighted columns also enters the height calculation and could offset this gain.
