@@ -8,7 +8,7 @@ $$
  \ll K .}
  \tag{1}
 $$
-More generally one choice of $v$ with $\|v\|_2\ll1$ works simultaneously on $3\le n\le N$ for every $N\ge K$, with right side $O(N^{3/2}/\sqrt K)$. This extends the upper estimate of [the long-interval theorem](carry-distance.md) down to linear lengths. The matching lower bound there uses $N\ge K^4$ and does not establish sharpness in (1).
+More generally one choice of $v$ with $\|v\|_2\ll1$ works simultaneously on $3\le n\le N$ for every $N\ge K$, with right side $O(N^{3/2}/\sqrt K)$. This extends the upper estimate of [the long-interval theorem](carry-distance.md) down to linear lengths. The [improved lower bound](quadratic-distance.md) uses $N\ge C K^2\log^2(2K)$ and does not establish sharpness in (1).
 
 The main ingredient is a finite mean-square estimate for the Ramanujan expansion of $\varphi(n)/n$. Keeping whole reduced frequencies instead of just the first few divisors makes the error of the required size without a logarithmic loss.
 
