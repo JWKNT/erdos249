@@ -1,5 +1,7 @@
 # Thirteen signed columns at the original quadratic modulus
 
+The [eleven-column test](eleven-test.md) now follows without a label multiplicity assumption.
+
 Take $K+3\le n\le2K+2$ and write
 $$
  a_n=\varphi(n)/2,\quad W(n)=\sum_{j=1}^K 2^{K-j}a_{n+j},

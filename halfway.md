@@ -1,7 +1,7 @@
 # A single prescribed residue with at most 23 signed columns
 
-[The improved adjustment](thirteen.md) reduces the bound below from 23
-to 13 at the same modulus. The original construction here also
+[The improved adjustment](eleven-test.md) reduces the bound below from 23
+to 11 at the same modulus. The original construction here also
 gives the eight-position result for height two.
 
 Let $S=\sum_{n\ge1}\varphi(n)2^{-n}$ and $a_n=\varphi(n)/2$ for $n\ge3$.

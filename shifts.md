@@ -1,5 +1,7 @@
 # A one-sided multiplicity condition for eleven columns
 
+The [eleven-column test](eleven-test.md) now follows without a label multiplicity assumption.
+
 Use the notation and $H=\exp(\sigma(\ln K)^{1/9})$ of
 [the conditional nine-column adjustment](eleven.md).
 Here take all prime endpoints $e=p$ or $2p$ in

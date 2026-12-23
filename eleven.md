@@ -1,5 +1,7 @@
 # Nine columns for an adjustment with few repeated labels
 
+The [eleven-column test](eleven-test.md) now follows without a label multiplicity assumption.
+
 Use $a_n=\varphi(n)/2$ for $n\ge3$,
 $M=2^{\lfloor 2\log_2 K\rfloor}$ and
 $$
