@@ -8,6 +8,10 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [A single odd column works at all precisions](experiments/support/midpoints.md) at every $6\le K\le65536$ when we allow two additional signed even columns. The first odd column works at 61,783 of the 65,533 depths from four through 65,536. [Three fixed signed positions plus six variable ones](odd-adjustment.md#4-nine-terms-with-the-same-three-initial-positions) provably cover every midpoint with $2^m\le(9-\epsilon)K$ at all sufficiently large depths.
 
+[Every residue with odd pairing](experiments/support/capacity.md) is attainable at every sufficiently large depth through $M\le (15/\pi^2)K^2-O(K\ln K)$. For $F_0=1$ the range includes $M\le0.600K^2$ at even depths and $M\le0.336K^2$ at odd depths. Away from the feasibility boundary a real linear program using the actual tails gives the minimum support to additive error $O(\ln(2+M/K))$.
+
+[Reaching almost all $K$ bits of precision](experiments/support/full-width.md) gives a different equivalence. If $S$ is irrational, on any prescribed sequence with bounded gaps, there are unbounded depths at which every residue through $K-\lceil4K\exp(-\sqrt{\ln K})\rceil$ bits is attainable on the original $K$ positions, including with prescribed integer values in several early or scattered rows.
+
 [Two columns cover a vanishing fraction of the quadratic modulus](experiments/support/pair-budget.md). For the actual labels the fraction is at most $(\ln K)^{-0.33378\ldots+o(1)}$ even without parity restrictions, and at most $(\ln K)^{-1.02588\ldots+o(1)}$ with odd pairing. [The low-valuation count](experiments/support/anchor-tails.md) also gives the fraction of prime anchors with few candidates per high word. This leaves the midpoints themselves open.
 
 [Keeping the actual low bits at every position](experiments/support/anchor-phase.md) gives matching image exponents for almost every binary phase in the comparison. The fraction of prime anchors failing at one or more midpoints then has exponent $-0.33378\ldots$ on $\ln K$. The actual phase $S$ might be exceptional.

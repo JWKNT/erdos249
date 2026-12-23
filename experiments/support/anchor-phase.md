@@ -55,7 +55,7 @@ $(s_e-b_e)/D=O(K^{-9})$ is nonnegative. The addition of
 $3/4$ thus gives $W_S(n)=W(n)\bmod M$.
 
 Each $Z_e$ reads $w=1+\log_2 N$ independent fair bits and
-the words start one bit apart for consecutive $e$. For any
+the words start one bit apart for consecutive $e$. For any nonempty
 signed sum of distinct columns its high word, conditional on
 low-bit compatibility, is uniform modulo $N$. To see this,
 fix the last bit of the earliest word and all subsequent
@@ -132,8 +132,9 @@ exception in Section 2. Fix precision $l$ with $k<l\le m$.
 For an anchor $p$ of low residue $r$ the target
 $2^{l-1}-W_x(p)\bmod M$ is uniform over the compatible
 high words. Reaching it modulo $M$ also suffices modulo $2^l$.
-Thus the expected number of failing retained anchors in the
-interval is at most $K(\ln K)^{-10}$. Changing one of the
+Count failures among retained anchors using only the two
+designated auxiliary intervals, an upper bound on unrestricted
+failures. The conditional expected count is at most $K(\ln K)^{-10}$. Changing one of the
 remaining independent bits affects at most $w$ anchors. Bounded
 differences implies that, except with probability
 $\exp(-K^{1-o(1)})$, at most $K(\ln K)^{-8}$ fail.
