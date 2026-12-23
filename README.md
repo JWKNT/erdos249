@@ -29,6 +29,8 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 
 [Shifting backward](backward.md) recovers the **full constant term** of the common denominator as the divisor, including repeated prime factors, at all but $O(K\log K)$ starting positions from $K+3$ through $K^4/3$. At fixed positive exponential rate the upper and lower heights differ by a polynomial factor. The proof gives exact intermediate divisors for the underlying congruences and leaves the parity of that constant term open.
 
+[The exact lattice of initial blocks](prefix.md) gives all short prescribed blocks $(F_0,\ldots,F_g)$ followed by zeros, up to a quantified loss in height. At a good starting position the first gap permitting odd $F_0$ is the index of the first odd coefficient of $Q_B$. The first permitting $F_0=1$ is the first index where the coefficients up to that point have gcd one. Section 4 determines exactly when the extra binary residue is possible at this scale.
+
 ## What the minimum width would tell us
 
 [Width versus rational approximation](width-rate.md) gives exact expressions for the lower and upper limits of the shortest width divided by $K$. These limits agree across three problems, from one weighted equation with coefficients up to $2^{o(K)}$ to ternary solutions for every partition into a slowly growing number of blocks.

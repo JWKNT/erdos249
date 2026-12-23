@@ -305,3 +305,105 @@ by finite abelian group duality, and the value is $T(0)/Q(0)$.
 This proves the formula. It describes the congruences themselves.
 The realization of actual pairings at a comparable height in
 Section 1 uses the Fourier argument.
+
+## 7. Counting every missing prime power
+
+For $s_1\le B\le B_{\max}$ let $b_B$ be the order $b$ in the
+simultaneous formula of Section 6. Thus $m_B/b_B$ is the divisor
+forced by all the congruences used at $B$. With the notation of
+Section 5,
+$$
+ \boxed{\displaystyle
+ \prod_{B=s_1}^{B_{\max}} b_B
+ \ \bigg|\ \prod_{i:R_i\ne1}
+           |\operatorname{Res}(R_i,U_{s_i})| .}
+ \tag{9}
+$$
+In particular $\sum_B\log_2 b_B$ satisfies the same upper bounds
+as the exceptional count in Section 5, and (9) also bounds each
+$\sum_B v_p(b_B)$ separately. Adding more congruences to Section 6
+can only decrease each order in divisibility, so we use just the
+specified numerators $U_s$.
+
+Write $H=B-s_1$ and $P_B=|D_H/J|$ at start $B$, with
+$P_{s_1-1}=1$ and $Q_{s_1-1}=1$. We have
+$$
+ P_B=b_B\,\big|(Q_B/Q_{B-1})(0)\big|^H P_{B-1}.
+$$
+Indeed, quotienting by $x^H$ costs a factor $b_B$, since the ideal
+it generates is additively cyclic. In the ring
+$\mathbb Z[[x]]/(x^H)$ the newest generator vanishes, and the old
+relations, including $Q_{B-1}$, are all multiplied by $Q_B/Q_{B-1}$.
+This multiplication is injective of index
+$|(Q_B/Q_{B-1})(0)|^H$ by its triangular matrix. Thus
+$$
+ P_{B_{\max}}=\left(\prod_B b_B\right)
+                 \prod_i |R_i(0)|^{s_i-s_1}.
+ \tag{10}
+$$
+
+In $\mathcal O=\mathbb Z[[x]]$ put $\mathfrak a_0=\mathcal O$ and
+$\mathfrak a_i=R_i \mathfrak a_{i-1}+(x^{s_i-s_1}U_{s_i})$. At the last index $i$,
+$D_H/J$ for $B_{\max}$ is a quotient of $\mathcal O/\mathfrak a_i$,
+since $\mathfrak a_i$ uses just the change points and the final denominator.
+At each step, quotienting $\mathcal O/\mathfrak a_i$ further by $R_i$ has
+kernel an image of $\mathcal O/\mathfrak a_{i-1}$ by multiplication by $R_i$.
+The resulting quotient has order dividing
+$$
+ |R_i(0)|^{s_i-s_1} |\operatorname{Res}(R_i,U_{s_i})|,
+$$
+with value one for $R_i=1$. Indeed in $\mathcal O/(R_i)$ the
+quotient by $x^{s_i-s_1}U_{s_i}$ maps onto the quotient by
+$x^{s_i-s_1}$. The latter has order $|R_i(0)|^{s_i-s_1}$, and
+the kernel is an image of $\mathcal O/(R_i,U_{s_i})$, covered by
+Section 2. Multiplying these divisibilities and cancelling the
+extra factors in (10) proves (9).
+
+### 7.1. A single interval for the binary factor
+
+Suppose $2-x$ first divides $Q_s$ at $s=s_*$. For $s\ge s_*$ put
+$\Delta_s=U_s(2)\ne0$. Multiplying (6) by $Q_s/(2-x)$ gives integrality
+of $\Delta_s T/(2-x)$ through $B-s$, since $U_s-\Delta_s$ is divisible by
+$2-x$. These **projected binary constraints alone** fail to force
+even $T(0)$ among starts $B\ge s_*$ precisely on
+$$
+ \left[s_*,\ \min_{s_*\le s\le B_{\max}}(s+v_2(\Delta_s))\right)
+ \cap [s_*,B_{\max}].
+ \tag{11}
+$$
+In fact for $B\ge s+v_2(\Delta_s)$ use Section 2, and if every available
+$s$ falls short, $T=1$ satisfies all these constraints. By (5),
+$|\Delta_s|\le 2^K\exp(-L+O(h+\log K))$, so (11) contains at most
+$K-L/\log 2+O(h+\log K)$ starts.
+
+The endpoint can be made independent of the choice of numerators.
+By [the binary factor estimate](binary-factor.md#1-from-a-relation-to-a-scalar-approximation),
+with $s$ in place of the starting index there, we have
+$$
+ |2^{s-2}\Delta_s S-p_s|\le 2^{s-N}\exp(-L+O(h+\log K))
+ \tag{12}
+$$
+for some integer $p_s$. Indeed the terminal error there is bounded
+by $\|Q_s/(2-x)\|_1 K^3 e^{-L}+O(N)\|U_s-Q_sP\|_1$,
+where $\|Q_s/(2-x)\|_1\le 2^{d_s}M(Q_s)$, and the shortened
+interval costs at most $2^{d_s}$.
+All fractions $p_s/(2^{s-2}\Delta_s)$ are identical, even across the
+allowed precisions at fixed $K$. Their denominators are at most
+$2^{N/3+O(K)}$, and their distances to $S$ are at most
+$2^{-N+O(K)}$, so every cross difference vanishes.
+
+Write their common reduced denominator as $2^v q$ with $q$ odd.
+Then $v+2\le s+v_2(\Delta_s)$ always. At $s=s_*$, replace $\Delta_s$ by
+$D=2^{\max(0,v+2-s)}q$, which divides $\Delta_s$. Equation (12) still
+holds with the integer $p_sD/\Delta_s$. By
+[the converse construction](binary-factor.md#2-from-a-scalar-approximation-to-a-phase),
+the polynomial $P_D=\frac D2\sum_{j=0}^K (x/2)^j$ gives an integral
+row approximation on $I_s$ with error at most
+$\exp(-L+O(h+\log K))$, since this bounds both the propagated error
+and $O(N)D2^{-K}$. Also $(2-x)P_D-D=-D(x/2)^{K+1}$. These two
+estimates are all Section 4 needs, increasing $C_2$ if necessary.
+We may therefore add $D T/(2-x)$ integral through $B-s_*$ to the
+constraints. With this addition, (11) becomes exactly
+$[s_*,v+2)\cap[s_*,B_{\max}]$, interpreted as empty if $v+2\le s_*$.
+Other factors or the unprojected constraints may still force
+evenness earlier.
