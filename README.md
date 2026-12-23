@@ -10,6 +10,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Two columns suffice when the modulus can vary](pair-split.md). At scale $X$ scan the endpoint labels with $r=\lceil\log_2(X\sqrt{\lfloor\log_2 X\rfloor})\rceil$ bits. A repetition is guaranteed within $H=\lfloor X/\sqrt{\lfloor\log_2 X\rfloor}\rfloor$ positions for all large $X$. Irrationality is equivalent to the first repeated pair differing by precision $2H$ at unbounded scales. Its first differing bit gives the halfway residue with coefficients $+1,-1$ and we can arrange an odd current pairing. [Twelve finite checks](experiments/pair_split.md) needed just one to eight extra bits.
 
+[Using the odd prime divisors too](short-split.md) shortens the guaranteed search window to $X\exp(-(1+o(1))L\ln L)$ positions, where $L=\ln\ln X$. The two positions become two copies of the same binary pattern with opposite signs. One can require prime centers. The [common-divisor calculation](common-profile.md) gives the typical log gcd of $\asymp L\ln L$ consecutive totients up to $o(L)$, including the constant in its term of order $L$.
+
 ## How the minimum coefficient changes with width
 
 [A bounded absolute drop](target-step.md#4-a-bounded-absolute-drop) suffices. At depth $K$ start at $K+3$ and let $M_j$ be the minimum peak coefficient for an odd current pairing and zero weighted sum on $j$ columns. Irrationality is equivalent to having unbounded $K$ with
