@@ -23,6 +23,10 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 
 [Grouping by large prime factors](rough-groups.md) removes all factors from primes up to $K^\theta$ before grouping equal remainders. Even then, at least $\gg K/\log K$ groups have distinct subset sums modulo $2^K$, separated by at least $2^{(1-\delta/2)K}$. These groups must use other groups for cancellation. For any fixed $w$ they can all be required to have more than $w$ distinct large prime factors by taking $0<\theta<1/(w+2)$.
 
+### Counting ordinary subsets
+
+[Binary subset sums](binary-sums.md) counts distinct pairs $(F_0,W_{0,K})$ from ordinary subsets of the columns $K+3,\ldots,N$, where $N=K^4$. For rational $S$ the count is $N^{6+o(1)}$. For irrational $S$ it is of order $2^K N^4$ at unbounded depths, with **every** lattice point in any fixed central contraction of the convex hull attained. Subtracting two adjacent points gives $F_0=1$ and weighted sum zero at height one. Which growth rate holds is open.
+
 ## Individual cancellations at height one
 
 [A small nonzero pairing](ternary-kernel.md) gives exponentially many ternary vectors with **every** $F_1,\ldots,F_K$ zero and $1\le F_0\ll_\epsilon K\log K$. Each fits in a translated block of length at most $(1+\epsilon)K\log_2 K$ on columns from $K+3$ through $(4+\epsilon)K\log_2 K$. The argument guarantees an odd pairing somewhere at or before the current position. It leaves open whether the pairing at the current position can be odd. Section 6 reaches $F_0=1$ with a gap of $\lceil\log_2 K\rceil+O(1)$ and weighted cost $o(2^K)$ on linear support, without prescribing the remaining binary residue.
