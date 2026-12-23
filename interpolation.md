@@ -4,6 +4,8 @@ For $n\ge3$, write $a_n=\varphi(n)/2$. The following finite result concerns the 
 
 The [integer span theorem](https://erdosproblems.ai/wiki/research/leads/totient_binary_series/integer_interpolation) gives integer interpolation with arbitrarily large lower cutoff. The [quantitative version, Proposition 4](https://erdosproblems.ai/wiki/research/leads/totient_binary_series/integer_interpolation/geometry) gives an $\exp(O(k^2\log k))$ cost for a particular interpolation problem. Here we use dilation identities and a finite recurrence argument to bound the support and improve this cost. No priority claim is intended.
 
+**Updated support bound.** [Section 5](#5-linear-support-and-uniform-cost) gives full integer span already through $\max(2B+5k,32k)$ and cost $(C k)^k$ for bounded linear targets when $B=O(k)$. The original proof below uses fewer prime identities.
+
 ## 1. Statement
 
 For integers $B\ge3$ and $k\ge1$, put
@@ -114,3 +116,17 @@ $$
 using $0<T_m\le m+2$. In fact $q C_K(y)\ge 2^{K+1}$.
 
 **What remains.** The cofactor construction proves $C_K(y)\le K^{(3/2+o(1))K}$ by Hadamard, improved to $(C K)^K$ using [binary rank](binary-rank.md) and [the determinant estimate](determinants.md). For the original two-sided interpolation system in the linked literature, (1) and (3) give $\exp(O(K\log K))$ cost by taking $2K$ consecutive shifts and the prescribed target. None of these estimates gives the $o(2^K)$ along an unbounded sequence required to contradict (5). The existence of many small homogeneous solutions by itself gives no control over the odd pairing in (4).
+
+## 5. Linear support and uniform cost
+
+For the actual totients one can take
+$$
+ R_*=\max\{2B+5k,32k\}
+$$
+in (1), for all $B\ge3$ and $k\ge1$. Indeed [the odd-characteristic proof](odd-interpolation.md) gives full rank at every odd prime on these columns. For two apply [the binary rank bound](binary-rank.md) with starting point $\max(B,5)$ and $D=k-1$. Both thresholds there are at most $R_*$. Thus no prime divides the index of the column span. The proof in Sections 1–3 remains useful for comparison sequences satisfying only a prescribed finite list of prime identities.
+
+For $B\le C_0 k$ every integer target with $\|t\|_\infty\le R_*+k$ is now reachable with
+$$
+ \sum_n |y_n|\le (C k)^k
+$$
+where $C$ depends only on $C_0$. To see this, choose a nonsingular minor $M$ of determinant of magnitude $D$. As in Section 4 write $t$ modulo $M\mathbb Z^k$ as a sum of at most $D-1$ signed columns. By [the determinant bound](determinants.md), we have $D\le(C_1 k)^k$, and the same bound for each determinant with a column replaced by any other available column. A determinant with one column replaced by $t$ is at most $(C_2 k)^k$ as well, by expansion along that column and the same estimate on the remaining $k-1$ shifts, with $k=1$ immediate. Cramer's rule for the remainder divides the sum of at most $D$ such determinants by $D$. This bounds each of the last $k$ coefficients by $(C_3 k)^k$, as desired after changing the constant.
