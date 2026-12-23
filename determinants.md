@@ -2,30 +2,32 @@
 
 Here is the cofactor estimate used in [integer interpolation](interpolation.md). The second part applies it to the untruncated series at many integer bases. It leaves any one fixed base, including 2, undecided. All logarithms here are natural.
 
-## 1. Smaller minors by removing small divisors
+## 1. Singular values and row volume
 
-Take $k$ rows $(\varphi(n+j))_n$ with distinct shifts $j$ and distinct column indices $n$, with $1\le n+j\le H=k^{1+o(1)}$. Allow $r=o(k)$ additional rows and take $k+r$ columns in all. Then
+Take the matrix $A=(\varphi(n+j))_{j,n}$ with $k$ distinct shifts $j$, and any number of distinct columns $n$, all satisfying $1\le n+j\le H$. For its descending singular values (padding with zeros if necessary) we have the uniform bound
 $$
- |\det|\le k^{(1+o(1))k}\prod_{i=1}^r\|w_i\|_2,
+ s_i(A)\ll \frac{\sqrt k H^{3/2}}{i}\qquad (1\le i\le k).
+$$
+Consequently its row volume satisfies
+$$
+ \boxed{\displaystyle \sqrt{\det(AA^{\mathsf T})}
+ \le (C H^{3/2}/\sqrt{k})^k}
  \tag{1}
 $$
-where $w_i$ are the additional rows. This bound also holds for normalized totients when all indices are at least three.
+for an absolute constant $C$. The same bounds hold for normalized totients. Adjoining arbitrary extra rows $w_i$ costs at most an additional factor $\prod_i\|w_i\|_2$ by orthogonal projection. This gives a determinant bound when the resulting matrix is square, in particular $k^{(1+o(1))k}$ times the extra factors for $H=k^{1+o(1)}$.
 
-Use $Y=\lfloor\sqrt k/\log k\rfloor$ for large $k$. Split
+For the proof use [the finite mean-square estimate](short-distance.md#1-finite-mean-square-approximation) for $f(m)=\varphi(m)/m$. The approximation $f_D$ there is a sum of at most $\sum_{q\le D}\varphi(q)$ exponentials, and
 $$
- \varphi(m)=m\sum_{d\mid m,\ d\le Y}\mu(d)/d
-            +m\sum_{d\mid m,\ d>Y}\mu(d)/d.
+ \sum_{m\le H}|f(m)-f_D(m)|^2\ll H/D^2
+ \qquad (1\le D\le\sqrt H).
 $$
-The first parts of all shifted rows together have rank at most $2\sum_{d\le Y}d=o(k)$. For each $d$ they are spanned by the residue class indicators in $n\bmod d$ and their multiples by $n$. Their individual norms are at most $\sqrt{k+r}H(1+\log Y)$.
+The matrix $A_D=((n+j) f_D(n+j))_{j,n}$ has rank at most $2\sum_{q\le D}\varphi(q)\le D(D+1)$, since each exponential gives two rank-one terms. Every row of the difference samples distinct arguments, so
+$$
+ \|A-A_D\|_{\mathrm F}^2\ll k H^3/D^2 .
+$$
+For $i\ge16$ choose $D=\lfloor\sqrt{i}/2\rfloor$, giving rank at most $i/2$. In the space spanned by the top $i$ left singular vectors of $A$, at least $i/2$ orthonormal directions annihilate $A_D$. Each contributes at least $s_i(A)^2$ to the squared Frobenius norm of the difference. This proves the claimed estimate. For smaller $i$ use $\|A\|_{\mathrm F}^2\le kH^3$. Multiplying and using $k!\ge(k/e)^k$ gives (1).
 
-For the second parts the square of each norm is bounded by
-$$
- H^2\sum_{m\le H}\left(\sum_{d\mid m,\ d>Y}1/d\right)^2
- \le H^3\sum_{d,e>Y}\frac{\gcd(d,e)}{d^2e^2}
- \ll H^3\frac{1+\log Y}{Y^2}.
-$$
-Indeed, group by $h=\gcd(d,e)$ and drop the coprimality restriction. The resulting sum is bounded by
-$\sum_{h\ge1} h^{-3}(\sum_{a>Y/h} a^{-2})^2$. Splitting at $h=Y$ gives the estimate. The second parts thus have norm $k^{1+o(1)}$. Expand the determinant by multilinearity. Each nonzero term has only $o(k)$ first parts. Hadamard's inequality and at most $2^k$ terms give (1).
+In particular on the [exact $3K$ columns](binary-rank.md), every $K$-row minor from shifts $0,\ldots,K$ has absolute value at most $(C' K)^K$. The same bound holds for the weighted cost of an odd cofactor witness there after increasing $C'$ to absorb $O(K^2)$.
 
 ## 2. Denominators for the full series in several bases
 

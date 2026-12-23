@@ -22,6 +22,8 @@ generate $\mathbb Z^k$ over $\mathbb Z$. In particular the matrix has row rank $
 
 The asymptotic uses just $P=O((s+1)\log(s+2))$ by the [prime number theorem](https://dlmf.nist.gov/27.12). Even a central binomial coefficient gives this order of growth. The displayed finite bound needs no estimate on prime distribution.
 
+For the odd pairing, full rank modulo two alone suffices. A [separate argument](binary-rank.md) proves this on exactly the $3K$ consecutive columns of the experiments at length $k=K+1$, $B=K+3$, for every $K\ge1$.
+
 ## 2. From a finite relation to an everywhere valid one
 
 Work in $\mathbb F_\ell$ for an arbitrary prime $\ell$. Suppose (1) has a nonzero left relation. Write $i,j$ for the least and greatest shift indices with nonzero coefficients, numbered from zero, and $d=j-i<k$. This gives a recurrence of order $d$ with both end coefficients nonzero, valid for the starting indices $B+i,\ldots,R+i$.
@@ -111,4 +113,4 @@ $$
 $$
 using $0<T_m\le m+2$. In fact $q C_K(y)\ge 2^{K+1}$.
 
-**What remains.** The cofactor construction proves $C_K(y)\le K^{(3/2+o(1))K}$ by Hadamard, improved to $K^{(1+o(1))K}$ in [the determinant estimate](determinants.md). For the original two-sided interpolation system in the linked literature, (1) and (3) give $\exp(O(K\log K))$ cost by taking $2K$ consecutive shifts and the prescribed target. None of these estimates gives the $o(2^K)$ along an unbounded sequence required to contradict (5). The existence of many small homogeneous solutions by itself gives no control over the odd pairing in (4).
+**What remains.** The cofactor construction proves $C_K(y)\le K^{(3/2+o(1))K}$ by Hadamard, improved to $(C K)^K$ using [binary rank](binary-rank.md) and [the determinant estimate](determinants.md). For the original two-sided interpolation system in the linked literature, (1) and (3) give $\exp(O(K\log K))$ cost by taking $2K$ consecutive shifts and the prescribed target. None of these estimates gives the $o(2^K)$ along an unbounded sequence required to contradict (5). The existence of many small homogeneous solutions by itself gives no control over the odd pairing in (4).
