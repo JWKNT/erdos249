@@ -87,3 +87,40 @@ $$
 Multiplying by $2^g$ makes the remainder an integer of absolute value below one for our logarithmic gap, hence zero. Reducing the remaining equation modulo $2^{g+2}$ gives (3).
 
 Odd $F_0$ alone does not contradict (3) when $g>0$. For example $F_0=1,F_1=-2$ and all subsequent entries zero satisfy it. Moreover translating the weighted test by one place, while the next row is zero, multiplies its value by two modulo $2^{g+1}$. Its translations therefore fail to give the independent tests used in Section 2. A useful next target is to exclude this particular congruence for one short gap witness, or to control the single adjacent parity test directly.
+
+## 4. One free shift for a weighted future sum
+
+The [scalar kernel criterion](https://erdosproblems.ai/wiki/research/leads/totient_binary_series/integer_interpolation/two_depth_carries) only needs one weighted cancellation in place of $K$ separate equations. For this version, the same counting argument leaves **one** free shift. In fact one may keep a growing initial block of exact zeros immediately after that shift.
+
+Fix $0<\eta<1$ and set $l=\lfloor\eta K/\log_2 K\rfloor$. For all large $K$ we can achieve
+
+$$
+\begin{aligned}
+ F_0(y)&\text{ odd},\\
+ F_2(y)&=\cdots=F_{l+1}(y)=0,\\
+ W(y)&=\sum_{j=2}^{K+1}2^{K+1-j}F_j(y)=0,\\
+ \sum_n(n+K+3)|y_n|&\le 2^{((1+\eta)/2+o(1))K}.
+\end{aligned}
+$$
+
+For $l=0$ the same argument gives $2^{K/2}K^{O(1)}$ cost. In both cases the support starts at $B$ and ends at $K^{1+o(1)}$.
+
+**Proof.** Take $R$ as in the interpolation theorem at length $K+3$. Use the matrix with rows $F_2,\ldots,F_{l+2}$, $F_{K+2}$ and $W$. They have full rank since $l+2<K+1$, and $F_0,F_1$ are independent parity tests on the kernel by the same interpolation theorem.
+
+For $l>0$ expand each maximal minor along $W$. Entries in that row are at most $2^K K^{1+o(1)}$. The remaining minors have size $l+2=K^{1+o(1)}$ and the determinant estimate bounds them by $K^{(1+o(1))(l+2)}$. There are only $2^{o(K)}$ maximal minors by the binomial bound. Hence $D(A)\le 2^{(1+\eta+o(1))K}$. For $l=0$ the two ordinary rows cost only a polynomial factor, including the count of minors.
+
+By (1), at least one of $F_0,F_1$ has an odd witness $z$ of height below $2\sqrt{D(A)}$ in this kernel. If $F_0(z)$ is odd, take $y=z$. Otherwise shift the indices of $z$ forward by one. The exact zeros persist in the required range, and the shifted weighted sum is
+
+$$
+ W(y)=2W(z)-2^K F_2(z)+F_{K+2}(z)=0.
+$$
+
+The passage from height to weighted cost loses only a polynomial factor, as required.
+
+**Remaining residue.** The argument for (3) only uses the weighted cancellation, so it applies with $g=1$. For a rational $S$, every such witness at all large depths must satisfy
+
+$$
+ F_1(y)\equiv 2\pmod4 .
+$$
+
+It would suffice to produce witnesses violating this residue for unbounded $K$. Counting $F_0,F_1$ as two independent parity tests does not settle that step. In particular the failure of the desired residue can persist as a single linear relation modulo four, $2F_0+F_1\equiv0$.
