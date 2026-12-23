@@ -374,6 +374,8 @@ gives the same contradiction with $T$ sufficiently large, proving
 
 ## 6. A support bound at arbitrary width
 
+For fewer exceptional classes, [the anchor count](anchor-count.md) strengthens the square root bound below to nearly one column per shift.
+
 There is also a width-independent argument for $W$. Allow any number
 $k\ge1$ of occupied columns and any number of offsets per slope.
 Assume $\ln A_v\le C d$ for each $v$, where $C>0$ is fixed.

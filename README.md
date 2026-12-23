@@ -124,6 +124,8 @@ for all sufficiently large $K$. The proof uses signed sets of points with equal 
 
 [Proportional cancellations at logarithmic depth](narrow.md) show that even slopes as large as $2^d$ cannot make all $d$ shifts cancel within proportionality classes at relative width $c\sqrt{\ln d}/d$. The weighted version allows different shifts to cancel against each other with a further $\ln\ln d$ loss at bounded multiplicity per slope.
 
+[Nearly one signed column per shift](anchor-count.md) is necessary at **any** relative width when cancellation uses only proportional classes, with slopes at most $\exp(Cd)$. If $E\le d/(\ln\ln d)^2$ classes are left over, the number of columns is at least $d-E-O_{B,C}(d/(\ln d)^B)$ for every fixed $B\ge1$. The count allows arbitrarily many offsets per slope.
+
 [Grouping by large prime factors](rough-groups.md) removes all factors from primes up to $K^\theta$ before grouping equal remainders. Even then, at least $\gg K/\log K$ groups have distinct subset sums modulo $2^K$, separated by at least $2^{(1-\delta/2)K}$. These groups must use other groups for cancellation. For any fixed $w$ they can all be required to have more than $w$ distinct large prime factors by taking $0<\theta<1/(w+2)$.
 
 ### Counting ordinary subsets
