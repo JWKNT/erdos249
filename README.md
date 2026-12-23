@@ -15,6 +15,8 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 
 [A growing number of blocks](growing-blocks.md) reaches $d\asymp\log K/\log\log K$ separately cancelled blocks, each of length $K/d$, with support ending at $(2+d^{-\nu})K$ for any fixed $\nu>0$. [Arbitrary cuts](cube.md) permits every partition into at most $(1/2-\epsilon)\log_2\log K$ blocks at the same unbounded depths, with a separate vector for each partition. In particular, one can require the first few shifts to vanish individually. The remaining step is to exhibit witnesses at unbounded depths without assuming irrationality.
 
+[Corrections inside the interval](inside-width.md) proves the equivalence with width $K-2\log_2 K+O(1)$ at height two. One can keep all but $O((\log K)^{10})$ digits ternary while saving $\log_2 K$ columns. For height one, the same method works for all but a vanishing fraction of the possible binary moments that encode the signed digits, provided the phase condition holds. The exceptional set could contain all moments meeting that condition.
+
 ## Current experiments
 
 [Exact minimum widths](experiments/minwidth.md) for the weighted equation with height one are **less than $K$** at all ten tested powers of two from $128$ to $65536$. For $K=65536$ the shortest interval starting at $K+3$ has **65,508 columns**. The [verifier](experiments/minwidth.py) checks the vectors and excludes every shorter interval by enumerating a two-dimensional lattice and optimizing over all signed expansions.
