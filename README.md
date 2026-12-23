@@ -33,6 +33,8 @@ $$
 $$
 The proof uses multiplication by two and three and an exact two-dimensional subset sum result.
 
+[Pointwise widths](pointwise-width.md) compare the fewest columns needed for an odd pairing and for a pairing of one at any given height and depth. For height one, let $f(e)=\sum_{p\nmid e}p^{-2}$ over primes. Width $O(2^{K/2}/\sqrt{f(e)})$ always suffices, with $e=K$ for odd pairing and $e=2\lceil K/2\rceil$ for pairing one. [The asymptotic formula](superlinear-width.md) shows that rationality would make both bounds sharp up to constants. In particular the ratio of the two minimum widths, unit over odd, would tend to infinity when $K+1$ runs through primorials.
+
 [Prescribing the pairing](width-unit.md) strengthens the criterion to **$F_0=1$**. The same depths and width $K+o(K)$ suffice for every prescribed odd value $|F_0|\le K^{7/4}$ and every allowed partition in the compressed cube result below, with a separate vector for each. Even targets in this range are achievable unconditionally at every large depth. All limiting width formulas for odd pairings below also hold with the target fixed to one.
 
 [Several weighted blocks](aligned-blocks.md) gives the same equivalence with **any fixed number of blocks** and **at most $(1+\epsilon)K$ consecutive columns** for any fixed $\epsilon>0$. Split the $K$ shifts into equal blocks and impose the weighted equation separately on each. A Vandermonde identity for translations isolates individual totient values using their multiplicativity. [Four nearby dilations](tight-support.md) gives a direct proof for one block.
