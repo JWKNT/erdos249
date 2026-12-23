@@ -1,0 +1,6 @@
+bits depth size median_offset censored match_among_both_observed both_observed
+16 32 128 2 0 118 127
+20 40 2048 2 0 1797 2026
+24 48 2048 2 6 1794 2010
+32 64 2048 2 4 1878 2026
+40 80 2048 2 13 1924 2009
