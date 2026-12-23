@@ -123,6 +123,8 @@ The following arguments study what could make every odd witness expensive.
 
 [Divisibility at odd primes](odd-valuations.md) finds a transition for the actual weighted column $W(n,d)=\sum_{j=1}^d 2^{d-j}\varphi(n+j)$. For any fixed odd prime $p$, a block of length at most $(\ln X)^{1/(p-1)-\delta}$ typically retains order $\ln\ln X$ factors of $p$. At lengths from $(\ln X)^{1/(p-1)}$ to $X$ the valuation is at most $(\ln\ln X)^\epsilon$ at almost every start for every fixed $\epsilon>0$. The same small upper bound holds for the full weighted prefix.
 
+[Higher moments of nearby pairs](valuation-moments.md) strengthen this to a bound $O_k(T^{-k}+(\ln\ln X)^{-k/2})$ for the probability of valuation above $T\ge1$ at any fixed odd prime, for the prefix and for blocks at least $\ln X$ long. Thus any threshold tending to infinity works. A uniform extension to growing primes bounds the mean number of extra digits used by the common modular witness.
+
 [Repeated tails at primes](prime-collisions.md) gives a necessary condition for rationality involving the full series. For almost every prime $P\in[X,2X]$, the exact tail $T_{P-1}$ would occur at least $(\log X)^{2\log 2-1-o(1)}$ times among prime centers in this interval. A particular sum of nearby tails would have multiplicity greater than every fixed power of $\log X$.
 
 [Keeping both ends of the coefficients](edge-bits.md) proves irrationality when the top and bottom groups of bits of each totient are retained with their original place values. For $m=\lfloor\log_2 n\rfloor$ the top count may be $1+o(\sqrt m)$, fixed per dyadic block, and the bottom count may be $\lfloor c\sqrt{\log_2 n}\rfloor$ for any fixed $0<c<\sqrt{13/15}$. The middle bits remain the gap.
