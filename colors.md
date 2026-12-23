@@ -2,8 +2,9 @@
 
 Use the notation and $H=\exp(\sigma(\ln K)^{1/9})$ of
 [the nine-column adjustment](eleven.md), and allow an arbitrary bounded
-number of forbidden columns. Current parity is left to the final choice
-of depth. Fix any one integer target $z$. Suppose no sum of at most
+number of forbidden columns. We may first restrict the physical column pool
+to any interval, using only endpoints whose two columns lie in
+it. Current parity is left to the final choice of depth. Fix any one integer target $z$. Suppose no sum of at most
 nine signed, distinct, allowed columns has label $z$ modulo $M$.
 
 Take endpoints $e$ in the window whose two columns $e-K-1,e-K$
@@ -109,3 +110,9 @@ with linearly independent linear parts. Fixing an exceptional
 triple costs two dimensions, hence there are $O(K^m/H)$ bad
 configurations. This loss is negligible compared to
 $K^m/(\ln K)^A$ for any fixed $A$.
+
+[Five primes and their pair sums](seed.md) use just two extra
+triangles involving differences of the $Y$ values to force a
+whole interval with few $C$ vertices. [Propagation](propagate.md)
+then covers the four prime types used in the
+[quantitative estimate](bootstrap.md).
