@@ -55,3 +55,17 @@ $$
  D_b\le\exp(\exp(\eta X\log X)).
 $$
 Indeed for any $\eta<\alpha<\beta<1$, if there were at least $\beta X$ such bases, their log sum would be at least $(\beta+o(1))X\log X$ by comparison with the smallest bases. In (2) take $k=\lceil\exp(\alpha X\log X)\rceil$. Its right side exceeds the assumed upper bound $X\exp(\eta X\log X)$ for all sufficiently large $X$. Let $\beta$ decrease to $\eta$. This result permits arbitrary denominators beyond the stated threshold.
+
+## 3. A product bound with an absolute constant
+
+In fact if $P=\prod_{b\in\mathcal B} b$ is sufficiently large, then
+$$
+ \boxed{\displaystyle \sum_{b\in\mathcal B}\log D_b\ge c P}
+$$
+for an absolute constant $c>0$. This applies to every finite set of distinct integer bases at least two for which all the values are rational.
+
+Repeat Section 2 with $k\ge r$ and $R=32(k+r)$, using [linear support](interpolation.md#5-linear-support-and-uniform-cost). All arguments in the $k$ totient rows are $O(k)$, so by (1) their row volume is at most $(C k)^k$. The last $r$ rows, after the indicated subtractions, have norms at most $C k^{3/2}D_b b^{-k}$ for an absolute $C$ increased if necessary. Hence
+$$
+ \sum_b \log D_b\ge k\log\frac{P}{Ck}-r\log(C k^{3/2}).
+$$
+Use $k=\lfloor P/(2C)\rfloor$. Since $r\le\log_2 P$, the second term costs only $O(\log^2 P)$ and the first term is at least $k\log 2$. This proves the claim. In particular, for every sufficiently large single integer base $b$ a rational value must have denominator at least $\exp(cb)$. This asymptotic argument leaves base two open.

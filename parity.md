@@ -8,7 +8,7 @@ $$
 
 for finitely supported integers $y_n$. We want $F_0(y)$ odd, $F_1(y)=\cdots=F_K(y)=0$, and $\sum_n(n+K+2)|y_n|=o(2^K)$ along an unbounded sequence. See [the binary criterion](interpolation.md).
 
-**Partial result.** For any fixed $\epsilon>0$, set $g=\lceil(1+\epsilon)\log_2 K\rceil$. There are integers $y_n$ supported between $B$ and $K^{1+o(1)}$ with
+**Partial result.** For any fixed $\epsilon>0$, set $g=\lceil(1+\epsilon)\log_2 K\rceil$. There are integers $y_n$ supported between $B$ and $O(K)$ with
 
 $$
  F_0(y)\text{ odd},\qquad
@@ -16,7 +16,7 @@ $$
  \sum_n (n+K+g+2)|y_n|\le 2^{(1/(1+\epsilon)+o(1))K}.
 $$
 
-This is the desired size with $g$ intervening shifts left free. If we allow $g=K$, the maximum coefficient can be bounded by $K^{2+o(1)}$. The proof uses exact integer cancellations and an elementary counting argument that retains information modulo two.
+This is the desired size with $g$ intervening shifts left free. One can even use $g=\lceil\log_2 K\rceil+C$ for a sufficiently large absolute integer $C$ and achieve cost $2^{K-\Omega(K/\log K)}$. For $g=K$ the maximum coefficient is $O(K^2)$. The proof uses exact integer cancellations and an elementary counting argument that retains information modulo two.
 
 ## 1. Counting parity conditions by coefficient size
 
@@ -48,7 +48,7 @@ Since $h_t$ is nonincreasing, $h_t\le(\log_2 D(A))/t$. More generally, for indep
 
 ## 2. Translating the test while keeping one fixed matrix
 
-Take any $0\le g\le K$ and let $R$ be the endpoint in [the interpolation theorem](interpolation.md) for $B$ and length $K+2g+1$. On columns $B\le n\le R$, take as $A$ the $k=K+g$ future rows at shifts $g+1,\ldots,K+2g$. The $g+1$ tests
+Take any $0\le g\le K$ and let $R=32(K+2g+1)$ be the [linear interpolation endpoint](interpolation.md#5-linear-support-and-uniform-cost) for $B$ and length $K+2g+1$. On columns $B\le n\le R$, take as $A$ the $k=K+g$ future rows at shifts $g+1,\ldots,K+2g$. The $g+1$ tests
 
 $$
  F_0,F_1,\ldots,F_g\pmod 2
@@ -58,13 +58,17 @@ are independent on $L$. In fact the augmented matrix maps onto $\mathbb Z^{K+2g+
 
 By (1) some test $F_i$ has a witness $z$ of height less than $2D(A)^{1/(g+1)}$. Shift its indices forward by $i$, setting $y_{n+i}=z_n$ on the columns and zero elsewhere. Then $F_0(y)=F_i(z)$ is odd. For $g+1\le j\le g+K$ the index $i+j$ is in the rows of $A$, so $F_j(y)=0$.
 
-By the [determinant bound](determinants.md), the largest absolute minor is at most $K^{(1+o(1))(K+g)}$. Also $R=K^{1+o(1)}$ implies $\binom{R-B+1}{k}\le(eR/k)^k=K^{o(k)}$. We obtain
-
+By the [determinant bound](determinants.md), each maximal minor is at most $(C_0 K)^{K+g}$. There are at most $2^R=2^{O(K)}$ minors. For an absolute constant $C_1$ this gives
 $$
- \log_2\|y\|_\infty\le 1+(1+o(1))\frac{K+g}{g+1}\log_2 K. \tag{2}
+ \log_2\|y\|_\infty\le 1+\frac{K+g}{g+1}(\log_2 K+C_1). \tag{2}
 $$
+The weighted cost loses a factor $O(K^2)$. For $g=\lceil\log_2 K\rceil+C$ take $C>C_1+2$ to get the claimed saving. For $g=K$ the height is $O(K^2)$. In particular the sum of (1) over heights can leave at most $(1/c+o(1))\log_2 K$ independent hard parity tests at height $2^{cK}$ when $g=o(K)$ and $c>0$ is fixed.
 
-The weighted cost loses only a factor $K^{2+o(1)}$, which proves the stated results. In particular the sum of (1) over heights can leave at most $(1/c+o(1))\log_2 K$ independent hard parity tests at height $2^{cK}$ when $g=o(K)$ and $c>0$ is fixed.
+**Height one with a variable gap.** If the location of the cancelled block can vary, a different tradeoff works. Fix $G\ge K$ and use just $K$ exact rows $F_{G+1},\ldots,F_{G+K}$ on $B\le n\le 32(G+K+1)$. The preceding $G+1$ tests are independent as before. By (1) at most
+$$
+ K\log_2 K+2K\log_2(1+G/K)+O(K)
+$$
+of them vanish on every vector with entries $-1,0,1$. Indeed the row volume is at most $(C (K+G)^{3/2}/\sqrt K)^K$ and Cauchy–Schwarz bounds $D(A)$ by that volume times the square root of the number of minors, at most $(C'(1+G/K))^{K/2}$ for the square-root factor. Every remaining test $F_i$ supplies a height-one witness with gap $g=G-i$ by translating indices by $i$. In particular for $G=\lceil(1+\epsilon)K\log_2 K\rceil$ a positive proportion of all gaps in $[0,G]$ work, with weighted cost $O_\epsilon(K^2\log^2 K)$. This gives no guarantee for any particular gap.
 
 **Extension to a block of parities.** One may prescribe all parities $F_0,\ldots,F_{w-1}$ for $1\le w\le K$, leave a gap of $g$ shifts, and require exact cancellations at $w+g,\ldots,w+g+K-1$. Replace the rows of $A$ by $w+g,\ldots,w+K+2g-1$, and apply interpolation at length $w+K+2g$. For every nonzero test $\sum_{j<w}c_j F_j$ over $\mathbb F_2$, its translates by $0,\ldots,g$ are independent on $L$. This follows from the independent earlier rows and the distinct leading degrees of the translates of the nonzero polynomial $\sum c_j x^j$. As above, some short shifted vector realizes a nonzero value of this test. Hence all the short parity patterns together span $\mathbb F_2^w$. Adding at most $w$ of the witnesses realizes any prescribed vector with at most a factor $w$ loss in (2)'s height bound.
 
