@@ -32,6 +32,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Bounded differences of totients](experiments/bounded_pairs/README.md) give a fixed $1\le r\le69$ and $1\le g\le366$ with $|\varphi(n+g)-\varphi(n)|=2r$ infinitely often. A 50-form certificate lowers the bound 154 of Ford and Konyagin to 138. The same $r,g$ give two signed columns with $F_0=r$ and the midpoint at $\lfloor c\sqrt{\log_2 K}\rfloor$ bits for $0<c<0.79706$ at unbounded depths. The certificate leaves the parity of $r$ open.
 
+[Forcing oddness with two columns](experiments/bounded_pairs/odd.md) gives a fixed odd $F_0=r$ and fixed gap at the same lower precision. One construction gives equal cototients with $r=2^d-1$ and column gap $2r$. A second attains the smallest possible worst-case $r$, namely $2^{47}+1$, for a method that must handle every pair in a 50-form tuple.
+
 [Translated prime pairs](experiments/prime_frames/README.md) give 208,631 four-term solutions with $F_0=1$ through $K=32767$ at the quadratic modulus. Multipliers at most four cover every $K=28281,\ldots,32767$. One fixed set of endpoints works at 20 different depths.
 
 [Four prime columns at lower precision](experiments/prime_frames/large-sieve.md) give $F_0=1$ and the midpoint unconditionally for $m=\lfloor c\sqrt{\log_2 X}\rfloor$ bits at many depths $K\asymp X$. The [four separate blocks](experiments/prime_frames/translated.md) allow $c<0.59034$ with $\gg X/(\ln X)^4$ depths per endpoint set. A [bounded middle prime gap](experiments/prime_frames/triples.md) allows $c<0.64030$ with fewer guaranteed translations. Both bounds average the auxiliary prime choices. [A simpler argument](experiments/prime_frames/averaging.md) averages over prime gaps alone.
