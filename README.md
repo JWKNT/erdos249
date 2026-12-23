@@ -10,6 +10,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Prescribing the bit by multiplying a prime by a power of two](scaled-anchors.md) gives the exact midpoint with odd pairing and $|A s_t-B s_i|\le 2^h$ at $m=h+1$, for any $0\le h\le c\sqrt{\ln X/\ln\ln X}$. The height is $O(X^2/2^h)$. Allowing a choice of higher bits brings this down to **$O(X/2^h)$** at every sufficiently large scale, with the same error and gap $X^{o(1)}$. Both constructions work at $X^{1-o(1)}$ common endpoints.
 
+[How much can local prime identities prove?](cross-small.md) With fixed odd denominator, the gap exponent from the cross gcd argument is sharp for the individual equations when the roughness exponent is below $1/6$. The examples have true low bits and obey the exact recurrence on separate neighborhoods. They leave open the effect of one recurrence across the whole interval.
+
 [An absolute error of one near almost every rough prime](rough-anchors.md) gives the exact one-bit midpoint with odd current pairing, coprime weights of height $O(X^2)$ and gap $\le\lceil\exp(\kappa\ln X/\ln\ln X)\rceil$ for any $\kappa>\tfrac34\ln2$. This halves the previous constant in the exponent. The proof counts the combined prime factors of two neighboring integer coordinates. Choosing a bit through $\lceil\log_2 X\rceil$ allows linear height.
 
 [Adjacent unit pairs at a prescribed bit](fixed-unit.md) give the exact midpoint at $m=\lfloor2\ln\ln X\rfloor+w$, $1\le w\le\sqrt{\ln\ln X}$, with either sign of the real tail difference and odd current pairing. At every sufficiently large scale there are $X^{1-o(1)}$ disjoint pairs with $0<|s_n-s_{n-1}|\le X\exp(-c\sqrt{\ln X})$. The same method prescribes an entire block of $w$ bits.
