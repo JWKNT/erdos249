@@ -1,0 +1,45 @@
+  K   m  rank  peak  odd rows  (verified independent kernel rows)
+  8  24    16     2         6
+ 16  48    32     2        16
+ 24  72    48     3        22
+ 32  96    64     4        37
+ 40 120    80     5        34
+ 48 144    96     6        40
+ 64 192   128    10        65
+ 80 240   160    17        73
+ 96 288   192    28        89
+112 336   224    47       109
+128 384   256    96       117
+833 witness records verified at 31 depths.
+  K   m  height     cost   pairing    log2(cost/2^K)  file
+  1   5       1       20         1              3.32  ones.jsonl
+  2   4       1       22         1              2.46  exact.jsonl
+  3  15       1       71        -3              3.15  ones.jsonl
+  4  20       1       90        -5              2.49  ones.jsonl
+  5  25       1      161         5              2.33  ones.jsonl
+  6  30       1      223        -1              1.80  ones.jsonl
+  7  35       1      319         3              1.32  ones.jsonl
+  8  40       1      428         9              0.74  ones.jsonl
+  9  45       1      497         5             -0.04  ones.jsonl
+ 10  50       1      707        15             -0.53  ones.jsonl
+ 11  55       1      799        13             -1.36  ones.jsonl
+ 12  60       1      954        -3             -2.10  ones.jsonl
+ 13  65       1     1175        -7             -2.80  ones.jsonl
+ 14  70       1     1394        -1             -3.55  ones.jsonl
+ 15  75       1     1782         9             -4.20  ones.jsonl
+ 16  80       1     2230        -9             -4.88  ones.jsonl
+ 17  85       1     2743        19             -5.58  ones.jsonl
+ 18  90       1     3849       -13             -6.09  ones.jsonl
+ 19  95       1     5417       -27             -6.60  ones.jsonl
+ 20 100       1     4465        21             -7.88  ones.jsonl
+ 24 120       2     6348         5            -11.37  beam/024_0120.json
+ 32 128       2    12534        39            -18.39  beam/032_0128.json
+ 40 120       4    23931       -27            -25.45  profiles/040_0120.json
+ 48 168       5    47592       109            -32.46  beam/048_0168.json
+ 56 168       9    90758        67            -39.53  strong/056_0168.json
+ 64 192       8   115757        51            -47.18  profiles/064_0192.json
+ 72 216      15   196228       309            -54.42  strong/072_0216.json
+ 80 240      14   276538      -333            -61.92  profiles/080_0240.json
+ 96 288      23   617340       295            -76.76  beam/096_0288.json
+112 336      34   984073      -575            -92.09  profiles/112_0336.json
+128 384      58  2235427        79           -106.91  profiles/128_0384.json

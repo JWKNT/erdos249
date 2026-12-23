@@ -4,11 +4,11 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 ## Current experiments
 
-[Small odd witnesses](experiments/README.md) contains integer vectors and the independent check `python3 experiments/verify.py`. Coefficients of magnitude at most one suffice at every depth through 20. Verified upper bounds extend to depth 128, where the best height found is 62. [Exact enumeration](experiments/exact.py) also gives minima through depth 20 on intervals of exactly $2K$ columns.
+[Small odd witnesses](experiments/README.md) contains integer vectors and the independent check `python3 experiments/verify.py`. Coefficients of magnitude at most one suffice at every depth through 20. Verified upper bounds extend to depth 128, where the best height found is 58. [Exact enumeration](experiments/exact.py) also gives minima through depth 20 on intervals of exactly $2K$ columns.
 
 [Counting parity tests](parity.md) gives a short odd witness at every sufficiently large depth if we leave just $\lceil(1+\epsilon)\log_2 K\rceil$ intervening shifts free. Section 4 reduces this to **one free shift** when the future equations are combined with their binary weights. Section 5 gives a cheap construction for that weaker problem and explains why the remaining residue modulo four matters.
 
-[Successive minima](minima.md) gives a necessary condition for rationality. The geometric mean of the coefficient heights needed to span the integer kernel modulo two is at most $K^{1/2+o(1)}$, yet rationality would force a jump between consecutive heights by a factor of at least $2^{(1/2-o(1))K/\log_2 K}$. [Rank certificates](experiments/profiles) test how small a set of independent directions can be in finite examples.
+[Successive minima](minima.md) gives a necessary condition for rationality. The geometric mean of the coefficient heights needed to span the integer kernel modulo two is at most $K^{1/2+o(1)}$, yet rationality would force a jump between consecutive heights by a factor of at least $2^{(1/2-o(1))K/\log_2 K}$. [Rank certificates](experiments/profiles) verify that at depth 128, coefficients at most 96 suffice to span all 256 directions modulo two on 384 consecutive columns.
 
 ## Where to continue
 

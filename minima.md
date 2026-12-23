@@ -50,3 +50,17 @@ Rationality implies $M\ge K-O(\log K)$ and the stated bound follows. To restrict
 ## Reading the finite certificates
 
 Each file in [profiles](experiments/profiles) gives $2K$ kernel vectors on $3K$ consecutive indices. The verifier computes all shifted dot products as integers, checks the ranks of the future rows and of the saved vectors over $\mathbb F_2$, and checks there is an odd witness. In particular, if the largest saved coefficient is $H$, **every** functional on the binary kernel other than zero takes the value one on some saved vector of height at most $H$. This does not require adding the vectors, nor does it assert that they are an integer basis. It gives upper bounds on the minima, without certifying the true adjacent ratios.
+
+## A version that avoids parity during the search
+
+Let $L_i$ be the least height at which the kernel contains $i$ vectors linearly independent over the reals. Then
+
+$$
+ L_i\le H_i\le iL_i.
+$$
+
+For the first inequality use an odd minor. For the other direction, choose $i$ real-independent vectors $u_1,\ldots,u_i$ of height at most $L_i$ in the integer kernel. Their real span intersected with $\mathbb Z^{3K}$ is a saturated lattice of rank $i$, and thus has $i$ independent directions modulo two. For any representative $z$ in this lattice, write $z=\sum t_j u_j$ and replace each $t_j$ by its difference from the nearest even integer. The resulting vector is integral, has the same parity pattern as $z$, and has height at most $iL_i$ by the triangle inequality. This proves the claim even if the chosen vectors generate a proper sublattice.
+
+Consequently the same necessary jump holds for the $L_i$. Their log sum has the same upper bound, and $L_d\ge H_d/d$ still forces $\log_2 L_d\ge K-O(\log K)$ under rationality. It is enough to prove the adjacent-ratio bound for ordinary real independence. Alternatively a proof of $L_d=o(2^K/K^{3+\epsilon})$ for a fixed $\epsilon>0$ along an unbounded sequence would already suffice.
+
+There is also a direct argument for the last minimum that saves the factor $d$. If $S$ is rational with odd denominator part $q$, then $q\sum y_n T_n$ is an integer for all $y\in L$ at large $K$, with $T_n$ as in [interpolation](interpolation.md). Its absolute value is at most $2^{-K}q\sum |y_n|(n+K+2)$. If $d$ real-independent vectors all make this less than one, the linear functional vanishes on the whole kernel. An odd vector exists by the initial rank assumption, and on it the functional is two modulo four. Thus even $L_d=o(2^K/K^{2+\epsilon})$ would suffice for fixed $\epsilon>0$. Neither argument requires that a search algorithm find an odd row among its first $d$ independent outputs.

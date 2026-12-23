@@ -20,16 +20,16 @@ These are snapshots of the search. The two rightmost columns can come from diffe
 | Depth $K$ | Columns | Lowest height found | Pairing | Cost at that height | Lowest cost found |
 |---:|---:|---:|---:|---:|---:|
 | 20 | 100 | 1 | 21 | 4,465 | 3,824 |
-| 24 | 120 | 2 | 5 | 6,348 | 5,821 |
-| 32 | 128 | 2 | 39 | 12,534 | 12,534 |
-| 48 | 168 | 5 | 109 | 47,592 | 43,654 |
+| 24 | 120 | 2 | 5 | 6,348 | 5,817 |
+| 32 | 128 | 2 | 39 | 12,534 | 12,221 |
+| 48 | 168 | 5 | 109 | 47,592 | 39,031 |
 | 64 | 192 | 8 | 51 | 115,757 | 108,882 |
 | 80 | 240 | 14 | -333 | 276,538 | 234,152 |
 | 96 | 288 | 23 | 295 | 617,340 | 537,976 |
-| 112 | 312 | 37 | 171 | 1,106,549 | 1,088,028 |
-| 128 | 384 | 62 | 207 | 2,383,059 | 2,084,651 |
+| 112 | 336 | 34 | -575 | 984,073 | 984,073 |
+| 128 | 384 | 58 | 79 | 2,235,427 | 2,084,651 |
 
-For example, in [the depth 128 run](beam/128_0384.json), the final trial's `peak_y` has height 62 and its `y` has height 74 and lower cost. At this depth the weighted cost of the latter is about $2^{-107}$ times $2^K$. These experiments compare search outputs at finite depths. They do not establish an asymptotic growth rate.
+At depth 128 the first odd row in [the rank certificate](profiles/128_0384.json) has height 58. The final trial's `y` in [the other beam search](beam/128_0384.json) has height 74 and lower cost. At this depth the weighted cost of the latter is about $2^{-107}$ times $2^K$. These experiments compare search outputs at finite depths. They do not establish an asymptotic growth rate.
 
 ## Search design
 
@@ -77,6 +77,6 @@ The script computes the allowed interval for $t$ with integer square roots. It c
 
 ## Spanning the kernel modulo two
 
-[profile.py](profile.py) collects both even and odd candidates, orders them by maximum coefficient and then cost, and takes independent rows by binary Gaussian elimination. The [profile files](profiles) record the resulting vectors. Reproduce a case with `.venv/bin/python experiments/profile.py 64:192`. The experiment uses $3K$ available columns throughout. See [the minima argument](../minima.md) for the connection to irrationality.
+[profile.py](profile.py) collects both even and odd candidates, orders them by maximum coefficient and then cost, and takes independent rows by binary Gaussian elimination. The [profile files](profiles) record the resulting vectors. Reproduce a case with `.venv/bin/python experiments/profile.py 64:192`. The experiment uses $3K$ available columns throughout. At $K=128$, 117 of 256 independent rows give odd pairings and the largest coefficient across all rows is 96. See [the minima argument](../minima.md) for the connection to irrationality.
 
 The first table printed by `verify.py` checks the $K$ future rows have full rank modulo two, then checks all $2K$ supplied kernel vectors for exact cancellation and independence modulo two. The maximum coefficient across these rows gives a simultaneous upper bound for every possible parity test that is nonzero on this kernel. These are certificates of an upper bound. They do not prove the displayed height is necessary.
