@@ -20,6 +20,7 @@ The following arguments study what could make every odd witness expensive.
 
 * [Dual lattice structure](dual_structure.md) shows that exponentially accurate approximations to integer rows share a recurrence of degree $O(\log K)$. The recurrence $2-x$ remains possible.
 * [Persistence across scales](cross-scale.md) characterizes recurring fixed factors. A factor can supply the parity constraint at its optimal rate if it persists and has even constant term. Even sporadic occurrences of $2-x$ at infinitely many depths with a fixed positive rate would force $S$ to be rational or Liouville.
+* [Dilated carries](dilations.md) uses averages over arithmetic progressions to separate direct combinations of dilated tails from the original shifted rows, even when the first tail is included in the span.
 * [Limits of the small-prime identities](comparison.md) constructs comparison sequences that obey a growing set of prime identities and have full integer span but require very large odd witnesses.
 
 [Growing truncations](truncations.md) proves irrationality and linear independence for families retaining a growing number of low bits. Its last section shows the exact obstruction to extending that argument to all bits. [Möbius approximants](mobius.md) bounds how well two classes of finite Lambert sums can approximate the full value even after denominator reduction.
