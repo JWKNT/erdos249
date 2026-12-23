@@ -8,6 +8,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Exact signed witnesses and minimum counts](experiments/halfway.md) use two terms at five of the 17 powers of two from $64$ through $4{,}194{,}304$ and three at the other twelve. Only the last $\lfloor2\log_2 K\rfloor$ totients per column enter this test. Proving even a sublinear count at unbounded depths would settle the problem.
 
+[Two columns suffice when the modulus can vary](pair-split.md). At scale $X$ scan the endpoint labels with $r=\lceil\log_2(X\sqrt{\lfloor\log_2 X\rfloor})\rceil$ bits. A repetition is guaranteed within $H=\lfloor X/\sqrt{\lfloor\log_2 X\rfloor}\rfloor$ positions for all large $X$. Irrationality is equivalent to the first repeated pair differing by precision $2H$ at unbounded scales. Its first differing bit gives the halfway residue with coefficients $+1,-1$ and we can arrange an odd current pairing. [Twelve finite checks](experiments/pair_split.md) needed just one to eight extra bits.
+
 ## How the minimum coefficient changes with width
 
 [A bounded absolute drop](target-step.md#4-a-bounded-absolute-drop) suffices. At depth $K$ start at $K+3$ and let $M_j$ be the minimum peak coefficient for an odd current pairing and zero weighted sum on $j$ columns. Irrationality is equivalent to having unbounded $K$ with
