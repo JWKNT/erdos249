@@ -14,6 +14,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Translated intervals](rectangles.md) give another consequence of rationality. Many disjoint intervals would have exactly the same weighted sum as a translate by one shared gap. The endpoints of both intervals may all be prime when the two copies of the binary pattern are used. [Affine pair estimates](affine-pairs.md) exclude most endpoints on any prescribed family of up to $\exp(c\sqrt{\ln X})$ lines. The repeated gaps could still depend on the endpoints.
 
+[A construction modulo powers of three](three-lifts.md) forces all three lifts of a single residue to occur in bounded clusters of composite positions, for every starting state of the prefix recurrence. Under rationality the actual tails would give integer differences of any prescribed fixed 3-adic valuation at such positions.
+
 [Matching subsets](modular-masks.md) lets the initial precision be just one bit by imposing two more congruences. The reduced denominator of a fraction computed from a match on $(2+o(1))\log_2 X$ consecutive totients is unbounded if and only if $S$ is irrational.
 
 ## How the minimum coefficient changes with width
