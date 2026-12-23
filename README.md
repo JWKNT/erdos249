@@ -8,6 +8,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [A single odd column works at all precisions](experiments/support/midpoints.md) at every $6\le K\le65536$ when we allow two additional signed even columns. The first odd column works at 61,783 of the 65,533 depths from four through 65,536. [Three fixed signed positions plus six variable ones](odd-adjustment.md#4-nine-terms-with-the-same-three-initial-positions) provably cover every midpoint with $2^m\le(9-\epsilon)K$ at all sufficiently large depths.
 
+[Four signed columns with exactly one odd entry](four-count.md) give at least $cK$ distinct residues at **every** large depth, uniformly for powers of two $K\le M\le 2^K$. The odd position may be a positive prime $3\bmod4$. Five suffice with any prescribed odd position. Using semiprime endpoints gives a uniform bound on the number of pairs at each nonzero difference. At support $4\le d\le K$ the residue count is $\gg\min(M,dK)$. A superlinear count at bounded support would settle irrationality.
+
 [Varying the gap between two columns](five-count.md) gives $\gg K$ residues with at most five signed positions at both quadratic and full precision. The two columns can be within $\lceil(\ln\ln K)^2\rceil$ positions of each other in the small-difference-set case. [A finite check](experiments/support/gap_audit.py) includes cases where the lifted labels wrap around the modulus.
 
 [Six signed columns](six-count.md) with exactly one odd current entry give $\gg K$ distinct residues at every sufficiently large depth, uniformly for dyadic $K\le M\le 2^K$. The odd position can vary. This uses primes $p\equiv3\bmod4$ for which $K+p$ or $K+2p$ has no small prime factor. A superlinear count at unbounded depths would prove irrationality.
