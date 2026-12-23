@@ -1,5 +1,8 @@
 # The midpoint test with fifteen signed columns
 
+[The overlapping prime representations](thirteen.md) improve the
+bound to thirteen without changing the modulus.
+
 Use the notation of [the midpoint test](halfway.md), in
 particular $m=\lfloor2\log_2 K\rfloor$, $M=2^m$ and $D(K)$ the
 minimum support of a ternary vector with odd pairing and weighted
