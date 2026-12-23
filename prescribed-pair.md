@@ -161,3 +161,40 @@ the primes in the fixed interval.
 This last error bound is $O(X)$ in absolute units because
 $2^r<2XB$. It is still much larger than the unit accuracy
 needed for an exact modular midpoint.
+
+## 5. An exact consequence with nine correcting positions
+
+The same argument supplies an **exact** midpoint at the first
+precision for any prescribed prime in every sufficiently long
+block of depths, with more positions. Specifically, there is an
+absolute constant $C>1$ such that, if $S$ is irrational, on the
+same unbounded scales the following holds. Take any prime
+$p\equiv3\bmod4$ in $[1.56X,1.59X]$. In any interval of
+$V\ge L^C$ consecutive depths inside $[X,1.05X]$ at least
+$\gg V/B$ of the depths admit a representation
+$$
+    W_K(p)-W_K(n)+\sum_{j=1}^9 y_j W_K(n_j)
+                    \equiv 2^r\pmod{2^{r+1}}
+$$
+with $y_j=\pm1$, all positions distinct in $[K+3,2K+2]$
+and all entries except $a_p$ even. In particular one depth
+in the interval works for $\gg X/(LB)$ primes. The reverse
+implication is the same rational obstruction applied to at
+most eleven positions.
+
+Indeed now take $H$ the smallest power of two at least $B$,
+so $B\le H<2B$. The proof of Section 2 still works since
+$2B<X/100$ eventually. Use the last $\lfloor V/2\rfloor$ base
+depths in Section 4. At most $O(HV/\ln V)$ of them have any
+odd companion on the list by the uniform interval sieve.
+Take $C$ large so at most a quarter of $V$ is lost.
+After shifting back by $h<H$, (3) at the final precision gives
+absolute error at most
+$$
+       2^r/H+1.35X+1<3.36K.
+$$
+The signed centered error is an integer. Use the
+[nine-column even correction](odd-adjustment.md#4-nine-terms-with-the-same-three-initial-positions)
+to represent its negative while avoiding $p,n$. Its modulus
+condition holds since $2^{r+1}<4XB$. This proves the assertion.
+It leaves the two-position **exact** question open.
