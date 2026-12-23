@@ -14,9 +14,9 @@ any rule choosing among the eligible pairs. Some choices are
 
 * $\log_2 X+\tfrac12\log_2\log_2 X+o(\log_2\log_2 X)$ consecutive
   positions with unrestricted masks,
-* at most four nonzero coefficients on width
+* exactly four nonzero coefficients on width
   $\sqrt X/(\ln X)^{\ln2-o(1)}$,
-* at most $2t$ short groups of coefficients on width
+* exactly $2t$ short groups of coefficients on width
   $\exp((\ln X-F+\epsilon L)/t)$ up to rounding, with fixed
   $t\ge1$, $\epsilon>0$, $L=\ln\ln X$ and
   $F=L(\ln L-\ln\ln L+C)$ from
@@ -181,6 +181,47 @@ $H=\lceil 4t(XL)^{1/t}\rceil$ with $w=\lfloor\log_2 L\rfloor$,
 using $\binom ht\ge(h/t)^t$. This gives at most $2t$ nonzeros
 on width $X^{1/t+o(1)}$.
 
+### Requiring exactly $t$ groups of each sign
+
+The following refinement gives disjoint supports for the two
+masks. Assume that the $h$ groups have the same $B_1$ value,
+discarding at most half if needed. Set
+$$
+  \tau=\frac{64M2^{-w}}{t},\qquad
+  Q=1+\frac{2tXJ}{\tau}.
+$$
+A sufficient condition for two disjoint $t$-subsets in (1) is
+$$
+                h^t\ge(4t^2)^t Q .                       \tag{5}
+$$
+For fixed $t$ this even gives $\gg_t h^t$ distinct signed vectors.
+
+Indeed round the individual group weights $z_j$ by setting
+$c_j=\lfloor z_j/\tau\rfloor$ and put
+$$
+ f(\alpha)=\sum_{j=1}^h e^{2\pi i c_j\alpha},
+ \qquad E_r=\int_0^1|f(\alpha)|^{2r}\,d\alpha .
+$$
+The number $E_t$ counts equal sums of the rounded weights, with
+ordered $t$-tuples on each side and repetitions allowed.
+There are at most $Q$ possible sums since $0\le z_j\le 2XJ$.
+Thus $E_t\ge h^{2t}/Q$ by Cauchy–Schwarz.
+
+Fix any two of the $2t$ slots. The solutions using the same
+index in both slots number at most $h E_{t-1}$. For slots on
+opposite sides, cancel them. For slots on the same side,
+orthogonality gives an integral bounded in absolute value by
+$\int_0^1|f(2\alpha)|\,|f(\alpha)|^{2t-2}\,d\alpha$.
+By Hölder the total number with a repeated index is therefore
+at most
+$$
+          2t^2 h E_{t-1}\le 2t^2 h E_t^{1-1/t}
+                         \le E_t/2
+$$
+by (5), including $t=1$ with $E_0=1$. Each remaining equality
+gives (1) since the two real sums differ by less than
+$t\tau$. At most $(t!)^2$ orderings give one signed vector.
+
 ## 3. The two-power saving for singletons
 
 Take the same $w=\lfloor\log_2 L\rfloor$ and fixed $t\ge1$.
@@ -188,7 +229,7 @@ Set
 $$
  k_* =2L-50\sqrt{L\ln L},\qquad
  k=\lfloor k_*\rfloor,\qquad a=k,\quad M=2^k,\qquad
- H=\left\lceil12t(XL2^{-k_*})^{1/t}\right\rceil .         \tag{5}
+ H=\left\lceil32t^2(XL2^{-k_*})^{1/t}\right\rceil .         \tag{6}
 $$
 In $H$ we use the *unrounded* $k_*$, so successive changes
 are bounded. The derivative inside the ceiling is $O(H/X)=o(1)$.
@@ -196,7 +237,7 @@ This is important for (3). Also $H=o(X)$ even for $t=1$.
 
 Use all singleton positions $i\ge k$ at which
 $$
-           2^k\mid a_{b+i-j}\qquad(0\le j<k).             \tag{6}
+           2^k\mid a_{b+i-j}\qquad(0\le j<k).             \tag{7}
 $$
 Then $M\mid 2^i$ and $M\mid R_i$ as required. All but $o(H)$
 positions qualify, uniformly for either anchor. Indeed apply
@@ -211,15 +252,21 @@ $$
            \qquad k<L_H^2 .
 $$
 This allows for $\varphi$ being divided by two. Each of the $k$
-shifts thus loses $O(H L_H^{-40})$ positions. We may use
-$h\ge H/2$ groups and
+shifts thus loses $O(H L_H^{-40})$ positions. All eligible positions
+have $B_1=0$. For any $h\ge H/2$ remaining positions,
 $$
-         M\binom ht\ge 2^{k_* -1}(H/(2t))^t
-                 \ge \tfrac12\,6^t XL ,
+ \frac{h^t}{(4t^2)^t}
+    \ge 4^t XL2^{-k_*}
+    \ge 1+\frac{t^2 X2^w}{32M}=Q
 $$
-sufficient for (4) with $J=1$.
+eventually, since $M\ge2^{k_*-1}$, $2^w\le L$, and $4^t>t^2/16$.
+By (5) there are $\gg_t H^t$ signed vectors satisfying (1)
+with **exactly $t$ plus signs and $t$ minus signs**.
+Repeatedly removing the $2t$ positions used by one such vector
+gives $\gg_t H$ pairwise disjoint choices. Under rationality
+all these true signed tail sums would vanish exactly.
 
-For $t=2$ this gives **at most four nonzeros** on width
+For $t=2$ this gives **four nonzeros** on width
 $$
     H=\sqrt X\,\exp\big(-(\ln2)L+O(\sqrt{L\ln L})\big).
 $$
@@ -231,7 +278,7 @@ fact extends through $k$ bits automatically.
 
 One can instead use the saving on the number of active positions
 in an unrestricted family. Take $H=\lceil\exp((\ln X)/L)\rceil$
-and keep $k,M,a$ from (5). Now $L_H=L-\ln L+o(1)$, still
+and keep $k,M,a$ from (6). Now $L_H=L-\ln L+o(1)$, still
 sufficient for the same estimate. Use
 $$
  h=n+\lceil\tfrac12\log_2 n\rceil-k+w+2
@@ -244,6 +291,49 @@ Indeed the excluded proportion is $O(L^{-39})$, so partitioning
 into intervals of that length gives one with at least $h$
 qualifying positions. This saves free bits at the cost of
 searching a wider window.
+
+### Many odd pairings at a common depth
+
+Use the singleton parameters (6), the anchor $b=c+D$ and fixed
+$t$. At every large $X$ there are $\gg_t X$ depths $K$ in
+$[0.95X,X]$ such that at least $\gg_t H^t/\ln X$ distinct vectors
+satisfying (1) have odd current pairing at that **same** depth.
+All use exactly $t$ entries of each sign. One can take a subfamily
+of $\gg_t H/\ln X$ with disjoint supports.
+
+Thus under irrationality, at unbounded scales every such depth
+has that many disjoint halfway witnesses, with possibly different
+precisions. At each of these depths one can also find
+$\gg_t H^{t-1}/\ln X$ distinct witnesses sharing **one precision**
+$m\in[k+1,D]$, without requiring disjointness for this last count.
+This follows by pigeonholing the first split among the $D-k=H$
+possibilities. Under rationality the initial matches persist.
+
+To prove the assertion, use the preceding count on every subset
+of at least $H/2$ eligible positions. It gives $\ge c_t H^t$
+different vectors on any such subset. Greedily select distinct
+vectors while forbidding any position already used $H^{t-1}$
+times. We can select $\lfloor\delta H^t\rfloor$ vectors for any
+sufficiently small fixed $0<\delta<\min(c_t,1/(8t))$. At each
+step at most $2t\delta H$ positions are forbidden and there are
+$(1-o(1))H$ eligible positions to start with.
+
+Count for each $K$ those selected vectors whose first occupied
+current index $b+i-K$ is a prime $3\bmod4$ and whose other
+occupied current entries are all even. Each vector qualifies
+at $\gg_t X/\ln X$ depths by the
+[sparse parity argument](short-split.md#4-returning-to-signs-of-magnitude-one).
+The average count per depth is therefore $\gg_t H^t/\ln X$.
+The maximum is $O_t(H^t/\ln X)$. Indeed there are $O(H/\ln H)$
+primes in any such interval of length $H$, by the
+[one-residue upper sieve](odd-valuations.md#11-a-sieve-in-one-progression)
+at scale $H$ with $Q=1$ and all primes through $H^\alpha$ for
+a sufficiently small fixed $\alpha>0$. The progression counts
+are uniform in the starting point and all the primes being
+counted exceed the cutoff. Now use $\ln H\sim(\ln X)/t$ and
+the cap $H^{t-1}$ per position. Comparing the average and maximum
+proves the count of depths. Greedily taking disjoint supports
+at each such depth costs a factor at most $2tH^{t-1}$.
 
 ## 4. Short groups and the common divisor
 
@@ -296,7 +386,9 @@ $$
        \ge \ln X+3\epsilon L/4-o(L).
 $$
 This proves (4) because $\ln(2^w J\sqrt t)=o(L)$.
-For example $t=2$ uses at most four identically patterned groups
+Condition (5) holds as well, even after halving $h$ to fix
+$B_1$, since $h^t M/X\ge\exp(3\epsilon L/4-o(L))$.
+For example $t=2$ uses exactly four identically patterned groups
 and saves more than every fixed power of $\ln X$ compared with
 width $\sqrt X$. This is a statement about the number and span
 of the groups. It does not give four individual nonzero terms.

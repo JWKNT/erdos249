@@ -20,7 +20,7 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Matching subsets](modular-masks.md) lets the initial precision be just one bit by imposing two more congruences. The reduced denominator of a fraction computed from a match on $(2+o(1))\log_2 X$ consecutive totients is unbounded if and only if $S$ is irrational.
 
-[Matching nearby truncated sums](near-masks.md) gives an equivalent split test with four or fewer signed columns on a width $\sqrt X/(\ln X)^{\ln 2-o(1)}$. The match uses forward sums as well as a one-bit backward label. With $2t$ signed columns the width becomes $(X/(\ln X)^{2\ln 2-o(1)})^{1/t}$ for fixed $t$.
+[Matching nearby truncated sums](near-masks.md) gives an equivalent split test with exactly four signed columns on a width $\sqrt X/(\ln X)^{\ln 2-o(1)}$. The match uses forward sums as well as a one-bit backward label. With $2t$ signed columns the width becomes $(X/(\ln X)^{2\ln 2-o(1)})^{1/t}$ for fixed $t$. At a positive proportion of depths $K$ in each search interval we can choose many [disjoint matches with odd pairing](near-masks.md#many-odd-pairings-at-a-common-depth) at the same $K$.
 
 [Four signed columns in a logarithmic window](four-split.md) give an unconditional halfway residue and odd pairing. Here an additional congruence involving the same columns is needed for the irrationality test. It uses only $\log_2 b$ consecutive totients plus an arbitrarily slowly growing excess at scale $b$.
 
