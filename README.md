@@ -2,6 +2,12 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+## How the minimum coefficient changes with width
+
+[Three consecutive columns](three-columns.md) suffice to test irrationality. Take any prime $P\equiv3\bmod4$ with $P\ge7$ and start at $d=P-1$ with depth $d$. A relation with odd pairing always exists on $d,d+1,d+2$. If $S$ is rational the minimum peak coefficient has $d+O(\log d)$ bits. If $S$ is irrational it has $d/2+o(d)$ bits along an unbounded sequence, and adding $o(d)$ columns preserves this rate. The proof uses $\varphi(2P)=\varphi(P)$ to make a two-by-two matrix invertible with odd determinant. Section 4 gives an unconditional relation between the costs of the two parity choices at every width from 3 through $d$.
+
+[Spacing of starts](spacing.md) gives an unconditional lower bound of $2^{(1/2-o(1))d}$ for the peak coefficient at almost every prime start $P\equiv3\bmod4$ in $(X,2X]$, for widths $o(\ln X)$ and $\ln X=o(d)$ with $d\le X$. This also applies at the [first feasible width](first-odd.md) for a prescribed depth in that range.
+
 ## A height-one criterion
 
 [The weighted equation](ternary-scalar.md) has a two-way criterion. The full sum is irrational if and only if at unbounded depths $K$ one can use coefficients $y_n\in\{-1,0,1\}$ on $K+3\le n\le CK$ with
