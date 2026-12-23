@@ -13,7 +13,7 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 
 [Several weighted blocks](aligned-blocks.md) gives the same equivalence with **any fixed number of blocks** and **at most $(1+\epsilon)K$ consecutive columns** for any fixed $\epsilon>0$. Split the $K$ shifts into equal blocks and impose the weighted equation separately on each. A Vandermonde identity for translations isolates individual totient values using their multiplicativity. [Four nearby dilations](tight-support.md) gives a direct proof for one block.
 
-[A growing number of blocks](growing-blocks.md) reaches $d\asymp\log K/\log\log K$ separately cancelled blocks, each of length $K/d$, with support ending at $(2+d^{-\nu})K$ for any fixed $\nu>0$. The remaining step is to exhibit witnesses at unbounded depths without assuming irrationality.
+[A growing number of blocks](growing-blocks.md) reaches $d\asymp\log K/\log\log K$ separately cancelled blocks, each of length $K/d$, with support ending at $(2+d^{-\nu})K$ for any fixed $\nu>0$. [Arbitrary cuts](cube.md) permits every partition into at most $(1/2-\epsilon)\log_2\log K$ blocks at the same unbounded depths, with a separate vector for each partition. In particular, one can require the first few shifts to vanish individually. The remaining step is to exhibit witnesses at unbounded depths without assuming irrationality.
 
 ## Current experiments
 
