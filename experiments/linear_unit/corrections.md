@@ -12,13 +12,12 @@ positions. Take any fixed $0<\epsilon<1/2$.
 
 | Modulus range | At most this many signed columns |
 |---|---:|
-| $M\le K^{3/2-\epsilon}$ | 36 |
-| $M\le K^{2-\epsilon}$ | 60 |
-| $M\le K^{3-\epsilon}$ | 84 |
+| $M\le K^2/(\ln K)^{13}$ | 36 |
+| $M\le K^{3-\epsilon}$ | 60 |
 
 Thus at the quadratic modulus a triple with $F_0=1$ within $K/2$
 of the midpoint could be corrected to an exact hit using at most
-87 columns in total. This requires the initial approximation at
+63 columns in total. This requires the initial approximation at
 a depth where the correction theorem holds. Finding those
 approximations remains open.
 
@@ -67,67 +66,159 @@ has $F_0=0$ by the cofactor equalities. Its label is just
 $W_K\bmod M$. For each type each physical index belongs to at
 most four objects since the four position maps are injective.
 
-For the first row of the table use the largest allowed power of
-two, so $M\gg K$. Take $\beta=1/2+\epsilon/2$ and call a label
-heavy within a type if it occurs more than $X^\beta$ times.
-At most $O(X^{2(1-\beta)})$ parameters in one copy can have both
-labels heavy. Indeed there are $O(X^{1-\beta})$ heavy labels per
-type, and together the two labels specify the linear weighted sum
-modulo $M$, determining the parameter up to $O(1)$ choices by
-the fixed nonzero step. Excluding triples with such a parameter
-costs $O(X^{2-\epsilon})$.
+For bookkeeping, fix an integer $B$ larger than 100 times the
+number of prescribed exclusions plus 10000. We always avoid all
+original positions when inserting new representations. Each object
+has four physical positions, and we use only a bounded number.
+Thus at any stage fewer than $B$ positions are forbidden. Within
+a fixed type each position lies in at most four objects.
 
-Use the [matching argument](README.md#2-replacing-doubled-columns-without-increasing-the-count)
-on these larger objects. For two light types a sum lacking
-sufficiently many disjoint eight-position representations occurs
-at most $O(X^\beta)$ times. Indeed a bounded set of physical
-positions meets every representation, and fixing one of these
-and its role determines the first object and the other label.
-The disjointness threshold may be any sufficiently large fixed
-constant depending on the number of prescribed exclusions.
-Thus poor sums for two types in different copies cost
+Call a left label heavy if it occurs more than $10B$ times in its
+pool. A heavy left object can always be replaced individually by
+one fresh object. Other left labels are light. All multiplicity
+constants below can depend on $B$ and the fixed progressions.
+
+## 3. Keeping 36 columns up to a logarithmic loss
+
+First take $M$ the largest power of two at most $K^2/(\ln K)^{13}$.
+Thus $M\gg X$. Use the following two kinds of lists, in each
+case indexed by a single good parameter in one of the three copies.
+
+* One light left object $A_i$, using four positions.
+* A full copy $Y_i=2A_i+R_i$ for which $A_i$ is heavy, using
+  eight positions with repetitions on the left.
+
+Both kinds have bounded label multiplicity. For the full copy
+this follows from (5) of [the construction](full.md#2-choosing-the-steps)
+since the step is nonzero and fixed. Any full copy used in a
+new representation can have its extra occurrence of $A_i$
+replaced separately at the end.
+
+For any two kinds from different copies consider label sums on
+disjoint physical supports. A sum is poor if it does not have
+$10B$ representations with pairwise disjoint supports using
+those two kinds. The number of ordered pairs of parameters giving
+a poor sum is $O(M)$. In fact for each poor sum a maximal disjoint
+family uses $O(B)$ positions meeting all representations.
+Fixing one position and its role gives one parameter and thus
+the label in the other role, of bounded multiplicity.
+
+Of the $\gg X^2/(\ln X)^{12}$ triples in Section 1 discard those
+with any such poor pair. Two parameters determine the third, so
+this costs $O(M)=o(X^2/(\ln X)^{12})$ triples. Discard also the
+$O(X)$ triples with collisions among the 24 original positions or
+with prescribed exclusions. In fact two original positions from
+different copies coincide at only $O(X)$ pairs of parameters by
+injectivity. Each excluded position fixes one parameter and
+leaves only $O(X)$ choices for the others.
+
+In a surviving triple address the light left objects first.
+
+* With none, only individual heavy replacements are needed.
+* With one, match one occurrence with an entire different copy,
+  which necessarily has a heavy left label.
+* With two, match one occurrence from each.
+* With three, match the first occurrence from copy one with an
+  occurrence from copy two and the second with one from copy three.
+
+For each match replace both lists by a fresh disjoint representation
+of their sum. No new overlap is required because there are $10B$
+disjoint choices. When a full copy is replaced, its replacement
+still has a heavy left label by definition of the pool. Replace
+one occurrence of every doubled heavy object separately, including
+any new one. All changes preserve zero current pairing and the
+weighted sum, at a total cost of 36 signed columns.
+
+## 4. Sixty columns through the quadratic modulus and beyond
+
+Now take $M$ the largest power of two at most $K^{3-\epsilon}$.
+Call a light left object easy if, even after forbidding its own
+support and any $B$ other positions, it can be expressed in the
+label group as a signed sum of at most three fresh left objects
+with disjoint supports. Otherwise call it hard. Fix one witnessing
+forbidden set for each hard object, including its own support.
+
+We give two replacement bounds.
+
+**A single object.** All but $O(M^{1/3})$ parameters in each pool
+permit replacing one occurrence of $A_i$ by at most five fresh
+signed left objects despite the exclusions. Indeed partition the
+pool into a bounded number of classes in which distinct objects
+are disjoint. Greedy coloring suffices by the bounded incidence of
+physical positions. In each class apply the
+[replacement lemma](../../sparse-interpolation.md#1-a-replacement-lemma)
+to its labels, with $s=3$, at most $M$ sums, and blocking allowance
+$B$. Each forbidden position blocks at most one object of the class.
+We can discard triples involving any exception at cost
+$O(XM^{1/3})=o(X^2/(\ln X)^{12})$.
+
+**A pair including a hard object.** Apart from a negligible set of
+parameter triples, we can replace one occurrence each of a hard
+left object and a light left object in a different copy by at most
+four fresh signed left objects in total. This includes two hard
+objects. We prove it in the next paragraphs.
+
+Use the three pools of light left objects. For each choice of two
+or three pools, allowing the same pool twice, call a sum poor if it
+has fewer than $10B$ disjoint representations with one object per
+role. Within every representation require disjoint supports. As in
+Section 3, each poor pair sum has $O(1)$ representations. A hard
+object $a$ and any light object $b$ missing its chosen forbidden
+set necessarily have poor pair sum. Otherwise write that sum as
+two fresh objects and subtract $b$. This is an expression for $a$
+on at most three objects avoiding the chosen blockers, impossible.
+
+For fixed roles there are only $O(M)$ triples $(a,b,c)$ of light
+objects on disjoint supports for which all three pair sums and the
+full sum are poor. For a fixed poor full sum, some bounded set of
+positions meets every representation. Specifying one position and
+role leaves a bounded choice for that object. The remaining pair
+sum is then fixed and poor, hence has a bounded number of choices.
+
+If a pool has fewer than $X^{1-\epsilon/2}$ hard objects, omit
+parameter triples using those hard objects. This costs only
+$O(X^{2-\epsilon/2})$ triples. Consider now a hard $a$ and a light
+$b$ from different copies. Discard the $O(X)$ pairs where $b$
+meets the chosen blockers of $a$. Try an auxiliary hard object
+$c$ from the pool of $a$. Require $c$ to miss the chosen blockers
+of $a$ and the support of $b$, and $b$ to miss the chosen blockers
+of $c$. These conditions ensure that all three pair sums are poor.
+Across all $(a,b,c)$ the exclusions on $c$ cost $O(X^2)$ choices,
+since each forbidden set meets only $O(1)$ objects. A poor full
+sum costs an additional $O(M)$ choices by the preceding count.
+
+Whenever the full sum is not poor, choose $c$ avoiding the current
+list of forbidden positions, then use a fresh representation of
+$a+b+c$ avoiding those positions and $c$, and subtract $c$. This
+replaces $a+b$ at the promised cost. To permit arbitrary current
+exclusions, require more than $4B$ eligible choices of $c$. The
+number of pairs $(a,b)$ failing this is
 $$
-                      O(MX^\beta)=O(X^{2-\epsilon/2})
+              O\left(\frac{X^2+M}{X^{1-\epsilon/2}}\right)
+                      =o(X^2/(\ln X)^{12}).
 $$
-triples. Collisions and prescribed exclusions cost $O(X)$.
+Indeed each failing pair loses at least $X^{1-\epsilon/2}-4B$
+choices in the preceding count. Since the original parameter pair
+determines the third copy, this proves the pair bound for all
+remaining triples.
 
-Each copy now has a light occurrence. For each light $A_i$ we
-must replace at least one of its two occurrences. If exactly
-one copy has light $A_i$, match it to any light occurrence in
-a different copy. If two do, match those two. If three do, match
-one occurrence from the first to one in the second and the other
-from the first to one in the third. Replace each matched pair of
-objects by a fresh representation with the same sum, then replace
-one occurrence of each heavy $A_i$ separately. This gives
-$3\cdot3\cdot4=36$ distinct columns. Reduction yields all smaller
-powers of two.
+Discard all exceptional triples just described, together with
+collisions and prescribed exclusions as in Section 3. The initial
+cost of a surviving triple is nine four-position objects counting
+multiplicity. Heavy repetitions cost no extra objects, and an easy
+repetition costs at most two extra. If there are no hard objects
+the total extra cost is at most six. If there is exactly one hard
+object and at most one easy object, use the single-object bound
+for the hard one at an extra cost of four. If one is hard and
+two easy, use the pair bound on the hard one and one easy one,
+then handle the remaining easy one individually. If two are hard,
+match them by the pair bound and handle the third individually.
+With three hard objects use the pair bound twice, matching the
+two occurrences of the first to one occurrence of each of the
+other two. These joint replacements each cost only two extra
+objects. Throughout, all new objects avoid the originals and
+previous replacements. The final cost is at most
+$4(9+6)=60$ signed columns.
 
-## 3. A wider modulus range
-
-For $s=2,3$ take $M$ the largest power of two $\le K^{s-\epsilon}$.
-Within each pool of left objects $A_i$, partition the parameters
-into a bounded number of classes such that distinct objects in a
-class have disjoint supports. Greedy coloring suffices since every
-index occurs in at most four objects and each object has four
-indices.
-
-Apply the [replacement lemma](../../sparse-interpolation.md#1-a-replacement-lemma)
-to the labels in each class. There are at most $M$ possible sums
-of $s$ labels. Fix a sufficiently large constant blocking allowance
-to avoid all original positions, prescribed exclusions and earlier
-replacements. Each physical position blocks at most one object in
-a class. At most
-$$
-                    O(M^{1/s})=O(X^{1-\epsilon/s})
-$$
-parameters per class fail to allow replacement of their object by
-at most $2s-1$ other signed objects in the class despite the
-blockers. Discarding triples involving those parameters costs
-$O(X^{2-\epsilon/s})$ choices. As before discard any collisions or
-exclusions among the original positions.
-
-For a surviving triple keep $A_i$ and $R_i$ and expand only the
-second copy of $A_i$, separately for each $i$. This uses at most
-$3\cdot4(2+2s-1)$ distinct positions, giving 60 or 84 respectively.
-Every signed object still has zero current pairing. This proves
-the other two rows and reduction again gives smaller powers.
+In both modulus ranges the same representations also work after
+reduction to smaller powers of two.
