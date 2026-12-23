@@ -122,6 +122,8 @@ for all sufficiently large $K$. The proof uses signed sets of points with equal 
 
 [A limit on aligning arguments](affine-limit.md) shows that cancelling proportional arguments within each class cannot on its own yield the short odd witnesses above. For polynomial indices and cost $2^{(1-\delta)K}$ or less, at least $\gg_\delta K/\log\log K$ classes must cancel against other classes in the weighted sum. The proof still applies if all arguments with a bounded number of prime factors are treated separately.
 
+[Proportional cancellations at logarithmic depth](narrow.md) show that even slopes as large as $2^d$ cannot make all $d$ shifts cancel within proportionality classes at relative width $c\sqrt{\ln d}/d$. The weighted version allows different shifts to cancel against each other with a further $\ln\ln d$ loss at bounded multiplicity per slope.
+
 [Grouping by large prime factors](rough-groups.md) removes all factors from primes up to $K^\theta$ before grouping equal remainders. Even then, at least $\gg K/\log K$ groups have distinct subset sums modulo $2^K$, separated by at least $2^{(1-\delta/2)K}$. These groups must use other groups for cancellation. For any fixed $w$ they can all be required to have more than $w$ distinct large prime factors by taking $0<\theta<1/(w+2)$.
 
 ### Counting ordinary subsets
