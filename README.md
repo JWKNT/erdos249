@@ -10,6 +10,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [With odd pairing alone](experiments/support/odd.md), every sufficiently large depth admits every residue with at most $(1/(3B)+\epsilon)M/K+O_\epsilon(1)$ signed columns for $M\le c_\epsilon K^2$. Under rationality the scaled midpoint cost above converges at all depths, and the whole profile of support versus residue is determined by $q$. [With exact pairing one](experiments/support/sharp.md) the unconditional bound holds on a fixed progression.
 
+[Three columns cover every residue](experiments/support/coverage.md) with odd pairing at all 12 tested powers of two $K=16,\ldots,32768$ modulo $K^2$. At $K=32768$ the first seven odd anchors suffice for all 1,073,741,824 targets. With two columns the same depth covers 231,900,675 targets. At $M=2^{\lfloor1.5\log_2 K\rfloor}$ even one fixed positive odd anchor plus up to two even columns works at every power of two tested through 131,072.
+
 [Exact signed witnesses and minimum counts](experiments/halfway.md) use two terms at five of the 17 powers of two from $64$ through $4{,}194{,}304$ and three at the other twelve. Only the last $\lfloor2\log_2 K\rfloor$ totients per column enter this test. Proving even a sublinear count at unbounded depths would settle the problem.
 
 [Fixing one of three endpoints at $5X/2$](experiments/fixed_center/README.md) still gives the quadratic midpoint and odd pairing at 13 of 19 scales $X=2^s$, $8\le s\le26$. All 29 hits work at some $K\in[X,X+20]$.
