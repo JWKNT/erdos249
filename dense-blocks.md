@@ -45,7 +45,8 @@ test at unbounded depths are each equivalent to irrationality.
 This strengthens the support and the number of equations in
 [the binary count](binary-sums.md). For an arbitrary irrational
 $S$ the proof gives density tending to one and complete ternary
-coverage in (2). It allows holes among the binary sums. The
+coverage in (2). The argument here allows holes among the binary sums. The
+[full coverage proof](full-dense.md) removes that loss. The
 main tool is a mean square estimate over the potentially
 exponentially many frequencies. It costs only a power of
 $K/N$ up to logarithms.
