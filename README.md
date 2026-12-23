@@ -144,6 +144,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [A run of growing length](long-run.md) keeps the same vector for $\lfloor K/(250\log_2 K)\rfloor$ extra depths, with $W_{K+j}=2^jW_K$ exactly. Irrationality is equivalent to a halfway residue at a precision $m>K/250$ with this run and odd pairing for unbounded $K$. One can require at least $2^{K/250}$ different vectors at the same $K,m$.
 
+[A two-dimensional lattice predicts an omitted block](outside-lattice.md) from equally long lists of totients on either side. Under rationality it recovers the exact weighted sum at almost every start. Under irrationality some logarithmic intervals have no correct predictions, even with the true residue supplied. [Finite tests](outside-lattice.md#6-finite-checks) distinguish missing lattice points from points giving the wrong integer.
+
 [Omitting a block beginning at a prime](omitted-blocks.md) forces exact equalities between differences of weighted sums under rationality. The prime centers are selected using the prime list and off-block totients. With just one term omitted a weighted left sum and the right truncation predict a congruence on each screened prime, independently of the unknown denominator.
 
 [Translated intervals](rectangles.md) give another consequence of rationality. Many disjoint intervals would have exactly the same weighted sum as a translate by one shared gap. The endpoints of both intervals may all be prime when the two copies of the binary pattern are used. [Affine pair estimates](affine-pairs.md) exclude most endpoints on any prescribed family of up to $\exp(c\sqrt{\ln X})$ lines. The repeated gaps could still depend on the endpoints.
