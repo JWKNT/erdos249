@@ -60,8 +60,8 @@ more offset $D_*$ in the same range, also separated from all the
 others by $\gamma k$. Require $D_*$ to be a fixed translate of a uniform
 integer on an interval of length $\asymp k$, optionally restricted
 to a fixed progression. Let $\mathcal I$ be any collection of at
-most $O(1/\rho)$ intervals of length $\rho$, depending on the
-offset parameters but independent of $n$. If
+most $O(1/\rho)$ intervals of length $\rho$, chosen after the offset
+parameters and before sampling $n$. If
 $\mathbb E(\rho|\mathcal I|)=o(1)$, then
 $$
        \Pr\left(E,\ V_{n+D_*}\in\bigcup_{I\in\mathcal I} I\right)
