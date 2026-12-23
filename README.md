@@ -30,6 +30,10 @@ The following arguments study what could make every odd witness expensive.
 * [Limits of the small-prime identities](comparison.md) constructs comparison sequences that obey a growing set of prime identities and have full integer span but require very large odd witnesses.
 * [Other algebraic arguments](other-values.md) shows that even the exact prime identities for any fixed finite set of primes, all prime-power values and the residues modulo four permit a dyadic binary sum while every other nonzero algebraic argument in the disk gives a transcendental value.
 
+## Prescribed divisibility and binary digits
+
+[Counting congruence classes](crt-density.md) builds on [oubagaku's truncation bounds](https://github.com/JWKNT/erdos249/pull/1). For every fixed $\gamma>15/13$ and $X=2^{\gamma K^2}$, at least $X\,2^{-K^2/2-O_\gamma(K\log K)}$ integers $n\in[X,2X]$ have $2^j\mid\varphi(n+j)$ throughout $1\le j\le K$. [Conditional high digits](conditional-bits.md) allows arbitrary words of length proportional to $K$ in the high bits of the integral block and the following tail, simultaneously. The low bits remain uncontrolled.
+
 [Growing truncations](truncations.md) proves irrationality and linear independence for families retaining a growing number of low bits. Its last section shows the exact obstruction to extending that argument to all bits. [Möbius approximants](mobius.md) bounds how well two classes of finite Lambert sums can approximate the full value even after denominator reduction.
 
 ## Reproduce the finite exclusion
