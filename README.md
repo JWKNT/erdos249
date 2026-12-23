@@ -22,6 +22,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Matching nearby truncated sums](near-masks.md) gives an equivalent split test with exactly four signed columns on a width $\sqrt X/(\ln X)^{\ln 2-o(1)}$. The match uses forward sums as well as a one-bit backward label. With $2t$ signed columns the width becomes $(X/(\ln X)^{2\ln 2-o(1)})^{1/t}$ for fixed $t$. At a positive proportion of depths $K$ in each search interval we can choose many [disjoint matches with odd pairing](near-masks.md#many-odd-pairings-at-a-common-depth) at the same $K$.
 
+[The first four-term match at the prescribed depth](experiments/four_near.md) is an equivalent test on the original columns starting at $K+3$. It keeps the odd current pairing in the search itself. [All 25 searches](experiments/four_near.txt) at powers of two from $2^8$ through $2^{32}$ split by bit six. At $2^{32}$ the minimum prefix meeting the three conditions has 1,379 positions. A [lower bound for sparse patterns](scattered.md) excludes prefixes of length $\exp(c\sqrt{\ln K})$ at almost every depth for some $c>0$.
+
 [Four signed columns in a logarithmic window](four-split.md) give an unconditional halfway residue and odd pairing. Here an additional congruence involving the same columns is needed for the irrationality test. It uses only $\log_2 b$ consecutive totients plus an arbitrarily slowly growing excess at scale $b$.
 
 ## How the minimum coefficient changes with width
