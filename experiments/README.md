@@ -99,3 +99,51 @@ The [short-interval proof](../short-distance.md) gives $R_K\ll K$ for all depths
 Run `python3 experiments/distance.py` to verify [the certificates](distance.jsonl) with the standard library. Each record gives an upper bound via one real predictor with dyadic coefficients. For the lower bound a combination $y$ of the profile rows, checked to annihilate the $K$ shifts, gives $R_K\ge|\sum y_n T_{n+K}|/\|y\|_2$ by Cauchy–Schwarz. Both bounds use 96 exact terms per tail with a rigorous remainder interval and integer square roots for outward rounding. NumPy is used only in the optional search step.
 
 At $K=128$ the verified result is $0.790574937241538\le R_K/K\le0.790574937241539$. The real minimization is separate from minimizing the height of an odd integer witness.
+
+## One weighted equation
+
+Here we impose $W_K=\sum_{j=1}^K 2^{K-j}F_j=0$ and $F_0$ odd on the
+same columns starting at $B=K+3$. The individual $F_j$ may be nonzero.
+The [height-one criterion](../ternary-scalar.md) explains why this
+suffices for the irrationality problem if it holds at unbounded depths
+on linear intervals.
+
+[Recorded vectors](scalar) and [integer checks](scalar.txt) cover the
+ten powers of two from $128$ to $65536$. All use the minimum possible
+peak coefficient, one. Width means the length of the available interval
+starting at $B$, including internal and initial zeroes. Run from the
+root with standard Python.
+
+~~~sh
+python3 -B experiments/verify_scalar.py
+python3 -B experiments/scalar.py 128 256 512 1024 2048 4096 8192 16384 32768 65536
+~~~
+
+The first command checks the recorded results. The second repeats
+the heuristic search and writes the JSON files. The search first
+uses the Euclidean algorithm to find candidate integers
+$U=\sum_{i=0}^{m-1}2^i y_i$ for which $U z_B$ is close to a half
+integer, with $z_n=(a_n+s_n)/2$ and $s_n=\sum_{j\ge1}2^{-j}a_{n+j}$.
+A signed expansion is chosen by balancing two sums, sometimes using
+dynamic programming on the two possible outgoing binary carries.
+Changing disjoint pairs $(s,t)$ to $(-s,t+s)$ preserves $U$. A subset
+search over these changes repairs the two endpoint sums. The verifier
+independently computes totients by divisor subtraction, then computes
+the weighted columns backwards, checking parity and exact cancellation.
+
+The width lower bound in [verify_scalar.py](verify_scalar.py) uses
+$z_{n+1}\equiv 2z_n\bmod1$ and $W_K=0$. Together these give
+$$
+ U z_B \equiv \tfrac12 F_0+2^{-K-1}\sum_{i<m} y_i s_{B+i+K}\pmod1.
+$$
+For $F_0$ odd, the bound $s_n\le(n+2)/2$ implies, for **every**
+positive odd integer $r$,
+$$
+ \tfrac12 \le (2^m-1)\|r z_B\|+
+       r m(2K+4+m)2^{-K-2},
+$$
+where $\|\cdot\|$ denotes distance to the nearest integer. Indeed
+$rF_0/2$ is a half-integer and $|U|\le2^m-1$. The verifier takes the
+first $L=2K+96$ terms of $z_B=\sum_{j\ge0}a_{B+j}2^{-j-1}$ with
+tail at most $(B+L+2)2^{-L}$. Euclidean reduction only proposes $r$.
+All exclusions use the displayed inequality and exact integer arithmetic.

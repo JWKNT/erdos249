@@ -15,7 +15,9 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 
 ## Current experiments
 
-[Small odd witnesses](experiments/README.md) contains integer vectors and the independent check `python3 experiments/verify.py`. Coefficients of magnitude at most one suffice at every depth through 22. Verified upper bounds extend to depth 128, where the best height found is 58. [Exact enumeration](experiments/exact.py) also gives minima through depth 20 on intervals of exactly $2K$ columns.
+[Weighted cancellation](experiments/README.md#one-weighted-equation) has verified height-one solutions on **fewer than $K$ columns** for every tested power of two from 128 to 65,536. At depth 65,536 the required width starting at $K+3$ is between 65,497 and 65,508 by [integer checks](experiments/scalar.txt).
+
+For the stronger condition $F_1=\cdots=F_K=0$, [small odd witnesses](experiments/README.md) contains integer vectors and the independent check `python3 experiments/verify.py`. Coefficients of magnitude at most one suffice at every depth through 22. Verified upper bounds extend to depth 128, where the best height found is 58. [Exact enumeration](experiments/exact.py) also gives minima through depth 20 on intervals of exactly $2K$ columns.
 
 [Counting parity tests](parity.md) gives a short odd witness at every sufficiently large depth if we leave $\lceil\log_2 K\rceil+C$ intervening shifts free. With a variable gap, a positive proportion of gaps through $(1+\epsilon)K\log_2 K$ admit witnesses of height one. Section 4 reduces this to **one free shift** when the future equations are combined with their binary weights. Section 5 gives a cheap construction for that weaker problem and explains why the remaining residue modulo four matters.
 
