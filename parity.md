@@ -124,3 +124,40 @@ $$
 $$
 
 It would suffice to produce witnesses violating this residue for unbounded $K$. Counting $F_0,F_1$ as two independent parity tests does not settle that step. In particular the failure of the desired residue can persist as a single linear relation modulo four, $2F_0+F_1\equiv0$.
+
+## 5. A cheaper construction and a warning about the weighted version
+
+For the **weighted** result of Section 4 there is a simpler construction with even smaller coefficients. It explains why success with a one-place gap should be interpreted cautiously. Put $l=\lfloor\eta K/\log_2 K\rfloor$ as above, or take $l=0$. Then one can replace the cost bound by $2^{(\eta+o(1))K}$ for fixed $0<\eta<1$, or by $K^{O(1)}$ for $l=0$. One may also require the binary moment $Y(2)=\sum_n 2^ny_n$ to be nonzero.
+
+To see this, use the same interval $[B,R]$ and the ordinary rows
+
+$$
+ F_2,\ldots,F_{l+2}, F_{K+2}.
+$$
+
+By interpolation these rows together with $F_1$ have full rank modulo two. Choose an odd maximal minor of that augmented matrix and let $u$ be the cofactors along its $F_1$ row, extended by zero. Then $F_1(u)$ is odd and all the displayed rows vanish. The cofactor bound used in Section 4 gives $\|u\|_\infty\le2^{(\eta+o(1))K}$, polynomial for $l=0$.
+
+Let $Du$ denote the forward translation of the **indices** by one, so $F_j(Du)=F_{j+1}(u)$. Define $v=Du-2u$. Then
+
+$$
+ F_0(v)=F_1(u)-2F_0(u)\text{ is odd},\qquad
+ F_1(v)=-2F_1(u)\equiv2\pmod4.
+$$
+
+The required initial zeros $F_2(v),\ldots,F_{l+1}(v)$ hold. Telescoping gives $W(v)=F_{K+2}(u)-2^K F_2(u)=0$. In polynomial notation $V(x)=(x-2)U(x)$, so $V(2)=0$. This particular witness always gives the residue consistent with rationality.
+
+To obtain a nonzero binary moment, use the first $4K$ available columns. The $2^{4K}$ binary input vectors give at most
+
+$$
+ 2^{K+O(\log K)}(O(K^2))^l=2^{(1+2\eta+o(1))K}
+$$
+
+distinct tuples $(W,F_2,\ldots,F_{l+1})$ for fixed $\eta$ (and $2^{K+O(\log K)}$ if $l=0$). Indeed each ordinary coordinate is bounded by $O(K^2)$ and $|W|\ll K^2 2^K$. Subtract two inputs with the same tuple to get a nonzero ternary vector $z$ satisfying all the weighted and initial cancellations. Its binary moment is nonzero by uniqueness of finite binary expansions. Take $y=z$ if $F_0(z)$ is odd, and $y=z+v$ otherwise. This proves the stronger cost bound with $Y(2)\ne0$.
+
+The correction never changes $2F_0+F_1$ modulo four. Thus the useful target in a collision search is a difference $z$ with $2F_0(z)+F_1(z)\not\equiv0\pmod4$. Merely correcting parity, or insisting on a nonzero binary moment, does not guarantee that. For the original system of $K$ separate cancellations the same shortcut would require $F_2(u),\ldots,F_{K+2}(u)$ all to vanish with $F_1(u)$ odd, recreating the starting problem at a higher depth.
+
+## 6. Why shifting alone does not amplify the adjacent test
+
+Here is an algebraic limitation of the proof in Section 2. Work formally over $\mathbb F_2$ with polynomials $v_i$ encoding arbitrary linear combinations of shifts. Suppose $v_1,\ldots,v_r$ are independent modulo the span of $x^jv_i$ for $1\le j\le K$. Then all $(K+1)r$ polynomials $x^jv_i$ for $0\le j\le K$ are independent. In a purported dependence, divide out the smallest occurring power $x^j$. The remaining nontrivial combination at power zero lies in the future span, a contradiction.
+
+This conclusion transfers to finite rows whenever evaluation of all involved shifts is injective over $\mathbb F_2$, for instance on the interval supplied by interpolation for their whole range. Thus an attempt to get $r$ independent adjacent tests by changing only the combinations of shifts also requires $Kr$ independent future rows. The compression of Section 2 genuinely uses the gap.

@@ -6,7 +6,7 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Small odd witnesses](experiments/README.md) contains integer vectors and the independent check `python3 experiments/verify.py`. Coefficients of magnitude at most one suffice at every depth through 20. Verified upper bounds extend to depth 128, where the best height found is 62. [Exact enumeration](experiments/exact.py) also gives minima through depth 20 on intervals of exactly $2K$ columns.
 
-[Counting parity tests](parity.md) gives a short odd witness at every sufficiently large depth if we leave just $\lceil(1+\epsilon)\log_2 K\rceil$ intervening shifts free. Section 4 reduces this to **one free shift** when the future equations are combined with their binary weights. Only the residue of that shift modulo four still needs to be controlled in this approach.
+[Counting parity tests](parity.md) gives a short odd witness at every sufficiently large depth if we leave just $\lceil(1+\epsilon)\log_2 K\rceil$ intervening shifts free. Section 4 reduces this to **one free shift** when the future equations are combined with their binary weights. Section 5 gives a cheap construction for that weaker problem and explains why the remaining residue modulo four matters.
 
 ## Where to continue
 
