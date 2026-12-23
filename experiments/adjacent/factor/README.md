@@ -81,3 +81,35 @@ python3 -B scan.py > scan.tsv
 c++ -std=c++17 -O3 check.cpp -o /tmp/factor_check
 /tmp/factor_check < scan.tsv
 ```
+
+## Minimum repairs
+
+For the 1,693 primes that failed the first test on both sides,
+[the exact formula](../../../first-repair.md) gives two options.
+Keep the strict error $<a_p/N$ throughout.
+
+* At **exactly** $m$, the median minimum height divided by $N$
+  was $1.3668$ to four decimals. Of the 1,693 cases, 1,356 needed
+  less than $2N$, and 1,614 needed less than $4N$. The worst
+  was $p=84042877$, $m=2$, $N=68225$. The least height was
+  $1199661$ on the right with $B=1085954$, about $17.584N$.
+* At height **below** $N$, the counts by minimum extra bits
+  were as follows. The determinant bound was exact 1,125 times.
+
+| Extra bits | 1 | 2 | 3 | 4 | 5 |
+|:--|--:|--:|--:|--:|--:|
+| Primes | 1,266 | 331 | 82 | 11 | 3 |
+
+These are finite maxima. The [full table](repair.tsv) records
+the unique primitive approximant $(u,v)$ on each side at the
+original height and the first acceptable weights $(A,B)$ at the
+original bit. The columns `kL,kR` are the first working bits of
+the primitive approximants, `det` is the signed integer $D$ in
+the proof, and `H,k` are the smaller heights and bits respectively.
+They can come from different sides.
+
+Run `python3 -B repair.py > repair.tsv`. The [script](repair.py)
+checks the first scan against its saved output. It bounds the
+quotient in the minimum-height formula from both sides with
+integers, verifies each height and its predecessor separately
+by floor sums, and computes the higher labels by trial division.

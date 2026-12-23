@@ -105,7 +105,7 @@ def certify(j, m, p, side, A, B):
     return K, err / (1 << BITS)
 
 
-def run(j):
+def run(j, on_failure=None):
     X = 1 << j
     low, high = (246*X+99)//100, 251*X//100
     start = low-6
@@ -142,6 +142,8 @@ def run(j):
                             best[m] = min(val, best.get(m, val))
                     if mask:
                         counts[mask] += 1
+                    elif on_failure is not None:
+                        on_failure(j, m, p, cap, phi[i], phi[i+1], x, next_tail)
                     if tight:
                         counts[3+tight] += 1
         next_tail = x
