@@ -64,7 +64,11 @@ def decompose(G):
 
 
 def minimum(k,m):
-    a, rows, G = full_basis(k,m)
+    return minimum_basis(k, m, *full_basis(k, m))
+
+
+def minimum_basis(k, m, a, rows, G):
+    """Minimize peak height in an integer kernel with odd pairing against a."""
     d = len(rows)
     odd = [sum(x*y for x,y in zip(row,a)) % 2 for row in rows]
     if not any(odd):

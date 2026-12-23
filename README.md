@@ -81,6 +81,8 @@ The proofs leave the approximation exponents of the actual $S$ undetermined.
 
 [A test on a logarithmic interval](experiments/local.md) drops the parity condition entirely. Irrationality is equivalent to **absence** of nonzero ternary relations modulo $2^D$ for the indicated weighted columns at unbounded starts $n$. The test uses only $(3+o(1))\log_2 n$ neighboring totients. At $n=10^{12}$, 146 totients certify distinct residues for all $2^{46}$ ordinary subsets modulo $2^{100}$ by a two-dimensional lattice calculation.
 
+[Modular heights](modular-height.md) gives the exact minimum peak coefficient $\lceil Q/(2^h-1)\rceil$ at width $h$ for the weighted equation modulo a large common divisor with odd pairing. For typical prime starts $P\equiv3\bmod4$ and sampled depths the order $Q$ uses almost the whole modulus on a logarithmic scale. [Exact comparisons](experiments/modular_height.md) show how far the corresponding integer equations can be from their modular versions.
+
 [Exact unit pairing](experiments/unit.md) gives ternary vectors with $F_0=1$ and every shift through $K$ zero at all depths through **22**. At $K=22$ only 63 digits are nonzero. At $K=23$ a verified unit pairing uses a single $-2$, with all other digits ternary. At $K=128$ the verified peak is 126. Leaving shifts 1–8 free, the two opposite residue targets each have a verified peak of 97 on the same 384 columns. The larger heights are upper bounds.
 
 [Exact minimum widths](experiments/minwidth.md) for the weighted equation with height one are **less than $K$** at all ten tested powers of two from $128$ to $65536$. For $K=65536$ the shortest interval starting at $K+3$ has **65,508 columns**. The [verifier](experiments/minwidth.py) checks the vectors and excludes every shorter interval by enumerating a two-dimensional lattice and optimizing over all signed expansions.
@@ -118,6 +120,8 @@ The following arguments study what could make every odd witness expensive.
 * [Modular identities](modular.md) expresses the algebraically independent Eisenstein values using infinite sums over higher bases. It also rules out finite linear identities expressing a nonzero combination of dilations, twists and derivatives as a sum of holomorphic quasimodular forms and a rational function.
 
 ## Prescribed divisibility and binary digits
+
+[Divisibility at odd primes](odd-valuations.md) finds a transition for the actual weighted column $W(n,d)=\sum_{j=1}^d 2^{d-j}\varphi(n+j)$. For any fixed odd prime $p$, a block of length at most $(\ln X)^{1/(p-1)-\delta}$ typically retains order $\ln\ln X$ factors of $p$. At lengths from $(\ln X)^{1/(p-1)}$ to $X$ the valuation is at most $(\ln\ln X)^\epsilon$ at almost every start for every fixed $\epsilon>0$. The same small upper bound holds for the full weighted prefix.
 
 [Repeated tails at primes](prime-collisions.md) gives a necessary condition for rationality involving the full series. For almost every prime $P\in[X,2X]$, the exact tail $T_{P-1}$ would occur at least $(\log X)^{2\log 2-1-o(1)}$ times among prime centers in this interval. A particular sum of nearby tails would have multiplicity greater than every fixed power of $\log X$.
 
