@@ -13,8 +13,8 @@ $$
 $$
 and their number is at most
 $$
-              7+12\left\lceil\frac{12M}{67K}\right\rceil
-              \le 19+\frac{144}{67}\frac MK.                \tag{1}
+              \max\left(39,7+12\left\lceil\frac{12M}{67K}\right\rceil\right)
+              \le \max\left(39,19+\frac{144}{67}\frac MK\right).                \tag{1}
 $$
 For $M\le K^2/(\ln K)^{13}$ the stronger bound
 $\max(39,3+12\lceil12M/(67K)\rceil)$ holds. The constant $c$

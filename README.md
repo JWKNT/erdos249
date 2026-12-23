@@ -36,7 +36,7 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Four more bits with 39 signed columns](experiments/linear_unit/larger.md) give exact $F_0=1$ and every residue modulo every power of two $M\le 67K/4$. Almost every depth on one fixed progression works. This is close to the $18K+19$ ceiling for three corrections of this form with a fixed initial vector. The progression is enormous.
 
-[Allowing the support to grow](experiments/linear_unit/growing.md) gives every residue with $F_0=1$ for $M\le cK^2$ for a fixed $c>0$. The support is at most $19+(144/67)M/K$. To rule out rationality it would suffice to achieve the midpoint with $o(M/K)$ columns along some sequence.
+[Allowing the support to grow](experiments/linear_unit/growing.md) gives every residue with $F_0=1$ for $M\le cK^2$ for a fixed $c>0$. The support is at most $\max(39,19+(144/67)M/K)$. To rule out rationality it would suffice to achieve the midpoint with $o(M/K)$ columns along some sequence.
 
 [Thirty-nine signed columns at the full linear modulus](experiments/linear_unit/full.md) give $F_0=1$ and **every residue at the same depth** modulo every power of two $M\le K$. Almost all large depths in a fixed arithmetic progression work. [The first version](experiments/linear_unit/README.md) loses 20 bits and has a much simpler progression. Both use three copies of a four-pair identity and remove repetitions by matching equal-totient pairs. The progression for the full bound is extremely large. The ratio $M/K$ is still bounded.
 
