@@ -6,6 +6,10 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [One prescribed residue](eleven-test.md) gives a bounded-support test. Put $M=2^{\lfloor2\log_2 K\rfloor}$. At depth $K$, use the $K$ columns beginning at $K+3$ and require an odd current pairing. The series is irrational if and only if at unbounded depths at most **11** distinct columns with coefficients $\pm1$ can give $M/2\bmod M$ in the weighted sum. At height two, [eight positions](halfway.md) suffice for the equivalent test. Under rationality with odd denominator part $q$, the number of positions at height one would eventually exceed $K^2/(2q(3K+4))$.
 
+[An exact lower limit for minimum support](experiments/support/law.md) uses any dyadic moduli with $M/K\to\infty$ and $M/K^2\to0$. If $D$ counts the fewest signed columns for the midpoint with $F_0=1$, then $\liminf KD/M$ is zero under irrationality and $1/(3qB)$ under rationality with odd denominator part $q$. The same holds for the hardest residue. The [calculation of $B$](experiments/support/sharp.md#1-the-constant) gives $1/(3B)=0.42669173720766421977\ldots$.
+
+[With odd pairing alone](experiments/support/odd.md), every sufficiently large depth admits every residue with at most $(1/(3B)+\epsilon)M/K+O_\epsilon(1)$ signed columns for $M\le c_\epsilon K^2$. Under rationality the scaled midpoint cost above converges at all depths, and the whole profile of support versus residue is determined by $q$. [With exact pairing one](experiments/support/sharp.md) the unconditional bound holds on a fixed progression.
+
 [Exact signed witnesses and minimum counts](experiments/halfway.md) use two terms at five of the 17 powers of two from $64$ through $4{,}194{,}304$ and three at the other twelve. Only the last $\lfloor2\log_2 K\rfloor$ totients per column enter this test. Proving even a sublinear count at unbounded depths would settle the problem.
 
 [Fixing one of three endpoints at $5X/2$](experiments/fixed_center/README.md) still gives the quadratic midpoint and odd pairing at 13 of 19 scales $X=2^s$, $8\le s\le26$. All 29 hits work at some $K\in[X,X+20]$.
