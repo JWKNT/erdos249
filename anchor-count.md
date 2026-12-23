@@ -27,6 +27,9 @@ support estimate of [the envelope argument](narrow.md#6-a-support-bound-at-arbit
 when the exceptional set is small. In particular it applies
 to affine patterns of slopes at most $2^d$.
 
+[Using the signs](two-per-shift.md) improves the lower bound to
+$(2-o(1))d$ under the same assumptions.
+
 This restricts a proposed use of multiplicativity. It does not
 rule out cancellation between classes or impose (1) on solutions
 at one numerical depth that use such cancellation.
