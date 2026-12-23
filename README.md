@@ -2,6 +2,15 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+## A height-one criterion
+
+[The weighted equation](ternary-scalar.md) has a two-way criterion. The full sum is irrational if and only if at unbounded depths $K$ one can use coefficients $y_n\in\{-1,0,1\}$ on $K+3\le n\le CK$ with
+$$
+ F_0(y)\text{ odd},\qquad \sum_{j=1}^K 2^{K-j}F_j(y)=0,
+ \qquad F_j(y)=\sum_n y_n\varphi(n+j)/2 .
+$$
+The proof uses multiplication by two and three and an exact two-dimensional subset sum result. The open step is to construct witnesses at unbounded depths without assuming irrationality. The experiments immediately below impose the stronger condition that each future $F_j$ vanish separately.
+
 ## Current experiments
 
 [Small odd witnesses](experiments/README.md) contains integer vectors and the independent check `python3 experiments/verify.py`. Coefficients of magnitude at most one suffice at every depth through 22. Verified upper bounds extend to depth 128, where the best height found is 58. [Exact enumeration](experiments/exact.py) also gives minima through depth 20 on intervals of exactly $2K$ columns.
