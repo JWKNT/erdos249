@@ -26,6 +26,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [The first four-term match at the prescribed depth](experiments/four_near.md) is an equivalent test on the original columns starting at $K+3$. It keeps the odd current pairing in the search itself. [All 25 searches](experiments/four_near.txt) at powers of two from $2^8$ through $2^{32}$ split by bit six. At $2^{32}$ the minimum prefix meeting the three conditions has 1,379 positions. A [lower bound for sparse patterns](scattered.md) excludes prefixes of length $\exp(c\sqrt{\ln K})$ at almost every depth for some $c>0$.
 
+[Affine restrictions on four-term matches](lines.md) show that in every window at the four-term width most matches avoid a prescribed list of lines, even if the lines are chosen after seeing the data. The [common-divisor exclusion](large-gcd.md) also rules out very large shared factors between pairs of nearby totient arguments in most matches.
+
 [Four signed columns in a logarithmic window](four-split.md) give an unconditional halfway residue and odd pairing. Here an additional congruence involving the same columns is needed for the irrationality test. It uses only $\log_2 b$ consecutive totients plus an arbitrarily slowly growing excess at scale $b$.
 
 ## How the minimum coefficient changes with width
