@@ -24,6 +24,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Consecutive depths](experiments/unit_scan/README.md) test the proposed $d+4$ bound for the same exact target. It holds for all $K=9,\ldots,2048$ when $d=0$, $K=73,\ldots,1024$ when $d=1$, and $K=105,\ldots,256$ when $d=2$. Each range is preceded by a failure. At $K=165$ the four terms $-[179]+[215]+[226]-[250]$ suffice even for $d=2$.
 
+[Translated prime pairs](experiments/prime_frames/README.md) give 208,631 four-term solutions with $F_0=1$ through $K=32767$ at the quadratic modulus. Multipliers at most four cover every $K=28281,\ldots,32767$. One fixed set of endpoints works at 20 different depths. [A theorem for smaller moduli](experiments/prime_frames/translated.md) gives four prime columns and $\gg X/(\ln X)^4$ working depths per endpoint set for $m=\lfloor c\sqrt{\log_2 X}\rfloor$ bits with $0<c<0.39853$.
+
 [Two-column search with exact pairing one](experiments/unit_pairs/README.md) exhausts $4\le K\le 2^{22}$ at the quadratic modulus. Exactly 21 depths work, the last observed at $61{,}670$. Of the 9,258,594 endpoint and depth combinations giving the weighted residue with opposite signs, 9,113,493 are at $K\ge65536$. None in that range gives a unit.
 
 [Eight signed columns with $(1+o(1))\log_2 X$ bits](eight-split.md) give an equivalent test if the precision can vary just above $\log_2(X\ln\ln X)$. It uses the number of distinct totients on a proportional interval and replaces a doubled label at two different precisions simultaneously.
