@@ -16,9 +16,13 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Reaching almost all $K$ bits of precision](experiments/support/full-width.md) gives a different equivalence. If $S$ is irrational, on any prescribed sequence with bounded gaps, there are unbounded depths at which every residue through $K-\lceil4K\exp(-\sqrt{\ln K})\rceil$ bits is attainable on the original $K$ positions, including with prescribed integer values in several early or scattered rows.
 
+[A smaller loss of precision](experiments/support/power-loss.md) reduces the unused width in this equivalence to $\lceil K^{1-\delta}\rceil$ with exact pairing one for any fixed $0<\delta<1/26$. The proof counts composite arguments in the multiplicative identities and uses primes in progressions only after reducing the candidate denominators.
+
 [Two columns cover a vanishing fraction of the quadratic modulus](experiments/support/pair-budget.md). For the actual labels the fraction is at most $(\ln K)^{-0.33378\ldots+o(1)}$ even without parity restrictions, and at most $(\ln K)^{-1.02588\ldots+o(1)}$ with odd pairing. [The low-valuation count](experiments/support/anchor-tails.md) also gives the fraction of prime anchors with few candidates per high word. This leaves the midpoints themselves open.
 
 [Keeping the actual low bits at every position](experiments/support/anchor-phase.md) gives matching image exponents for almost every binary phase in the comparison. The fraction of prime anchors failing at one or more midpoints then has exponent $-0.33378\ldots$ on $\ln K$. The actual phase $S$ might be exceptional.
+
+[Two positive columns with a common prime](experiments/support/prefix.md) reach all midpoints through $\lfloor c\sqrt{\log_2 K}\rfloor$ bits for $c<0.79706$ at almost every depth. Every prime anchor works at every sufficiently large depth if $c<0.64066$. [Counting the branching levels](experiments/support/branches.md) gives one prime with a signed companion for more than half the first $\log_2 K$ precisions at many depths. These levels can have gaps.
 
 [Testing every prime anchor](experiments/support/anchor_scan.md) reveals a dependence on the low bits of $W_K(p)$. At $K=131072$, **62 of 564** prime anchors with odd $W_K(p)$ cover all 34 midpoint precisions with up to two additional even columns, compared with **4,272 of 4,351** when $4\mid W_K(p)$. All these anchors have odd current pairing.
 
