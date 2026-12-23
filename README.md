@@ -42,6 +42,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [All powers of two as multipliers](experiments/dyadic_triples/README.md) yield 780 three-column units at the full quadratic modulus below $2^{17}$, up from 108 in the same range with both multipliers fixed to two. An elementary bound explains why none has $F_1=0$. All odd shifts have a prescribed sign while the shifted columns remain below the product of the odd primes through 79.
 
+[The first shift of a translated unit](experiments/prime_frames/first.md) cannot vanish for any of the classified multipliers while the shifted positions are below $204{,}963{,}260{,}862{,}830{,}470$. For fixed multipliers and any fixed pattern of gaps, at most $O(X(\ln\ln X)^{12}/(\ln X)^6)$ prime translations at scale $X$ give $F_1=0$. This rules out keeping the original number of translations per pattern with an exact first cancellation.
+
 [Prescribing the first shifts of a three-column unit](experiments/prime_frames/profiles.md) shows the finite sign restriction eventually disappears. For any fixed $d$, at lower midpoint precision one may impose $F_0=1$, choose the signs of $F_1,\ldots,F_d$ independently, make them as small as desired relative to the column size, and require each to be a multiple of any fixed integer.
 
 [Translated prime pairs](experiments/prime_frames/README.md) give 208,631 four-term solutions with $F_0=1$ through $K=32767$ at the quadratic modulus. Multipliers at most four cover every $K=28281,\ldots,32767$. One fixed set of endpoints works at 20 different depths.
