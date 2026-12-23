@@ -21,6 +21,8 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 
 [A limit on aligning arguments](affine-limit.md) shows that cancelling proportional arguments within each class cannot on its own yield the short odd witnesses above. For polynomial indices and cost $2^{(1-\delta)K}$ or less, at least $\gg_\delta K/\log\log K$ classes must cancel against other classes in the weighted sum. The proof still applies if all arguments with a bounded number of prime factors are treated separately.
 
+[Grouping by large prime factors](rough-groups.md) removes all factors from primes up to $K^\theta$ before grouping equal remainders. Even then, at least $\gg K/\log K$ groups have distinct subset sums modulo $2^K$, separated by at least $2^{(1-\delta/2)K}$. These groups must use other groups for cancellation. For any fixed $w$ they can all be required to have more than $w$ distinct large prime factors by taking $0<\theta<1/(w+2)$.
+
 ## Individual cancellations at height one
 
 [A small nonzero pairing](ternary-kernel.md) gives exponentially many ternary vectors with **every** $F_1,\ldots,F_K$ zero and $1\le F_0\ll_\epsilon K\log K$. Each fits in a translated block of length at most $(1+\epsilon)K\log_2 K$ on columns from $K+3$ through $(4+\epsilon)K\log_2 K$. The argument guarantees an odd pairing somewhere at or before the current position. It leaves open whether the pairing at the current position can be odd. Section 6 reaches $F_0=1$ with a gap of $\lceil\log_2 K\rceil+O(1)$ and weighted cost $o(2^K)$ on linear support, without prescribing the remaining binary residue.
@@ -43,6 +45,8 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 * If $S$ is algebraic irrational, the minimum width divided by $K$ tends to one. A fixed positive percentage saving infinitely often would imply transcendence.
 
 The proofs leave the approximation exponents of the actual $S$ undetermined.
+
+[Choosing the depths in advance](deleted-width.md) shows that for any increasing sequence with $R=\limsup K_{i+1}/K_i<\infty$, irrationality is equivalent to $\liminf_i m(S,K_i)/K_i\le 2R-1$. In particular, one can look just at powers of two and allow width $(3+o(1))K$ along a subsequence. The same note relates widths after deleting prime powers to the arithmetic of $S$.
 
 ## Current experiments
 
