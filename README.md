@@ -2,6 +2,10 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+## Current experiments
+
+[Small odd witnesses](experiments/README.md) contains integer vectors and the independent check `python3 experiments/verify.py`. Coefficients of magnitude at most one suffice at every depth through 20. Verified upper bounds extend to depth 128.
+
 ## Where to continue
 
 [Integer interpolation](interpolation.md) proves full integer span of length-$k$ shifted normalized totient vectors already on a nearly linear interval. [Determinants](determinants.md) improves the corresponding coefficient estimate and derives a bound across integer bases. For the binary question, the key gap is the cost of an integer combination that cancels the next $K$ shifts and has odd pairing at the current position. An absolute weighted cost $o(2^K)$ for unbounded $K$ would suffice. Our upper bound is $K^{(1+o(1))K}$.
