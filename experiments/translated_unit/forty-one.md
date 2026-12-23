@@ -1,5 +1,8 @@
 # Forty-one signed columns with pairing one
 
+**Update.** [Averaging the four primes](average.md) gives a positive
+proportion of depths for each prescribed residue when $0<\alpha<0.04099949$.
+
 Use the [notation and translation argument](README.md) for 42 columns.
 For fixed
 $$

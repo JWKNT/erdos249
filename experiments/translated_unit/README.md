@@ -1,5 +1,8 @@
 # Forty-two signed columns with pairing one at logarithmic precision
 
+**Update.** [Averaging the four primes](average.md) gives a positive
+proportion of depths for each prescribed residue when $0<\alpha<0.04488519$.
+
 Put $a_n=\varphi(n)/2$ for $n\ge3$ and
 $$
   F_0(y)=\sum_n y_na_n,\qquad W_K(n)=\sum_{j=1}^K2^{K-j}a_{n+j},
