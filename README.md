@@ -16,6 +16,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Repeated slopes built from products of primes](prime-products.md) give a fixed signed identity cancelling **any fixed number** $d$ of consecutive shifts. The number of terms depends only on $d$ and the permitted slope ratio. One can force any one current entry odd and all others even. Applied to the split test, the same ternary vector then works through $d+1$ consecutive depths. For three depths an [explicit eight-term construction](consecutive.md) suffices.
 
+[A run of growing length](long-run.md) keeps the same vector for $\lfloor K/(250\log_2 K)\rfloor$ extra depths, with $W_{K+j}=2^jW_K$ exactly. Irrationality is equivalent to a halfway residue at a precision $m>K/250$ with this run and odd pairing for unbounded $K$. One can require at least $2^{K/250}$ different vectors at the same $K,m$.
+
 [Translated intervals](rectangles.md) give another consequence of rationality. Many disjoint intervals would have exactly the same weighted sum as a translate by one shared gap. The endpoints of both intervals may all be prime when the two copies of the binary pattern are used. [Affine pair estimates](affine-pairs.md) exclude most endpoints on any prescribed family of up to $\exp(c\sqrt{\ln X})$ lines. The repeated gaps could still depend on the endpoints.
 
 [A construction modulo powers of three](three-lifts.md) forces all three lifts of a single residue to occur in bounded clusters of composite positions, for every starting state of the prefix recurrence. Under rationality the actual tails would give integer differences of any prescribed fixed 3-adic valuation at such positions.
