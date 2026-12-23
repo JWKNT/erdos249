@@ -61,8 +61,9 @@ $$
  \varphi(x+j)+\varphi(y+j)>
         (x+y+2j+2)/4\ge(p+j)/2\ge\varphi(p+j).
 $$
-The threshold is finite. No inference about signs at arbitrarily
-large indices follows from this estimate.
+The threshold is finite. At much larger indices the
+[shift construction](../prime_frames/profiles.md) permits arbitrary
+signs on any finite list at lower midpoint precision.
 
 ## Exhaustion and audit
 

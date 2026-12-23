@@ -40,6 +40,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [All powers of two as multipliers](experiments/dyadic_triples/README.md) yield 780 three-column units at the full quadratic modulus below $2^{17}$, up from 108 in the same range with both multipliers fixed to two. An elementary bound explains why none has $F_1=0$. All odd shifts have a prescribed sign while the shifted columns remain below the product of the odd primes through 79.
 
+[Prescribing the first shifts of a three-column unit](experiments/prime_frames/profiles.md) shows the finite sign restriction eventually disappears. For any fixed $d$, at lower midpoint precision one may impose $F_0=1$, choose the signs of $F_1,\ldots,F_d$ independently, make them as small as desired relative to the column size, and require each to be a multiple of any fixed integer.
+
 [Translated prime pairs](experiments/prime_frames/README.md) give 208,631 four-term solutions with $F_0=1$ through $K=32767$ at the quadratic modulus. Multipliers at most four cover every $K=28281,\ldots,32767$. One fixed set of endpoints works at 20 different depths.
 
 [Four prime columns at lower precision](experiments/prime_frames/large-sieve.md) give $F_0=1$ and the midpoint unconditionally for $m=\lfloor c\sqrt{\log_2 X}\rfloor$ bits at many depths $K\asymp X$. The [four separate blocks](experiments/prime_frames/translated.md) allow $c<0.59034$ with $\gg X/(\ln X)^4$ depths per endpoint set. A [bounded middle prime gap](experiments/prime_frames/triples.md) allows $c<0.64030$ with fewer guaranteed translations. Both bounds average the auxiliary prime choices. [A simpler argument](experiments/prime_frames/averaging.md) averages over prime gaps alone.
