@@ -58,6 +58,8 @@ The proofs leave the approximation exponents of the actual $S$ undetermined.
 
 ## Current experiments
 
+[A test on a logarithmic interval](experiments/local.md) drops the parity condition entirely. Irrationality is equivalent to **absence** of nonzero ternary relations modulo $2^D$ for the indicated weighted columns at unbounded starts $n$. The test uses only $(3+o(1))\log_2 n$ neighboring totients. At $n=10^{12}$, 146 totients certify distinct residues for all $2^{46}$ ordinary subsets modulo $2^{100}$ by a two-dimensional lattice calculation.
+
 [Exact unit pairing](experiments/unit.md) gives ternary vectors with $F_0=1$ and every shift through $K$ zero at all depths through **22**. At $K=22$ only 63 digits are nonzero. At $K=23$ a verified unit pairing uses a single $-2$, with all other digits ternary. At $K=128$ the verified peak is 126. Leaving shifts 1–8 free, the two opposite residue targets each have a verified peak of 97 on the same 384 columns. The larger heights are upper bounds.
 
 [Exact minimum widths](experiments/minwidth.md) for the weighted equation with height one are **less than $K$** at all ten tested powers of two from $128$ to $65536$. For $K=65536$ the shortest interval starting at $K+3$ has **65,508 columns**. The [verifier](experiments/minwidth.py) checks the vectors and excludes every shorter interval by enumerating a two-dimensional lattice and optimizing over all signed expansions.
