@@ -23,6 +23,9 @@ modulus of the progression for (1) are each at most
 $$
                      \exp(\exp((1+\epsilon)d)).            \tag{2}
 $$
+[Allowing composite divisors](composite-divisors.md) replaces
+$(1+\epsilon)d$ here by $e^{-\gamma}d+O_\eta(\sqrt d\ln d)$.
+
 In particular the number of terms needed for odd pairing and
 these $d$ individual cancellations on $[aX,b'X]$ is bounded
 independently of $X$, for fixed $0<a<b'$ and all sufficiently
