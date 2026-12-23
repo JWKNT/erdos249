@@ -24,6 +24,7 @@ The following arguments study what could make every odd witness expensive.
 * [Parity from one occurrence](finite-parity.md) shows how an even constant term in a single factor forces expensive odd witnesses later on the remaining interval. Section 5 expresses the limiting growth of the minimum peak coefficient above a fixed threshold in terms of the factors, for all but countably many interval exponents $A>4$.
 * [Counting factors across depths](history.md) bounds the degree of the least common multiple over all depths through $X$ at any fixed accuracy rate $c>0$. On the $K^4$ intervals this degree is at most $(4/(3c)+o(1))\log X$.
 * [Limits of the small-prime identities](comparison.md) constructs comparison sequences that obey a growing set of prime identities and have full integer span but require very large odd witnesses.
+* [Other algebraic arguments](other-values.md) shows that even the exact prime identities for any fixed finite set of primes, all prime-power values and the residues modulo four permit a dyadic binary sum while every other nonzero algebraic argument in the disk gives a transcendental value.
 
 [Growing truncations](truncations.md) proves irrationality and linear independence for families retaining a growing number of low bits. Its last section shows the exact obstruction to extending that argument to all bits. [Möbius approximants](mobius.md) bounds how well two classes of finite Lambert sums can approximate the full value even after denominator reduction.
 
