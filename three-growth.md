@@ -11,14 +11,14 @@ on three distinct positions in $[K+3,2K+2]$, where $p$ is
 prime $3\bmod4$ and $\varphi(u)/2,\varphi(v)/2$ are even.
 The coefficients have height one and the current pairing is odd.
 
-Set $c=26$ when both signs are positive and $c=20$ otherwise.
+Set $c=16$ when both signs are positive and $c=12$ otherwise.
 For fixed $0<\alpha<1$ put
 $$
  \begin{aligned}
  H(X)&=\lceil X^\alpha\rceil,\quad r(X)=\lceil\log_2(X\ln\ln X)\rceil,
        \quad D(X)=r(X)+H(X),\\
  \theta_c&=\frac{c}{4c+2}
-     =\begin{cases}13/53&\text{all positive},\\10/41&\text{mixed signs}.
+     =\begin{cases}8/33&\text{all positive},\\6/25&\text{mixed signs}.
                     \end{cases}
  \end{aligned}
 $$
@@ -33,7 +33,7 @@ $$
 $$
 simultaneously for $D(K)\le m\le K$.
 
-**Six signed positions.** If $\alpha>10/41$, irrationality is
+**Six signed positions.** If $\alpha>6/25$, irrationality is
 also equivalent to existence at unbounded integer $X$ of
 $K\in[X,1.05X]$, $r(X)<m\le D(X)$ and a balanced vector
 $y_n\in\{-1,0,1\}$ on at most six of the original positions with
@@ -43,7 +43,7 @@ $$
 $$
 The upper precision improves by a fixed power over the
 [optimized divisibility argument](tilted-records.md) when
-$10/41<\alpha<1/4$. These are criteria. The existence claim in
+$6/25<\alpha<1/4$. These are criteria. The existence claim in
 (2) remains open without the assumption on $S$.
 
 ## 1. Expansion by the separated positions
@@ -100,7 +100,7 @@ our signs, temporarily ignoring current parity.
 * Use two terms in $J$ and one in $I$. In the all-positive case
   use the sumset $A+A$. In the mixed case put one positive
   and one negative term in $J$, using $A-A$. The
-  [weighted pair bound (1)](popular-edges.md)
+  [weighted pair bound (3)](neighbor-energy.md#4-what-this-gives-for-the-columns)
   gives at least $X^{1+c/2-o(1)}/R^c$ pair outputs.
   Distinct positions retain at least a constant fraction by
   [the distinct-position argument](joint-edges.md#4-sums-and-the-odd-pairing).
@@ -178,8 +178,8 @@ $2^{m-1}\ge X\ln\ln X$. This proves both converses.
 
 The same growth criterion works for any fixed $t\ge2$ auxiliary
 positions with prescribed signs as in
-[positive growth](positive-growth.md). Set $c=26$ if all signs are
-positive and $c=20$ if there is a negative sign. The threshold
+[positive growth](positive-growth.md). Set $c=16$ if all signs are
+positive and $c=12$ if there is a negative sign. The threshold
 and exponent in (1) become
 $$
  \theta_{c,t}=\frac{c}{2((c+1)t-1)},\qquad

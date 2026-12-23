@@ -1,5 +1,7 @@
 # Using repeated differences of the adjacent labels
 
+A [second weighting argument](neighbor-energy.md) improves the bounds in this note.
+
 In the [setting of the adjacent-prime argument](joint-edges.md),
 put $R=|A|$ and $D_\pm=|A\pm A|$. The following estimates hold at
 every sufficiently large scale, uniformly in the depth and modulus
