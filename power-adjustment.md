@@ -1,5 +1,9 @@
 # A logarithmic window along powers of one fixed base
 
+[Subtracting the weighted mean of omitted factors](power-trimming.md)
+improves the relative error here to $(\ln P)^{-\alpha}$ for every
+$0<\alpha<3/2$.
+
 Use [the exponent interval setup](power-rate.md). In particular
 $b=2,27$ or a fixed prime at least five, $c,H$ are fixed positive
 integers and
