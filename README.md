@@ -32,6 +32,8 @@ The following arguments study what could make every odd witness expensive.
 
 ## Prescribed divisibility and binary digits
 
+[Keeping both ends of the coefficients](edge-bits.md) proves irrationality when the top and bottom groups of bits of each totient are retained with their original place values. For $m=\lfloor\log_2 n\rfloor$ the top count may be $1+o(\sqrt m)$, fixed per dyadic block, and the bottom count may be $\lfloor c\sqrt{\log_2 n}\rfloor$ for any fixed $0<c<\sqrt{13/15}$. The middle bits remain the gap.
+
 [Counting congruence classes](crt-density.md) builds on [oubagaku's truncation bounds](https://github.com/JWKNT/erdos249/pull/1). For every fixed $\gamma>15/13$ and $X=2^{\gamma K^2}$, at least $X\,2^{-K^2/2-O_\gamma(K\log K)}$ integers $n\in[X,2X]$ have $2^j\mid\varphi(n+j)$ throughout $1\le j\le K$. [Conditional high digits](conditional-bits.md) allows arbitrary words of length proportional to $K$ in the high bits of the integral block and the following tail, simultaneously. The low bits remain uncontrolled.
 
 [A single selected bit](single-bit.md) can come from any position, including the top bit, if its position is fixed within each dyadic interval. With unit weight, the resulting series is irrational whenever the selected bits are nonzero infinitely often. [Bounded valuation errors](rough-endpoint.md) prove linear independence for some families of growing truncations spaced a fixed number of bits apart.
