@@ -11,21 +11,21 @@ on three distinct positions in $[K+3,2K+2]$, where $p$ is
 prime $3\bmod4$ and $\varphi(u)/2,\varphi(v)/2$ are even.
 The coefficients have height one and the current pairing is odd.
 
-Set $c=38$ when both signs are positive and $c=26$ otherwise.
+Set $c=26$ when both signs are positive and $c=20$ otherwise.
 For fixed $0<\alpha<1$ put
 $$
  \begin{aligned}
  H(X)&=\lceil X^\alpha\rceil,\quad r(X)=\lceil\log_2(X\ln\ln X)\rceil,
        \quad D(X)=r(X)+H(X),\\
  \theta_c&=\frac{c}{4c+2}
-     =\begin{cases}19/77&\text{all positive},\\13/53&\text{mixed signs}.
+     =\begin{cases}13/53&\text{all positive},\\10/41&\text{mixed signs}.
                     \end{cases}
  \end{aligned}
 $$
 
 **Theorem.** Fix $\alpha>\theta_c$. Then $S$ is irrational if
 and only if $N_\epsilon(K,D(K))/K$ is unbounded. Under irrationality,
-at unbounded scales $X$ there are $\gg X/\ln X$ depths
+at unbounded scales $X$ there are $\gg X/(\ln\ln X)^2$ depths
 $K\in[X,1.05X]$ with
 $$
          N_\epsilon(K,m)\ge K^{1+\lambda-o(1)},\qquad
@@ -33,7 +33,7 @@ $$
 $$
 simultaneously for $D(K)\le m\le K$.
 
-**Six signed positions.** If $\alpha>13/53$, irrationality is
+**Six signed positions.** If $\alpha>10/41$, irrationality is
 also equivalent to existence at unbounded integer $X$ of
 $K\in[X,1.05X]$, $r(X)<m\le D(X)$ and a balanced vector
 $y_n\in\{-1,0,1\}$ on at most six of the original positions with
@@ -43,7 +43,7 @@ $$
 $$
 The upper precision improves by a fixed power over the
 [optimized divisibility argument](tilted-records.md) when
-$13/53<\alpha<1/4$. These are criteria. The existence claim in
+$10/41<\alpha<1/4$. These are criteria. The existence claim in
 (2) remains open without the assumption on $S$.
 
 ## 1. Expansion by the separated positions
@@ -100,10 +100,10 @@ our signs, temporarily ignoring current parity.
 * Use two terms in $J$ and one in $I$. In the all-positive case
   use the sumset $A+A$. In the mixed case put one positive
   and one negative term in $J$, using $A-A$. The
-  [adjacent prime factor bound (2)](joint-edges.md)
+  [weighted pair bound (1)](popular-edges.md)
   gives at least $X^{1+c/2-o(1)}/R^c$ pair outputs.
   Distinct positions retain at least a constant fraction by
-  [Section 4 there](joint-edges.md#4-sums-and-the-odd-pairing).
+  [the distinct-position argument](joint-edges.md#4-sums-and-the-odd-pairing).
   Now (3) gives $P\ge H X^{1+c/2-o(1)}/R^c$.
 
 Take the $c$th power of the first lower bound and multiply
@@ -116,14 +116,40 @@ This is $P\ge X^{1+\lambda-o(1)}$ with $\lambda$ as in (1).
 
 ## 3. Parity, signs and overlaps
 
-For (1) take one triple per output. At each triple designate
-one positive position. By the
-[fixed-support sieve](dilated-split.md#4-adjacent-depths-with-exactly-the-same-vector),
-there are $\gg X/\ln X$ depths at which it is a prime $3\bmod4$
-and the other two current entries are even. Summing over the list
-gives $\gg X/\ln X$ depths at which at least a constant times
-$1/\ln X$ of the list works. The outputs are distinct already at
-$D(X)$, and distinctness persists for all $D(K)\le m\le K$.
+For (1) let $V$ be the distinct-position pair set in the second
+construction. Use the first construction if $RH\ge |V|$, and the
+second otherwise. Taking the larger of $RH^2$ and $|V|H$ gives the
+same exponent as above. Take one triple for each of the $Q$
+different outputs of the chosen construction and designate the
+first positive endpoint in $J$ to become a prime after shifting
+by $-K$. The maximum multiplicity $f$ of a designated endpoint
+satisfies
+$$
+    f/Q\le
+    \begin{cases}
+      H^2/(RH^2) \cdot X^{o(1)}&\text{first construction},\\
+      RH/(|V|H) \cdot X^{o(1)}&\text{second construction}.
+    \end{cases}
+$$
+Indeed with the first endpoint fixed, only the other two labels
+can vary. Both ratios are $o(1/\ln X)$ since $R\ge X^{1/2-o(1)}$
+by the injective edges, and $H\ge X^\alpha$.
+
+Choose $K$ uniformly in the depth interval. Each triple works
+with probability $\gg1/\ln X$ by the
+[fixed-support sieve](dilated-split.md#4-adjacent-depths-with-exactly-the-same-vector).
+The probability of the required prime at one endpoint is
+$O(1/\ln X)$. For different designated endpoints the
+[two-prime bound](seven.md#1-prime-endpoints-with-even-current-entries)
+gives probability $O((\ln\ln X)^2/(\ln X)^2)$ of both marks.
+For the number $Z$ of working triples this yields
+$$
+ \mathbb E Z\gg Q/\ln X,\qquad
+ \mathbb E Z^2\ll Qf/\ln X+(\ln\ln X)^2(Q/\ln X)^2.
+$$
+Cauchy–Schwarz on $Z\ge\mathbb E Z/2$ now gives (1), since
+the outputs are distinct already at $D(X)$ and remain so for
+all $D(K)\le m\le K$.
 
 For (2) take signs $+,+,-$ including the first positive position.
 One cannot directly subtract arbitrary triples if a position may
@@ -147,3 +173,27 @@ of size at most $2qK$ for every $m\le K$ at large depths, by the
 This gives $N_\epsilon(K,m)=O_q(K)$ and forces
 $2^{m-1}\le12qK$ in (2), impossible since
 $2^{m-1}\ge X\ln\ln X$. This proves both converses.
+
+## 4. More positions
+
+The same growth criterion works for any fixed $t\ge2$ auxiliary
+positions with prescribed signs as in
+[positive growth](positive-growth.md). Set $c=26$ if all signs are
+positive and $c=20$ if there is a negative sign. The threshold
+and exponent in (1) become
+$$
+ \theta_{c,t}=\frac{c}{2((c+1)t-1)},\qquad
+ \lambda=\left(t-\frac{1}{c+1}\right)(\alpha-\theta_{c,t}).
+$$
+For the first construction split $I$ into $t$ successive nearly
+equal parts, and for the second split it into $t-1$ parts.
+Choose a negative sign to pair with the first positive term
+when available. With $j$ parts, the lower bound for $|lU|$
+becomes $(H/(2jl))^{jl}$ and (3) uses $H^j$. The error
+$O_t(lX)$ still fits the separation bound. The two counts before
+parity are at least $RH^t X^{-o(1)}$ and $|V|H^{t-1} X^{-o(1)}$.
+Taking their weighted geometric mean gives the formula above.
+The bound for $f/Q$ is unchanged because the extra $t-2$ slots
+contribute the same power of $H$ to numerator and denominator.
+The fixed-support sieve applies with constants depending on $t$,
+and the rational bound is still $O_{t,q}(K)$.
