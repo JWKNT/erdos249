@@ -1,5 +1,8 @@
 # Corrections preserving the exact pairing at larger moduli
 
+**Update.** [Separating the pairs](forty.md) improves the quadratic
+bound to 40.
+
 At the same depths as the [full linear theorem](full.md), apart
 from $o(X)$ exceptions, fix any integer $|r|\le K/2$. For every
 power of two $M$ in the ranges below, there is a signed set of
@@ -17,7 +20,7 @@ positions. Take any fixed $0<\epsilon<1/2$.
 
 Thus at the quadratic modulus a triple with $F_0=1$ within $K/2$
 of the midpoint could be corrected to an exact hit using at most
-63 columns in total. This requires the initial approximation at
+63 columns in total, or 43 with the update. This requires the initial approximation at
 a depth where the correction theorem holds. Finding those
 approximations remains open.
 

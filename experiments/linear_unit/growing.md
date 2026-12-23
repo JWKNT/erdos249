@@ -13,8 +13,8 @@ $$
 $$
 and their number is at most
 $$
-              27+12\left\lceil\frac{12M}{67K}\right\rceil
-              \le 39+\frac{144}{67}\frac MK.                \tag{1}
+              7+12\left\lceil\frac{12M}{67K}\right\rceil
+              \le 19+\frac{144}{67}\frac MK.                \tag{1}
 $$
 For $M\le K^2/(\ln K)^{13}$ the stronger bound
 $\max(39,3+12\lceil12M/(67K)\rceil)$ holds. The constant $c$
@@ -42,16 +42,17 @@ from those in the construction.
 
 For every power of two $M\le K^2$, at successful depths one may obtain
 the final correction $|r|\le67K/8$ modulo $M$ with $F_0=0$
-using at most 60 signed columns in the reserved set, disjoint
+using at most 40 signed columns in the reserved set, disjoint
 from the initial three. To see this, take a configuration and
 a plane from [§§4–5](larger.md#4-covering-a-long-real-interval)
 for $|r|$. Its $\gg X^2/(\ln X)^{12}$ triples do not depend on
 $M$. The integer weighted formulas reduce modulo $M$ since
 $\log_2 M\le K$.
 
-Use [the replacement bounds](corrections.md#2-four-positions-as-a-single-object)
+Use [the quadratic replacement bound](forty.md) and
+[the smaller-modulus bound](corrections.md#2-four-positions-as-a-single-object)
 as justified in [the wider interval proof](larger.md#5-obtaining-distinct-columns).
-This uses at most 60 columns, or 36 for $M\le K^2/(\ln K)^{13}$.
+This uses at most 40 columns, or 36 for $M\le K^2/(\ln K)^{13}$.
 All replacements use the same prime pools. For clarity, in one
 copy the four pairs of the cycle are
 $$
@@ -155,9 +156,9 @@ the initial pool of size at least $\eta X/2$ still has more
 than $4(1+1000M/K)$ members after removing three parameters
 per change, since $K\le1.01X$. Finish with the reserved exact
 adjustment. For $M>67K/4$ the total cost is at most
-$3+60+12(\lceil12M/(67K)\rceil-3)$, which is (1).
+$3+40+12(\lceil12M/(67K)\rceil-3)$, which is (1).
 For smaller moduli use [the 39-column result](larger.md)
 on the same refined progression.
 In the smaller range $M\le K^2/(\ln K)^{13}$ use 36 in place
-of 60 for the final adjustment. This gives the stronger bound
+of 40 for the final adjustment. This gives the stronger bound
 claimed above.
