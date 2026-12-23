@@ -8,6 +8,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [A single odd column works at all precisions](experiments/support/midpoints.md) at every $6\le K\le65536$ when we allow two additional signed even columns. The first odd column works at 61,783 of the 65,533 depths from four through 65,536. [Three fixed signed positions plus six variable ones](odd-adjustment.md#4-nine-terms-with-the-same-three-initial-positions) provably cover every midpoint with $2^m\le(9-\epsilon)K$ at all sufficiently large depths.
 
+[Two columns cover a vanishing fraction of the quadratic modulus](experiments/support/pair-budget.md). For the actual labels the fraction is at most $(\ln K)^{-0.33378\ldots+o(1)}$ even without parity restrictions, and at most $(\ln K)^{-1.02588\ldots+o(1)}$ with odd pairing. [The low-valuation count](experiments/support/anchor-tails.md) also gives the fraction of prime anchors with few candidates per high word. This leaves the midpoints themselves open.
+
 [Testing every prime anchor](experiments/support/anchor_scan.md) reveals a dependence on the low bits of $W_K(p)$. At $K=131072$, **62 of 564** prime anchors with odd $W_K(p)$ cover all 34 midpoint precisions with up to two additional even columns, compared with **4,272 of 4,351** when $4\mid W_K(p)$. All these anchors have odd current pairing.
 
 [Every dyadic midpoint at a common depth](all-midpoints.md) gives another equivalent test. At unbounded $K$, require at most **13** signed columns with exactly one odd entry for each $1\le m\le\lfloor2\log_2 K\rfloor$. For $2^m\le K\exp(c(\ln K)^{1/9})$ the bound drops to **11**. Consequently one may prescribe any sequence of powers of two $M(K)\le K^2$ with $M(K)/K\to\infty$ and test just its midpoint.
