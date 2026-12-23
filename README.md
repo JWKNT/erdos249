@@ -17,6 +17,15 @@ The proof uses multiplication by two and three and an exact two-dimensional subs
 
 [Corrections inside the interval](inside-width.md) proves the equivalence with width $K-2\log_2 K+O(1)$ at height two. One can keep all but $O((\log K)^{10})$ digits ternary while saving $\log_2 K$ columns. For height one, the same method works for all but a vanishing fraction of the possible binary moments that encode the signed digits, provided the phase condition holds. The exceptional set could contain all moments meeting that condition.
 
+## What the minimum width would tell us
+
+[Width versus rational approximation](width-rate.md) gives exact expressions for the lower and upper limits of the shortest width divided by $K$. These limits agree across three problems, from one weighted equation with coefficients up to $2^{o(K)}$ to ternary solutions for every partition into a slowly growing number of blocks.
+
+* Irrationality is equivalent to bounded width divided by $K$ along some unbounded sequence. A bound at **all sufficiently large depths** is equivalent to irrationality with finite irrationality exponent.
+* If $S$ is algebraic irrational, the minimum width divided by $K$ tends to one. A fixed positive percentage saving infinitely often would imply transcendence.
+
+The proofs leave the approximation exponents of the actual $S$ undetermined.
+
 ## Current experiments
 
 [Exact minimum widths](experiments/minwidth.md) for the weighted equation with height one are **less than $K$** at all ten tested powers of two from $128$ to $65536$. For $K=65536$ the shortest interval starting at $K+3$ has **65,508 columns**. The [verifier](experiments/minwidth.py) checks the vectors and excludes every shorter interval by enumerating a two-dimensional lattice and optimizing over all signed expansions.
