@@ -1,6 +1,6 @@
 # A common recurrence for exponentially accurate dual approximations
 
-This note uses [short-interval integer interpolation](interpolation.md) and [the minor bound](determinants.md). Its support extends to $K^4$ so that real coefficients can be recovered stably from progression means. The resulting theorem constrains the obstruction to a short odd vector. It still allows the particular obstruction $2-x$ that rationality of the binary series would produce.
+This note uses [short-interval integer interpolation](interpolation.md) and [the minor bound](determinants.md). The main statement uses right endpoint $K^4$ as a convenient scale. [Section 9](#9-shorter-intervals-and-quantitative-bounds) extends the result down to $C K\log^2(2K)$ and sharpens the degree and Mahler bounds. The resulting theorem constrains the obstruction to a short odd vector. It still allows the particular obstruction $2-x$ that rationality of the binary series would produce.
 
 All logarithms are natural. For $n\ge3$ write $a_n=\varphi(n)/2$. Put
 $$
@@ -143,10 +143,10 @@ For the same pair $(P,b)$, any two relations of this type, of denominator degree
 
 We now improve $\|Q_0\|_1\le\exp(o(K))$ to the bounds (2). For this step a shorter interval gives a sharper determinant. Put
 $$
- J=\lceil K\log K\rceil,\qquad n=K+J+1,\qquad
- X=R(B,n+h)+h,
+ K\le J\le\lceil K\log K\rceil,\qquad n=K+J+1,\qquad
+ X=32(n+h)+h,
 $$
-where $R(B,k)$ is the endpoint in [the interpolation theorem](interpolation.md). Then $X=K^{1+o(1)}$, and $X+J<N$ for large $K$. Form the $n$-row matrix $A'=(a_{i+t})_{0\le t<n,\ B\le i\le X}$. The extended block of $n+h$ rows has full rank through $X-h$, so $A'$ has full rank too. The body
+where $X-h$ suffices for $n+h$ shifts by [linear interpolation](interpolation.md#5-linear-support-and-uniform-cost). Then $X=O(n)$ and $X+J<N$ for large $K$. Form the $n$-row matrix $A'=(a_{i+t})_{0\le t<n,\ B\le i\le X}$. The extended block of $n+h$ rows has full rank through $X-h$, so $A'$ has full rank too. The body
 $$
  \mathcal F=\{w\in\mathbb R^n:\|(A')^{\mathsf T} w\|_\infty<1/4\}
 $$
@@ -154,10 +154,10 @@ maps injectively into $\mathbb R^n/\mathbb Z^n$. Indeed an integral difference m
 
 Its volume obeys
 $$
- \operatorname{vol}(\mathcal F)\ge K^{-(1+o(1))n}.
+ \operatorname{vol}(\mathcal F)\ge (C n)^{-n}.
  \tag{9}
 $$
-To see this, the volume factor of the embedding $(A')^{\mathsf T}$ is $\sqrt{\det(A'(A')^{\mathsf T})}$. Cauchy–Binet bounds it by $\binom{X-B+1}{n}^{1/2}$ times the largest absolute $n$-minor. The binomial factor is $K^{o(n)}$ by $\binom{m}{n}\le(em/n)^n$, and the [minor bound](determinants.md) gives $K^{(1+o(1))n}$ for the latter since $X+n=n^{1+o(1)}$. The section of the cube of radius $1/4$ in the image subspace has $n$-volume at least $(C\sqrt{\log X})^{-n}$ for some constant $C$. Indeed take a standard Gaussian in that subspace. Every ambient coordinate has variance at most one. A union bound places the Gaussian in a cube of radius $\sqrt{4\log X}$ with probability at least $1/2$ for large $X$. Its density is at most $(2\pi)^{-n/2}$. Rescaling gives the stated volume and proves (9).
+By [the row volume estimate](determinants.md), the embedding $(A')^{\mathsf T}$ has volume factor at most $(C_1 n)^n$. Write $m=X-B+1=O(n)$. The central section of the open cube of radius $1/4$ by the image subspace has volume at least $\exp(-O(n))$. Indeed the orthogonal projection onto the complementary subspace is a sum of $m$ segments of lengths at most $1/2$. Its volume is at most $2^m$ by the determinant formula in [the parity argument](parity.md) and Hadamard. By integration some parallel section has volume at least $2^{-2m-1}$. Subtract one point of that section and divide by two. This fits the result into the central section, losing only $2^n$ in volume. This proves (9).
 
 Choose $H=\lfloor(4(J+1)\epsilon_K)^{-1}\rfloor$, so $\log H=cK+o(K)$. Average over all translates of $\mathcal F$ on the torus. Some translate contains at least
 $$
@@ -182,11 +182,11 @@ $$
  \le \binom{J+1}{L}^{1/2}
  \left(\frac{2(H+\|Q_0\|_1)}{M(Q_0)}\right)^L.
 $$
-Using (9), $\|Q_0\|_1=\exp(o(K))$, and $L\sim n\sim J$ gives
+Using (9), $\|Q_0\|_1=\exp(o(K))$, and $L\le n$ gives
 $$
- d_0\log H+L\log M(Q_0)\le (1+o(1))n\log K,
+ d_0\log H+L\log M(Q_0)\le n\log n+O(n).
 $$
-in particular $M(Q_0)\le K^{1+o(1)}$.
+For $J=\lceil K\log K\rceil$ we have $n/L=1+O(1/\log K)$, since $d_0\le h$. Thus $M(Q_0)\ll K\log K$.
 
 If $d_0>0$, the nonzero integer resultant gives
 $$
@@ -239,11 +239,11 @@ To deduce the dimension bound, take any $d+1$ pairs in (1) and write $U_i$ for t
 $$
  \sum_i s_i U_i=QV,\qquad
  V\in\mathbb Z[x],\quad\deg V\le K,\qquad
- \max_i|s_i|+\|V\|_\infty\le \exp(O_c(K\log^2 K)).
+ \max_i|s_i|+\|V\|_\infty\le \exp(O_c(K\log K)).
 $$
-Indeed ordinary long division takes at most $K+1$ steps. Multiplying the remainders by the $(K+1)$-st power of the leading coefficient of $Q$ clears denominators and gives entries bounded by $\exp(O_c(K\log K))$, since each division step increases coefficient sizes by at most a polynomial factor. Choose a maximal independent subset of the cleared columns and express one further column in its span, clearing denominators by a nonzero minor. Hadamard's inequality on minors of size at most $d$ gives the asserted bounds for $s_i$, with a unit relation in rank zero. The quotient $V$ is integral by primitivity and has the indicated size by the same division estimate.
+Use the matrix of coefficient columns of $U_1,\ldots,U_{d+1}$ and $Q,xQ,\ldots,x^K Q$. It has $K+d+2$ columns in $K+d+1$ dimensions. The last $K+1$ columns are independent. Extend them to a maximal independent subset and express one further column in this span, clearing denominators by a nonzero maximal minor. All coefficients are bounded by determinants of order $O(K)$ with entries $K^{O_c(1)}$, giving the estimate by Hadamard. Some $s_i$ is nonzero since the $Q$ columns are independent.
 
-Now $w=\sum_i s_i b_i-V(E)a$ is integral on $I$ and satisfies $Q(E)w=0$ through $N-d$ by (3). Its norm is at most $\exp(O_c(K\log^2 K))$, since both $a$ on the required indices and all the $b_i$ are polynomially bounded. This contradicts (12) unless $w=0$, yielding the required dependence modulo the full rows.
+Now $w=\sum_i s_i b_i-V(E)a$ is integral on $I$ and satisfies $Q(E)w=0$ through $N-d$ by (3). Its norm is at most $\exp(O_c(K\log K))$, since both $a$ on the required indices and all the $b_i$ are polynomially bounded. This contradicts (12) unless $w=0$, yielding the required dependence modulo the full rows.
 
 ## 8. The surviving binary case
 
@@ -256,3 +256,34 @@ Thus $b_n=q(T_n+\varphi(n))/4$ is integral. The polynomial
 $P=(q/2)\sum_{j=0}^K(x/2)^j$ gives a phase with error $O(qN2^{-K})$ on $I$. Subtract an integral polynomial $F$ from $P$ and $F(E)a$ from $b$ to normalize the coefficients and leave the constant coefficient $1/2$. The exact recurrence after normalization has denominator $2-x$ and numerator $q-(2-x)F$, since $(2-E)b=q a$ before normalization. These polynomials are coprime. The denominator realizes equality in the limiting lower bound (4) at $c=\log 2$.
 
 The theorem therefore does not prove the desired $C_K^*=o(2^K)$ along a subsequence. It shows that exponentially large odd-vector costs force a common, low-degree polynomial relation among all phases at that precision, and identifies an obstruction the bound still permits.
+
+## 9. Shorter intervals and quantitative bounds
+
+All assertions of Section 1 and the transference estimate (6) hold uniformly on $I=[K+3,N]$ whenever
+$$
+ C K\log^2(2K)\le N\le K^5
+$$
+with a sufficiently large absolute constant $C$. Put $\lambda_K=K^{-1}\log(1/\epsilon_K)=c+o(1)$. The common denominator can be chosen with
+$$
+ M(Q)\ll K\log K,\qquad \lambda_K\deg Q\le \log K+O_c(1).
+$$
+For every nonconstant primitive divisor $R$ of this $Q$,
+$$
+ \frac{\log M(R)}{\deg R}\ge
+ \lambda_K-O_c\left(\frac1{\sqrt{K\log(2K)}}\right).
+$$
+
+**Proof.** The interpolations in Sections 2 and 4 now use [linear support](interpolation.md#5-linear-support-and-uniform-cost). The Gaussian estimates are unchanged. In Section 4 use [coefficient recovery](recovery.md) on $[B,N-h-1]$ with degree parameter $2K$, increasing $C$ as needed. The factor $\exp(O(\sqrt{K/\log K}))$ is absorbed by the initial $\exp(O(K/\log K))$ loss. The bound $(K+h+1)K^{-9}(N+K+h)=o(1)$ still holds. Consequently the initial error in (8) is at most $\epsilon_K\exp(O(K/\log K))$, uniformly even for the auxiliary tolerance $K^3\epsilon_K$. The power $(K+h+1)^h$ used in the division step fits inside this loss.
+
+Section 5 needs $X+J=O(K\log K)<N$ and works unchanged. It gives $M(Q_0)\ll K\log K$ and $d_0=O_c(\log K)$ by the resultant bound. Hence $\|Q_0\|_1\le K^{O_c(1)}$. Now apply [coefficient recovery](recovery.md) directly to $Q_0P-U_0$, using the **reduced** exact relation from Section 4. On $[B,N-d_0-1]$ its action on $a$ is just $Q_0(E)(P(E)a-b)$, so
+$$
+ \|Q_0P-U_0\|_\infty\le
+ \epsilon_K\exp(O_c(\sqrt{K/\log K})).
+$$
+For each $R\mid Q_0$ of positive degree the resultant estimate of Section 7 therefore gives the asserted rate bound, also with auxiliary tolerance. In particular $\log M(Q_0)\ge \lambda_K d_0-o(1)$.
+
+Use the counting estimate in Section 5 a second time with $J=K$. We have $\log H=\lambda_K K-O(\log K)$ even for the enlarged tolerance. Thus
+$$
+ K\lambda_K d_0+(K+1-d_0)\log M(Q_0)\le 2K\log K+O_c(K).
+$$
+Inserting the last lower bound on $\log M(Q_0)$ proves $\lambda_K d_0\le\log K+O_c(1)$. Section 6 gives a single denominator with these same estimates since it is the reduced denominator of an auxiliary pair. Finally $|I|\gg K\log^2(2K)$ dominates the logarithmic height $O_c(K\log K)$ in the last part of Section 7. Thus its growth lemma still gives the dimension bound.
