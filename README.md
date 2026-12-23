@@ -50,6 +50,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [The obstruction at six columns](six.md) forces $|A|\ll M(L/h)^2$ and $|A\pm A|\ll ML/h$ for the usable endpoint labels at a separated scale, while $A-2\cdot A$ must contain many more distinct values than either pair set. Here $M$ is the starting modulus, $h$ the number of extra bits and $L=\ln\ln X$.
 
+[Two-column pairings close to one](experiments/pair_translation/README.md) strengthen the variable-precision test below. At scale $X$ we may impose $0<F_0\le2X^{0.932}$ and $F_0\equiv1\bmod 2^{\lfloor0.068\log_2 X\rfloor}$ at the same time. With no size constraint [more low bits](experiments/pair_translation/modular.md) can be prescribed, even with several early shifts zero modulo the same power of two.
+
 [A shorter two-column test](rare-pairs.md) starts at $r=\lceil\log_2(X\ln\ln X)\rceil$ bits. A match is guaranteed, and irrationality is equivalent to a split at unbounded scales by precision $X(\ln X)^{-2\ln 2}\exp((\kappa+o(1))\sqrt{\ln\ln X})$, where $\kappa\approx1.169718$. The proof counts a triangular pattern of divisibility, allowing less at each earlier totient.
 
 [Short periodic segments](periodic.md) would cover almost all the tested binary digits if every two-column match persisted even to $Xe^{-c\sqrt{\ln X}}$ bits. Under irrationality, failure at that precision would require long intervals in which almost all the starting labels occur only once.
