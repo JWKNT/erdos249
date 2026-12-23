@@ -62,9 +62,40 @@ def label(e, m):
     return sum(a(e-j) << j for j in range(m))
 
 
-for K in (X, X+1, 101*X//100):
-    for m in (1, 8, 33, 62):
-        lhs = sum(c*label(i+K, m) for i,c in Y.items())
-        rhs = sum(c*a(i+K) for i,c in Z.items())
-        assert (lhs-rhs) % (1<<m) == 0
-print("Checked the endpoint reduction at 3 depths and 4 precisions")
+def check_labels(X, Y, Z):
+    for K in (X, X+1, 101*X//100):
+        for m in (1, 8, 33, 62):
+            lhs = sum(c*label(i+K, m) for i,c in Y.items())
+            rhs = sum(c*a(i+K) for i,c in Z.items())
+            assert (lhs-rhs) % (1<<m) == 0
+    print("Checked the endpoint reduction at 3 depths and 4 precisions")
+
+
+check_labels(X, Y, Z)
+
+
+def third_group(s):
+    assert s % 21600 == 1013
+    P = 33*s
+    A, B, C = 3*(P-1)//4, (9*P+3)//16, (9*P+19)//10
+    y = {P-1: -2, P: -5, P+1: 3, A: 2, A+1: -1, B: 2, B+1: -1, C: 1, C-1: -2}
+    z = {P: 1, P+1: 3, A+1: -1, B+1: -1, C: 1}
+    assert sum(a(i)*c for i, c in y.items()) == -100*a(s)
+    return y, z
+
+
+X = 4562714
+q, r, s = 4268189, 4405547, 260213
+assert q % 90 == 29 and 3*(q+r) == 100*s-92
+assert 935*X < 1000*q < 936*X and 965*X < 1000*r < 966*X
+assert all(phi(p) == p-1 for p in (q,r,s))
+print("Prime triple", q,r,s)
+Y, Z = {}, {}
+for y, z in (T(q),T(r),third_group(s)):
+    Y.update(y)
+    Z.update(z)
+assert len(Y)==19 and len(Z)==15 and sum(map(abs,Y.values()))==41
+assert sum(c*a(i) for i,c in Y.items()) == 1
+assert min(Y)>101*X//100+2 and max(Y)<=2*X+2
+print("F0 = 1, absolute sum 41, weighted offsets 15")
+check_labels(X, Y, Z)
