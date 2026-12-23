@@ -148,8 +148,8 @@ probabilities are summable.
 
 Take $v=\lfloor s_0L-L^{3/4}\rfloor$ and the prime family
 $\mathcal P$ from (2) of [the low-valuation proof](anchor-tails.md).
-The expected number $T$ of successful expressions in this family,
-counting all representations of the top midpoint, satisfies
+Let $T$ count all representations of the top midpoint by
+expressions in this family. Its expectation satisfies
 $$
                \mathbb E T\le|\mathcal P|\exp(-\Omega(L^{3/4}))
 $$
