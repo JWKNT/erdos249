@@ -13,6 +13,13 @@ by changing their tuple of linear forms. The certificate allows
 every even difference from 2 through 138. The proof does not say
 which one recurs.
 
+The [exhaustive lower bound](optimality.md) shows that 138 is optimal
+when one slope is a multiple of every other slope with quotients
+supported on 2 and 3, within the two-hit construction described there.
+[Forcing an odd pairing](odd.md) has a different optimum. For
+the exact unit see [the limit of direct prime tuples](obstruction.md)
+and [upper bounds on the number of close units](gaps.md).
+
 ## 1. A certificate
 
 Use $an+b$ for all entries of this table.
