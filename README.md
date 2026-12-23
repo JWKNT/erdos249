@@ -10,6 +10,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Four signed columns with exactly one odd entry](four-count.md) give at least $cK$ distinct residues at **every** large depth, uniformly for powers of two $K\le M\le 2^K$. The odd position may be a positive prime $3\bmod4$. Five suffice with any prescribed odd position. Using semiprime endpoints gives a uniform bound on the number of pairs at each nonzero difference. At support $4\le d\le K$ the residue count is $\gg\min(M,dK)$. A superlinear count at bounded support would settle irrationality.
 
+[With exactly two or three positions](experiments/support/counts.md), a positive prime anchor and negative even terms give at least $K^{3/4}/(\ln K)^C$ and $K/(\ln K)^C$ residues respectively for some absolute $C$ at every large depth and every dyadic $4K\le M\le2^K$. [A second argument](experiments/support/elementary.md) gives $\gg K/(\ln K)^{5/4}$ with three positions at a positive proportion of depths.
+
 [Varying the gap between two columns](five-count.md) gives $\gg K$ residues with at most five signed positions at both quadratic and full precision. The two columns can be within $\lceil(\ln\ln K)^2\rceil$ positions of each other in the small-difference-set case. [A finite check](experiments/support/gap_audit.py) includes cases where the lifted labels wrap around the modulus.
 
 [Six signed columns](six-count.md) with exactly one odd current entry give $\gg K$ distinct residues at every sufficiently large depth, uniformly for dyadic $K\le M\le 2^K$. The odd position can vary. This uses primes $p\equiv3\bmod4$ for which $K+p$ or $K+2p$ has no small prime factor. A superlinear count at unbounded depths would prove irrationality.
@@ -26,7 +28,7 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Keeping the actual low bits at every position](experiments/support/anchor-phase.md) gives matching image exponents for almost every binary phase in the comparison. The fraction of prime anchors failing at one or more midpoints then has exponent $-0.33378\ldots$ on $\ln K$. The actual phase $S$ might be exceptional.
 
-[Two positive columns with a common prime](experiments/support/prefix.md) reach all midpoints through $\lfloor c\sqrt{\log_2 K}\rfloor$ bits for $c<0.79706$ at almost every depth. Every prime anchor works at every sufficiently large depth if $c<0.64066$. [Counting the branching levels](experiments/support/branches.md) gives one prime with a signed companion for more than half the first $\log_2 K$ precisions at many depths. These levels can have gaps.
+[Two positive columns with a common prime](experiments/support/prefix.md) reach all midpoints through $\lfloor c\sqrt{\log_2 K}\rfloor$ bits at almost every depth for $c<0.79789888$ using [two-variable differencing](experiments/support/dual-box.md). Every prime anchor works at every sufficiently large depth if $c<0.64066$. [Counting the branching levels](experiments/support/branches.md) gives one prime with a signed companion for more than half the first $\log_2 K$ precisions at many depths. These levels can have gaps.
 
 [Testing every prime anchor](experiments/support/anchor_scan.md) reveals a dependence on the low bits of $W_K(p)$. At $K=131072$, **62 of 564** prime anchors with odd $W_K(p)$ cover all 34 midpoint precisions with up to two additional even columns, compared with **4,272 of 4,351** when $4\mid W_K(p)$. All these anchors have odd current pairing.
 
