@@ -14,9 +14,10 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Integer interpolation](interpolation.md) proves full integer span of length-$k$ shifted normalized totient vectors already on a nearly linear interval. [Determinants](determinants.md) improves the corresponding coefficient estimate and derives a bound across integer bases. For the binary question, the key gap is the cost of an integer combination that cancels the next $K$ shifts and has odd pairing at the current position. An absolute weighted cost $o(2^K)$ for unbounded $K$ would suffice. Our upper bound is $K^{(1+o(1))K}$.
 
-Two further working arguments study the difficult case.
+The following arguments study what could make every odd witness expensive.
 
 * [Dual lattice structure](dual_structure.md) shows that exponentially accurate approximations to integer rows share a recurrence of degree $O(\log K)$. The recurrence $2-x$ remains possible.
+* [Persistence across scales](cross-scale.md) characterizes recurring fixed factors. A factor can supply the parity constraint at its optimal rate if it persists and has even constant term. Even sporadic occurrences of $2-x$ at infinitely many depths with a fixed positive rate would force $S$ to be rational or Liouville.
 * [Limits of the small-prime identities](comparison.md) constructs comparison sequences that obey a growing set of prime identities and have full integer span but require very large odd witnesses.
 
 [Growing truncations](truncations.md) proves irrationality and linear independence for families retaining a growing number of low bits. Its last section shows the exact obstruction to extending that argument to all bits. [Möbius approximants](mobius.md) bounds how well two classes of finite Lambert sums can approximate the full value even after denominator reduction.
