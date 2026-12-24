@@ -312,3 +312,69 @@ error divided by $2^m$ is at least $1/9$ in these windows. The open neighborhood
 also permits very different error sizes, but this does not tell us
 which of the two pairs will supply the bit, or how large $m$ is
 relative to $\log_2 N$. Those limitations remain for the actual sum.
+
+## 6. Testing the other side
+
+Write $m_d=1+v_2(L_d)$ for $d=0,1$. Both differences $L_d$
+are positive as the prefixes increase. The choice in Section 1
+always gives the **smaller precision**. If $t=r$ then
+$m_0=m_1=r+1$. If $t<r$ then $m_0=t+1$ and $m_1\ge t+2$.
+If $t>r$ then $m_1=r+1$ and $m_0\ge r+2$. All three cases
+follow from $L_1=2L_0+a_{N+1}-a_N$ and $r<j+l-2$.
+
+In the comparable windows in Section 4, whenever $t\ne r$
+the opposite side therefore has normalized error at most
+$3/4$ of the selected side's error at their respective bits.
+This statement about ratios uses the full prefixes. To use
+that other bit in a depth-$K$ column we also need $m_{1-d}\le K$.
+There is a useful test even without this last bound. If
+$2^b\mid L_{1-d}$ for any $b\le K$, rationality with odd
+denominator part $q$ would eventually imply
+$$
+      q D_{1-d}'\in2^b\mathbb Z,\qquad
+                  q\ge\frac{2^b}{|D_{1-d}'|}.
+$$
+Indeed subtract the two identities for $P_i+s_i$. The strict
+signs exclude zero. Thus it would suffice to make the last
+ratio unbounded, even if the next nonzero bit lay beyond the
+usable precision. We have no such lower bound on $b$.
+
+### Checking both sides
+
+The [unit scan](experiments/adjacent/dyadic_units.py) uses the
+[earlier double calculation of local totients](experiments/adjacent/dyadic.md#exact-checks-and-reproduction)
+for $N=2^j$, $11\le j\le50$. For every exponent it checks
+both bits directly from the last $j$ terms and uses one common
+depth for the two pairs. Here $N-K$ is prime $3\bmod4$ with
+even predecessor entry, so its successor also has even entry.
+We include **all** these exponents without imposing the windows
+of Section 4. We observed $t<j-2$ throughout. Even for the
+one exponent in this range with $r\ge j-2$, the formula
+$m=1+\min(t,r)$ on the selected side follows from $t<j-2$.
+
+| Sample | Pairs | Normalized error below one | Least normalized error, rounded |
+|---|---:|---:|---:|
+| Both sides | 80 | 1 | 0.209219 |
+| Side selected by $t>r$ as in Section 1 | 40 | 0 | 15.359112 |
+
+The selection chose the smaller normalized error in only three
+of the forty cases ($j=44,45,47$). At $j=11$ the pair on the
+left has $m_0=8$ with $K=825$, while the selected pair on the
+right has $m_1=2$. The left pair gives the minimum over the
+whole sample. The estimates at this small scale give no
+evidence of vanishing normalized error along these powers.
+
+In the [table](experiments/adjacent/dyadic_units.tsv), the
+normalized absolute error lies between `lo/denom` and
+`hi/denom`. The bounds use $2^{160}s_{N-1}=z+s_{N+159}$
+with known integer $z$ and $0<s_{N+159}\le(N+161)/2$.
+Compute $D_0'=s_{N-1}-a_N$ and
+$D_1'=2s_{N-1}-a_N-a_{N+1}$ before division by the modulus.
+All decisions use integers or rational numbers.
+
+Run from `experiments/adjacent`.
+
+```sh
+python3 -B dyadic_units.py > /tmp/dyadic_units.tsv
+cmp /tmp/dyadic_units.tsv dyadic_units.tsv
+```
