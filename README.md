@@ -158,6 +158,10 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Common divisors in the four-center test](divisor-translates.md) narrow the arithmetic obstruction. In one case all four centers must be multiples of the same medium-sized integer. In the other, two centers have prime cofactors over a common divisor, forcing a prescribed difference of totients on the opposite side. We still lack the required upper bounds.
 
+[Prescribing consecutive signs on the same two positions](prescribed-signs.md) works for any word of length $\lfloor(\ln X)^{.04}\rfloor$ at every large scale. It keeps both prime predecessors, exact doubling, odd pairing and a common earlier residue within each list of $X^{.00008}$ disjoint pairs. Rationality predicts each sign from a single bit of the corresponding prefix difference. We have no proof of an incorrect prediction at unbounded scales.
+
+[Two signed collections in place of two single pairs](marker-replacements.md) give an equivalent test using only $X^\epsilon$ earlier entries per endpoint at bounded support, or $(\ln X)^C$ entries with $O(\ln X/\ln\ln X)$ pairs. A determinant eliminates one distant interval of centers. All incoming equalities and a common adjacent prime survive. The split and odd pairing are required for the collections.
+
 [A sign determined by a common prime](sign-prime-collisions.md) keeps both prime predecessors and $X^{.05}$ disjoint pairs with the same earlier residue. The prime $p$ suppresses one side a step earlier than the other. This forces $s_{n'+D}-s_{n+D}\asymp X/p>0$. A centered residue of the wrong sign at unbounded scales would suffice.
 
 [Shortening the comparison while keeping prime predecessors](short-dyadic-collisions.md) gives a length $X^{.9999}+O(\log X)$ by applying Maynard's theorem twice. There are at least $X^{.00008}$ disjoint pairs per list, with a single common prime in adjacent later positions and a first split of order $\ln\ln X$.
