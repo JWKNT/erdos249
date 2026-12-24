@@ -36,6 +36,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [Repeated gaps in still shorter intervals](chen-repeated.md) give at least $X^\rho$ distinct gaps, each shared by at least $\exp(c\ln X/\sqrt{B\ln B})$ disjoint strict pairs. The intervals can now have length $X\exp(-c\ln X/\sqrt{B\ln B})$. Any fixed logarithmic powers can be saved in the real and prefix estimates.
 
+[A divisor equation at fixed gap](chen-gap-fiber.md) raises the number of distinct repeated gaps to at least $X^{1/2+\eta}$ for some fixed $\eta>0$. The full pool has at most $X^{1/2-\eta}$ equal-weight pairs for each prescribed gap or each prescribed first increment. This uses the two primes remaining after the small factors of a successor have been fixed.
+
 [Separating the increments](chen-separation.md) in that shorter interval construction gives a power of $X$ of separation between any two first increments at a shared gap. Each ordered pair of gap and first increment occurs at most once in the matching. This shows that the first increment in a four-site comparison is nonzero. Its two-adic valuation could still be too high.
 
 [Two half-integer tests](chen-bracket.md) keep the same physical positions and the two unit signs. Change the depth before or after the exact return and ask for a tail difference within a vanishing tolerance of a half-integer. Each test separately is equivalent to irrationality. The [finite example](chen-bracket.md#5-a-finite-check) passes both with levels $7,3,9$. The later test also gives an odd common multiplier with just two binary digits set, preserving the exact return at the original depth.
@@ -95,6 +97,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 [One centered residue per scale](one-residue.md) suffices for a sign test on a positive block of $\log_2 X$ consecutive totients plus an arbitrarily slowly growing extra length. The [two-modulus argument](odd-sign.md) allows a different split of the input between binary digits and odd moduli. In the fixed multiplier version of the single-residue test, [an integer scan](experiments/adjacent/returns/odd_sign.py) finds witnesses for every $q\le100000$ somewhere among 18 consecutive scales. The required infinitely many successes remain open.
 
 [Below the required length](sign-transition.md), almost every start has a positive sign among a slowly growing number of neighboring lengths. [Three shorter tests](sign-words.md) already give a positive proportion of hits. At a single shorter length, rationality would force each fixed word of $k$ consecutive signs to have frequency $2^{-k}+o(1)$. We have no proof of a persistent bias or of enough hits at the longer lengths needed for irrationality.
+
+[Forward tails on very short intervals](forward-short-twists.md) gives a consequence of rationality for the actual truncated tails divided by $3^s\asymp(\ln X)^\beta$, with $0<\beta<\tfrac34\ln3$. Joint exponential sums along distinct dilations would cancel on almost every interval of length $(\ln X)^\xi$ for arbitrarily small fixed $\xi>0$. A persistent bias on even one interval per scale under two arithmetic conditions would suffice for irrationality.
 
 [Comparing two shorter blocks](half-index.md) at $n$ and near $n/2$ gives an exact irrationality criterion using four bits from each residue, or three with a choice of second start. Matching the small prime factors cancels the truncation error up to $o(1)$ after scaling. A mismatch at unbounded scales is still needed.
 
