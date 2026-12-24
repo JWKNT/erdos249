@@ -30,7 +30,10 @@ of (1) in $[X,2X]$ outside (2) is
 $$
                         \le X\exp(-(1-o(1))H).                  \tag{3}
 $$
-In particular this applies to *all* solutions of
+The [large sieve refinement](shifted-large-sieve.md) replaces
+the constant $1$ in (3) by $3/2$ throughout the same range of
+shifts. A [further estimate](shifted-pascadi.md) gives $13/8$
+for fixed shifts. All three upper bounds apply to *all* solutions of
 $\varphi(n)=\varphi(n+1)$ since (2) would require $u$ and
 $u+1$ to have the same prime support. Equal Euler products
 have the same support by taking the largest prime in the
@@ -342,9 +345,7 @@ $$
                 2\varphi(v)=\varphi(n+1)
 $$
 per gap have both representations (2). For the second equation
-one can cover $v\in[2X/3,2X]$ with dyadic intervals at scales
-$X/2,X$ when $g+1\le X/4$. More generally the proof of (3)
-applies directly with $n$ replaced by $v$ on this translated
+the proof of (3) applies directly with $n$ replaced by $v$ on this translated
 interval. It only uses that both arguments are in $[X/2,3X]$
 and the interval has length $O(X)$.
 
