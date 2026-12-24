@@ -34,6 +34,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 The [earlier construction with eight signed positions](strict-replacements.md) suffices for a strict drop, exact recovery and vanishing normalized endpoint error. With [ten positions](strict-replacements.md#5-ten-positions-with-vanishing-absolute-error), both absolute endpoint errors tend to zero as well. The missing condition is visibility of the entering level. A rational sum would force the endpoint errors of these returns to be exactly zero. [Simultaneous lifting](replacement-lifts.md) describes the resulting constraints on high prefix bits.
 
+[Sparse strict returns at prescribed precision](sparse-precision.md) give a simultaneous irrationality test. If the sum is irrational, at unbounded scales we can prescribe levels $m,1,m+2$, pairing one and absolute endpoint errors $O(2^{-t})$ using $O_\epsilon(1+(m+t)/\ln X)$ signs whenever $m+t\le X^{1-\epsilon}$. The underlying integer corrections are unconditional. The proof switches many disjoint copies of the same correction at once.
+
 [Visible strict returns](strict-midpoint.md) with a bounded number of signs give current pairing exactly one and prescribed levels $m,1,m+2$ for $2\le m\le\lfloor\log_2 X\rfloor$. All three normalized errors are at most $1/2$. If the sum is rational with odd denominator part $q$, the [sharp endpoint minimum](strict-denominator.md) at these levels is $1/(2q)$. Under irrationality, boundedly many signs give vanishing absolute endpoint errors on unbounded scales. The proof of the $1/2$ bound alone does not decide between these alternatives.
 
 ## How many signed columns are needed?
