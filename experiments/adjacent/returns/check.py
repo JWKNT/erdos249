@@ -171,3 +171,16 @@ for p,k,screen in ((1669,21032,False),(271849,3479704,True)):
 assert (n-1-k,v-1-k) == (5219462,5219456)
 assert (phi(n-1-k)//2,phi(v-1-k)//2) == (1304865,1182720)
 print('Verified both gap-six returns with levels 6, 1, 8.')
+
+
+for r,q,k,m in ((17,14303,3009353,10),(131,23,38424,5)):
+    u = 16*r-9
+    n,v = 32*r*q,2*u*q
+    assert n-v == 18*q and q%4 == 3 and r!=q!=u
+    assert (n+1)%27 == (v+1)%9 == 0
+    assert all(phi(t)==t-1 for t in (r,u,q,(n+1)//27,(v+1)//9))
+    assert [phi(n+d)-phi(v+d) for d in (0,1)] == [-6*(q-1),12*(q-1)]
+    assert [level(n+d,v+d) for d in (-1,0,1)] == [m,2,m+2]
+    assert k+5 <= v-1-k < n-1-k <= 2*k+2
+    assert phi(n-1-k)%4 == 2 and phi(v-1-k)%4 == 0
+print('Verified the variable-gap returns with levels 10, 2, 12 and 5, 2, 7.')

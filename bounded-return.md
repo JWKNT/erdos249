@@ -167,6 +167,18 @@ $t$ odd, so $v_2(D_0(a))$ is bounded over the finite list
 of possibilities. The two return identities follow by
 $P_i=2P_{i-1}+a_i$ and $s_i=2s_{i-1}-a_i$.
 
+Here is the exact obstacle to unit weights in this tuple.
+For two edges with common first vertex,
+$$
+       b_i w_e=2\varphi(u_e)+\varphi(u_e+1)-f(u_e+1).
+$$
+The fractional part determines $f(u_e+1)$ since it lies
+strictly between zero and one. Thus $A=B$ would require equal
+prime supports of $u_e+1,u_{e'}+1$ and equal integer weighted
+sums. The private prime of $b_j$ prevents that equality here.
+This explains why increasing the accuracy of the ratio alone
+does not make these coefficients units.
+
 ## 4. Prescribing the tails after the return
 
 Number the $s=\binom k2$ edges by distinct integers $r_e$ from
