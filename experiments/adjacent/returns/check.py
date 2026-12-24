@@ -285,3 +285,67 @@ for t,n,k,ms,screen in (
     assert k+5<=n-3-k<n-1-k<=2*k+2
     assert phi(n-1-k)%4==2 and phi(n-3-k)%4==0
 print('Verified three exact gap-two returns with strict drops and odd pairing.')
+
+
+# Cross-check short.tsv by a divisor sum and a sieve in parameter space.
+with Path(__file__).with_name('short.tsv').open() as file:
+    table = {}
+    for row in list(csv.reader(file, delimiter='\t'))[1:]:
+        end, gap, special, *values = map(int, row)
+        table[end, gap, special] = values
+
+maximum = 10**8
+last = (maximum-26)//216
+possible = bytearray([1])*(last+1)
+for l in range(2,10001):
+    if phi(l)!=l-1:
+        continue
+    for slope, offset in ((9,1), (8,1), (108,13), (216,25)):
+        if slope % l:
+            first = -offset*pow(slope,-1,l) % l
+            if slope*first+offset == l:
+                first += l
+            for t in range(first,last+1,l):
+                possible[t] = 0
+family = {216*t+26 for t,ok in enumerate(possible) if t and ok}
+
+# sum_{d|n} phi(d) = n
+bound = 100001
+totients = list(range(bound+1))
+for d in range(1, bound//2+1):
+    for n in range(2*d, bound+1, d):
+        totients[n] -= totients[d]
+
+
+def inspect(n,g):
+    v = n-g
+    assert 2*phi(n)+phi(n+1) == 2*phi(v)+phi(v+1)
+    if phi(n)==phi(v):
+        return [1,1,0,0,0]
+    m,b,h = [level(n+j,v+j) for j in (-1,0,1)]
+    assert h == m+2
+    if b>=m:
+        return [1,0,0,0,0]
+    assert any((phi(n-1-k)-phi(v-1-k))%4 == 2
+               for k in range(n//3+1, v//2+1)
+               if k+5<=v-1-k<n-1-k<=2*k+2 and h<=k+2)
+    return [1,0,1,1,int((m,b,h)==(3,2,5))]
+
+
+def verify_counts(rows,g,special,last_power):
+    counts = {10**j:[0]*5 for j in range(3,last_power+1)}
+    for n in rows:
+        result = inspect(n,g)
+        for end,total in counts.items():
+            if n <= end:
+                for i,x in enumerate(result):
+                    total[i] += x
+    for end,total in counts.items():
+        assert total == table[end,g,special]
+
+
+verify_counts(family,2,1,8)
+for g in (1,2):
+    verify_counts((n for n in range(101,bound) if (g==1 or n not in family)
+                   and 2*totients[n]+totients[n+1]==2*totients[n-g]+totients[n-g+1]),g,0,5)
+print('Verified all rows through 100000 and the',len(family),'family hits through',maximum)
