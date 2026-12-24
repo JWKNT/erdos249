@@ -26,7 +26,7 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [Vanishing absolute endpoint errors](chen-tiny.md) are possible using only individually strict pairs. We can keep $\gg\sqrt{\ln X}$ disjoint rows of bounded support, with **every nonempty signed subset** retaining nonzero middle increment and both absolute endpoint errors below $\exp(-c\sqrt{\ln X})$. Either every subset has a large strict drop, with visibility unresolved, or every subset has visible endpoints, with strictness unresolved. Rationality would force the first alternative eventually and every endpoint error to be exactly zero.
 
-[At most 22 pairs per row](chen-22.md) suffice for this dichotomy. Restricting the smaller prime factor in the sieve leaves a [positive margin verified with integers](experiments/adjacent/returns/chen_margin.py). This gives enough points on each progression to vary 22 parameters while preserving the total increment exactly.
+[At most 12 pairs per row](chen-12.md) suffice for this dichotomy. Bounding how often one increment occurs gives a second moment estimate. Together with a [positive sieve margin verified with integers](experiments/adjacent/returns/chen_margin.py), this reduces the [previous bound of 22](chen-22.md) to 12.
 
 [A test of what local information can prove](chen-local-model.md) constructs two sparse perturbations of the half-totients. They preserve all individual valuations at two and the same local data on genuine pairs, but give opposite outcomes for combining pairs with tiny errors. Both perturbations lose multiplicativity.
 

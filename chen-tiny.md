@@ -65,7 +65,8 @@ $y_1,\ldots,y_H$ with the following properties.
   positions work across depths $K,K+1,K+2$.
 
 The argument below gives a large constant $C$. A
-[separate count](chen-22.md) gives **$C=22$**.
+[separate count](chen-22.md) gives $C=22$ and a
+[second moment estimate](chen-12.md) lowers this to **$C=12$**.
 The assertion for $H$ rows
 uses $O(\sqrt{\ln X})$ sites overall, and a single row uses a
 bounded number. We prove neither that the second alternative

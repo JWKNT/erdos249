@@ -1,4 +1,4 @@
-"""Integer bounds for the linear sieve margin in chen-22.md."""
+"""Integer bounds for the linear sieve margins in chen-22.md and chen-12.md."""
 from math import gcd
 
 N = 60000
@@ -24,7 +24,7 @@ def log_upper(a, b):
 def main():
     if not __debug__:
         raise SystemExit("Run without -O to verify the margin.")
-    assert N % 6 == 0
+    assert N % 96 == 0
     end = 11*N//2
     lo_f, hi_f = [0]*(end+1), [0]*(end+1)
     lo_F, hi_F = [SCALE]*(end+1), [SCALE]*(end+1)
@@ -45,7 +45,23 @@ def main():
     print(f"Lower first term {4*lo_f[end]}")
     print(f"Upper costs {middle}, {2*triples}, {balanced}")
     print(f"Lower margin {bound}")
-    assert 1000*bound > 2*SCALE
+    assert bound == 2600829083 and 1000*bound > 2*SCALE
+
+    # u = 21/2, v = 5/16. Both endpoints are on the same grid.
+    U = 21*N//2
+    end, j = U//2, 5*U//16
+    middle = tr1 = tr2 = 0
+    for i in range(N, j):
+        middle += up(U*hi_F[end-i], i*(end-i-1))
+        tr1 += up(U*log_upper(U-i-j, j), i*(U-i-1))
+    for i in range(j, U//3):
+        tr2 += up(U*log_upper(U-2*i, i), i*(U-i-1))
+    balanced = 4*log_upper(52395, 47605)
+    bound = 4*lo_f[end] - middle - 2*tr1 - 4*tr2 - balanced
+    print(f"Lower first term {4*lo_f[end]}")
+    print(f"Upper costs {middle}, {2*tr1}, {4*tr2}, {balanced}")
+    print(f"Lower margin {bound}")
+    assert bound == 1398958063 and 1000*bound > SCALE
 
 
 if __name__ == "__main__":

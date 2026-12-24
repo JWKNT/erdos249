@@ -6,6 +6,8 @@ direction preserves an exact increment equation and leaves enough
 points along a line to count the real tails. The number 22 comes
 from the length of the progressions in the multiplicative construction.
 
+A [second moment estimate](chen-12.md) improves the bound to 12.
+
 ## 1. Result and counting target
 
 Put $L=\ln X$, $a_i=\varphi(i)/2$, $P_2=0$ and
