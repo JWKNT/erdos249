@@ -197,3 +197,59 @@ First choose $u$ small, then $A$ large, and diagonalize to
 obtain (1) at every large scale. For the reverse orientation
 use $a_1=-2$ in (3) and $n=avbc+1$ with the small-prime test
 $avbc\equiv-1\pmod p$. All estimates are unchanged.
+
+## 5. Checking the method one modulus at a time
+
+Here is a separate proof of (1) with $1/2$ in place of $3/8$,
+still using the same smooth-predecessor preprint. This gives
+$\lambda=1/2$ and error $X^{3/4+o(1)}$ in
+[the two-position argument](double-fiber.md).
+
+Fix $0<\eta<1/20$. For squarefree $q\le X$ supported on primes
+through $X^\kappa$, a nonprincipal character modulo $q$ and
+an interval $I$ of length $V=X^{2\eta+o(1)}$ we use
+$$
+             \left|\sum_{v\in I}\chi(v)\right|\ll V X^{-\sigma}
+$$
+with $\kappa,\sigma>0$ depending on $\eta$. Indeed take the
+smoothness exponent $\xi$ at $\Delta=\eta$ in
+[Graham and Ringrose, Theorem 5, as restated on page 1 here](https://arxiv.org/pdf/2601.10927#page=1)
+and choose $\kappa<\min(\eta/3,\eta\xi/2)$. Expand coprimality
+outside the primitive conductor $f>1$ by inclusion-exclusion
+over $d\mid q/f$. Terms with $d>X^{\eta/2}$ cost
+$O(V X^{-\eta/2}+1)$ each. Otherwise the primitive sum has
+length $N'\asymp V/d\ge X^\eta$. For $f<X^{\eta/2}$ use complete
+periods and an error at most $f$. For larger $f$ we have
+$f^\xi$-smoothness and $N'\ge f^\eta$, giving a fixed power
+saving by the cited theorem. There are $X^{o(1)}$ terms.
+
+Use three pools in Section 2 with exponents
+$1/2-2\eta,1/2-\eta,1/2-\eta$ for $a,b,c$ respectively,
+letting $A$ there grow sufficiently slowly. Write $B,C$ for
+the lower ends of the last two size intervals. Count
+$n+1=bcv$, $n-1=au$ with $I=[2.46X/(BC),2.50X/(BC)]$ for $v$.
+At fixed $a$ count $bcv\equiv2\bmod a$, optionally also
+$bcv\equiv1\bmod p$ for a prime $p\le X^\kappa$ not dividing
+$a$. For $p\mid a$ the extra condition is impossible.
+For either modulus $q=a,ap$ the count is
+$$
+     \frac Vq\#\{b:(b,q)=1\}\#\{c:(c,q)=1\}
+           +O\left(\frac{VBC}{q}X^{-\sigma'}\right)
+$$
+for some $\sigma'>0$. Use orthogonality. The principal term
+counts $V\varphi(q)/q+O(X^{o(1)})$ choices of $v$. For the
+others use the short sum bound on $v$ and Cauchy-Schwarz
+on $b,c$. For instance
+$$
+ \frac{1}{\varphi(q)}\sum_{\chi\bmod q}
+     \left|\sum_b\chi(b)\right|^2\ll B(1+B/q)\ll B^2/q
+$$
+since $B,C\ge q$. The moduli meet the smoothness requirement.
+
+There are $B X^{-o(1)},C X^{-o(1)}$ choices of $b,c$, all
+coprime to $a$. Thus there are $X^{1-o(1)}$ tuples, with each
+$p\le X^\kappa$ dividing $n$ on a proportion at most $2/p$.
+Section 3 again gives $X^{1-o(1)}$ distinct middle totients.
+The bounds for the two neighbors in Section 4 now have
+exponents $1/2+2\eta+o(1)$ and $2\eta+o(1)$ by the ranges of
+$u,v$. Let $\eta$ decrease sufficiently slowly.
