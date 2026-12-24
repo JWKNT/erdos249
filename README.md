@@ -20,6 +20,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [Prescribed slopes and a shared odd position](chen-slopes.md) give growing groups with constant $W$ and every slope $(a_n-a_v)/(n-v)$ within $(\ln X)^{-A}$ of any chosen real number. One odd position has an unbounded number of even partners at the same depth and the same three levels. Each comparison still uses only $+1,-1$. The [finite checks](chen-slopes.md#5-finite-checks) include nine partners at levels $3,2,5$.
 
+[Combining individually visible two-position returns](chen-sums.md) gives a strict drop with **vanishing normalized endpoint error** for the full prefixes. Every summand already has the original two-position pattern, and every nonempty signed subset admits odd pairing. At most $\lceil(\ln X)^{1.05}\rceil$ pairs suffice. The outstanding issue is visibility of the **combined** return. In [an eight-site example](chen-sums.md#8-finite-cancellations) it has levels $33,6,35$ and normalized error below $2^{-41}$.
+
 [Comparing two individually strict pairs](chen-edges.md) gives four signs with a visible strict drop, odd pairing, and nonzero absolute endpoint errors $O(X\exp(-c\sqrt{\ln X}))$. Both pairs separately have visible strict returns. The [precision variant](chen-edges.md#1-results) saves a fixed power on the normalized error for the full prefixes. Its four-site entering level could still be hidden.
 
 [Keeping odd pairing for every signed subset](parity-packing.md) works for up to $(\ln X)^{2-\eta}$ independently sampled pairs if every single site has polynomially small incidence probability. With high probability every nonempty combination is odd at $\gg X/(\ln X)^2$ depths. These depths can depend on the combination.
