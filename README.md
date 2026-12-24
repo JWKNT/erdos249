@@ -24,6 +24,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [Eight signed positions](strict-replacements.md) suffice for a strict drop, exact recovery and vanishing normalized endpoint error. With [ten positions](strict-replacements.md#5-ten-positions-with-vanishing-absolute-error), both absolute endpoint errors tend to zero as well. The missing condition is visibility of the entering level. A rational sum would force the endpoint errors of these returns to be exactly zero. [Simultaneous lifting](replacement-lifts.md) describes the resulting constraints on high prefix bits.
 
+[Visible strict returns](strict-midpoint.md) with a bounded number of signs give current pairing exactly one and prescribed levels $m,1,m+2$ for $2\le m\le\lfloor\log_2 X\rfloor$. All three normalized errors are at most $1/2$. If the sum is rational with odd denominator part $q$, the [sharp endpoint minimum](strict-denominator.md) at these levels is $1/(2q)$. Under irrationality, boundedly many signs give vanishing absolute endpoint errors on unbounded scales. The proof of the $1/2$ bound alone does not decide between these alternatives.
+
 ## How many signed columns are needed?
 
 [One prescribed residue](eleven-test.md) gives a bounded-support test. Put $M=2^{\lfloor2\log_2 K\rfloor}$. At depth $K$, use the $K$ columns beginning at $K+3$ and require an odd current pairing. The series is irrational if and only if at unbounded depths at most **11** distinct columns with coefficients $\pm1$ can give $M/2\bmod M$ in the weighted sum. At height two, [eight positions](halfway.md) suffice for the equivalent test. Under rationality with odd denominator part $q$, the number of positions at height one would eventually exceed $K^2/(2q(3K+4))$.
