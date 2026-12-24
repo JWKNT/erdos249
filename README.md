@@ -20,6 +20,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [Prescribed slopes and a shared odd position](chen-slopes.md) give growing groups with constant $W$ and every slope $(a_n-a_v)/(n-v)$ within $(\ln X)^{-A}$ of any chosen real number. One odd position has an unbounded number of even partners at the same depth and the same three levels. Each comparison still uses only $+1,-1$. The [finite checks](chen-slopes.md#5-finite-checks) include nine partners at levels $3,2,5$.
 
+[Disjoint pairs at a common level](chen-tree.md) give a growing family of two-position returns, all with the same three levels and all odd at a common depth. For any two, both the sum and difference remain visible strict returns and exactly one enters a bit higher. Choosing one odd center instead gives [consecutive entering levels](chen-tree.md#1-result) at one depth with twice as many signs per step. The normalized bound still grows.
+
 [Simultaneous strict returns](chen-groups.md) allow more partners than any fixed power of $\ln X$ in a short interval. Every balanced sum with unit signs using the odd anchor has the same three levels. Two such sums always have very close errors. Proving that their prefix residues differ at sufficiently high precision would settle the problem. The comparison cancels the anchor.
 
 [Higher levels and closer tails](chen-tradeoff.md) give the earlier estimate with equal totients, via the [averaged Chen sieve](chen-average.md) and the [joint collision count in a real window](chen-windows.md#5-the-joint-collision-bound). [Fixing a cofactor of shifted primes](chen-cofactor.md) increases the size of these equal-totient families at a fixed power of two.
