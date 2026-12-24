@@ -57,7 +57,7 @@ the additional classes.
 Apply [Maynard's Proposition 6.1](https://arxiv.org/pdf/1405.2593#page=7)
 with all the integers in this interval, all primes, his $B=1$,
 $\theta=.002$ and coefficient exponent two.
-The bounds [in (3)–(5) of the progression estimate](gain-scale.md#2-a-progression-estimate-with-conductors-to-avoid)
+The estimates [in (3)–(4) of the progression argument](gain-scale.md#2-a-progression-estimate-with-conductors-to-avoid)
 apply with the upper endpoint changed from $2x$ to $1.05x$.
 In the sharp interval proof one smooths the shorter indicator
 with the same boundary width. Its Mellin bounds and rounding errors
@@ -75,7 +75,8 @@ $$
 In the explicit formula for the character $\chi_*$ add $I_*$ back
 to the error sum $R(\chi_*)$. Its smoothing cost is
 $O(\alpha_i x X^{-1/20}/L)$ since $t^{\beta_*-1}\le1$.
-All other zeros of this character are outside the listed box, by
+All other zeros at this conductor, including those of the other
+primitive characters, are outside the listed box, by
 [uniqueness in the zero-free region](https://arxiv.org/pdf/2108.10878v2#page=1).
 Thus the second estimate in (4) there includes this adjusted error
 as well as the characters off the list. In the orthogonality step,
@@ -92,7 +93,8 @@ the summed progression estimate with error $O_H(x L^{-H})$ in
 both cases. Taking $q=1$ and then using
 $\sum_{q\le x^\theta}\varphi(\alpha_i)/\varphi(\alpha_i q)\ll L$
 gives Maynard's prime progression hypothesis, with normalized
-prime density at least $1/2$. The integer conditions are immediate.
+prime density at least $1/2$ relative to the interval cardinality
+$\sim x/20$. The integer conditions are immediate.
 Admissibility follows from the fixed units at primes dividing $W$
 and $p>k$ elsewhere.
 
