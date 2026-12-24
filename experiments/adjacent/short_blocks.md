@@ -72,3 +72,52 @@ old first totient difference and adding the new last one. This
 uses $2^L\equiv1\bmod M$. It also computes the block from scratch
 at offsets $0,2,12$ and at every additional offset for the four
 remaining pairs.
+
+## Four choices of the order parameter
+
+We repeated the scan for $g=6,24,120,720$ separately, using the
+same formula $L=g\lceil(j+g+6)/g\rceil$ and $M=(2^L-1)/(2^g-1)$.
+Here $g$ is the parameter in the multiplier $2^g-1$, not the
+order of two modulo $M$. We require both positions to be legal
+for every offset $0$ through $64$ including the end of the block.
+For $g=720$ the block length is $1440$ and this drops 98 pairs.
+The joint test asks for **one offset for the same pair** passing
+all four tests.
+
+| $g$ | Eligible | Hit at $0$ or $2$ | Hit by $12$ | Hit by $64$ | Latest first hit |
+|---|---:|---:|---:|---:|---:|
+| 6 | 45,775 | 42,966 | 45,771 | 45,775 | 17 |
+| 24 | 45,773 | 42,965 | 45,771 | 45,773 | 14 |
+| 120 | 45,759 | 42,861 | 45,756 | 45,759 | 14 |
+| 720 | 45,677 | 42,805 | 45,671 | 45,677 | 19 |
+| Joint | 45,677 | 24,387 | 44,537 | 45,677 | 36 |
+
+The [per-scale counts](growing_blocks.tsv) include $g=6$ as a
+cross-check. The larger values of $g$ test more possible odd
+denominators, since $6\mid24\mid120\mid720$. This finite list
+cannot catch every possible order. For the [asymptotic version](../../short-block-pairs.md#4-testing-a-growing-set-of-small-orders)
+the set of orders grows and offsets may be chosen separately.
+
+Run from the repository root after building the earlier enumerator.
+
+~~~sh
+scratch/double_fiber > scratch/block-scan.tsv
+c++ -O3 -std=c++17 experiments/adjacent/block_totients.cpp -o scratch/block_totients
+scratch/block_totients | python3 -B experiments/adjacent/check_growing_blocks.py scratch/block-scan.tsv > scratch/growing_blocks.tsv
+diff -u experiments/adjacent/growing_blocks.tsv scratch/growing_blocks.tsv
+~~~
+
+The [totient sieve](block_totients.cpp) streams native 32-bit
+unsigned integers to the [checker](check_growing_blocks.py).
+The checker sums the first block by two methods and uses exact
+integers for every subsequent shift. It prints the delayed joint
+hits from offset 30 onward to standard error.
+
+For example the latest first joint hit uses $n=37142431$,
+$p=37494271$, $K=12498102$ and positions $24644327,24996167$.
+At $t=36$ the four distances to the nearest integer, in increasing
+order of $g$, are approximately
+$0.4122464,0.3496796,0.2042761,0.4681508$.
+At every earlier offset at least one distance is below $1/8$.
+Trial division and direct block summation independently verified
+all 11 cases with first joint hit at offset 30 or later.

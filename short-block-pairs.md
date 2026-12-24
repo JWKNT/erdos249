@@ -130,3 +130,30 @@ sides of the earlier equal-neighbor scan. All but four of the
 45,775 pairs with certified odd pairing hit at least once in the
 first 13 offsets. These are highly dependent tests by (2).
 The factorial is still $6$ on the entire finite range.
+
+## 4. Testing a growing set of small orders
+
+There is a version avoiding the factorial. Choose any positive
+integer function $G(X)\to\infty$ with $G(X)=o(\log X)$.
+Use **all** $1\le g\le G(X)$ separately in the definitions of
+$L$ and $M$. Each block still has length $(1+o(1))\log_2 X$.
+Then the following is equivalent to irrationality.
+
+At unbounded scales, for every pair in the smaller interval
+and every $g$ in that range there is a hit with $0\le t\le H$.
+Here $t$ may depend on $g$ as well as the pair.
+
+Indeed, under rationality let $q$ be the odd part of the
+denominator. The fixed order of two modulo $q$ is eventually
+included (take $g=1$ for $q=1$), so for this $g$ there can be
+no hits. In the converse proof we can choose a possibly different
+failing $g_X$ along with $e_X,f_X$ at each scale. The error
+comparison uses only $\log_2 w_X\le0.103X+o(X)$ and is unchanged.
+The same reasoning allows any finite sets of $g$ at each scale,
+provided their maxima are $o(\log X)$ and eventually each set
+contains a multiple of each given fixed order.
+
+In particular, unbounded scales with one chosen pair and a hit
+for each $g$ would suffice. In a numerical check one may impose
+a common offset for several choices of $g$. The necessity proof
+here permits separate offsets.
