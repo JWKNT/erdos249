@@ -242,3 +242,26 @@ assert [split(sum(w*prefix_bits(n+j) for n,w in zip(ns,weights)))
 assert [sum(w*phi(n+j)//2 for n,w in zip(ns,weights))
         for j in (0,1)] == [-7331250,14662500]
 print('Verified the four-unit return with levels 4, 2, 6 and four distinct weighted sums.')
+
+
+# Adjacent near-cancellation. Bound e_after/e_before with signed tail intervals.
+for n,k,levels,d,h,lo in (
+    (1781175,694663,[8,2,10],-18486,5120,956180),
+    (4898289,1910377,[7,4,9],253128,-1024,1002309),
+    (5769365,2250053,[6,3,8],535716,1536,997621),
+):
+    q = n-1-k
+    assert k+5 <= q-1 < q <= 2*k+2
+    assert q%20 == 11 and phi(q)==q-1 and phi(q-1)%4==0
+    assert [level(n+j,n-1+j) for j in (-1,0,1)] == levels
+    assert (phi(n)-phi(n-1))//2 == d
+    assert (phi(n+1)-phi(n))//2 == h-2*d
+    assert h and h%(1<<levels[2]) == 0 and levels[2] == levels[0]+2
+    z = 0
+    for r in range(1,81):
+        z = 2*z+(phi(n+1+r)-phi(n+r))//2
+    # |2^80 * (s_{n+1}-s_n) - z| <= (n+83)/2.
+    for a in (2*z-n-83,2*z+n+83):
+        den = a+(h<<81)
+        assert den>0 and lo*den < 10**6*a < (lo+1)*den
+print('Verified three adjacent recoveries, including endpoint error ratios on both sides of 1.')
