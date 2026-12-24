@@ -558,3 +558,39 @@ with an odd partner in the two-position sieve. They still
 cost $o_k(X/\ln X)$. Thus the prescribed order gives, in
 particular, independent choices of sign for all $k$ differences
 from the same prime endpoint.
+
+## 11. A finite check at one depth per bit
+
+These searches fix an entire depth before selecting the prime for
+each ordering. We used $d=210$, the largest primorial through
+$X^{1/3}$ at both scales. An eligible prime has all the label
+and current parity conditions of Section 10, with $p-K$ also
+prime and $3\bmod4$. We use the stronger requirements
+$p=1+2^m\bmod 2^{m+1}$, $A_m(p)=2^{m-1}$ and all the other
+labels zero.
+
+| $X$ | Bit $m$ | Depth $K$ | Tails | Eligible primes | Strict orders found |
+|---|---|---|---|---|---|
+| $2^{24}$ | 1 | 16,816,800 | 5 | 1,532 | 120 of 120 |
+| $2^{24}$ | 2 | 16,786,770 | 4 | 639 | 24 of 24 |
+| $2^{25}$ | 3 | 33,603,570 | 4 | 128 | 24 of 24 |
+
+The [certificate table](experiments/adjacent/unit_orders.tsv)
+lists indices in order of increasing tail, with index $i$
+meaning $p+id$. For example $01234$ at bit one gives
+$p=41{,}857{,}303$ and four negative differences from the
+prime endpoint. Each row certifies a lower bound
+$\texttt{margin97}/2^{97}$ on the smallest consecutive increase
+and an upper bound $\texttt{upper97}/2^{97}$ on the largest
+absolute difference from the first endpoint. For each order
+we retained the smallest such upper bound in the search.
+The table tests order and parity. It does not measure the
+asymptotic minimum of Section 1.
+
+Run $\texttt{python3}$ on
+[the search script](experiments/adjacent/unit_orders.py)
+to reproduce the table. The exact integer used for each tail
+is $b_n=\sum_{j=1}^{96}2^{96-j}a_{n+j}$. The omitted part
+satisfies $0\le 2^{96}s_n-b_n\le(n+98)/2$ by summing the
+geometric series with $\varphi(n+j)\le n+j$. Thus the order
+checks include the whole infinite tail.
