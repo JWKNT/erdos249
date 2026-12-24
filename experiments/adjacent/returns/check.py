@@ -67,3 +67,17 @@ assert [level(n+i,v+i) for i in range(-5,2)] == [2,3,4,6,13,4,15]
 assert [(phi(n+i)-phi(v+i))//2 for i in range(-4,2)] == [0,-3840,144,2752,-168,336]
 assert phi(n-4) == phi(v-4) == 11520
 assert error(821538,590651,4)[0] > 9733 << 245
+
+
+# A new depth for an existing return, legal over the entire extended range.
+n, v, k = 51246, 47202, 18039
+offsets = [-1431, -831, 390, 879, 947, 989, 1040, 1326, 1482, 1752, 2045, 2916]
+assert [level(n+i,v+i) for i in (-1,0,1)] == [20,2,22]
+assert [(phi(n+i)-phi(v+i))//2 for i in (0,1)] == [-90,180]
+assert error(n-1,v-1,20)[1]*10**6 < 293 << 245
+assert phi(n-1-k)%4 == 2 and phi(v-1-k)%4 == 0
+assert k+1+max(offsets)+3 <= v-1-k < n-1-k <= 2*(k+min(offsets))+2
+for i in offsets:
+    assert phi(n+i) == phi(v+i)
+    assert level(n+i,v+i) == 1 + level(n+i-1,v+i-1) <= k+i
+print('Verified 12 equal-totient offsets on the same two positions.')
