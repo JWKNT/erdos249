@@ -14,6 +14,10 @@ With $a_i=\varphi(i)/2$, the argument gives infinitely many pairs $n>v$ with $2a
 
 [Shrinking the rounding tolerance](experiments/adjacent/returns/tolerance.md) separates two finite tests. At $X=2^{25}$ and tolerance $2^{-10}$, the wider interval with even rounding gave $231$ nonzero residues modulo $32$ among $245$ individual pairs and no repeated gap. Applying the tolerance to the difference between two copies gave seven comparisons, all with different residues. Both tests check odd pairing.
 
+[A limit on the unshifted test](chen-normal.md) gives normal binary phases that pass every test on certain dense matchings. The modified coefficients can preserve all valuations and any fixed finite set of prime dilation laws. Full totient multiplicativity is missing.
+
+[Allowing the middle level to rise](chen-wide.md) gives a different disjoint matching with nonzero first increment and exact recovery. Its tests cover all but $o(X)$ digits in the interval, and a high level is visible at one of the first two slots. This matching does not certify a strict drop.
+
 [Weighting the preceding totients](chen-tilt.md) gives a normalized endpoint error at most $X\exp(-\mathcal D)$ with
 $$
  \mathcal D=\frac{\pi^2}3\frac{B^2}{\ln B}
