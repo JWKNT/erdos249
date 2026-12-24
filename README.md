@@ -2,9 +2,13 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[One rounded digit at the two positions](mobius-digit.md) predicts a Möbius difference modulo eight under rationality, with a fixed rounding margin. A [second version](mobius-digit.md#5-a-second-test-with-no-answer-supplied) checks only whether two outputs belong to $\{1,7\}$. Each uses the same signed positions across a scan. The first test returned $3,4,5$ in 330 of 896 finite comparisons. These three answers alone would suffice if they occurred at unbounded scales.
+
 [Positive density of the middle residues](chen-middle-density.md) strengthens the result below. At a fixed rounding tolerance, two signs at one odd position and different even partners now cover a positive fraction of the remaining residues after the forced power of two is removed. This gives a consecutive run of $\gg\ln\ln X$ middle levels. A bounded number of disjoint pairs suffices to cover all nonzero residues of a subgroup of bounded index in the normalized words.
 
 [One odd position with almost every middle level](chen-middle-levels.md) gives strict returns at a common depth against different even partners. With $B=\ln\ln X$, all but $O(\sqrt{B\ln B})$ levels through $2B$ occur, including a consecutive run of length $\gg\sqrt{B/\ln B}$. A [checked example](chen-middle-levels.md#6-four-consecutive-levels-at-one-depth) uses the positive position $6142739$ for levels $3,4,5,6$. Each comparison has coefficients $+1,-1$.
+
+[One common list of reference pairs](chen-reference-pairs.md) reproduces all the selected middle levels across $X^{1-o(1)}$ groups using $O(\ln X)$ reference pairs. The tails agree to any fixed polynomial precision. Rationality would force exact agreement even when the references are selected without using the tail coordinates.
 
 [Two signs at the original strict return](strict-rectangles.md) use the same depth, odd pairing and two unit coefficients. Interchanging two rectangular ranges gives opposite leading errors by $\varphi(2s)=\varphi(s)$ and $\mu(2s)=-\mu(s)$ for odd squarefree $s$. Equal signs at unbounded scales on the specified pairs would prove irrationality. [Seven checked pairs](strict-rectangles.md#5-checks-past-the-first-valuation-prediction) give equal signs even though they pass the first valuation test. One passes 12 bits of the prefix congruence.
 
