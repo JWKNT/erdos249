@@ -16,6 +16,8 @@ $$
 $$
 The [extra progression estimate](chen-prog.md) lets us prescribe prime factors just before each center. The saving can go to the absolute endpoint errors, to the entering precision or to a combination of both. The [previous construction](chen-precision.md) gave every fixed leading coefficient below $\pi^2/3$. The new upper bound still grows as $X^{1-o(1)}$.
 
+[Optimizing the two-position estimate](chen-optimal-tilt.md) gives a formula for every fixed order in $1/\sqrt{\ln B}$, including the full second coefficient $4\pi^3/9$. A matching upper bound for the count used in this argument explains how much we can gain by requiring each preceding totient to supply its own powers of two. It leaves open the possibility of gaining more by cancellation in the prefix.
+
 [Short gaps at the same precision](chen-short.md) give both $n-v$ and $|a_n-a_v|$ at most $X\exp(-c\ln X/B)$ for a fixed $c>0$, while retaining the full endpoint estimate above. The key is to choose large prime factors so that $W(n)/n$ is uniformly close to $5/4$ and $a_n/W(n)$ is close to $2/5$. Matching $W$ then controls both differences automatically.
 
 [Prescribed slopes and a shared odd position](chen-slopes.md) give growing groups with constant $W$ and every slope $(a_n-a_v)/(n-v)$ within $(\ln X)^{-A}$ of any chosen real number. One odd position has an unbounded number of even partners at the same depth and the same three levels. Each comparison still uses only $+1,-1$. The [finite checks](chen-slopes.md#5-finite-checks) include nine partners at levels $3,2,5$.
@@ -23,6 +25,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 [Vanishing absolute endpoint errors](chen-tiny.md) are possible using only individually strict pairs. We can keep $\gg\sqrt{\ln X}$ disjoint rows of bounded support, with **every nonempty signed subset** retaining nonzero middle increment and both absolute endpoint errors below $\exp(-c\sqrt{\ln X})$. Either every subset has a large strict drop, with visibility unresolved, or every subset has visible endpoints, with strictness unresolved. Rationality would force the first alternative eventually and every endpoint error to be exactly zero.
 
 [At most 22 pairs per row](chen-22.md) suffice for this dichotomy. Restricting the smaller prime factor in the sieve leaves a [positive margin verified with integers](experiments/adjacent/returns/chen_margin.py). This gives enough points on each progression to vary 22 parameters while preserving the total increment exactly.
+
+[A test of what local information can prove](chen-local-model.md) constructs two sparse perturbations of the half-totients. They preserve all individual valuations at two and the same local data on genuine pairs, but give opposite outcomes for combining pairs with tiny errors. Both perturbations lose multiplicativity.
 
 [Eight checked rows at $X=2^{20}$](chen-tiny.md#5-a-finite-family-with-both-properties) give both properties together. All 6,560 nonempty signed subsets have visible strict drops, odd pairing at suitable depths, nonzero absolute entering error below $2^{-13}$, and normalized endpoint errors below $2^{-24}$. The [integer verifier](experiments/adjacent/returns/tiny_rows.py) checks all combinations using 80 terms and a rigorous tail bound.
 
