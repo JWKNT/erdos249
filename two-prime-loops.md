@@ -6,7 +6,9 @@ Here is a sufficient condition for a two-position midpoint that
 uses just two primes to force a nonzero sum. The
 [isolated-exception bound](loop-divisors.md) motivates looking at
 more than one exceptional argument. Divisibility by three alone
-is enough for the positive test here.
+is enough for the positive test here. With larger real errors,
+[a one-edge return](prime-returns.md) works unconditionally at
+every sufficiently large scale.
 
 ## 1. A path test
 
