@@ -22,7 +22,9 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 ## Strict returns with more positions
 
-[Eight signed positions](strict-replacements.md) suffice for a strict drop, exact recovery and vanishing normalized endpoint error. With [ten positions](strict-replacements.md#5-ten-positions-with-vanishing-absolute-error), both absolute endpoint errors tend to zero as well. The missing condition is visibility of the entering level. A rational sum would force the endpoint errors of these returns to be exactly zero. [Simultaneous lifting](replacement-lifts.md) describes the resulting constraints on high prefix bits.
+[Six signed positions](six-strict.md) suffice at every large scale for a strict drop and vanishing normalized endpoint error. The proof uses nearly quadratic growth in the number of distinct sums of two neighboring totient pairs. We still need to force visibility of the entering level. [Six finite examples](six-strict.md#5-finite-tests) have visible levels $m,1,m+2$, odd pairing and absolute entering error below $1/X$.
+
+The [earlier construction with eight signed positions](strict-replacements.md) suffices for a strict drop, exact recovery and vanishing normalized endpoint error. With [ten positions](strict-replacements.md#5-ten-positions-with-vanishing-absolute-error), both absolute endpoint errors tend to zero as well. The missing condition is visibility of the entering level. A rational sum would force the endpoint errors of these returns to be exactly zero. [Simultaneous lifting](replacement-lifts.md) describes the resulting constraints on high prefix bits.
 
 [Visible strict returns](strict-midpoint.md) with a bounded number of signs give current pairing exactly one and prescribed levels $m,1,m+2$ for $2\le m\le\lfloor\log_2 X\rfloor$. All three normalized errors are at most $1/2$. If the sum is rational with odd denominator part $q$, the [sharp endpoint minimum](strict-denominator.md) at these levels is $1/(2q)$. Under irrationality, boundedly many signs give vanishing absolute endpoint errors on unbounded scales. The proof of the $1/2$ bound alone does not decide between these alternatives.
 
