@@ -114,7 +114,9 @@ Independence of the edge vectors does not imply independence
 of their evaluations on totients. In fact if $1+c<2\ln 2$
 then (2) forces all those defects to be zero for large $X$.
 The inequality $1+c>2\ln 2$ leaves room for a nonzero answer.
-This illustrates why increasing the translation range helps.
+Even here, [the odd divisor obstruction](loop-divisors.md)
+allows us to keep all but $o(X)$ pairs while forcing every such
+short cycle to have zero defect.
 
 ## 3. A four-edge equivalence with longer translations
 
