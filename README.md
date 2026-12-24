@@ -186,6 +186,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [A variable-gap return with middle level two](variable-return.md) would give sublinear real differences at all three slots under Dickson’s conjecture for three linear forms. Four forms would give exact visible levels $(s,2,s+2)$ for any $s\ge3$. Two checked examples have levels $10,2,12$ and $5,2,7$.
 
+[Two prime tests on four exponents](smooth-two-primes.md) gives an alternative multiplicative construction of a strict two-position return. Every finite set of prime exclusions leaves a positive proportion of the exponent vectors. Infinitude would require simultaneous primes on this sparse set. The [verified example](experiments/adjacent/returns/smooth.py) uses direct prefix checks and has visible levels $5,3,7$ with odd pairing.
+
 [A large sieve refinement](shifted-large-sieve.md) gives the constant $3/2$ in place of $1$ in the shifted-ratio result below, uniformly for $1\le |h|\le X/2$. [Three factors](shifted-pascadi.md) give $13/8$ for fixed nonzero $h$ using Pascadi’s triple convolution estimate. These bounds include every solution of $\varphi(n)=\varphi(n+1)$ and every gap-two return with separate cancellations outside the four-prime family.
 
 [Shifted totient ratios](shifted-ratios.md) gives a working proof of an upper bound $X\exp(-(1-o(1))H)$ with $H=\ln X\,\ln\ln\ln X/\ln\ln X$ outside the diagonal prime families for $a\varphi(n)=b\varphi(n+h)$, uniform over $1\le |h|\le X/2$ for fixed positive $a,b$. It applies to gap-two hits satisfying both cancellations separately outside the four-prime family. Only three of the [33 other strict examples](experiments/adjacent/returns/outside.tsv) have this property.
