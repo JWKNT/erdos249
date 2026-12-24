@@ -152,6 +152,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Odd pairing near almost every starting depth](fiber-depths.md) keeps the same exponents. For all but $o(X)$ choices of $K$ in $[X,1.05X]$ there are $X^{1-o(1)}$ disjoint pairs starting at one common depth in $\{K,K+2\}$. The proof estimates prime translates of the entire family before discarding repeated values or choosing which side splits.
 
+[Counting the remaining large prime factors](residual-primes.md) improves the $127/128$ exponent to $127/128-\eta$ for a fixed, extremely small $\eta>0$, while retaining $X^{1-\eta}$ pairs near almost every depth. This version tracks the error in the triple convolution proof and uses a sieve on the cofactor of a smooth divisor of $p-1$.
+
 [Repeated differences of middle totients](middle-translates.md) give a test for improving these exponents while keeping equality on the side that splits. For the partial smoothness sample, a fixed power saving below $X^2$ in a count of four distinct centers would suffice. In the stronger sample a prime factor above $X^{21/32+\epsilon}$ in $X^{1-o(1)}$ middle integers would suffice. Both arithmetic conditions remain open.
 
 [Prime predecessors in a single totient fiber](prime-fiber-levels.md) give $X^{0.24}$ anchors, each with $X^{0.24}$ partners at each of $\gg\sqrt{\ln X}$ common levels $m$. Each level is exactly $v_2(n-n')$ and doubles the two differences at the next step. Odd pairing works at $\gg X/\ln\ln X$ common depths. This construction uses a large sieve and the prime predecessor to identify the split from the gap.
