@@ -70,6 +70,17 @@ This follows from $Z(d)=2^d Z(0)$. It requires no assumption
 on the series, and the accuracy $2^{-b}$ beats every negative
 power of $\ln X$. It does not imply a valuation shortfall.
 
+**A sufficient test with no further multiplier.** Within any
+one of these large classes, find two copies with
+$J_d\not\equiv J\pmod{2^R}$. Since both prefixes are multiples
+of $2^R$, this is exactly the condition $v_2(J_*)<R$ in (2).
+It already implies at least one original unit-sign edge has a
+shortfall. Even a single such class at each of unbounded scales
+would prove irrationality. In fact a rational series forces
+every original $J$ to be zero modulo $2^R$ eventually.
+Our count forces repetitions of the gap and closeness of
+rounding errors, but leaves these integer residues uncontrolled.
+
 ## 2. A parity test
 
 Suppose $S=\sum_{i\ge1}2^{-i}\varphi(i)$ is irrational. At
@@ -146,6 +157,13 @@ The levels at $K$ are $5,1,7$, and at $K+d$ they are $5,4,7$.
 The rounded tails at those depths are $5374$ and $-14586$.
 The two differences in (1) meet the error bound directly at
 $b=9$, with respective integer targets $-19960,-131203$.
+In particular the two original rounded values both have
+valuation one. Their difference $-19960$ has valuation three,
+while both entering prefixes have valuation four. Thus the
+residue test above works at precision four in this example.
+Even before applying the second factor, $(2^d-1)T$ lies within
+$1/576$ of an integer of valuation three.
+
 The prefix differences at all four shifts $0,d,t,t+d$ are even.
 Consequently for an odd integer $N$ we get
 $$

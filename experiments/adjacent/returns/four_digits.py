@@ -38,6 +38,9 @@ def main():
         lo, hi = tail(s)
         assert target < lo <= hi < target + Fraction(1, 8)
 
+    # Both entering prefixes have valuation four from their levels.
+    assert -14586 - 5374 == -19960 and -19960 % 16 == 8
+    assert 5374 % 4 == -14586 % 4 == 2
     # P(s) mod 2 is just the last increment mod 2.
     assert all((a(n+s-1)-a(v+s-1)) % 2 == 0 for s in (0, d, t, t+d))
     first = difference(0, -19960)
