@@ -30,6 +30,14 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 ## Strict returns with more positions
 
+[The smallest obstructions to lifting a bit](short-certificates.md) are two rows with the same support. At four sites this is exactly two disjoint two-position pairs with equal entering level and different absolute increments. The [verified examples](short-certificates.md#2-exactly-checked-examples) include two such pairs at level 25 whose difference gives levels $28,4,30$ and normalized error below $2^{-14}$.
+
+[Two incompatible rows and sparse binary expansions](lift-gaps.md) give an irrationality criterion on an expanded interval. On the interval with a common legal depth, persistent consistency forces a sparse signed expansion after multiplication by an odd integer. The [exact gap threshold](lift-gaps.md#6-exact-threshold-for-every-odd-denominator) depends on the gcd of that integer with each partial numerator. Ruling out these expansions for the totient series remains open.
+
+[One measured bit and no coverage condition](parity-lift.md) uses a forward error tolerance $2^{-t}$ and $O(t)$ signs. An equivalent rank test uses zero prefix bits. Both allow prescribed current pairing one. A [tradeoff](parity-lift.md#7-trading-forward-accuracy-for-additional-low-bits) removes the forward test when $M/X\to\infty$, using $O(\log(M/X))$ signs.
+
+[Distinct middle values for corrections](chen-middle.md) reduce the short-window criterion to 20 signs. The [quadratic precision estimate](chen-middle.md#6-an-unconditional-estimate-at-quadratic-precision) gives disjoint strict returns with at most 22 signs and absolute endpoint error $O(X^{-1+\varepsilon})$. Visibility for these returns remains open.
+
 [Can the relations survive one more bit?](strict-bit.md) asks for one bit per center preserving all the short relations. With **four signs**, the system is inconsistent at $X=4096,8192,16384,32768$ for both $M=8X$ and $M=X^2/512$. At $X=32768$ the first modulus gives rational nullity two and the second gives [levels $22,1,24$](strict-bit.md#increasing-the-precision) with both normalized endpoint errors below $2^{-16}$. [Explicit certificates](experiments/adjacent/returns/lift.py) check the obstructions without reading the true next bit. Inconsistency at unbounded scales with $M/X\to\infty$ would settle irrationality.
 
 [At most 28 signed positions](strict-window.md) give a strict return test for irrationality within an arbitrarily slowly growing window above $\log_2 X$ bits. The [three-sum estimate](chen-triples.md) gives a positive density of sums of three neighboring totient pairs. If the test fails at a scale, a single rational with odd denominator part dividing $2^g-1$ for a short period $g$ must approximate the series across a block of length proportional to $X$. We still need successes at unbounded scales.
