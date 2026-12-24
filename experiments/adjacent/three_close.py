@@ -117,20 +117,20 @@ def trial(j, width_log, word):
             # Test the first differing bit on labels with the true past.
             t = valuation(W)+1
             assert k < t <= n+k
-            for end in (y,z):
-                diff = label(x,t) ^ label(end,t)
+            found = False
+            for start,end in ((x,y),(x,z),(y,z)):
+                diff = label(start,t) ^ label(end,t)
                 if not diff:
                     continue
+                found |= start == x
                 bit = 1+valuation(diff)
                 assert k < bit <= t
-                assert (label(x,bit)-label(end,bit)) % (1 << bit) == 1 << (bit-1)
-                bound = abs(future(x)-future(end))+end+130
+                assert (label(start,bit)-label(end,bit)) % (1 << bit) == 1 << (bit-1)
+                bound = abs(future(start)-future(end))+end+130
                 upper = ((bound*10**9-1) >> (128+bit))+1
-                row = (upper,x,end,bit)
+                row = (upper,start,end,bit)
                 best = row if best is None else min(best,row)
-                break
-            else:
-                raise AssertionError('no split on the two tested edges')
+            assert found
         if on_line:
             assert len(gaps) <= 1
         else:

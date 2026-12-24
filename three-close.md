@@ -231,12 +231,13 @@ rotation multiplies by $2^{g/p}$ modulo $2^g-1$. The program also
 checks the reduced denominator directly at gaps below 1024.
 
 The code checks (4) in each bin and extracts a midpoint from
-each nonzero determinant. The last five columns give the best
-normalized upper bound, rounded up in $10^{-9}$ units, its
+each nonzero determinant. It tests all three edges through
+$1+v_2(W)$. The last five columns give the best normalized
+upper bound among these splits, rounded up in $10^{-9}$ units, its
 endpoints, level and a verified depth with odd pairing.
-For instance $X=2^{19}$, $i=1323714$, $j=1388724$,
-$m_0=5$ and $K=524351$ give a normalized error less than
-$1.0233\cdot10^{-5}$. The finite calculations give no proof
+For instance $X=2^{19}$, $i=1314797$, $j=1364023$,
+$m_0=4$ and $K=524338$ give a normalized error less than
+$8.07\cdot10^{-7}$. The finite calculations give no proof
 that a nonzero determinant persists at unbounded scales.
 
 Run from `experiments/adjacent`.
