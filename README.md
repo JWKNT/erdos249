@@ -198,6 +198,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Fixed gaps and the first odd gap](fixed-gap-returns.md) proves that for each fixed $g\ge2$, finitely many four-prime families account for all but $O_g(X/(\ln X)^{5-o(1)})$ exact returns. The first odd gap admitting such a family is **961**. The [checker](experiments/adjacent/returns/odd_gaps.py) verifies a strict return with levels $6,5,8$ and odd pairing. Dickson’s conjecture would give infinitely many with levels $965,5,967$.
 
+[Why the residual is 48](quadratic-rigidity.md) proves uniqueness of the nonzero residual for quadratic gap-two identities with two semiprime cofactors and two prime cofactors at fixed multipliers. [All choices of the two slots](quadratic-layouts.md) are included, even squares. The [exponent sieve](experiments/adjacent/returns/rigidity.cpp) reduces a bound of $10^{25}$ for the two exponents to one pair.
+
 [Gap two with residual 48](quadratic-gap-two.md) gives an exact strict return outside the four-prime family. The [certified hit](experiments/adjacent/returns/quadratic.py) at $n=214725181010003648$ has levels $5,3,7$ and odd pairing. We obtain infinitely many disjoint polynomial families with the same nonzero residual. Schinzel's hypothesis H would give infinitely many hits in each family.
 
 [One or two composite cofactors](two-composite.md) at a fixed gap $g\ge2$ contribute $O_g(X(\ln\ln X)^8/(\ln X)^6)$ after stripping the primes through $g+1$. At gap two, a parity test explains all three strict separate cancellations outside the four-prime family in the scan. Of the 33 strict exceptions, 23 have three or four composite cofactors.
