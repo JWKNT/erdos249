@@ -42,6 +42,14 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [Typical levels of exact matches](chen-typical.md) describe what happens after filtering the original $Y=(\ln X)^5$ sample. Among distinct pairs with the same weighted sum, a proportion $1-o(1)$ have the strict drop and recovery, yet their normalized endpoint errors are $X/(\ln X)^{2\ln 2+o(1)}$. Within this sample a proof by vanishing errors would have to find exceptional matches.
 
+## Odd moduli and positive blocks
+
+[Two positions with a prescribed odd divisor](odd-gap-match.md) give an irrationality test using a congruence on the block between them and only $(2+o(1))\ln\ln X$ initial binary digits. For an odd multiple of $d$ between the positions, the modulus $2^d+1$ turns a difference into a sum of positive tails. An [exact example](odd-gap-match.md#5-an-opposite-parity-example) has gap $3623\cdot30$.
+
+[One centered residue per scale](one-residue.md) suffices for a sign test on a positive block of $\log_2 X$ consecutive totients plus an arbitrarily slowly growing extra length. The [two-modulus argument](odd-sign.md) allows a different split of the input between binary digits and odd moduli. In the fixed multiplier version of the single-residue test, [an integer scan](experiments/adjacent/returns/odd_sign.py) finds witnesses for every $q\le100000$ somewhere among 18 consecutive scales. The required infinitely many successes remain open.
+
+[A square-root bound on simultaneous tail repetitions](prime-two-shifts.md) applies at every prime start, with a stronger estimate outside a small exceptional set. The proof bounds the number of solutions of $An+B\varphi(n)=m$ with positive weights by following the prime factors of $n$ in increasing order. The known repetition counts under rationality still fall short of this bound.
+
 ## Strict returns with more positions
 
 [The smallest obstructions to lifting a bit](short-certificates.md) are two rows with the same support. At four sites this is exactly two disjoint two-position pairs with equal entering level and different absolute increments. The [verified examples](short-certificates.md#2-exactly-checked-examples) include two such pairs at level 25 whose difference gives levels $28,4,30$ and normalized error below $2^{-14}$.
