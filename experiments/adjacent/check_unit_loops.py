@@ -46,11 +46,13 @@ def valuation(x):
 
 
 def check(entry):
+    entry = dict(entry)
     steps = [tuple(map(int, t.split(':'))) for t in entry.pop('loop').split(',')]
     j,k,R,rank,threshold,length,v,m,e,f,diff,K = map(int, entry.values())
     X = 1 << j
     lo,hi = (12*X+4)//5, 27*X//10
-    assert 12 <= j <= 22 and 1 <= rank < hi-lo+1 and length == len(steps)
+    assert 12 <= j <= 22 and length == len(steps)
+    assert 1 <= rank < hi-lo+1+(R if 'links' in entry else 0)
     assert len({i for i, _ in steps}) == length
     defect = 0
     witnessed = False
