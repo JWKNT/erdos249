@@ -209,3 +209,36 @@ for side,i,j,a,b,p,k,expected in (
     assert k+5 <= v-1-k < n-1-k <= 2*k+2
     assert (a*phi(n-1-k)-b*phi(v-1-k))%4==2
 print('Verified four shared-prime returns, including two with unit coefficients.')
+
+
+# Two differences of prime parameters. The four signs stay fixed.
+ts = (967596,923346,1057728,1019778)
+assert 253*(ts[0]-ts[1]) == 295*(ts[2]-ts[3])
+assert all(phi(1+h*t) == h*t for h in (575,552,550) for t in ts)
+ns = [i*(1+575*t) for i,t in zip((24,24,22,22),ts)]
+weights = (1,-1,-1,1)
+k = 5096869932
+assert k+5 <= min(ns)-1-k < max(ns)-1-k <= 2*k+2
+assert [phi(n-1-k)%4 for n in ns] == [2,0,0,0]
+assert phi(ns[0]-1-k) == ns[0]-2-k
+assert [phi(n)+phi(n+1)//2 for n in ns] == [
+    w*t for w,t in zip((10120,10120,11800,11800),ts)
+]
+assert len(set(phi(n)+phi(n+1)//2 for n in ns)) == 4
+
+
+def prefix_bits(n):
+    return sum((phi(n-i)//2) << i for i in range(16)) % 2**16
+
+
+def split(bits):
+    assert bits % 2**16 != 0
+    return (bits & -bits).bit_length()
+
+
+assert [split(prefix_bits(n-1)) for n in ns] == [7,6,5,4]
+assert [split(sum(w*prefix_bits(n+j) for n,w in zip(ns,weights)))
+        for j in (-1,0,1)] == [4,2,6]
+assert [sum(w*phi(n+j)//2 for n,w in zip(ns,weights))
+        for j in (0,1)] == [-7331250,14662500]
+print('Verified the four-unit return with levels 4, 2, 6 and four distinct weighted sums.')
