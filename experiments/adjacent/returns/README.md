@@ -102,3 +102,12 @@ scaling by $2^{80}$, the remaining difference has magnitude
 at most $(a+82)/2$. Every recorded sign survives that bound.
 The checker verifies the odd pairing, the full legal depth
 range, the equal totients, the exact split levels and coverage.
+
+## Shared prime factors
+
+The [multiplier search](shared.md) isolates four pairs of multipliers
+with an exact unit-weight identity and includes two checked unit
+examples as well as examples with coefficient magnitudes $(2,3)$
+and $(5,4)$. The [verification script](check.py) also checks
+the [gap-six family](../../../gap-six.md) and the
+[variable-gap family](../../../variable-return.md).

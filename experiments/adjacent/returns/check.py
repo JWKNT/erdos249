@@ -184,3 +184,28 @@ for r,q,k,m in ((17,14303,3009353,10),(131,23,38424,5)):
     assert k+5 <= v-1-k < n-1-k <= 2*k+2
     assert phi(n-1-k)%4 == 2 and phi(v-1-k)%4 == 0
 print('Verified the variable-gap returns with levels 10, 2, 12 and 5, 2, 7.')
+
+
+# Shared-prime specializations. Verify with the integers themselves.
+def weighted_level(n,v,a,b):
+    z = sum((a*phi(n-h)-b*phi(v-h)) << h for h in range(40))
+    assert z%(1 << 40)
+    return (z & -z).bit_length()-1
+
+
+for side,i,j,a,b,p,k,expected in (
+    (0,299,269,1,1,14272201,1535688846,[8,5,10]),
+    (1,50,40,1,1,318001,5867130,[7,6,9]),
+    (1,100,90,2,3,415801,15135166,[8,6,10]),
+    (0,26,23,5,4,6369841,58602587,[7,6,9]),
+):
+    n,v=(i+side)*p-side,(j+side)*p-side
+    assert (n+1-side)%(i+1-side)==(v+1-side)%(j+1-side)==0
+    for prime in (p,(n+1-side)//(i+1-side),(v+1-side)//(j+1-side)):
+        assert phi(prime)==prime-1
+    d=a*phi(n)-b*phi(v)
+    assert d and 2*d + a*phi(n+1)-b*phi(v+1)==0
+    assert [weighted_level(n+h,v+h,a,b) for h in (-1,0,1)]==expected
+    assert k+5 <= v-1-k < n-1-k <= 2*k+2
+    assert (a*phi(n-1-k)-b*phi(v-1-k))%4==2
+print('Verified four shared-prime returns, including two with unit coefficients.')

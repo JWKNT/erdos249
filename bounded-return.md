@@ -178,6 +178,10 @@ prime supports of $u_e+1,u_{e'}+1$ and equal integer weighted
 sums. The private prime of $b_j$ prevents that equality here.
 This explains why increasing the accuracy of the ratio alone
 does not make these coefficients units.
+The [shared-prime search](experiments/adjacent/returns/shared.md)
+exhibits individual pairs meeting the equality condition, including
+two finite returns with strict drops. The tuple proof needs
+control over which prime candidates succeed to use such pairs.
 
 ## 4. Prescribing the tails after the return
 

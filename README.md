@@ -172,6 +172,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Exact returns with power savings](power-returns.md) use coprime factors with a common totient to get endpoint errors at most $X^{.785}$ at length two, or $X^{.8925}$ at all three slots, with a visible midpoint at one of them. The [two-term scan](experiments/adjacent/returns/README.md) found 1,471,445 nonconstant returns with a strict drop. The pair $38068,37396$ gives equal earlier totients, levels $2,3,4,6,13,4,15$ and both return errors below $0.011813$ with odd pairing.
 
+[A shared-prime search](experiments/adjacent/returns/shared.md) found four pairs of multipliers giving exact unit-weight cancellation through 10,000 in the stated range. Two have checked visible drops with levels $8,5,10$ and $7,6,9$. The common multiplier identity is exact, while getting the three specified primes together infinitely often remains open.
+
 [Testing an exact return with four positions](return-criterion.md) gives an irrationality criterion at height $O(X^{.8925})$. If strict unit drops eventually disappear the exponent improves to $.7849$. [What low residues can force](return-residues.md) shows why the two block totients alone cannot certify a strict drop. [Restrictions on prime constructions](return-obstructions.md) explain why cancelling a shared cofactor directly cannot eliminate the third prime in the opposite-corner construction.
 
 [A variable-gap return with middle level two](variable-return.md) would give sublinear real differences at all three slots under Dickson’s conjecture for three linear forms. Four forms would give exact visible levels $(s,2,s+2)$ for any $s\ge3$. Two checked examples have levels $10,2,12$ and $5,2,7$.
