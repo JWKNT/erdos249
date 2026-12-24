@@ -68,8 +68,8 @@ we obtain visibility and a growing upper bound, whereas here
 the combined error tends to zero. Relative to the
 [six-site test](six-strict.md), the extra restriction here is
 that the individual edges must already match $W$ and exhibit
-the strict pattern. The proof does not give a bounded number of
-edges.
+the strict pattern. The [fixed-support refinement](chen-bounded-sums.md) gives a
+bounded number of edges with a weaker error estimate.
 
 ## 2. Why the middle increment survives
 
@@ -585,8 +585,14 @@ matches $W$ and has a visible strict drop.
 The [integer verifier](experiments/adjacent/returns/edge_sums.py)
 uses 80 terms and a bound on the discarded tail. For each
 example it also verifies a depth isolating each of the sites
-as the only odd one. The examples were selected by comparing
-prefix residues of single edges and sums of two edges. They
-make no claim about the asymptotic constants or optimality.
+as the only odd one. The [candidate search](experiments/adjacent/returns/edge_search.cpp)
+compares the low 19 bits of single prefixes, then the low 32
+bits of sums of two prefixes. For the latter search it keeps
+edges with $m\ge7$ and estimated $|T|<25000$. Floating point
+is used only for selection. The results can differ by a global
+sign or the ordering of pairs. These examples make no claim
+about the asymptotic constants or optimality.
 
+    c++ -O3 -std=c++17 experiments/adjacent/returns/edge_search.cpp -o /tmp/edge_search
+    /tmp/edge_search
     python3 -B experiments/adjacent/returns/edge_sums.py
