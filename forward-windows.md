@@ -310,6 +310,19 @@ is $q(e,f)$. It also counts the integral predictions by comparing
 fractional parts with the same reduced denominator, and checks
 (8) on one entire cell per run after the predictions.
 
+For the 2,632 right pairs the column `Q1` counts cases with
+$q(e,f)=1$. There were none. The columns `Q_half` and `Q_90`
+count those with $q(e,f)>2^{g/2}$ and $q(e,f)>2^{0.9g}$,
+respectively, where $g=f-e$. These gave **2,631** and
+**2,629** pairs. The maximum of $g-1-\lfloor\log_2 q(e,f)\rfloor$
+over a run is `max_loss`. Across all seven runs it never
+exceeded 17. The column `full_order` counts cases with
+$\operatorname{ord}_{q(e,f)}(2)=g$. The only exception was
+$(e,f)=(84781,84791)$ with $q(e,f)=31$ of order five at gap
+ten. That pair still split at bit seven. See the
+[unconditional bound with larger real error](large-odd-pairs.md)
+for a comparison.
+
 For example $X=2^{18}$ gave $e=671227$, $f=676249$, $m=5$
 and $K=262164$ with $|s_e-s_f|/2^m<3.422\cdot10^{-6}$.
 The final five columns report the smallest certified upper
