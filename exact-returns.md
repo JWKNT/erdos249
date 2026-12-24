@@ -263,12 +263,13 @@ number $O(2^{w+b+r}X/M)=o(X)$.
 In the second case some of the interior levels could be higher
 than the depth. In the first case the endpoints could be hidden,
 but the interior level is bounded by $1+\log_2(4X/M_{\rm odd})$.
-For a fixed anchor in the second case one can retain at least
-half its selected levels with odd pairing at $\gg X/\ln X$
+For a fixed anchor in the second case one can retain all
+its selected levels with odd pairing at $\gg X/\ln X$
 depths. First group by parity as well. When the anchor position
 is prime $3\bmod4$, each partner loses only an $O(\ln\ln X/\ln X)$
 fraction of depths by the [two-prime upper sieve](prime-fiber-levels.md#5-many-depths-simultaneously).
-Average over the levels.
+A union bound over the $w$ selected partners works because
+$w\ln\ln X/\ln X=o(1)$.
 
 If $S=\sum_{i\ge1}2^{-i}\varphi(i)$ is irrational, at unbounded
 scales the [successive-scale estimate](power-ties.md#5-size-of-the-missing-step)
