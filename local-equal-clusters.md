@@ -48,6 +48,11 @@ The normalized error bound in (1) still grows with $X$.
 The gain here is location and the short gap. In Section 6
 these give a sublinear delay in an equivalent irrationality test.
 
+[Varying the common residue](every-depth-clusters.md) gives an
+alternative with either odd role at almost every exact depth.
+It changes the divisibility cutoff and allows the lists of gaps
+and levels to depend on the depth.
+
 ## 2. Choosing the multipliers
 
 We use the following consequence of Maynard's argument. Take $k$
