@@ -1,8 +1,9 @@
 """Exact finite certificates for five-weights.md. Run with python3 -B."""
-from itertools import combinations, product
+from itertools import combinations
 from math import isqrt
 
 from mobius_digit import a, check_partner, code, inputs, totients
+from mobius_square import mobius
 
 WEIGHTS = (-8, -2, 1, 2, 3)
 
@@ -38,14 +39,24 @@ def upper(weights):
 
 
 def lower():
+    # The same verified gap as the first scan. The totient phase is free.
+    X, g = 1 << 16, 120
+    times = (55708, 55723, 55717, 55719, 55746, 55726, 55713)
+    mu, _ = mobius(max(times)+g+1)
     remaining = set(combinations(range(16), 4))
-    for i, k, h in product(range(1, 8), range(-2, 3), range(-2, 3)):
-        assert 9*dist(2*i, 16) > 16
-        allowed = [w for w in range(16)
-                   if all(dist((4*i*w+8*k+h)*r, 64) <= 16 for r in (1, 8))]
-        remaining.difference_update(combinations(allowed, 4))
+    for n in times:
+        assert (85*X+99)//100 <= n < 88*X//100
+        k, h = (mu[m]-mu[m+g] for m in (n, n+1))
+        print(f"n={n}, correction digits {k}, {h}")
+        for i in range(1, 16):
+            if i == 8:
+                continue
+            assert 9*dist(2*i, 16) > 16
+            allowed = [w for w in range(16)
+                       if all(dist((4*i*w+8*k+h)*r, 64) <= 16 for r in (1, 8))]
+            remaining.difference_update(combinations(allowed, 4))
     assert not remaining
-    print("All 1820 four-element subsets have a two-digit counterexample.")
+    print("All 1820 four-element subsets covered with actual Möbius digits.")
 
 
 def scan(exponent, i, j, K):

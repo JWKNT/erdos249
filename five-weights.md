@@ -85,18 +85,29 @@ in absolute value, since $b-a'\ge .026X$ and $g,g'\le .0252X$ eventually for eit
 
 ## 4. Why four weights cannot give this local lemma
 
-Allow arbitrary digit differences in $\{-2,-1,0,1,2\}$ for the correction. For **any** four integer weights there is an initial point with $\|2t\|>1/9$ that avoids the forbidden outputs forever, even allowing errors up to $1/32$ per reading. It suffices to take
-$$
-                t=i/16,\qquad y=k/8+h/64,\quad
-                1\le i\le7,\quad |k|,|h|\le2
-$$
-with integer parameters. After two steps both coordinates vanish modulo one. For each of the 175 triples collect the residues $u\bmod16$ satisfying
+Even with the **genuine Möbius correction** from the first strict example, any fixed four integer weights can fail to give (2) for a freely chosen initial totient phase. The choice of the phase and the start may depend on the four weights. The correction is fixed throughout, including all later digits.
+
+Take $X=2^{16}$ and $g=120$ from the pair $168767,168407$ at $K=65583$. Put $k=\mu(n)-\mu(n+g)$ and $h=\mu(n+1)-\mu(n+1+g)$. The following starts all lie in the first 128 trials of this scan.
+
+| $n$ | $k$ | $h$ |
+|---:|---:|---:|
+|55708|0|0|
+|55723|2|0|
+|55717|0|−2|
+|55719|1|0|
+|55746|1|2|
+|55726|2|−2|
+|55713|1|−2|
+
+Use $t_n=i/16$ for $1\le i\le15$ with $i\ne8$, so $\|2t_n\|\ge1/8>1/9$. For each row and each such $i$ collect the residues $u\bmod16$ satisfying
 $$
              \|r(4iu+8k+h)/64\|\le1/4 \qquad(r=1,8).
 $$
-The verifier removes all four-subsets of each collected list from the set of $\binom{16}{4}=1820$ possibilities. None remain. Repeated residues are covered by extending to a four-subset. The margin follows from $8/4+1/32<5/2$.
+The verifier calculates the table by a Möbius sieve and removes every four-subset of each collected list from the $\binom{16}{4}=1820$ possibilities. None remain. Repeated residues are covered by extending to a four-subset.
 
-This is optimality only for the forward implication (2) with arbitrary bounded digit differences, even if more later observations are allowed and the conclusion is weakened to $\|2t_n\|\le1/9$. The example makes no assertion about earlier readings, actual Möbius correlations or the irrationality criterion with fewer weights.
+Indeed $y_n=k/8+h/64+y_{n+2}/64$ modulo one, taking the centered representative of $y_{n+2}$. At the first two times the omitted correction costs at most $(2/7)/64$ and $(2/7)/8$ respectively. Hence $\|ut_j+y_j\|\le1/4+(2/7)/8=2/7$ at both times. Thereafter $t_j=0$ modulo one and the same bound holds forever. Even allowing errors of $1/32$ in every reading, $16/7+1/32<5/2$ prevents all three forbidden outputs.
+
+This proves optimality for a uniform forward implication with a free initial phase, even with an unlimited number of later readings at these starts. It does not exhibit such a phase for the actual $S$, prove that these correction patterns recur at unbounded scales, or exclude a test using earlier readings or a different weight choice at each start.
 
 ## 5. Finite checks
 

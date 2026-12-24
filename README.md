@@ -2,7 +2,7 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
-[Just the forbidden outputs 3, 4 or 5](five-weights.md) give an equivalent test for irrationality with five fixed weights on the totient term and the same Möbius correction. This uses the original two signed positions at varying depths. The [integer verifier](experiments/five_weights.py) checks the three-step implication, the limit of four weights for arbitrary bounded correction digits, and 795 hits in 896 finite trials.
+[Just the forbidden outputs 3, 4 or 5](five-weights.md) give an equivalent test for irrationality with five fixed weights on the totient term and the same Möbius correction. This uses the original two signed positions at varying depths. The [integer verifier](experiments/five_weights.py) checks the three-step implication, the limit of four fixed weights with actual Möbius digits and a free initial phase, and 795 hits in 896 finite trials.
 
 [Rare bits and many words](mobius-words.md) gives a test at the same two signed positions. Only a vanishing fraction of the predicted parities are odd, yet the number of length-$k$ words is $2^{(6/\pi^2+o(1))k}$ through $k\le c\ln X/\ln\ln X$ for $c<\pi^2/9$. A fixed shortfall in the exponent for the actual rounded parities at unbounded scales would prove irrationality.
 
