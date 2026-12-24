@@ -152,6 +152,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Odd pairing near almost every starting depth](fiber-depths.md) keeps the same exponents. For all but $o(X)$ choices of $K$ in $[X,1.05X]$ there are $X^{1-o(1)}$ disjoint pairs starting at one common depth in $\{K,K+2\}$. The proof estimates prime translates of the entire family before discarding repeated values or choosing which side splits.
 
+[Repeated differences of middle totients](middle-translates.md) give a test for improving these exponents while keeping equality on the side that splits. For the partial smoothness sample, a fixed power saving below $X^2$ in a count of four distinct centers would suffice. In the stronger sample a prime factor above $X^{21/32+\epsilon}$ in $X^{1-o(1)}$ middle integers would suffice. Both arithmetic conditions remain open.
+
 [Prime predecessors in a single totient fiber](prime-fiber-levels.md) give $X^{0.24}$ anchors, each with $X^{0.24}$ partners at each of $\gg\sqrt{\ln X}$ common levels $m$. Each level is exactly $v_2(n-n')$ and doubles the two differences at the next step. Odd pairing works at $\gg X/\ln\ln X$ common depths. This construction uses a large sieve and the prime predecessor to identify the split from the gap.
 
 [Equal totients with a forced first split](equal-split.md) give $X^{1-o(1)}$ disjoint pairs at every large scale, with coefficients $+1,-1$, odd pairing and exact doubling of both differences. Put $h=\lfloor\sqrt{\ln X}/\ln\ln X\rfloor$. The common midpoint levels are $m=h+O((\ln\ln X)^2)$ and $m+1$. The absolute error is $O(X2^{-h})$ at both depths. The normalized bound still grows. This construction uses the prime number theorem in a fixed progression, congruences and inclusion-exclusion.
