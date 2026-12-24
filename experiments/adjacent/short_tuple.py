@@ -98,5 +98,5 @@ additions = 2 * 512 + 2 * blocks
 C = 3 * doublings + 2 * additions
 print("entropy coefficient, denominator threshold", C, 4 * (3 + 3 * C))
 assert 4 * (3 + 3 * C) < 1300000
-# Exponent budget in units of 10^(-9). Keep the earlier matching loss.
+# Exponent budget in units of 10^(-9). Include the new gap and label-counting losses.
 assert 741 + 20 + 1 + 4 < 10**9 / 1300000
