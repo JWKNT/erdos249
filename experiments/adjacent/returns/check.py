@@ -265,3 +265,23 @@ for n,k,levels,d,h,lo in (
         den = a+(h<<81)
         assert den>0 and lo*den < 10**6*a < (lo+1)*den
 print('Verified three adjacent recoveries, including endpoint error ratios on both sides of 1.')
+
+
+# The unique fixed-multiplier family at gap two.
+for t,n,k,ms,screen in (
+    (392,84698,33038,[3,2,5],True),
+    (3872,836378,326198,[5,2,7],False),
+    (30192,6521498,2543426,[7,2,9],False),
+):
+    p,q=9*t+1,8*t+1
+    r,s=12*p+1,24*p+1
+    assert all(phi(w)==w-1 for w in (p,q,r,s))
+    assert n==2*r==27*q-1==24*p+2==s+1
+    assert [phi(w) for w in (n,n+1,n-2,n-1)] == [12*p,16*(p-1),8*(p-1),24*p]
+    assert 2*phi(n)==phi(n-1) and 2*phi(n-2)==phi(n+1)
+    assert (phi(n)-phi(n-2))//2==2*(p+2)
+    assert all(phi(n-j)%(1<<(7-j))==0 for j in (3,4,5)) == screen
+    assert [level(n+j,n-2+j) for j in (-1,0,1)]==ms
+    assert k+5<=n-3-k<n-1-k<=2*k+2
+    assert phi(n-1-k)%4==2 and phi(n-3-k)%4==0
+print('Verified three exact gap-two returns with strict drops and odd pairing.')

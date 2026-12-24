@@ -186,6 +186,10 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [A variable-gap return with middle level two](variable-return.md) would give sublinear real differences at all three slots under Dickson’s conjecture for three linear forms. Four forms would give exact visible levels $(s,2,s+2)$ for any $s\ge3$. Two checked examples have levels $10,2,12$ and $5,2,7$.
 
+[The unique fixed-multiplier family at gap two](gap-two-return.md) has $n=24p+2$, $v=n-2$. Two separate identities $2a_n=a_{v+1}$ and $2a_v=a_{n+1}$ give exact recovery. The [checker](experiments/adjacent/returns/check.py) verifies levels $3,2,5$, $5,2,7$ and $7,2,9$ with odd pairing. Dickson's conjecture for four forms implies infinitely many strict drops. The same fixed-multiplier approach is impossible at gap one.
+
+[Two prime multiples at gap one](two-multipliers.md) leave at most $X^{1/2+o(1)}$ exact returns with multipliers $\le X^{o(1)}$. For two powers of two up to $\ln X$ every sufficiently large solution has three equal totients, precluding a strict drop.
+
 [Unit coefficients at gap six](gap-six.md) give two checked instances of the level pattern $6,1,8$ with half-totient differences $3,-6$. Dickson’s conjecture for four forms would give infinitely many. A larger-gap version would keep the middle level at one, let the starting level grow arbitrarily high and make all three real differences sublinear.
 
 [Three prime forms for a strict drop](three-prime-return.md) share a prime between opposite corners of the block. Dickson’s conjecture for three forms would give arbitrarily high starting levels followed by level 3 and exact recovery. A fourth form would give prescribed visible levels $(s,3,s+2)$ for every $s\ge7$. The [checker](experiments/adjacent/returns/check.py) verifies one case $(8,3,10)$ unconditionally. These pairs have large real errors and no imposed equal incoming totients.
