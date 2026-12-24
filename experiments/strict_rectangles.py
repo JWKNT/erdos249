@@ -81,6 +81,8 @@ def verify(exponent, n, v, K, J):
     for A, D in ((2*s-1, s-1), (s-1, 2*s-1)):
         low, high = rectangle(n, v, A, D, mu, phi)
         assert low*high > 0 and low <= hi and high >= lo
+        # Doubling and quadrupling stay strictly inside the centered interval.
+        assert -Fraction(1, 2) < 4*low <= 4*high < Fraction(1, 2)
         signs.append('+' if low > 0 else '-')
     assert signs[0] == signs[1]
     if hi < 0:
