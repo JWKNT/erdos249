@@ -17,6 +17,9 @@ and [Vaughan's inequality](https://arxiv.org/pdf/1309.2730#page=2).
 There is no prime-tuple hypothesis or assumption on the
 irrationality of the series. This is a working proof.
 
+The [common divisor construction](chen-precision.md) improves
+the exponent further by allowing the totients to vary.
+
 ## 1. Precise version
 
 Write $L=\ln X$, $B=\ln L$, $Q=B\ln B$ and

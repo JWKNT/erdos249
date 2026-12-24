@@ -8,7 +8,7 @@ increments agree to too many binary digits. A separate estimate
 on the real tails makes the two outer levels visible.
 
 This is a working proof of an intermediate statement for Erdős #249.
-The [stronger endpoint estimate](chen-tradeoff.md) saves more than
+The [stronger endpoint estimate](chen-precision.md) saves more than
 every fixed power of $\ln X$. Its upper bound still grows.
 
 ## 1. Result

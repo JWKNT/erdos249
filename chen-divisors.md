@@ -39,8 +39,9 @@ can vary. The number of available multiplier pairs divided by
 $F^2/G$ is at least
 $\exp((\sigma^2/2-o(1))B^2/\ln B)$, or
 $\exp((\zeta(2)\sigma^2/2-o(1))B^2/\ln B)$ in Section 5.
-This is a family estimate only. Using it in a strict return
-argument also requires bounding collisions for varying totients.
+Section 6 proves optimality for the ratio in (1). The
+[collision estimate for varying totients](chen-variable.md)
+lets us use this count in a [strict two-position return](chen-precision.md).
 
 ## 1. Primes with prescribed small part of the predecessor
 
