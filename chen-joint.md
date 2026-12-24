@@ -439,7 +439,7 @@ The probability that all sites are distinct tends to one.
 For each selection of $k$ slots in each sample consider
 the pair of labels
 $$
-           \left(A_{\rm sum},\
+           \left(A_{\rm sum},
                  \left\lfloor e^D T_{\rm sum}/X\right\rfloor\right).
 $$
 For two independent uniform selections from the same draws,
