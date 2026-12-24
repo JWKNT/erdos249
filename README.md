@@ -2,6 +2,8 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[A continued fraction criterion](mobius-square.md#4-one-convergent-in-a-specified-range) uses the sum of $\mu(d)\mu(e)\sum_{j\ge1}\sigma_1(j)2^{-dej}$ over $1\le d,e\le Y$. Irrationality is equivalent to finding one convergent denominator between $2^{Y^2/2-2Y}$ and $2^{Y^2/2+2Y}$ at unbounded $Y$. The [nine finite checks](mobius-square.md#8-finite-checks-on-the-full-squares) all hit that range. Rationality would eventually force a gap with a following partial quotient above $2^{.143Y^2}$.
+
 ## Two positions with a strict drop and exact recovery
 
 [Working proof](two-unit-return.md) · [Prime and almost-prime supply](chen-uniform.md) · [Counting bad matches](chen-collision.md) · [Visibility](chen-tail.md) · [Seven equal-totient examples](experiments/adjacent/returns/chen.py) · [Two varying-totient examples](chen-variable.md#6-two-finite-checks)
