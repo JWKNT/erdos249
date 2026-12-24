@@ -23,6 +23,10 @@ reduces the entire search below $1/2$ to the equal-totient
 pairs. The argument also works with fixed integer weights,
 using the corresponding weighted equality.
 
+The [infinite construction](../../equal-split.md) forces the first split
+and the equality on the same pair, with a weaker error estimate.
+The small normalized errors below remain experimental.
+
 ## Results
 
 Take $X=2^j$, $11\le j\le24$. Test all $X\le i<k<5X/4$

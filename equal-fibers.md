@@ -41,7 +41,9 @@ $$
 For every fixed $\epsilon>0$ we may thus obtain $X^{1-\epsilon}$
 pairs with errors $\le X^\epsilon$ once $X$ is sufficiently
 large. Odd pairing holds at both depths as below. The split
-is open in (1).
+is open in (1). A [separate construction](equal-split.md) forces
+the split and exact doubling with the weaker absolute error bound
+$O(X2^{-\lfloor\sqrt{\ln X}/\ln\ln X\rfloor})$.
 
 **Tradeoff with exact midpoints.** Fix $0<\rho<1$ and put
 $D=\lceil\log_2(16X)\rceil$. At every sufficiently large
