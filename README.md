@@ -18,6 +18,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [Optimizing the two-position estimate](chen-optimal-tilt.md) gives a formula for every fixed order in $1/\sqrt{\ln B}$, including the full second coefficient $4\pi^3/9$. A matching upper bound for the count used in this argument explains how much we can gain by requiring each preceding totient to supply its own powers of two. It leaves open the possibility of gaining more by cancellation in the prefix.
 
+[Cancellation between two prefixes](chen-rounding.md) gives at least $cB^2/\ln B$ extra matching bits although each prefix individually has valuation $(2+o(1))B$. On those same two positions the forward tail difference $T$ is within $(\ln X)^{-c'}$ of a nonzero integer $J$. Rationality would force $T=J$ and $v_2(J)=v_2(P_{n-1}-P_{v-1})$. In [five finite checks](chen-rounding.md#5-five-finite-checks) the valuation of $J$ falls short. Proving this at unbounded scales would suffice.
+
 [Short gaps at the same precision](chen-short.md) give both $n-v$ and $|a_n-a_v|$ at most $X\exp(-c\ln X/B)$ for a fixed $c>0$, while retaining the full endpoint estimate above. The key is to choose large prime factors so that $W(n)/n$ is uniformly close to $5/4$ and $a_n/W(n)$ is close to $2/5$. Matching $W$ then controls both differences automatically.
 
 [Prescribed slopes and a shared odd position](chen-slopes.md) give growing groups with constant $W$ and every slope $(a_n-a_v)/(n-v)$ within $(\ln X)^{-A}$ of any chosen real number. One odd position has an unbounded number of even partners at the same depth and the same three levels. Each comparison still uses only $+1,-1$. The [finite checks](chen-slopes.md#5-finite-checks) include nine partners at levels $3,2,5$.
