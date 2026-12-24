@@ -8,6 +8,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 With $a_i=\varphi(i)/2$, the argument gives infinitely many pairs $n>v$ with $2a_n+a_{n+1}=2a_v+a_{v+1}$ and $a_n\ne a_v$. The same two positions use coefficients $+1,-1$ and have odd current pairing. Their visible levels are $m,r,m+2$, where $m\ge(2-o(1))\ln\ln X$ and $r\le(1/3+o(1))\ln\ln X$. The proof allows the gap to vary and uses published prime estimates without a prime-tuple conjecture. The normalized errors at the two ends are identical. Proving that they can tend to zero remains open.
 
+[Grouping by the actual gcd of the multiplier totients](chen-dense.md) gives $\gg X/B$ disjoint strict pairs, with $B=\ln\ln X$. Each prefix difference is divisible by $2^R$, where $R=\lfloor\kappa B\ln B/\ln 2\rfloor$ for any fixed $0<\kappa<1$. Put $b=\sqrt{6B/\ln B}$. The same pairs have rounding error at most $2^{-\beta b}$ and every retained gap occurs at least $2^{Db}$ times for any fixed $\beta,D>0$.
+
 [Weighting the preceding totients](chen-tilt.md) gives a normalized endpoint error at most $X\exp(-\mathcal D)$ with
 $$
  \mathcal D=\frac{\pi^2}3\frac{B^2}{\ln B}
@@ -23,6 +25,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 [Strict rounded pairs in every short interval](chen-interval.md) can be found in any prescribed interval of length $H=X\exp(-c\ln X/B)+O(1)$ inside the sample range. [A two-site test nearby](chen-local-test.md) searches translates by at most $9H$ for a rounded value with the wrong parity. For each $2\le G\le 2^H$ it uses coefficients of magnitude at most $2G$ and tolerance $1/(G+1)$. The two unit signs alone suffice at a larger fixed tolerance. Irrationality would force success for every listed pair throughout unbounded runs of consecutive scales. The [finite checks](chen-local-test.md#5-finite-checks) verify the translation arithmetic in 1,275 cases.
 
 [Repeated gaps in still shorter intervals](chen-repeated.md) give at least $X^\rho$ distinct gaps, each shared by at least $\exp(c\ln X/\sqrt{B\ln B})$ disjoint strict pairs. The intervals can now have length $X\exp(-c\ln X/\sqrt{B\ln B})$. Any fixed logarithmic powers can be saved in the real and prefix estimates.
+
+[Separating the increments](chen-separation.md) in that shorter interval construction gives a power of $X$ of separation between any two first increments at a shared gap. Each ordered pair of gap and first increment occurs at most once in the matching. This shows that the first increment in a four-site comparison is nonzero. Its two-adic valuation could still be too high.
 
 [Two half-integer tests](chen-bracket.md) keep the same physical positions and the two unit signs. Change the depth before or after the exact return and ask for a tail difference within a vanishing tolerance of a half-integer. Each test separately is equivalent to irrationality. The [finite example](chen-bracket.md#5-a-finite-check) passes both with levels $7,3,9$. The later test also gives an odd common multiplier with just two binary digits set, preserving the exact return at the original depth.
 
