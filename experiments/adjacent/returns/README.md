@@ -2,6 +2,8 @@
 
 [Six prime and almost-prime examples](chen.py) accompany the
 [two-position proof](../../../two-unit-return.md#7-finite-examples).
+[Two further checks](variable.py) use [varying totients and three
+auxiliary primes](../../../chen-variable.md#6-two-finite-checks).
 The scan below treats unrestricted centers.
 
 For $9\le j\le21$ take $2^j\le v<n<2^{j+1}$ with $5n\le7v$.

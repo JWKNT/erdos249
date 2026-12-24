@@ -340,3 +340,33 @@ Indeed the sum of $1/(tt')$ over them per box is
 $O(\exp(-B^{11}))$ and the fixed prime weights sum to $O(1)$.
 On the remaining lines multiply (5) by the window saving and
 sum using (9). This proves (3).
+
+## 6. Two finite checks
+
+The [standalone verifier](experiments/adjacent/returns/variable.py)
+checks the algebra with different totients and both cofactor types.
+The examples use smaller auxiliary primes with
+$(v_2(z_1-1),v_2(z_2-1),v_2(z_3-1))=(2,1,1)$, retaining $4\Vert A,H$.
+They illustrate the identities separately from the asymptotic size
+and congruence choices.
+
+| $w$ | $n$ | $v$ | $K$ | Levels |
+| --- | ---: | ---: | ---: | --- |
+| Prime | 4827416201914901 | 4488688027321861 | 1839626240705741 | $7,6,9$ |
+| Semiprime | 11639241579514461154693 | 11292689914441613911573 | 4628151604279349963765 | $8,7,10$ |
+
+The first example uses $(c,d)=(7,6),(11,14)$ with totient pairs
+$(6,2),(10,6)$, common divisor $G=2$ and $W=4885196310931852$.
+The two increments are $28579918271776$ and $-57159836543552$.
+The second has $G=2$ and $W=13109057706457386767500$.
+
+Run from the repository root with
+
+~~~sh
+python3 -B experiments/adjacent/returns/variable.py
+~~~
+
+The check verifies each factorization, proves primality by trial
+division or multiplicative orders, checks the determinant and odd
+pairing, computes the exact low prefix bits and bounds the omitted
+tails to certify that the real differences are nonzero.
