@@ -30,6 +30,11 @@ estimate we verify the small-conductor case using that one variable
 is prime. This supplies the needed estimate at zero phase
 directly.
 
+For larger multipliers see [the averaged estimate](chen-average.md)
+over families with equal totients. An [individual estimate for
+smooth multipliers](chen-large-uniform.md) works up to a small
+power of $X$ after excluding at most one prime from the multipliers.
+
 ## 1. Linear forms and local densities
 
 Choose $1\le p_0\le d$ with $cp_0\equiv-1\pmod d$ and put
