@@ -2,6 +2,8 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[Just the forbidden outputs 3, 4 or 5](five-weights.md) give an equivalent test for irrationality with five fixed weights on the totient term and the same Möbius correction. This uses the original two signed positions at varying depths. The [integer verifier](experiments/five_weights.py) checks the three-step implication, the limit of four weights for arbitrary bounded correction digits, and 795 hits in 896 finite trials.
+
 [Rare bits and many words](mobius-words.md) gives a test at the same two signed positions. Only a vanishing fraction of the predicted parities are odd, yet the number of length-$k$ words is $2^{(6/\pi^2+o(1))k}$ through $k\le c\ln X/\ln\ln X$ for $c<\pi^2/9$. A fixed shortfall in the exponent for the actual rounded parities at unbounded scales would prove irrationality.
 
 [Two is the maximum number of factors](rational-strips.md) in a finite sum of convolution formulas when every partial strip has a rational generating function with poles at roots of unity. The bound also follows from [small denominators at individual evaluations](rational-strips.md#5-from-small-rational-values-to-rational-strips) under stated growth and independence conditions. For one summand with two factors the usual square is unique up to fixed finite filters. [Even finite sums of squares](strip-denominators.md) cost at least $\gg Y^4/\ln^2Y$ denominator bits after cancellation under the stated coefficient bounds.
