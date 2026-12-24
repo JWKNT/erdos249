@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <numeric>
+#include <string_view>
 #include <vector>
 
 using i64 = std::int64_t;
@@ -24,8 +25,56 @@ int valuation(u64 n) {
     return __builtin_ctzll(n);
 }
 
-void run(int power, bool narrow) {
+// Count all wide R=5 pairs with the same lower position as one_depth.py.
+// Both tails here have scaled error in [0,2), so differences have
+// absolute error below 2 in units of 2^-32.
+void compare_depth(const std::vector<Edge>& edges, const std::vector<int>& a,
+                   const std::vector<i64>& tail, int lo, int X) {
+    const int M=11*X/4, u=12250463;
+    assert(a[u]%2 && 2*a[u]==u-1 && edges.size()==3444);
+    int count=0, hits[17]={}, walks=0;
+    int last=-1;
+    i64 best=unit;
+    Edge example{};
+    i64 nearest=0;
+    for (auto edge : edges) {
+        int g=edge.gap();
+        if (g-last==4) ++walks;
+        last=g;
+        if (a[u+g]%2) continue;
+        for (int i : {edge.v,M}) {
+            int K=i-1-u;
+            assert(K+7<=u && u+g<=2*K+2 && u+g+K+1==i+g);
+        }
+        ++count;
+        i64 value=tail.at(M+g-lo)-tail.at(M-lo);
+        i64 j=(std::abs(value)+unit/2)/unit * (value<0 ? -1 : 1);
+        i64 err=std::abs(value-j*unit);
+        for (int s=2; s<=16; ++s) {
+            i64 threshold=unit>>s;
+            assert(std::abs(err-threshold)>2);
+            hits[s]+=err<threshold;
+        }
+        // P_(i-1) has the parity of a_(i-1).
+        if (std::abs(j)%2 && (a[M+g-1]-a[M-1])%2==0 && err<best) {
+            best=err;
+            nearest=j;
+            example=edge;
+        }
+    }
+    assert(walks==19 && best<unit/2);
+    std::cout << "shared position " << u << " pairs " << count
+              << " depth " << M-1-u << '\n';
+    for (int s=2; s<=16; ++s)
+        std::cout << s << '\t' << hits[s] << '\n';
+    std::cout << "odd rounding with even prefix difference, n v gap J upper_error_times_2^32\n"
+              << example.n << ' ' << example.v << ' ' << example.gap() << ' '
+              << nearest << ' ' << best+2 << '\n';
+}
+
+void run(int power, bool narrow, bool shared=false) {
     int X = 1 << power, lo = (24*X+9)/10, hi = 27*X/10, end = hi+96;
+    if (shared) end=11*X/4+(hi-lo)+96;
     std::vector<int> a(end+1);
     std::iota(a.begin(), a.end(), 0);
     for (int p=2; p<=end; ++p)
@@ -37,11 +86,11 @@ void run(int power, bool narrow) {
     // Rounding down commutes with the next integer addition and halving.
     // The omitted positive remainder through i=hi is below one unit
     // of the scaled representation, so its error is always in [0,2).
-    std::vector<i64> tail(hi-lo+1);
+    std::vector<i64> tail(end-96-lo+1);
     i64 t = 0;
     for (int i=end; i>=lo; --i) {
         t = (t + unit*a[i])/2;
-        if (i<=hi) tail[i-lo] = t;
+        if (i<=end-96) tail[i-lo] = t;
     }
     std::vector<u64> prefix(hi-lo+1);
     u64 p = 0;
@@ -62,6 +111,7 @@ void run(int power, bool narrow) {
     head.shrink_to_fit();
 
     for (int R : {4, 5, 6}) {
+        if (shared && R!=5) continue;
         int mod = 1 << R;
         std::vector<bool> used(hi-lo+1);
         std::vector<Edge> edges;
@@ -90,6 +140,10 @@ void run(int power, bool narrow) {
         std::sort(edges.begin(), edges.end(), [](Edge a, Edge b){
             return a.gap()!=b.gap() ? a.gap()<b.gap() : a.n<b.n;
         });
+        if (shared) {
+            compare_depth(edges,a,tail,lo,X);
+            return;
+        }
         int groups=0, hits=0, copies=0, nonzero=0, largest=0;
         for (std::size_t j=0,k; j<edges.size(); j=k) {
             const auto base = edges[j];
@@ -122,7 +176,12 @@ void run(int power, bool narrow) {
     }
 }
 
-int main() {
+int main(int argc, char** argv) {
+    if (argc==2 && std::string_view(argv[1])=="--one-depth") {
+        run(23,false,true);
+        return 0;
+    }
+    if (argc!=1) return 1;
     std::cout << "band\tlog2X\tR\tsites\tpairs\tgaps\tcopies\tmax_copies\tnonzero\tsplit_gaps\n";
     for (bool narrow : {true, false})
         for (int power=18; power<=23; ++power) run(power, narrow);
