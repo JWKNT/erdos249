@@ -10,6 +10,8 @@ With $a_i=\varphi(i)/2$, the argument gives infinitely many pairs $n>v$ with $2a
 
 [Higher levels and closer tails](chen-tradeoff.md) improve the normalized endpoint error to $X\exp(-\kappa\ln\ln X\,\ln\ln\ln X)$ for some $\kappa>4/3$. The saving can go into the real difference, the binary precision, or both. The key estimates are the [averaged Chen sieve](chen-average.md) and the [joint collision count in a real window](chen-windows.md#5-the-joint-collision-bound). This upper bound still tends to infinity.
 
+[Typical levels of exact matches](chen-typical.md) describe what happens after filtering the original $Y=(\ln X)^5$ sample. Among distinct pairs with the same weighted sum, a proportion $1-o(1)$ have the strict drop and recovery, yet their normalized endpoint errors are $X/(\ln X)^{2\ln 2+o(1)}$. Within this sample a proof by vanishing errors would have to find exceptional matches.
+
 ## How many signed columns are needed?
 
 [One prescribed residue](eleven-test.md) gives a bounded-support test. Put $M=2^{\lfloor2\log_2 K\rfloor}$. At depth $K$, use the $K$ columns beginning at $K+3$ and require an odd current pairing. The series is irrational if and only if at unbounded depths at most **11** distinct columns with coefficients $\pm1$ can give $M/2\bmod M$ in the weighted sum. At height two, [eight positions](halfway.md) suffice for the equivalent test. Under rationality with odd denominator part $q$, the number of positions at height one would eventually exceed $K^2/(2q(3K+4))$.
