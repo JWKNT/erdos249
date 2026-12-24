@@ -50,6 +50,10 @@ give absolute error $\le X^{3/4}$ with normalized error
 $\le X^{7/10}/2$. We can demand full order at both depths
 as in [the denominator estimate](full-order-errors.md#1-results).
 
+A [model with integer coefficients](double-fiber-limit.md) shows
+that the two counts and the recurrences alone give no smaller
+power even for the normalized error.
+
 The normalized bound still grows. To see the issue, put
 $S=\sum_{j\ge1}\varphi(j)2^{-j}$. If $S$ were rational with
 odd denominator part $q$, then $qs_j$ would be integral
