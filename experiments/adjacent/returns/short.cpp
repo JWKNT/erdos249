@@ -4,6 +4,7 @@
 #include <array>
 #include <cstdint>
 #include <cstdlib>
+#include <string>
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -47,7 +48,9 @@ struct Counts {
             <<'\t'<<drops<<'\t'<<odd<<'\t'<<fixed<<'\n';
     }
 };
-int main(){
+int main(int argc,char **argv){
+    bool list=(argc==2 && string(argv[1])=="--outside");
+    if(argc>1 && !list)return 1;
     vector<int> primes;
     for(int p=2;p*p<=limit+1;++p)if(prime(p))primes.push_back(p);
     vector<int> value(block),rem(block);
@@ -56,7 +59,8 @@ int main(){
     array<uint64_t,4> pre{};
     Counts stats[3][2];
     int end=1000;
-    cout<<"through\tgap\tfamily\treturns\tconstant\tdrops\todd_drops\tlevels_325\n";
+    if(list)cout<<"n\td\tbefore\tmiddle\tK\tcross_residual\n";
+    else cout<<"through\tgap\tfamily\treturns\tconstant\tdrops\todd_drops\tlevels_325\n";
     for(int low=1;low<=limit+1;low+=block){
         int size=min(block,limit+2-low);
         for(int i=0;i<size;++i)value[i]=rem[i]=low+i;
@@ -75,9 +79,17 @@ int main(){
                     int m=level(pre[1]-pre[g+1]),b=level(pre[0]-pre[g]);
                     if(level(updated-pre[g-1])!=m+2)abort();
                     bool special=g==2 && family(n);
+                    if(list && g==2 && !special){
+                        int k=max(n/3+1,m+2);
+                        while(2*k+6<=n-g && (phi_one(n-1-k)-phi_one(n-g-1-k))%4==0)
+                            ++k;
+                        if(2*k+6>n-g)k=0;
+                        cout<<n<<'\t'<<d<<'\t'<<m<<'\t'<<b<<'\t'<<k<<'\t'
+                            <<4*a[0]-2*a[1]<<'\n';
+                    }
                     stats[g][special].see(n,g,d==0,m,b);
                 }
-                if(n==end){
+                if(!list && n==end){
                     stats[1][0].print(n,1,0);
                     stats[2][0].print(n,2,0);
                     stats[2][1].print(n,2,1);

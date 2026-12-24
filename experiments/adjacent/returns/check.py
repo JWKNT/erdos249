@@ -349,3 +349,24 @@ for g in (1,2):
     verify_counts((n for n in range(101,bound) if (g==1 or n not in family)
                    and 2*totients[n]+totients[n+1]==2*totients[n-g]+totients[n-g+1]),g,0,5)
 print('Verified all rows through 100000 and the',len(family),'family hits through',maximum)
+
+# All 84 hits outside the four-prime family, checked by trial division.
+with Path(__file__).with_name('outside.tsv').open() as file:
+    outside = [tuple(map(int,r)) for r in list(csv.reader(file, delimiter='\t'))[1:]]
+assert len(outside)==len({r[0] for r in outside})==table[maximum,2,0][0]
+strict, separate, both = [], [], []
+for n,d,m,u,k,res in outside:
+    assert 101<=n<=maximum and n not in family
+    assert (phi(n)-phi(n-2))//2==d
+    assert res==2*phi(n)-phi(n-1)==2*phi(n-2)-phi(n+1)
+    assert [level(n+j,n-2+j) for j in (-1,0,1)]==[m,u,m+2]
+    assert k+5<=n-3-k<n-1-k<=2*k+2 and m+2<=k+2
+    assert (phi(n-1-k)-phi(n-3-k))%4==2
+    if m>u:
+        strict.append(n)
+    if not res:
+        separate.append(n)
+        if m>u:
+            both.append(n)
+assert len(strict)==33 and len(separate)==7 and both==[566414,4774598,5369018]
+print('Verified all 84 other gap-two hits, including 3 strict separate cancellations.')
