@@ -42,7 +42,7 @@ conclusions below hold.
    including those crossing a bin boundary.
 2. The binary digits of $S$ at positions in $J$, numbered after
    the binary point starting with one, can be written using
-   $O(N)$ copy instructions and
+   $O(X/T)$ copy instructions and
    $X L^{-2\ln2+o(1)}$ literal digits at most. A copy instruction
    specifies an interval and a positive distance $r$. At each
    position in the interval it copies the digit $r$ places
@@ -216,7 +216,9 @@ increase in the same order. No position belongs to three
 intervals, since the middle one would be covered by the
 other two. With $a$ intervals and $n=|J|$, the sum of their
 lengths is at most $2n$, so their copy distances also sum
-to at most $2n$.
+to at most $2n$. Each length is at least $g/2>T$ because its
+bin has at least three vertices, separated by more than $T$.
+Thus $a\le 2n/T$.
 
 Given $X$, record $a$ in $O(\log X)$ bits. Each ordered
 endpoint list has at most $\binom{n}{a}$ choices. The list
