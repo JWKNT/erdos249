@@ -24,6 +24,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [Repeated gaps in still shorter intervals](chen-repeated.md) give at least $X^\rho$ distinct gaps, each shared by at least $\exp(c\ln X/\sqrt{B\ln B})$ disjoint strict pairs. The intervals can now have length $X\exp(-c\ln X/\sqrt{B\ln B})$. Any fixed logarithmic powers can be saved in the real and prefix estimates.
 
+[Two half-integer tests](chen-bracket.md) keep the same physical positions and the two unit signs. Change the depth before or after the exact return and ask for a tail difference within a vanishing tolerance of a half-integer. Each test separately is equivalent to irrationality. The [finite example](chen-bracket.md#5-a-finite-check) passes both with levels $7,3,9$. The later test also gives an odd common multiplier with just two binary digits set, preserving the exact return at the original depth.
+
 [Moving the first bit earlier](chen-early.md) puts each individual prefix valuation at $(\tau+o(1))\sqrt{B\ln B}$ while their difference has valuation $\gg B$, with $B=\ln\ln X$. A single prescribed predecessor produces the first nonzero bit on both sides. The same pair has the strict return, odd pairing and a forward difference within $2^{-c\sqrt{B\ln B}}$ of a nonzero integer. This trades some of the previous matching length for smaller individual valuations.
 
 [A limitation of the rounding method](chen-rounding-limit.md) constructs a modified sequence preserving the sampled windows, individual valuations and multiplicativity for an infinite set of prime dilations. It can prevent every strict rounded match beyond the leading precision threshold. The construction alters some composite inputs, leaving full multiplicativity as a possible way forward.
