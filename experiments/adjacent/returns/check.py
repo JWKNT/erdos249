@@ -154,3 +154,20 @@ n,v,k = 2285251,2285131,979364
 left,right = verify_cover(n,v,k,3,[8,3,10],words[32:])
 assert left | right == sign_words(3)
 print('Verified all 16 five-step sign words on each side, and all 64 seven-step words on a second pair.')
+
+
+# A six-position gap with unit weights and bounded totient differences.
+for p,k,screen in ((1669,21032,False),(271849,3479704,True)):
+    q = 16*p-3
+    n,v = 32*p-1,2*q-1
+    assert all(phi(t)==t-1 for t in (p,q,n,v))
+    assert n-v == 6
+    assert [phi(n+d)-phi(v+d) for d in (0,1)] == [6,-12]
+    assert all(phi(t-j) % (1 << (7-j)) == 0
+               for t,h in ((n,4),(v,6)) for j in range(1,h+1)) == screen
+    assert [level(n+d,v+d) for d in (-1,0,1)] == [6,1,8]
+    assert k+5 <= v-1-k < n-1-k <= 2*k+2
+    assert phi(n-1-k)%4 == 2 and phi(v-1-k)%4 == 0
+assert (n-1-k,v-1-k) == (5219462,5219456)
+assert (phi(n-1-k)//2,phi(v-1-k)//2) == (1304865,1182720)
+print('Verified both gap-six returns with levels 6, 1, 8.')
