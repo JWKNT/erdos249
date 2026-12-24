@@ -28,6 +28,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 ## Strict returns with more positions
 
+[Can the relations survive one more bit?](strict-bit.md) asks for one bit per center preserving all the short relations. With **four signs**, the system is inconsistent at $X=4096,8192,16384,32768$ for both $M=8X$ and $M=X^2/512$. At $X=32768$ the first modulus gives rational nullity two and the second gives [levels $22,1,24$](strict-bit.md#increasing-the-precision) with both normalized endpoint errors below $2^{-16}$. [Explicit certificates](experiments/adjacent/returns/lift.py) check the obstructions without reading the true next bit. Inconsistency at unbounded scales with $M/X\to\infty$ would settle irrationality.
+
 [At most 28 signed positions](strict-window.md) give a strict return test for irrationality within an arbitrarily slowly growing window above $\log_2 X$ bits. The [three-sum estimate](chen-triples.md) gives a positive density of sums of three neighboring totient pairs. If the test fails at a scale, a single rational with odd denominator part dividing $2^g-1$ for a short period $g$ must approximate the series across a block of length proportional to $X$. We still need successes at unbounded scales.
 
 [A rank test on short relations](strict-rank.md) uses just $W_i$ and $P_{i-1}\bmod M$ with $M/X$ tending to infinity arbitrarily slowly. Rationality forces nullity exactly three at every large scale even after deleting two positions. The converse needs a rank bound and comparisons after deletions. The [unit-increment version](strict-rank.md#5-restriction-to-exact-unit-drops) uses only rows with $A=1$.
