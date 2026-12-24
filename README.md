@@ -4,7 +4,7 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 ## Two positions with a strict drop and exact recovery
 
-[Working proof](two-unit-return.md) · [Prime and almost-prime supply](chen-uniform.md) · [Counting bad matches](chen-collision.md) · [Visibility](chen-tail.md) · [Six equal-totient examples](experiments/adjacent/returns/chen.py) · [Two varying-totient examples](chen-variable.md#6-two-finite-checks)
+[Working proof](two-unit-return.md) · [Prime and almost-prime supply](chen-uniform.md) · [Counting bad matches](chen-collision.md) · [Visibility](chen-tail.md) · [Seven equal-totient examples](experiments/adjacent/returns/chen.py) · [Two varying-totient examples](chen-variable.md#6-two-finite-checks)
 
 With $a_i=\varphi(i)/2$, the argument gives infinitely many pairs $n>v$ with $2a_n+a_{n+1}=2a_v+a_{v+1}$ and $a_n\ne a_v$. The same two positions use coefficients $+1,-1$ and have odd current pairing. Their visible levels are $m,r,m+2$, where $m\ge(2-o(1))\ln\ln X$ and $r\le(1/3+o(1))\ln\ln X$. The proof allows the gap to vary and uses published prime estimates without a prime-tuple conjecture. The normalized errors at the two ends are identical. Proving that they can tend to zero remains open.
 

@@ -1,4 +1,4 @@
-"""Check six two-position returns using trial division and integer arithmetic."""
+"""Check seven two-position returns using trial division and integer arithmetic."""
 from functools import lru_cache
 from math import gcd
 from fractions import Fraction
@@ -75,6 +75,16 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions required. Run without -O.")
     # Each block is (c, d, ell, q, p).
+    t = 53
+    n, v, q = 36*t-7, 34*t-1, 6*t-1
+    assert 7*q-3 == 42*t-10 == 2216
+    assert (a(n), a(v), a(n+1), a(v+1)) == (950, 900, 316, 416)
+    assert (a(n-1-726), a(v-1-726)) == (293, 178)
+    lo, hi = tail_interval(n+1, 4)
+    vlo, vhi = tail_interval(v+1, 4)
+    assert lo-vhi == 61 and hi-vlo == Fraction(1417, 8)
+    check((1, 2, 3, q, n), (1, 2, 17, t, v), 726, [3, 2, 5])
+
     check((35, 78, 29, 65003, 4201051), (35, 78, 797, 2351, 4175779),
           58460921, [9, 6, 11])
     check((35, 78, 23, 339959, 17425327), (35, 78, 1, 7756757, 17286487),

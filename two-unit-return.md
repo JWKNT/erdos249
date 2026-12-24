@@ -290,14 +290,51 @@ bound above is too large for that conclusion.
 
 ## 7. Finite examples
 
-The [verifier](experiments/adjacent/returns/chen.py) checks six
+The [verifier](experiments/adjacent/returns/chen.py) checks seven
 illustrations of the multiplicative identity and strict return,
 including both prime and semiprime cofactors. It uses trial division,
 exact low prefix bits and rational intervals for the tails. These
 examples illustrate the algebra independently of the asymptotic
 parameter choices.
 
-For example $n=147036785$, $v=146152265$ have
+A small example comes from $t=53$. Put
+$$
+ q=6t-1,\qquad n=36t-7=1901,\qquad v=34t-1=1801 .
+$$
+All four of $t,q,n,v$ are prime. Since $n+1=6q$ and $v+1=34t$,
+multiplicativity gives
+$$
+ W(n)=7q-3=42t-10=W(v)=2216.
+$$
+The half-totients at the two centers are $950,900$ and those
+one step later are $316,416$. Thus $\Delta a_0=50$ and
+$\Delta a_1=-100$. Reading the three preceding half-totients gives
+$$
+ \Delta P_{-1}\equiv(360-240)+2(630-768)+4(432-420)
+                         \equiv4\pmod 8 .
+$$
+The levels are therefore **$3,2,5$**. At depth $K=726$ the
+current positions $1174,1074$ have half-totients $293,178$,
+so the pairing is $115$, odd. Even four terms of each exit
+tail, bounding the rest by $a_i\le i/2$, give
+$61\le\Delta s_1\le1417/8$.
+
+The strict drop has a simple sufficient condition in this family.
+For any positive $t\equiv53\pmod{5140}$ making all four forms
+prime, the same identity of weights holds and
+$\Delta a_0=t-3\equiv2\bmod4$. Now $20\mid n-1$ and $8\mid v-1$,
+so $4$ divides both preceding half-totients. For the second
+divisibility use $v-1>8$, so it has either an odd prime factor
+or a further factor of two. Also $257\mid v-2$, and
+$n-2=9(4t-1)$ with $3\nmid4t-1$ since primality of $v$ forces
+$t\equiv2\bmod3$. Thus $a_{v-2},a_{n-2}$ are both even.
+It follows that $4\mid\Delta P_{-1}$, enough for a strict drop.
+The translated-prime argument applies to any sufficiently large
+such pair with $X=14t$. This calculation gives no infinitude result for those
+four prime forms. The proof in Sections 2–6 uses varying
+multipliers and avoids a simultaneous primality conjecture.
+
+For a larger example $n=147036785$, $v=146152265$ have
 $$
  \begin{aligned}
  n&=35\cdot4201051,& n+1&=78\cdot29\cdot65003,\\
