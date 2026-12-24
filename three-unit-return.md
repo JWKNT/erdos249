@@ -22,7 +22,7 @@ $$
 One common level triple works. The positions $n_i-1-K$ stay legal at
 depths $K,K+1,K+2$ and give actual midpoints. The absolute normalized endpoint errors are at most
 $X/(\ln X)^{2\ln 2+o(1)}$. Section 6 allows us to arrange that they grow at
-that rate. The [two-position case](progression-labels.md) remains open.
+that rate. A separate [two-position argument](two-unit-return.md) gives a growing middle level.
 
 We use a **difference** of two blocks of the same type and a
 **single** block of another type. This last block is chosen after

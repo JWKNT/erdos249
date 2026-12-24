@@ -21,6 +21,10 @@ power of $X$ points. Without drops we can predict in the opposite
 direction, from the cofactors to the low prefix bits, with a list
 of size $X^{o(1)}$.
 
+The [two-position proof via Chen’s sieve](two-unit-return.md)
+achieves strict drops in a different sample. The progressions
+below give a separate question about the prefix residues.
+
 ## 1. A test using only the entering prefixes
 
 Take $k=\lfloor (3/8)\log_2 X\rfloor$. For coprime positive $u,w$

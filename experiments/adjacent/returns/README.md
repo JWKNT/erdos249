@@ -1,5 +1,9 @@
 # Exact returns with a nonzero middle increment
 
+[Six prime and almost-prime examples](chen.py) accompany the
+[two-position proof](../../../two-unit-return.md#7-finite-examples).
+The scan below treats unrestricted centers.
+
 For $9\le j\le21$ take $2^j\le v<n<2^{j+1}$ with $5n\le7v$.
 Use $a_i=\varphi(i)/2$, $P_2=0$, $P_i=2P_{i-1}+a_i$ for $i\ge3$
 and $s_i=\sum_{l\ge1}2^{-l}a_{i+l}$. Put

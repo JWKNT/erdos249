@@ -2,6 +2,12 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+## Two positions with a strict drop and exact recovery
+
+[Working proof](two-unit-return.md) · [Prime and almost-prime supply](chen-uniform.md) · [Counting bad matches](chen-collision.md) · [Visibility](chen-tail.md) · [Six verified examples](experiments/adjacent/returns/chen.py)
+
+With $a_i=\varphi(i)/2$, the argument gives infinitely many pairs $n>v$ with $2a_n+a_{n+1}=2a_v+a_{v+1}$ and $a_n\ne a_v$. The same two positions use coefficients $+1,-1$ and have odd current pairing. Their visible levels are $m,r,m+2$, where $m\ge(2-o(1))\ln\ln X$ and $r\le(1/3+o(1))\ln\ln X$. The proof allows the gap to vary and uses published prime estimates without a prime-tuple conjecture. The normalized errors at the two ends are identical. Proving that they can tend to zero remains open.
+
 ## How many signed columns are needed?
 
 [One prescribed residue](eleven-test.md) gives a bounded-support test. Put $M=2^{\lfloor2\log_2 K\rfloor}$. At depth $K$, use the $K$ columns beginning at $K+3$ and require an odd current pairing. The series is irrational if and only if at unbounded depths at most **11** distinct columns with coefficients $\pm1$ can give $M/2\bmod M$ in the weighted sum. At height two, [eight positions](halfway.md) suffice for the equivalent test. Under rationality with odd denominator part $q$, the number of positions at height one would eventually exceed $K^2/(2q(3K+4))$.
@@ -164,7 +170,7 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [A strict drop and recovery of the level on two adjacent positions](adjacent-recovery.md) gives $m+d,m,m+d+2$ with $d\sim(\ln X)^{1/4}/2$ and fixed signs $+1,-1$ with odd pairing. The two increments have opposite signs. Their weighted sum is nonzero but divisible by more than enough powers of two for recovery. For $G=\lfloor(\ln X)^{1/4}\rfloor$, the signed normalized endpoint errors have ratio $1\pm e^{-G}+O(e^{-2G})$ and both still grow. The [checker](experiments/adjacent/returns/check.py) verifies finite examples including $8,2,10$.
 
-[A strict drop and exact recovery with two bounded coefficients](bounded-return.md) gives the entire pattern unconditionally with coprime weights $+A,-B$, whose ratio $A/B$ can be arbitrarily close to one. Three prime hits yield two weighted sums linear in the same parameter. At the three consecutive depths the levels are $m,O(1),m+2$ with $m\asymp\sqrt{\ln X}$. Both endpoint normalized errors are identical and have magnitude $X\exp(-\Theta(\sqrt{\ln X}))$. The fixed coefficient bound can be very large. The case $A=B=1$ with this drop remains open.
+[A strict drop and exact recovery with two bounded coefficients](bounded-return.md) gives the entire pattern unconditionally with coprime weights $+A,-B$, whose ratio $A/B$ can be arbitrarily close to one. Three prime hits yield two weighted sums linear in the same parameter. At the three consecutive depths the levels are $m,O(1),m+2$ with $m\asymp\sqrt{\ln X}$. Both endpoint normalized errors are identical and have magnitude $X\exp(-\Theta(\sqrt{\ln X}))$. The fixed coefficient bound can be very large. The case $A=B=1$ with a bounded middle level and this square-root logarithmic drop remains open.
 
 [A strict drop with three unit signs](three-unit-return.md) gives $W(n_3)=W(n_1)+W(n_2)$ unconditionally with odd pairing, a nonzero first increment, and visible levels $m,O(1),m+2$ where $m=(2+o(1))\ln\ln X$. A difference of two blocks from one prime tuple matches a third block from another tuple. The proof uses a Fourier estimate for the prime hits. It gives $X^{1-o(1)}$ disjoint triples on unbounded scales. The endpoint errors can still grow.
 
@@ -184,7 +190,7 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Comparing two exact returns](comparing-returns.md) gives a finite irrationality criterion with four fixed unit signs. We can match the starting residues on $\gg X$ disjoint quadruples, with enough precision to make the normalized endpoint errors tend to zero. Whether a differing bit appears by the depth cutoff is equivalent to irrationality on unbounded scales. The middle increment may vanish.
 
-[Testing an exact return with four positions](return-criterion.md) gives an irrationality criterion at height $O(X^{.8925})$. If strict unit drops eventually disappear the exponent improves to $.7849$. [What low residues can force](return-residues.md) shows why the two block totients alone cannot certify a strict drop. [Restrictions on prime constructions](return-obstructions.md) explain why cancelling a shared cofactor directly cannot eliminate the third prime in the opposite-corner construction.
+[Testing an exact return with four positions](return-criterion.md) gives an irrationality criterion at height $O(X^{.8925})$. The stronger $.7849$ alternative there depends on excluding strict drops in a restricted sample. [What low residues can force](return-residues.md) shows why the two block totients alone cannot certify a strict drop. [Restrictions on prime constructions](return-obstructions.md) explain why cancelling a shared cofactor directly cannot eliminate the third prime in the opposite-corner construction.
 
 [A variable-gap return with middle level two](variable-return.md) would give sublinear real differences at all three slots under Dickson’s conjecture for three linear forms. Four forms would give exact visible levels $(s,2,s+2)$ for any $s\ge3$. Two checked examples have levels $10,2,12$ and $5,2,7$.
 
@@ -196,7 +202,7 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Shifted totient ratios](shifted-ratios.md) gives a working proof of an upper bound $X\exp(-(1-o(1))H)$ with $H=\ln X\,\ln\ln\ln X/\ln\ln X$ outside the diagonal prime families for $a\varphi(n)=b\varphi(n+h)$, uniform over $1\le |h|\le X/2$ for fixed positive $a,b$. It applies to gap-two hits satisfying both cancellations separately outside the four-prime family. Only three of the [33 other strict examples](experiments/adjacent/returns/outside.tsv) have this property.
 
-[Predicting the two entries of a weighted sum](return-prediction.md) gives a variable-gap test. If strict drops disappear, disjoint weighted sums and sparse queries determine $\gg_\gamma \ln\ln X\,\ln\ln\ln X$ low bits per entry throughout almost every run of $(\ln X)^\gamma$ blocks for $\gamma<1$. A single failed prediction certifies a strict return. At $X=10^6$ the [three-bit check](experiments/adjacent/returns/predict.tsv) found 8,943 disjoint pairs of centers with visible levels and odd pairing.
+[Predicting the two entries of a weighted sum](return-prediction.md) gives a variable-gap test. On samples with no strict drops, disjoint weighted sums and sparse queries determine $\gg_\gamma \ln\ln X\,\ln\ln\ln X$ low bits per entry throughout almost every run of $(\ln X)^\gamma$ blocks for $\gamma<1$. A single failed prediction certifies a strict return. At $X=10^6$ the [three-bit check](experiments/adjacent/returns/predict.tsv) found 8,943 disjoint pairs of centers with visible levels and odd pairing.
 
 [Fixed gaps and the first odd gap](fixed-gap-returns.md) proves that for each fixed $g\ge2$, finitely many four-prime families account for all but $O_g(X/(\ln X)^{5-o(1)})$ exact returns. The first odd gap admitting such a family is **961**. The [checker](experiments/adjacent/returns/odd_gaps.py) verifies a strict return with levels $6,5,8$ and odd pairing. Dickson’s conjecture would give infinitely many with levels $965,5,967$.
 
