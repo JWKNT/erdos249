@@ -24,6 +24,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Common slopes across nearby bins](common-slopes.md) strengthen the repetition bound. Unless there are many disjoint noncollinear triples of close endpoints, almost every digit lies at the center of $\exp(\Omega((\ln X)^{1/4}))$ exact copies of one word. A positive proportion of exceptions would give $\gg X/(\ln X)^{1+o(1)}$ disjoint two-position midpoints at a common depth with odd pairing.
 
+[A bounded change in depth](translated-depths.md) gives the same disjoint pairs and error estimate for some $K'\in[K,K+6{,}000{,}000]$ for all but $o(Y)$ starting depths $K$ on one of the 53 scales. The [finite check](experiments/adjacent/depth_window.py) guarantees at least 10,373 shifts surviving the fixed prime exclusions. The estimate for the moving primes uses a Fourier approximation on the full sample before choosing an individual scale.
+
 [Disjoint exact midpoints](disjoint-midpoints.md) keep the absolute tail difference below $Y^{1/2-1/4{,}000{,}000}$ at a positive proportion of depths in every block of length at least $Y^\gamma$ for fixed $\gamma>1/15$, on one of 53 scales. At each retained depth there are $\gg_\gamma\log Y$ levels with at least $Y/(\ln Y)^{933}$ odd pairs each. No position is used twice, even across levels.
 
 [An explicit estimate for three consecutive labels](affine-entropy.md) raises the exponent gain from $1/42{,}000{,}000$ to $1/3{,}300{,}000$ on the same list of 53 possible scales. The argument uses the affine relation between consecutive half-totients and a count of additions and doublings for the two coefficients.
