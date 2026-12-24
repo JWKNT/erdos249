@@ -54,6 +54,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [One centered residue per scale](one-residue.md) suffices for a sign test on a positive block of $\log_2 X$ consecutive totients plus an arbitrarily slowly growing extra length. The [two-modulus argument](odd-sign.md) allows a different split of the input between binary digits and odd moduli. In the fixed multiplier version of the single-residue test, [an integer scan](experiments/adjacent/returns/odd_sign.py) finds witnesses for every $q\le100000$ somewhere among 18 consecutive scales. The required infinitely many successes remain open.
 
+[Below the required length](sign-transition.md), almost every start has a positive sign among a slowly growing number of neighboring lengths. [Three shorter tests](sign-words.md) already give a positive proportion of hits. At a single shorter length, rationality would force each fixed word of $k$ consecutive signs to have frequency $2^{-k}+o(1)$. We have no proof of a persistent bias or of enough hits at the longer lengths needed for irrationality.
+
 [A square-root bound on simultaneous tail repetitions](prime-two-shifts.md) applies at every prime start, with a stronger estimate outside a small exceptional set. The proof bounds the number of solutions of $An+B\varphi(n)=m$ with positive weights by following the prime factors of $n$ in increasing order. The known repetition counts under rationality still fall short of this bound.
 
 ## Strict returns with more positions
