@@ -38,6 +38,10 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [A divisor equation at fixed gap](chen-gap-fiber.md) raises the number of distinct repeated gaps to at least $X^{1/2+\eta}$ for some fixed $\eta>0$. The full pool has at most $X^{1/2-\eta}$ equal-weight pairs for each prescribed gap or each prescribed first increment. This uses the two primes remaining after the small factors of a successor have been fixed.
 
+[Translations with the gap held fixed](chen-fixed-translates.md) give every residue of the prefix difference modulo $2^{2h}$ with $h=\lfloor c\sqrt{\ln X}\rfloor$, and either sign for the tail difference. This works at each of at least $X^{1/2+\eta}$ gaps. Rationality would force the tail differences to be integers in the opposite residue classes. The real bound $X\exp(-h)$ still grows.
+
+[Matching entire parity strings](chen-parity-strings.md) keeps the prefix difference even for over $\ln X$ consecutive translations using just the two unit signs. Failure of the odd-integer test on the contiguous windows forces $2^N\mid P+J$ and $|T-J|\le2^{-N-\lambda B}$ with $N\asymp(\ln X)B/\ln B$. The proof charges the cost of recording the odd locations against the two extra prime conditions at each common one.
+
 [Separating the increments](chen-separation.md) in that shorter interval construction gives a power of $X$ of separation between any two first increments at a shared gap. Each ordered pair of gap and first increment occurs at most once in the matching. This shows that the first increment in a four-site comparison is nonzero. Its two-adic valuation could still be too high.
 
 [Two half-integer tests](chen-bracket.md) keep the same physical positions and the two unit signs. Change the depth before or after the exact return and ask for a tail difference within a vanishing tolerance of a half-integer. Each test separately is equivalent to irrationality. The [finite example](chen-bracket.md#5-a-finite-check) passes both with levels $7,3,9$. The later test also gives an odd common multiplier with just two binary digits set, preserving the exact return at the original depth.
