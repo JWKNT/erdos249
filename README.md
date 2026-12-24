@@ -18,6 +18,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [Short gaps at the same precision](chen-short.md) give both $n-v$ and $|a_n-a_v|$ at most $X\exp(-c\ln X/B)$ for a fixed $c>0$, while retaining the full endpoint estimate above. The key is to choose large prime factors so that $W(n)/n$ is uniformly close to $5/4$ and $a_n/W(n)$ is close to $2/5$. Matching $W$ then controls both differences automatically.
 
+[Prescribed slopes and a shared odd position](chen-slopes.md) give growing groups with constant $W$ and every slope $(a_n-a_v)/(n-v)$ within $(\ln X)^{-A}$ of any chosen real number. One odd position has an unbounded number of even partners at the same depth and the same three levels. Each comparison still uses only $+1,-1$. The [finite checks](chen-slopes.md#5-finite-checks) include nine partners at levels $3,2,5$.
+
 [Higher levels and closer tails](chen-tradeoff.md) give the earlier estimate with equal totients, via the [averaged Chen sieve](chen-average.md) and the [joint collision count in a real window](chen-windows.md#5-the-joint-collision-bound). [Fixing a cofactor of shifted primes](chen-cofactor.md) increases the size of these equal-totient families at a fixed power of two.
 
 [Typical levels of exact matches](chen-typical.md) describe what happens after filtering the original $Y=(\ln X)^5$ sample. Among distinct pairs with the same weighted sum, a proportion $1-o(1)$ have the strict drop and recovery, yet their normalized endpoint errors are $X/(\ln X)^{2\ln 2+o(1)}$. Within this sample a proof by vanishing errors would have to find exceptional matches.
