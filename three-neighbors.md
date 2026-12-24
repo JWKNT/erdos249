@@ -16,8 +16,8 @@ even. The order of the two endpoints does not matter.
 The [prime construction](three-neighbor-primes.md) provides
 the local arithmetic input. Put $L=\ln X$, $V=\ln L$ and choose
 $$
-             \exp(4L/V)\le Y\le X^{1/42},\quad
-             H=\lceil Y^{5.5}\exp(3L/V)\rceil,\qquad T=\lceil X^2/Y\rceil .
+             \exp(4L/V)\le Y\le X^{1/32},\quad
+             H=\lceil Y^{2.2}\exp(3L/V)\rceil,\qquad T=\lceil X^2/Y\rceil .
 $$
 All conclusions are for sufficiently large $X$.
 
@@ -29,21 +29,21 @@ $$
 $$
 The inequality on the error is strict if $S$ is nondyadic.
 
-* At $Y=X^{1/42}$ this gives height $\lceil X^{2-1/42}\rceil$
-  with gap at most $\lceil X^{11/84}\exp(3L/V)\rceil$.
-* At $Y=X^{1/160}$ the gap is $X^{11/320+o(1)}$.
+* At $Y=X^{1/32}$ this gives height $\lceil X^{2-1/32}\rceil$
+  with gap at most $\lceil X^{11/160}\exp(3L/V)\rceil$.
+* At $Y=X^{1/160}$ the gap is $X^{11/800+o(1)}$.
 * At $Y=\exp(4L/V)$ the gap is $X^{o(1)}$ and the height saves
   $\exp(4L/V)$ over the quadratic scale. The [older gap estimate](rough-anchors.md)
   and its [fixed-bit improvement](rough-neighbors.md#4-a-consequence-for-absolute-error-at-fixed-bits)
   use a much shorter gap with quadratic height.
 
-**Irrationality criterion.** Take $Y=X^{1/42}$ and $E=X^{-1/1050}$.
+**Irrationality criterion.** Take $Y=X^{1/32}$ and $E=X^{-1/512}$.
 Irrationality is equivalent to (1) at unbounded integer scales
-with $\max(A,B)\le T$, $0<|p-i|\le2 X^{59/60}$ and both
+with $\max(A,B)\le T$, $0<|p-i|\le2 X^{39/40}$ and both
 endpoints in $[2.4X,2.7X]$.
 In the irrational case one may prescribe **any** of the primes
 constructed in $(N+J,N+2J]$ at those scales, with
-$N=\lceil2.5X\rceil$ and $J=X^{59/60}$. This part uses
+$N=\lceil2.5X\rceil$ and $J=X^{39/40}$. This part uses
 a longer interval of possible partners. It saves a fixed power
 over the height in [the one-bit test](two-heights.md).
 Neither result proves strict improvement on one unconditionally.
@@ -67,7 +67,7 @@ The first bound forces three rational approximations to agree.
 The second ensures that at least one becomes much more accurate
 on reducing the fraction.
 
-Let $Y^{-1/25}\le E\le1$. Suppose (1) fails at height $T$ for all
+Let $Y^{-1/16}\le E\le1$. Suppose (1) fails at height $T$ for all
 three partners $p-1,p-2,p+1$. For each partner $i$ the
 [two-coordinate alternative](two-heights.md#1-a-two-coordinate-alternative)
 gives coprime positive $u_i,v_i\le\lceil16X/E\rceil$ with
@@ -84,7 +84,7 @@ $$
 Each $d_j$ is positive since $W_j\gg\sqrt X$ and $s_p>0$.
 The integers $d_j v_k W_k-d_k v_j W_j$ are multiples of
 the common divisor in (3), yet each has magnitude
-$O(X^2/(TE))=O(Y^{1.04})$. They vanish.
+$O(X^2/(TE))=O(Y^{1.0625})$. They vanish.
 
 Write the common rational number $v_j W_j/d_j=h_p/D$ in
 lowest terms. Then $D$ is odd since $d_1$ is odd. Put
@@ -188,8 +188,8 @@ $S$ is dyadic since $s_p-2^{p-1}S$ is integral. This proves (2).
 
 ## 4. Vanishing error at unbounded scales
 
-With $Y=X^{1/42}$ we have $E=X^{-1/1050}=Y^{-1/25}$
-and $J=X^{59/60}=XY^{-0.7}$. Take $N=\lceil 2.5X\rceil$.
+With $Y=X^{1/32}$ we have $E=X^{-1/512}=Y^{-1/16}$
+and $J=X^{39/40}=XY^{-0.8}$. Take $N=\lceil 2.5X\rceil$.
 If at every sufficiently large integer scale some constructed
 $p\in(N+J,N+2J]$ fails against every permitted partner,
 use (5)–(6) at that prime. The short interval for $p$ satisfies
@@ -207,4 +207,4 @@ unbounded scales under irrationality. Conversely, under
 rationality with odd denominator part $q$, eventually $q s_i$
 is integral and has the parity of $a_i$ by the recurrence.
 Thus (1) requires $q|A s_p-B s_i|\ge1$, impossible for
-$E=X^{-1/1050}$ at unbounded scales.
+$E=X^{-1/512}$ at unbounded scales.
