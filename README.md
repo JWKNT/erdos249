@@ -22,6 +22,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [Vanishing absolute endpoint errors](chen-tiny.md) are possible using only individually strict pairs. We can keep $\gg\sqrt{\ln X}$ disjoint rows of bounded support, with **every nonempty signed subset** retaining nonzero middle increment and both absolute endpoint errors below $\exp(-c\sqrt{\ln X})$. Either every subset has a large strict drop, with visibility unresolved, or every subset has visible endpoints, with strictness unresolved. Rationality would force the first alternative eventually and every endpoint error to be exactly zero.
 
+[At most 22 pairs per row](chen-22.md) suffice for this dichotomy. Restricting the smaller prime factor in the sieve leaves a [positive margin verified with integers](experiments/adjacent/returns/chen_margin.py). This gives enough points on each progression to vary 22 parameters while preserving the total increment exactly.
+
 [Eight checked rows at $X=2^{20}$](chen-tiny.md#5-a-finite-family-with-both-properties) give both properties together. All 6,560 nonempty signed subsets have visible strict drops, odd pairing at suitable depths, nonzero absolute entering error below $2^{-13}$, and normalized endpoint errors below $2^{-24}$. The [integer verifier](experiments/adjacent/returns/tiny_rows.py) checks all combinations using 80 terms and a rigorous tail bound.
 
 [Controlling the increment and the real tail together](chen-joint.md) gives a bounded number of disjoint, individually visible strict pairs whose signed sum has a strict drop and normalized endpoint errors $O((\ln X)^{-1.2}\exp(-c\sqrt{\ln X}))$. Each coefficient still has magnitude one. The combined entering level may exceed the visible range.
