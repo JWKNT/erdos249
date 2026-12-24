@@ -14,6 +14,10 @@ With $a_i=\varphi(i)/2$, the argument gives infinitely many pairs $n>v$ with $2a
 
 [Typical levels of exact matches](chen-typical.md) describe what happens after filtering the original $Y=(\ln X)^5$ sample. Among distinct pairs with the same weighted sum, a proportion $1-o(1)$ have the strict drop and recovery, yet their normalized endpoint errors are $X/(\ln X)^{2\ln 2+o(1)}$. Within this sample a proof by vanishing errors would have to find exceptional matches.
 
+## Strict returns with more positions
+
+[Eight signed positions](strict-replacements.md) suffice for a strict drop, exact recovery and vanishing normalized endpoint error. With [ten positions](strict-replacements.md#5-ten-positions-with-vanishing-absolute-error), both absolute endpoint errors tend to zero as well. The missing condition is visibility of the entering level. A rational sum would force the endpoint errors of these returns to be exactly zero. [Simultaneous lifting](replacement-lifts.md) describes the resulting constraints on high prefix bits.
+
 ## How many signed columns are needed?
 
 [One prescribed residue](eleven-test.md) gives a bounded-support test. Put $M=2^{\lfloor2\log_2 K\rfloor}$. At depth $K$, use the $K$ columns beginning at $K+3$ and require an odd current pairing. The series is irrational if and only if at unbounded depths at most **11** distinct columns with coefficients $\pm1$ can give $M/2\bmod M$ in the weighted sum. At height two, [eight positions](halfway.md) suffice for the equivalent test. Under rationality with odd denominator part $q$, the number of positions at height one would eventually exceed $K^2/(2q(3K+4))$.
@@ -85,6 +89,8 @@ With $a_i=\varphi(i)/2$, the argument gives infinitely many pairs $n>v$ with $2a
 [Three close endpoints](three-close.md) give an exact alternative when all three labels agree at $k$ and the tail diameter is below $2^k$. Either one pair has full order or the three rational estimates coincide. In a bin of $m$ endpoints, a single noncollinear triple forces at least $(m-2)/3$ distinct full-order gaps. The [finite checks](experiments/adjacent/three_close.tsv) found a nonzero determinant for every tested triple, including all 287 from bins of width $1/4$.
 
 [Large odd denominators on the splitting pair](large-odd-pairs.md) provides an unconditional result at every large scale. For $\gg X/\ln X$ prime centers one pair has weights $+1,-1$, an exact midpoint, odd current pairing, normalized error $o(\sqrt X)$ and a reduced odd denominator above $2^{(\ln X)(\ln\ln X)/3}$. With power-sized gap allowances the denominator can be above $2^{(1/2-o(1))g}$ at the actual gap $g$, with the [order of two exactly $g$](large-odd-pairs.md#the-exact-order-for-3). For the much closer pairs below, [two different gaps with denominator above $2^{g/2}$](large-odd-pairs.md#6-a-concrete-target-using-two-gaps) at unbounded scales would suffice. The finite experiment crossed this threshold on 2,631 of 2,632 right pairs.
+
+[Predicting a long block from its ends](boundary-blocks.md) uses two logarithmic windows of totients to predict a weighted sum over an unread interval of length about $X/5$. Rationality makes the prediction exact eventually. Under irrationality, on unbounded scales the prediction has even denominator, a failure detectable without evaluating the block. Four signs give a version with $O(X^{.51})$ readings.
 
 [Comparing two exterior windows](forward-windows.md) gives an integer prediction test that never reads the hidden block. Under irrationality, at unbounded scales all but $O(X\exp(-c\sqrt{\ln X}))$ disjoint close pairs on the right must split within the observed window. This uses spacing of the exceptional gaps and multiplicativity at one gap. [All 2,632 sampled right pairs](experiments/adjacent/forward_windows.tsv) split by bit 13 with odd pairing. The left and right odd denominators differed in all but 69 of 2,701,075 comparisons. One such mismatch at unbounded scales would suffice.
 
