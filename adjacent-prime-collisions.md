@@ -80,6 +80,8 @@ unbounded scales. The construction does not establish a failure.
 In a [finite test with the prime 37](experiments/adjacent/prime_37.md)
 two pairs agree through bit 26 and split on bit 27. Six later
 entries per center separate their real differences.
+[Localizing the construction](narrow-prime-collisions.md) gives
+an equivalence by reading a sublinear number of earlier bits.
 
 ## 2. A set of multipliers with a uniform sieve bound
 
