@@ -200,3 +200,41 @@ these scales every signed subset in (1) has absolute entering
 tail at least this large. Truncation to $\lceil .5X\rceil$
 terms certifies nonvanishing. The scales in this argument can
 differ from the simultaneous visible scales.
+
+## 5. A finite family with both properties
+
+At $X=2^{20}$ the [search](experiments/adjacent/returns/edge_search.cpp)
+found eight rows $y_1,\ldots,y_8$ on 64 distinct sites. Each uses
+four individually strict pairs, with signs $+,+,-,-$. Here we
+get the two desired features together. **All 6,560 nonempty signed
+subsets**, counting opposite signs separately, have a visible
+strict drop and nonzero absolute error on both endpoints.
+For $y=\sum_{j\in I}\pm y_j$ the levels are
+$$
+         m=19-\max I,\qquad r=1+\min I,\qquad m+2.
+$$
+In particular $m\ge11$ and $r\le9$. The
+[integer certificates](experiments/adjacent/returns/tiny_rows.py)
+give, simultaneously,
+$$
+      2^{-29}<|T(y)|<2^{-13},\qquad
+      |4T(y)|<2^{-11},\qquad |T(y)|/2^m<2^{-24}.
+$$
+The same normalized bound holds on exit. At $K=1056207$ all
+eight individual rows are odd, hence so is every sum involving
+an odd number of rows. There is also a list of 64 depths, each
+isolating a different single odd site. This supplies odd pairing
+even for sums with an even number of rows, at other depths.
+
+The search orders sums of two edges by estimated real tail.
+It matches the low bits of the prefix and increment, flipping
+one chosen bit in each to prescribe the two levels exactly.
+It keeps just the most recent candidate per key, so makes no
+optimality claim. The verifier checks the listed sites independently,
+using 80 terms and an integer bound for each discarded tail.
+
+    c++ -O3 -std=c++17 experiments/adjacent/returns/edge_search.cpp -o /tmp/edge_search
+    /tmp/edge_search
+    python3 -B experiments/adjacent/returns/tiny_rows.py
+
+These finite bounds are independent of the asymptotic constants.
