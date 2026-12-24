@@ -10,6 +10,8 @@ With $a_i=\varphi(i)/2$, the argument gives infinitely many pairs $n>v$ with $2a
 
 [Grouping by the actual gcd of the multiplier totients](chen-dense.md) gives $\gg X/B$ disjoint strict pairs, with $B=\ln\ln X$. Each prefix difference is divisible by $2^R$, where $R=\lfloor\kappa B\ln B/\ln 2\rfloor$ for any fixed $0<\kappa<1$. Put $b=\sqrt{6B/\ln B}$. The same pairs have rounding error at most $2^{-\beta b}$ and every retained gap occurs at least $2^{Db}$ times for any fixed $\beta,D>0$.
 
+[Using both small-prime choices](chen-frequency.md) raises that count to $\gg X\ln B/B$, matching the order of the total number of sites with the two consecutive valuations in the specified band. Even half the pairs test windows covering a positive fraction of the binary digits at this scale. [Three verified returns](chen-frequency.md#6-three-observed-returns-on-one-fixed-pair) on the same two physical positions have rounded residues $6,26,4\bmod32$. Proving such a split at unbounded scales remains open.
+
 [Weighting the preceding totients](chen-tilt.md) gives a normalized endpoint error at most $X\exp(-\mathcal D)$ with
 $$
  \mathcal D=\frac{\pi^2}3\frac{B^2}{\ln B}
