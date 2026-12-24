@@ -158,6 +158,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Common divisors in the four-center test](divisor-translates.md) narrow the arithmetic obstruction. In one case all four centers must be multiples of the same medium-sized integer. In the other, two centers have prime cofactors over a common divisor, forcing a prescribed difference of totients on the opposite side. We still lack the required upper bounds.
 
+[Where the next bit comes from](experiments/adjacent/lift_scan.md) gives an exact comparison between the difference of the gaps and a weighted block of totients. In 438 of 859 verified comparisons two disjoint pairs had the same low residue and split immediately. In 189 cases with zero earlier prefixes the new bit came entirely from the block, and in 198 it came entirely from the gaps. Only 64 comparisons had level two or above.
+
 [Prescribing consecutive signs on the same two positions](prescribed-signs.md) works for any word of length $\lfloor(\ln X)^{.04}\rfloor$ at every large scale. It keeps both prime predecessors, exact doubling, odd pairing and a common earlier residue within each list of $X^{.00008}$ disjoint pairs. Rationality predicts each sign from a single bit of the corresponding prefix difference. We have no proof of an incorrect prediction at unbounded scales.
 
 [Two signed collections in place of two single pairs](marker-replacements.md) give an equivalent test using only $X^\epsilon$ earlier entries per endpoint at bounded support, or $(\ln X)^C$ entries with $O(\ln X/\ln\ln X)$ pairs. A determinant eliminates one distant interval of centers. All incoming equalities and a common adjacent prime survive. The split and odd pairing are required for the collections.
