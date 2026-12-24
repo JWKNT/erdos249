@@ -13,8 +13,9 @@ $$
 The two terms have valuations $m+2$ and
 $\nu=v_2(\varphi(n+1)-\varphi(v+1))$, allowing infinity at zero.
 The [construction](../../two-position-drops.md) gives examples of
-both strict inequalities at every large scale. The equality case
-is particularly interesting here. It accounts for 106 of 115 small
+both strict inequalities at every large scale. The [packing argument](../../tie-density.md) now forces equality
+and a prescribed extra jump with the same prime conditions.
+The equality case is particularly interesting here. It accounts for 106 of 115 small
 errors in the scan, on about a fifth of the candidates.
 
 | Case | Third level | Pairs | Below $1/2$ | Below $1/16$ | Scales with checked odd witness below $1/16$ |

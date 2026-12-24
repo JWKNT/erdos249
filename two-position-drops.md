@@ -59,7 +59,9 @@ $$
 shows why. The first term has valuation $m+2$, the second
 strictly less. The other strict inequality gives $M_1=m+2$
 and is obtained with $E$ empty. In the tied case $M_1>m+2$
-or the difference vanishes. Our construction avoids ties.
+or the difference vanishes. Our construction avoids ties. For the tied case see the
+[prime predecessor proof](tie-density.md) and the
+[larger jump at odd centers](third-level-gain.md).
 
 ## 2. A close tuple of multipliers
 
