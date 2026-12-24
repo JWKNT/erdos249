@@ -2,16 +2,18 @@
 import csv
 import sys
 from collections import Counter, defaultdict
-from math import factorial
+from math import factorial, isqrt
 
 from check_double_fiber import phi
 
 
+def order_parameter(j):
+    # floor(sqrt(log2(j))) using only integers.
+    return factorial(max(3, isqrt(j.bit_length() - 1)))
+
+
 def parameters(j):
-    k = 3
-    while (k+1)**3 <= j:
-        k += 1
-    g = factorial(k)
+    g = order_parameter(j)
     length = g * ((j + 2*g + 5)//g)
     modulus = (2**length - 1)//(2**g - 1)
     assert length % g == 0 and modulus >= 64 * (1 << j)

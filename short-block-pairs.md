@@ -10,12 +10,13 @@ For an integer $X\to\infty$ put
 $$
  \begin{aligned}
  j&=\lceil\log_2 X\rceil,\qquad
- g=(\max(3,\lfloor j^{1/3}\rfloor))!,\\
+ g=(\max(3,\lfloor \sqrt{\log_2 j}\rfloor))!,\\
  L&=g\left\lceil\frac{j+g+6}{g}\right\rceil,\qquad
  M=\frac{2^L-1}{2^g-1},\qquad H=\lfloor0.215X\rfloor .
  \end{aligned}
 $$
-Here $g=j^{o(1)}$, $g\mid L$, $L=j+O(g)$, and $M\ge64X$.
+Here $\log_2 g=O(\sqrt{\log_2 j}\log_2\log_2 j)=o(\log_2 j)$,
+so $g=j^{o(1)}$. Also $g\mid L$, $L=j+O(g)$, and $M\ge64X$.
 For $e<f$ define the residue test
 $$
  C(e,f)=\sum_{i=1}^{L}2^{L-i}\big(\varphi(f+i)-\varphi(e+i)\big),
