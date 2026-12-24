@@ -365,6 +365,10 @@ block. Their concentration in (12) would have to hold for every
 one of the pairs produced above. We have no proof that any of
 them escapes on arbitrarily large scales.
 
+A [finite test](experiments/adjacent/tuned_clusters.md) checks
+the shortening step on 4,566 pairs with measured tails. Two admit
+a comparison with 14 terms saved per endpoint.
+
 ## 7. Changing the required answer while keeping the small primes fixed
 
 Here is another consequence of independent targets in (8).
