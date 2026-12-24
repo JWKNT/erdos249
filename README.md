@@ -20,6 +20,10 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [Prescribed slopes and a shared odd position](chen-slopes.md) give growing groups with constant $W$ and every slope $(a_n-a_v)/(n-v)$ within $(\ln X)^{-A}$ of any chosen real number. One odd position has an unbounded number of even partners at the same depth and the same three levels. Each comparison still uses only $+1,-1$. The [finite checks](chen-slopes.md#5-finite-checks) include nine partners at levels $3,2,5$.
 
+[Comparing two individually strict pairs](chen-edges.md) gives four signs with a visible strict drop, odd pairing, and nonzero absolute endpoint errors $O(X\exp(-c\sqrt{\ln X}))$. Both pairs separately have visible strict returns. The [precision variant](chen-edges.md#1-results) saves a fixed power on the normalized error for the full prefixes. Its four-site entering level could still be hidden.
+
+[Keeping odd pairing for every signed subset](parity-packing.md) works for up to $(\ln X)^{2-\eta}$ independently sampled pairs if every single site has polynomially small incidence probability. With high probability every nonempty combination is odd at $\gg X/(\ln X)^2$ depths. These depths can depend on the combination.
+
 [Disjoint pairs at a common level](chen-tree.md) give a growing family of two-position returns, all with the same three levels and all odd at a common depth. For any two, both the sum and difference remain visible strict returns and exactly one enters a bit higher. Choosing one odd center instead gives [consecutive entering levels](chen-tree.md#1-result) at one depth with twice as many signs per step. The normalized bound still grows.
 
 [Simultaneous strict returns](chen-groups.md) allow more partners than any fixed power of $\ln X$ in a short interval. Every balanced sum with unit signs using the odd anchor has the same three levels. Two such sums always have very close errors. Proving that their prefix residues differ at sufficiently high precision would settle the problem. The comparison cancels the anchor.
