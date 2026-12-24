@@ -8,7 +8,9 @@ as stated there, without independently verifying the preprint.
 Explicitly, assume for each fixed $\alpha>0$ that there are
 $y^{1-o(1)}$ primes in $(2y,5y]$ with no prime factor of the
 predecessor above $y^\alpha$. The distribution estimate below
-uses the multiplicative large sieve.
+uses the multiplicative large sieve. The [dispersion argument](dilated-dispersion.md)
+extends the conclusions of Sections 1 and 5 to $0<\delta<13/48$
+under the same hypothesis.
 
 ## 1. Two returns at once
 
