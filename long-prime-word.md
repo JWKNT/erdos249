@@ -365,6 +365,35 @@ using (9) gives (3). At $w=2^{d-1}$ and $d+j\le k$ all terms
 of the sum in (3) vanish modulo $2^{d+j}$, proving the claimed
 initial sequence of levels.
 
+### How many words need the extra bits?
+
+For each allowed $w$ let $t_w$ be the least $0\le t\le b$ for
+which a lift avoids all of (15) with $t$ in place of $b$. Then
+$$
+        \sum_{w:\,t_w>0} 2^{t_w-1}\le h+1,\qquad
+        \sum_w t_w\le h+1 .
+$$
+Indeed an offset $j$ can forbid a lift only when $2^j\mid P_{p+j}$,
+and then it affects only the word
+$w\equiv P_p-P_{p+j}/2^j\bmod 2^h$. If $t_w>0$, all
+$2^{t_w-1}$ lifts at the preceding precision are forbidden, each
+requiring a distinct offset. Summing and using $t\le2^{t-1}$ for
+positive integers proves both bounds. Thus for all but at most
+$h+1$ words we may take $m_j\le h+j$ throughout $0\le j\le h$.
+
+For a general integer recurrence the maximum $b$ is sharp. A
+synthetic prefix $P_{p+j}=2^j(1+j2^h)$ gives successive inputs
+$a_{p+j}=2^{h+j}$ for $j\ge1$. At word zero the $h+1$ consecutive
+forbidden lifts cover every class through $b-1$ extra bits.
+This example does not require these inputs to be totients.
+
+The [finite check](experiments/adjacent/word_lifts.py) uses true
+prefixes at all 563 odd primes through 4,096 and the partner
+formula (9). For $h=10$ just 1,808 of 576,512 prime and word
+choices required an extra bit, and none required two. The synthetic
+example required four. This checks the lifting argument only.
+It does not sample primes under the large auxiliary congruences.
+
 ### Choosing a later level instead
 
 On the same unbounded sequence we may choose any $0\le t\le k-2$
