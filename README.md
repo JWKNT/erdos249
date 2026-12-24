@@ -2,6 +2,8 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[A finite rational version](mersenne-square.md) uses just $\mu(d),\varphi(a)$ through $Y$ in the sum $\sum_{a,d\le Y}\varphi(a)\mu(d)/(2^{ad}-1)$. A convergent denominator between $2^{Y^2/2-2Y-1}$ and $2^{Y^2/2+2Y+1}$ at unbounded $Y$ is equivalent to irrationality. [The same square at two positions](mersenne-square.md#4-keeping-the-original-strict-return) measures a later comparison on the original unit signs with odd pairing. [All eleven finite checks](mersenne-square.md#6-integer-checks) have convergents in range, including 600 at $Y=256$.
+
 [A continued fraction criterion](mobius-square.md#4-one-convergent-in-a-specified-range) uses the sum of $\mu(d)\mu(e)\sum_{j\ge1}\sigma_1(j)2^{-dej}$ over $1\le d,e\le Y$. Irrationality is equivalent to finding one convergent denominator between $2^{Y^2/2-2Y}$ and $2^{Y^2/2+2Y}$ at unbounded $Y$. The [nine finite checks](mobius-square.md#8-finite-checks-on-the-full-squares) all hit that range. Rationality would eventually force a gap with a following partial quotient above $2^{.143Y^2}$.
 
 ## Two positions with a strict drop and exact recovery
