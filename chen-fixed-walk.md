@@ -131,29 +131,51 @@ In particular the divisor sum
 $\sum_{m\mid |D_0|}m/\varphi(m)^2$ has every fixed moment bounded,
 by the Euler product.
 
-For every positive integer $Q$ we also have
+For every positive integer $Q$ and fixed $\epsilon>0$ we also have
 $$
-                  \mathbb E_* (Q,B_0)^{1/2}\ll Q^{.01}.         \tag{2}
+                  \mathbb E_* (Q,B_0)\ll_\epsilon Q^\epsilon.      \tag{2}
 $$
-Use [the slot calculation](chen-bounded-sums.md#4-a-uniform-divisor-average)
-for the product $B_0=cuc'b_*'$. Each ordinary slot contributes
-only one of its prime or its rough residual. We explain the
-extra factors that previously cost $Y$. The probability of a
+We refine [the slot calculation](chen-bounded-sums.md#4-a-uniform-divisor-average)
+for $B_0=cuc'b_*'$. Each ordinary slot contributes
+only one of its prime or its rough residual.
+The prime in that slot has the form $1+2u_i v$,
+where $u_i\le e^{6s}$ and $v$ has no prime factors through
+$L^{100}$. Its range is $[R,R^2]$ with $R=X^{\epsilon_0/s}$.
+The [slot mass](chen-short.md#1-a-larger-pool-of-primes) is
+$\gg1/(Bu_i)$.
+For $l>1$ dividing a residual, necessarily $l>L^{100}$.
+If $l\le R^{1/3}$, Brun–Titchmarsh on dyadic intervals
+with modulus $2u_i l$ gives reciprocal probability
+$$
+              \ll Bu_i/\varphi(2u_i l)=l^{-1+o(1)}.
+$$
+Indeed $u_i/\varphi(u_i)\ll B$ and $B^2=l^{o(1)}$.
+For larger $l$ the integer harmonic sum gives $O(BL/l)$,
+again $l^{-1+o(1)}$. For $l$ dividing the slot prime
+itself the bound is $O(B e^{6s}/l)$ and $l\ge R$, which
+suffices as well. When assigning a product $m_1$ to these
+slots, the number of choices is at most
+$(O(s))^{\Omega(m_1)}\le m_1^{o(1)}$ since each prime
+factor exceeds $L^{100}$.
+
+For the extra primes, the reciprocal probability of a
 nontrivial divisor $l$ of $\ell$ is $O((\ln Y)/l)$ with
-$l>Y$, hence $O(l^{-.98})$. For $l\mid\ell'-1$ the preceding
-Brun–Titchmarsh bound applies for $l\le Y^{1/3}$. For larger
-$l\le2Y$ count integers, giving $O((\ln Y)/l)$, again
-$O(l^{-.98})$. For $z_i,z_i'-1$ the same bounds hold with
-fixed-power ranges as in the linked proof. The ordinary
-slot probabilities are $\le l^{-.97}$ for nontrivial assigned
-divisors. Their prime factors exceed $L^{100}$, so assigning
-a product $m$ to these slots costs at most
-$(O(s))^{\Omega(m)}\le m^{.01}$ choices. Splitting a divisor
-$m$ between the ordinary part and boundedly many other slots
-costs $O(m^{.01})$ choices. Hence
-$\mathbb E_*\mathbf1_{m\mid B_0}\ll m^{-.9}$, absorbing the
-fixed powers of two. Sum this with weights $m^{1/2}$ over
-$m\mid Q$ and use $\tau(Q)\ll Q^{.01}$ to obtain (2).
+$l>Y$. For $l\mid\ell'-1$ the preceding Brun–Titchmarsh
+bound gives $O(1/\varphi(l))$ for $l\le Y^{1/3}$. For
+larger $l\le2Y$ count integers, giving $O((\ln Y)/l)$.
+For $z_i,z_i'-1$ the same bounds hold with fixed-power
+ranges, using the lower endpoint in place of $Y$ and the
+integer harmonic sum $O(L/l)$ for large divisors of $z_i'-1$.
+Thus for each of these boundedly many slots the estimate
+is $O_\epsilon(l^{-1+\epsilon})$.
+Splitting a divisor $m$ between the ordinary part and these
+slots costs $O_\epsilon(m^\epsilon)$ choices by the fixed-order
+divisor bound. These assignments allow prime powers split
+between several factors. Hence, taking smaller exponents in
+the preceding estimates,
+$\mathbb E_*\mathbf1_{m\mid B_0}\ll_\epsilon m^{-1+\epsilon/2}$,
+absorbing the fixed factor two. Sum with weights $m$ over
+$m\mid Q$ and use $\tau(Q)\ll_\epsilon Q^{\epsilon/2}$ to obtain (2).
 
 ## 3. Averaging the line sieve conditional on divisibility
 
@@ -232,14 +254,17 @@ bounded by
 $1+(v_r(Q)+1/(r-1))(1-1/r)^{-2}$.
 This is at most $(1+v_r(Q))(1+O(1/r))$.
 Also $Q/\varphi(Q)\ll S_{A''}(Q)$ for sufficiently large $A''$.
-These facts give (3). By (1), (2), Cauchy–Schwarz and
-$(Q,B_0)/Q\le((Q,B_0)/Q)^{1/4}$, we have
+These facts give (3). By (1), (2) and Hölder, for any fixed
+$\epsilon>0$ we have
 $$
  \mathbb E_*\sum_{t,t':\,Q\mid E}\frac g{tt'}S_A(\Pi)
-                      \ll_A Q^{-.22}.                         \tag{5}
+                      \ll_{A,\epsilon} Q^{-1+\epsilon}.        \tag{5}
 $$
-Indeed $\tau(Q)S_{A'}(Q)\ll_{A'}Q^{.02}$, and the square
-root of (2) costs $O(Q^{.005})$.
+Indeed $\tau(Q)S_{A'}(Q)\ll_{A',\eta}Q^\eta$ for every
+$\eta>0$. Use (1) with exponent $1/\eta$ and apply (2)
+with exponent $\eta$ to the other factor, since
+$((Q,B_0)/Q)^{1/(1-\eta)}\le (Q,B_0)/Q$.
+Taking $0<\eta<\min(1/2,\epsilon/3)$ suffices.
 
 ## 4. The measure on gaps
 

@@ -42,6 +42,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [A fixed signed distance](chen-fixed-walk.md) now works at every large scale for any fixed rounding tolerance. The distance and the number of strict pairs can depend on that tolerance. With a vanishing tolerance we can keep the number of pairs absolutely bounded and the signed distance below any prescribed slowly growing function. The proof averages the local factors in the prime counts.
 
+[Counting both slope and intercept](chen-linear-walk.md) gives a signed distance at most $F(\ln(2F))^{O(1)}$ when every original pair rounds within $1/F$, for $1\le F\le B$. This uses an absolute bound on the number of disjoint pairs and keeps the common odd position. A size estimate alone cannot exclude the possibility that the rounding selects multiples of one growing modulus.
+
 [Translations with the gap held fixed](chen-fixed-translates.md) give every residue of the prefix difference modulo $2^{2h}$ with $h=\lfloor c\sqrt{\ln X}\rfloor$, and either sign for the tail difference. This works at each of at least $X^{1/2+\eta}$ gaps. Rationality would force the tail differences to be integers in the opposite residue classes. The real bound $X\exp(-h)$ still grows.
 
 [Matching entire parity strings](chen-parity-strings.md) keeps the prefix difference even for over $\ln X$ consecutive translations using just the two unit signs. Failure of the odd-integer test on the contiguous windows forces $2^N\mid P+J$ and $|T-J|\le2^{-N-\lambda B}$ with $N\asymp(\ln X)B/\ln B$. The proof charges the cost of recording the odd locations against the two extra prime conditions at each common one.
