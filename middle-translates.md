@@ -178,6 +178,12 @@ $X^2$ for this count with both inequalities between opposite
 values would therefore improve $127/128$. The count depends
 only on three consecutive totients at each center.
 
+A [finite search](experiments/adjacent/translate.md) over whole
+dyadic intervals found 28 examples up to swapping rows and
+reversing the sign. For example $4272-2640=6480-4848$ occurs
+at $6265,4719,8029,5663$ with the required neighboring values.
+The search imposes both inequalities. It gives no power bound.
+
 ## 3. An arithmetic test using the middle cofactor
 
 Suppose that for each $n$ one has chosen $j=j(n)\mid n-1$ with
@@ -334,3 +340,29 @@ $X^{2s+\max(5/8,2g)+o(1)}$ for the pair count. Comparing both
 upper bounds to the Cauchy lower bound gives the claimed range.
 As in the original matching argument we may then select the
 side and level and obtain odd pairing at common depths.
+
+## 5. Keeping the two-depth choice under a uniform bound
+
+Suppose the quadruple count of Section 2 with both inequalities
+is $O(X^{2-\delta})$ for some fixed $\delta>0$ over the **whole**
+interval $[2.4X,2.7X]$, requiring four different middle values.
+Then for the partial smoothness construction we can keep the
+[nearby depth conclusion](fiber-depths.md), with real saving
+$1/128+\eta$ for every fixed $0<\eta<\min(\delta/4,\alpha/4,\beta/2)$.
+
+Indeed, take the full measure of that argument with its parameters
+diagonalized sufficiently slowly for the base exponents. In
+particular $Z=X^{1-o(1)}$, the prime translate estimate holds
+outside $o(X)$ depths and the neighbor counts obey the bounds
+of the partial smoothness sample. After the deletion by $\omega(n)$,
+make a maximal matching of distinct centers in each spacing class
+using either comparison from Section 1 with the stated real saving
+and the $\lfloor\sqrt{\ln X}\rfloor$ low bits. If the unmatched
+mass were $\gg Z$ on a subsequence, keep one representative per
+middle totient and pigeonhole on spacing class and both low-bit
+classes. These losses are subpower. The remaining $X^{1-o(1)}$
+centers admit no favorable edge. Section 2 now forces at least
+$X^{2-4\eta-o(1)}$ quadruples with distinct middle values, violating
+the hypothesis. Thus the unmatched mass is $o(Z)$. The transfer to
+odd pairing in [Section 5 of the depth argument](fiber-depths.md#5-matching-without-losing-the-prime-positions)
+goes through unchanged.
