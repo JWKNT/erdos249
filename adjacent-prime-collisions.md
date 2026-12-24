@@ -23,6 +23,8 @@ $$
   a_n=\varphi(n)/2,\qquad P_2=0,\qquad P_n=2P_{n-1}+a_n\quad(n\ge3),
   \qquad s_v=\sum_{j\ge1}2^{-j}a_{v+j}.
 $$
+We may also take any integer base delay
+$\lceil\log_2(1.4X)\rceil-h\le D_0\le\lceil\log_2(8X)\rceil$.
 At every sufficiently large scale $X$ we can choose
 $$
   D_0\le D<D_0+20h,\qquad e^{500h}<p\le e^{2000h}\text{ prime},
@@ -69,10 +71,15 @@ $$
                              H_D=-r                              \tag{3}
 $$
 throughout, by [the logarithmic-delay argument](power-block-collisions.md#1-the-theorem).
+The choice of base delay ensures that $|H_D|<1.4X\le B/2$
+even at the shortest permitted delay.
 Thus rationality would force different lists to have separated
 integer targets and every member of a list to attain its own
 target exactly. It suffices to find any failure of (3) at
 unbounded scales. The construction does not establish a failure.
+In a [finite test with the prime 37](experiments/adjacent/prime_37.md)
+two pairs agree through bit 26 and split on bit 27. Six later
+entries per center separate their real differences.
 
 ## 2. A set of multipliers with a uniform sieve bound
 
