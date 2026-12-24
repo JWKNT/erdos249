@@ -12,6 +12,8 @@ With $a_i=\varphi(i)/2$, the argument gives infinitely many pairs $n>v$ with $2a
 
 [Using both small-prime choices](chen-frequency.md) raises that count to $\gg X\ln B/B$, matching the order of the total number of sites with the two consecutive valuations in the specified band. Even half the pairs test windows covering a positive fraction of the binary digits at this scale. [Three verified returns](chen-frequency.md#6-three-observed-returns-on-one-fixed-pair) on the same two physical positions have rounded residues $6,26,4\bmod32$. Proving such a split at unbounded scales remains open.
 
+[Shrinking the rounding tolerance](experiments/adjacent/returns/tolerance.md) separates two finite tests. At $X=2^{25}$ and tolerance $2^{-10}$, the wider interval with even rounding gave $231$ nonzero residues modulo $32$ among $245$ individual pairs and no repeated gap. Applying the tolerance to the difference between two copies gave seven comparisons, all with different residues. Both tests check odd pairing.
+
 [Weighting the preceding totients](chen-tilt.md) gives a normalized endpoint error at most $X\exp(-\mathcal D)$ with
 $$
  \mathcal D=\frac{\pi^2}3\frac{B^2}{\ln B}
