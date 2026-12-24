@@ -174,6 +174,10 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [A shared-prime search](experiments/adjacent/returns/shared.md) found four pairs of multipliers giving exact unit-weight cancellation through 10,000 in the stated range. Two have checked visible drops with levels $8,5,10$ and $7,6,9$. The common multiplier identity is exact, while getting the three specified primes together infinitely often remains open.
 
+[Overlapping two-step returns](overlapping-returns.md) give each center many partners at both starts. One sparse edit before each triple can make all matching levels rise by one, even across the two windows. This preserves the totients inside the windows and changes the law further back. It limits attempts to force a strict drop from local data.
+
+[Comparing two exact returns](comparing-returns.md) gives a finite irrationality criterion with four fixed unit signs. We can match the starting residues on $\gg X$ disjoint quadruples, with enough precision to make the normalized endpoint errors tend to zero. Whether a differing bit appears by the depth cutoff is equivalent to irrationality on unbounded scales. The middle increment may vanish.
+
 [Testing an exact return with four positions](return-criterion.md) gives an irrationality criterion at height $O(X^{.8925})$. If strict unit drops eventually disappear the exponent improves to $.7849$. [What low residues can force](return-residues.md) shows why the two block totients alone cannot certify a strict drop. [Restrictions on prime constructions](return-obstructions.md) explain why cancelling a shared cofactor directly cannot eliminate the third prime in the opposite-corner construction.
 
 [A variable-gap return with middle level two](variable-return.md) would give sublinear real differences at all three slots under Dickson’s conjecture for three linear forms. Four forms would give exact visible levels $(s,2,s+2)$ for any $s\ge3$. Two checked examples have levels $10,2,12$ and $5,2,7$.
