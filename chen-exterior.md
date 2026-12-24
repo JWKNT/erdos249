@@ -95,7 +95,7 @@ rational prediction.
 We have $D<n/4$ eventually. Indeed $\log Q=o(\log n)$, and
 each factor in (1) besides the leading power of two is at
 most $2n^2$. By the prime number theorem the product contributes
-at most $(2\ln 2/128+o(1))n$ to the base two logarithm,
+at most $(2/(128\ln 2)+o(1))n$ to the base two logarithm,
 where $\ln$ denotes the natural logarithm. Also $\log N\ge n/16$
 eventually.
 
