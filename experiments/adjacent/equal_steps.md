@@ -29,7 +29,8 @@ Take $X=2^j$, $11\le j\le24$. Test all $X\le i<k<5X/4$
 with equal next totients. The first level must satisfy
 $1\le m\le j$. Of 160,626,618 pairs, 160,626,559 split by
 the cap, 18,191 had normalized error below $1/2$ and 2,067
-had error below $1/j$. The counts precede the parity test.
+had error below $1/j$. The [full list of hits](equal_steps_hits.tsv) includes a legal
+depth with verified odd pairing for every pair below $1/j$.
 At **all fourteen scales** the best bound was below $1/j$
 and had a legal starting depth with odd pairing.
 
@@ -64,6 +65,40 @@ $m-j\to\infty$ at unbounded scales, with $m\le X/4$. Indeed
 $|s_i-s_k|<X$ gives normalized error below $2^{j-m}$.
 The observed excess levels are bounded in this finite scan.
 
+## Extending one more depth
+
+Exactly two of the checked patterns extend to three depths,
+counting overlapping pairs only once. Each row below uses the
+same two current positions throughout, with $X=2^{14}$.
+
+| Positions | Starting depth | Levels | Equal totient values at the two steps | Normalized error below |
+|---|---:|---|---|---:|
+| 11003, 11039 | 5538 | 5, 6, 7 | 5508, 16240 | 0.039490 |
+| 11863, 13255 | 6643 | 7, 8, 9 | 11880, 7920 | 0.050886 |
+
+This follows the same reduction. A run of $h+1$ depths with
+successive unit gains and normalized errors below $1/2$
+requires $h$ exact equalities between the incoming totients.
+They also suffice once the first midpoint and error hold.
+
+## Removing the common multiplier
+
+Write $i+1=gu$, $k+1=gv$ with $(u,v)=1$. Among the 2,126
+hits only 16 have $v\le64$. Exactly 1,046 still have
+$\varphi(u)=\varphi(v)$ after removing $g$. For the other
+1,080, the common multiplier is essential to the equality.
+
+Indeed, writing $f(a)=\varphi(a)/a$, equality of the two
+original totients gives
+$$
+ \frac{\varphi(u)}{\varphi(v)}=\frac{f((g,u))}{f((g,v))}.
+$$
+The two factors on the right have disjoint prime supports
+in their Euler products. If either product is nonempty,
+the largest prime involved cannot cancel from the quotient
+because every numerator $p-1$ is smaller. Hence equality
+survives precisely when $(g,uv)=1$.
+
 ## Verification
 
 The [scanner](equal_steps.cpp) sieves the totients and keeps
@@ -85,14 +120,16 @@ positions remain legal at depth $K+1$. The
 [Python checker](check_equal_steps.py) uses the
 [trial division routines](check_cross_gain.py) to check
 these conditions and both levels, then recomputes 128
-terms per endpoint at both depths. Enumeration is by the
+terms per endpoint at both depths on all 2,126 hits and
+the fourteen best rows. Enumeration is by the
 scanner. From this directory run
 
 ```sh
 clang++ -std=c++17 -O3 -Wall -Wextra equal_steps.cpp -o /tmp/equal_steps
-/tmp/equal_steps > /tmp/equal_steps.tsv 2> /tmp/equal_steps_high.tsv
+/tmp/equal_steps /tmp/equal_steps_hits.tsv > /tmp/equal_steps.tsv 2> /tmp/equal_steps_high.tsv
 cmp /tmp/equal_steps.tsv equal_steps.tsv
 cmp /tmp/equal_steps_high.tsv equal_steps_high.tsv
+cmp /tmp/equal_steps_hits.tsv equal_steps_hits.tsv
 python3 -B check_equal_steps.py
 ```
 
