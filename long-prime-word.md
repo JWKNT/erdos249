@@ -23,6 +23,8 @@ $$
        h=\lfloor c\sqrt L\rfloor,\qquad b=\lceil\log_2(h+2)\rceil
 $$
 the following holds on an **unbounded sequence of integer scales** $X$.
+For $31/46<\gamma<1$ it holds at **every sufficiently large scale**
+by [Section 5](#5-every-word-at-every-large-scale-for-a-wider-gap).
 
 Take any prime $p\in I$ outside an exceptional set of size $o(X/L)$.
 Then $k<V_{p-1}=(2+o(1))B$. Choose any depth
@@ -56,7 +58,8 @@ In particular $w=2^{d-1}$ gives $m_0=d$ for **any**
 $1\le d\le h$. When $d\le k$ we also have $m_j=d+j$
 through $j=k-d$. Later levels need not increase by one.
 
-**Every sufficiently large scale.** At every such $X$ the same result
+**Smaller gaps.** Even for $7/12<\gamma\le31/46$, at every
+sufficiently large $X$ the same result
 holds for all $w\equiv0\bmod4$, and at least one of the levels
 $d=1,2$ is also available. The full rule is that for a single real
 character $\xi_X$ modulo eight, possibly principal, we may take every
@@ -373,3 +376,121 @@ $$
 is an integer divisible by four. Take $w\equiv 2^{d-1}-U_t\bmod 2^h$
 in (3). This works at every sufficiently large scale for $d\ge3$.
 The same positions still give a split at each of the other depths.
+
+## 5. Every word at every large scale for a wider gap
+
+If $31/46<\gamma<1$, **every word** is available at every
+sufficiently large $X$. This removes (4) from Section 1 and from
+the choice of a later level. The final count $X^{\gamma-\epsilon}$
+is unchanged.
+
+Put $\lambda=1-\gamma$. Choose small fixed $\nu,\eta>0$ and $A$
+so that
+$$
+ \begin{aligned}
+      \alpha&=(12/5+\nu)(\lambda+3\eta),\\
+      A&>(4/3+\nu)\eta+(2/3+\nu)(\lambda+\eta),\qquad
+                      \alpha+A<1 .
+ \end{aligned}                                                  \tag{16}
+$$
+This is possible since $(12/5+2/3)\lambda<1$. Take $\eta$
+small enough for (5) as well and reduce $c$ in (8) accordingly.
+
+If there is no exceptional character in Section 3 we are done.
+If its conductor $f_*$ exceeds $\exp(300h)$, first remove twists
+involving auxiliary primes by (6). The exceptional character's
+coefficient summed in absolute value over the records is then
+$o(1)$. Indeed the two-part divides eight and the product of primes
+through $8J+8$ has logarithm $(80+o(1))h$. Above $8J+8$ the factors
+$2J/(\ell-1)$ in the product estimate of Section 3 are at most
+$1/4$. If their number exceeds $\sqrt h$ this suffices. Otherwise
+one prime exceeds $\exp(100\sqrt h)$ and gives the same conclusion.
+Thus (13) holds without its restriction in this case.
+
+Suppose $f_*\le\exp(300h)$. Write $\beta_*$ for the exceptional
+zero and put $z=(1-\beta_*)L$ and $\Delta=1-e^{-z}$. By
+[Siegel's theorem, Theorem 11.3](https://kskedlaya.org/ant/chapter-11.html)
+we have $\Delta\ge\exp(-o(h))$. In the smooth explicit formula
+the pole contributes exactly one. The absolute contribution of
+$\beta_*$ is
+$$
+      \int_0^1\psi(t)(x+Ht)^{\beta_*-1}\,dt\le e^{-z}
+$$
+since $x\ge X$. Consequently the pole and this one zero together
+give a density between $\Delta$ and two in (11), pointwise
+relative to the independent unit model. This includes the case
+where the character does not occur. The character is real, so
+its factor in the density is a sign.
+
+Writing $\mu(\omega)=\mathbb E\mathbf1_\omega$ and $t_+=\max(t,0)$,
+we claim
+$$
+   \sum_{\omega\in\mathcal T}\max_{u,R,v}
+       \left(\Delta\mu(\omega)
+           -\mathcal P_{u,R,v}(\mathbf1_\omega)\right)_+
+                         =o(\Delta).                           \tag{17}
+$$
+It suffices to argue along subsequences where $z$ stays bounded
+below by a positive constant or tends to zero. In the first case
+the errors of Section 3 after keeping the exceptional zero are
+$o(1)$ in this sum. Indeed (10) applies also to the remaining
+zeros of the exceptional character and the zeros of the principal
+character, by the same zero-free region and geometric sum.
+The exceptional zero is simple and unique near one as in
+[Benli, Goel, Twiss and Zaman (1.2)](https://arxiv.org/pdf/2410.06082#page=1).
+The auxiliary terms, large-conductor product bound and (12)
+are unchanged.
+
+### A relative estimate when the exceptional zero is very close
+
+Suppose $z\to0$. Use the explicit formula of (5) with height
+$T=X^{\lambda+\eta}$. For each primitive character of conductor
+$f\le X^\eta$ apply
+[Benli, Goel, Twiss and Zaman, Corollary 1.2](https://arxiv.org/pdf/2410.06082#page=2)
+to the product of all Dirichlet $L$-functions modulo
+$M=\operatorname{lcm}(f,f_*)$. Inducing the two characters
+to this modulus preserves all zeros of positive real part.
+Here $f_*\to\infty$, $\ln M\le(\eta+o(1))L$, and
+$\beta_*>1-1/(10\ln M)$ eventually. Thus the size and
+exceptional-zero hypotheses hold. With
+$$
+          D_M=(4/3+\nu)\ln M+(2/3+\nu)\ln T\le A L
+$$
+every other zero $\rho$ with $\Re\rho>1/2$ and $|\Im\rho|\le T$
+satisfies
+$$
+       (1-\Re\rho)L\ \ge\
+          \frac{L}{D_M}\ln\frac{1}{24(1-\beta_*)D_M}
+           \ \ge\ \frac{\ln(1/z)-O(1)}{A}.
+$$
+The same final inequality holds on $\Re\rho=1/2$ by
+$\ln(1/z)=o(h)$.
+
+Count the zeros of the original primitive characters with
+multiplicity, without adding any induced copies.
+By [Klurman, Mangerel and Teräväinen, Lemma 7.3](https://arxiv.org/pdf/1909.12280#page=17)
+the total in strip $i$ of (10) is $O(\exp(\alpha(i+1)))$.
+Summing the normalized contributions $O_\psi(e^{-i})$ from the
+new lower limit therefore costs
+$$
+             O_\psi(z^{(1-\alpha)/A})=o(z)=o(\Delta).
+$$
+All truncation errors in (5) save a fixed power of $X$ and
+are also $o(\Delta)$. This is an absolute sum over all primitive
+twists, so it bounds the sum with the maxima in (17) by taking
+the union of the supports as before. The transfer error in (12)
+is $o(\Delta)$ as well. This proves (17).
+
+### Returning to counts
+
+Discard patterns in $\mathcal T$ where one requested prime
+measure is below $\Delta\mu(\omega)/2$. By (17) their total
+model mass is $o(1)$. The same holds on discarding patterns
+with $\mu(\omega)<X^{-\epsilon/4}$ by the bound on
+$|\mathcal T|$. The lost mass for the first prime is $o(1)$
+by the absolute density bound in (11) and (12), with $R=1$
+and averaging over all odd classes at two. On every remaining
+record the partner count of Section 4 now has the extra factor
+$\Delta\ge\exp(-o(h))$, which still leaves at least
+$X^{\gamma-\epsilon}$ partners per requested word and depth.
+No character restriction is used in the word construction.
