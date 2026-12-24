@@ -40,6 +40,14 @@ With $a_i=\varphi(i)/2$, the argument gives infinitely many pairs $n>v$ with $2a
 
 [A distance test with a varying partner](chen-exterior-dynamics.md) gives an equivalence by scanning a long interval. The upper partners can all come from prime dilations of the two exterior centers. The lower sites of the scan vary independently, so this leaves the original fixed ratio unresolved.
 
+[Equal sums of prime and composite multipliers](chen-exterior-divisors.md) cancel the affine part of every forward input while preserving odd pairing at a common positive position. Only sums over proper divisors remain. One [checked example](chen-exterior-divisors.md#6-finite-checks) gives $1.101$ modulo $64$ to three decimals, where the midpoint prediction would require $32$. The test at unbounded scales remains open.
+
+[Fixed ratios throughout a scan](chen-exterior-ratio.md) give two equivalences using just the sites $9N,8N$. One uses short windows with a slowly growing prime. The other keeps the original prime multipliers and visible drops, with longer windows to bridge gaps between primes.
+
+[Three prime factors](chen-exterior-twists.md) exclude a linear resonance present with one or two primes. Under rationality the measured phase would cancel exponentially against every fixed-degree polynomial phase in the product, even with the stated two additional weights.
+
+[Why overlapping centers are insufficient](chen-exterior-overlap.md) gives a triangle of visible drops whose predicted residues telescope. A single multiplicative comparison function can realize arbitrary compatible observations on infinitely many selected scales while preserving all odd pairings. It changes some large-prime values.
+
 [Grouping by the actual gcd of the multiplier totients](chen-dense.md) gives $\gg X/B$ disjoint strict pairs, with $B=\ln\ln X$. Each prefix difference is divisible by $2^R$, where $R=\lfloor\kappa B\ln B/\ln 2\rfloor$ for any fixed $0<\kappa<1$. Put $b=\sqrt{6B/\ln B}$. The same pairs have rounding error at most $2^{-\beta b}$ and every retained gap occurs at least $2^{Db}$ times for any fixed $\beta,D>0$.
 
 [Using both small-prime choices](chen-frequency.md) raises that count to $\gg X\ln B/B$, matching the order of the total number of sites with the two consecutive valuations in the specified band. Even half the pairs test windows covering a positive fraction of the binary digits at this scale. [Three verified returns](chen-frequency.md#6-three-observed-returns-on-one-fixed-pair) on the same two physical positions have rounded residues $6,26,4\bmod32$. Proving such a split at unbounded scales remains open.
