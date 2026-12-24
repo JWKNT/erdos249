@@ -24,6 +24,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Common slopes across nearby bins](common-slopes.md) strengthen the repetition bound. Unless there are many disjoint noncollinear triples of close endpoints, almost every digit lies at the center of $\exp(\Omega((\ln X)^{1/4}))$ exact copies of one word. A positive proportion of exceptions would give $\gg X/(\ln X)^{1+o(1)}$ disjoint two-position midpoints at a common depth with odd pairing.
 
+[Disjoint exact midpoints](disjoint-midpoints.md) keep the absolute tail difference below $Y^{1/2-1/4{,}000{,}000}$ at a positive proportion of depths in every block of length at least $Y^\gamma$ for fixed $\gamma>1/15$, on one of 53 scales. At each retained depth there are $\gg_\gamma\log Y$ levels with at least $Y/(\ln Y)^{933}$ odd pairs each. No position is used twice, even across levels.
+
 [An explicit estimate for three consecutive labels](affine-entropy.md) raises the exponent gain from $1/42{,}000{,}000$ to $1/3{,}300{,}000$ on the same list of 53 possible scales. The argument uses the affine relation between consecutive half-totients and a count of additions and doublings for the two coefficients.
 
 [Full order with smaller errors](full-order-errors.md) gives a power saving on the same pair as the exact midpoint and odd current pairing. At scales with bounded ratios, the absolute error is at most $X^{1/2-c}$ and the normalized error at most $X^{1/2-2c}$ for some $c>0$. There are at least $c\log_2 X$ levels with at least $X^c$ partners per level at the same legal depths. At every large scale almost every prime center gives full order and normalized error $o(\sqrt X)$.
