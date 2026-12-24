@@ -8,7 +8,13 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 With $a_i=\varphi(i)/2$, the argument gives infinitely many pairs $n>v$ with $2a_n+a_{n+1}=2a_v+a_{v+1}$ and $a_n\ne a_v$. The same two positions use coefficients $+1,-1$ and have odd current pairing. Their visible levels are $m,r,m+2$, where $m\ge(2-o(1))\ln\ln X$ and $r\le(1/3+o(1))\ln\ln X$. The proof allows the gap to vary and uses published prime estimates without a prime-tuple conjecture. The normalized errors at the two ends are identical. Proving that they can tend to zero remains open.
 
-[The stronger two-position estimate](chen-precision.md) gives normalized endpoint error at most $X\exp(-\kappa B^2/\ln B)$ for every fixed $0<\kappa<\pi^2/3$, where $B=\ln\ln X$. We can divide the saving among the gap, the increments, the real tails and the binary precision. The bound still grows. The proof combines [an optimal count for a common divisor of the totients](chen-divisors.md) and [a matching sieve for varying totients](chen-variable.md). The optimality concerns the count obtained from a common divisor at a given two-part. It places no lower bound on the error of an individual pair.
+[Weighting the preceding totients](chen-tilt.md) gives a normalized endpoint error at most $X\exp(-\mathcal D)$ with
+$$
+ \mathcal D=\frac{\pi^2}3\frac{B^2}{\ln B}
+             +\xi\frac{B^2}{(\ln B)^{3/2}},\qquad
+ B=\ln\ln X,\qquad \xi<4\pi^3/9 .
+$$
+The [extra progression estimate](chen-prog.md) lets us prescribe prime factors just before each center. The saving can go to the absolute endpoint errors, to the entering precision or to a combination of both. The [previous construction](chen-precision.md) gave every fixed leading coefficient below $\pi^2/3$. The new upper bound still grows as $X^{1-o(1)}$.
 
 [Higher levels and closer tails](chen-tradeoff.md) give the earlier estimate with equal totients, via the [averaged Chen sieve](chen-average.md) and the [joint collision count in a real window](chen-windows.md#5-the-joint-collision-bound). [Fixing a cofactor of shifted primes](chen-cofactor.md) increases the size of these equal-totient families at a fixed power of two.
 
