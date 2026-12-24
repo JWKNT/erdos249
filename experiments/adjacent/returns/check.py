@@ -81,3 +81,23 @@ for i in offsets:
     assert phi(n+i) == phi(v+i)
     assert level(n+i,v+i) == 1 + level(n+i-1,v+i-1) <= k+i
 print('Verified 12 equal-totient offsets on the same two positions.')
+
+
+# The shared prime x supplies the opposite corners n and v+1.
+x = 11599201
+n, v, k = 46*x, 52*x-1, 208089671
+assert x%441 == 19 and x%8 == 1
+assert (n+1)%7 == v%21 == 0
+assert ((n+1)//7, v//21) == (76223321, 28721831)
+assert all(phi(p) == p-1 for p in (x, (n+1)//7, v//21))
+assert phi(n)-phi(v) == -6*(9*x+11)//7
+assert 2*(phi(n)-phi(v)) + phi(n+1)-phi(v+1) == 0
+diffs = [phi(n-1-i)-phi(v-1-i) for i in range(8)]
+assert diffs == [43119568,-355155888,320184384,-425341774,
+                 229407872,-136885056,77878080,-328726104]
+assert sum(d << i for i,d in enumerate(diffs))%512 == 256
+assert [level(n+i,v+i) for i in (-1,0,1)] == [8,3,10]
+assert k+5 <= n-1-k < v-1-k <= 2*k+2
+assert (phi(n-1-k), phi(v-1-k)) == (162736786, 218363040)
+assert (phi(n-1-k)-phi(v-1-k))%4 == 2
+print('Verified the three-prime return with levels 8, 3, 10.')

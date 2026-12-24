@@ -168,6 +168,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Exact returns with power savings](power-returns.md) use coprime factors with a common totient to get endpoint errors at most $X^{.785}$ at length two, or $X^{.8925}$ at all three slots, with a visible midpoint at one of them. The [two-term scan](experiments/adjacent/returns/README.md) found 1,471,445 nonconstant returns with a strict drop. The pair $38068,37396$ gives equal earlier totients, levels $2,3,4,6,13,4,15$ and both return errors below $0.011813$ with odd pairing.
 
+[Three prime forms for a strict drop](three-prime-return.md) share a prime between opposite corners of the block. Dickson’s conjecture for three forms would give arbitrarily high starting levels followed by level 3 and exact recovery. A fourth form would give prescribed visible levels $(s,3,s+2)$ for every $s\ge7$. The [checker](experiments/adjacent/returns/check.py) verifies one case $(8,3,10)$ unconditionally. These pairs have large real errors and no imposed equal incoming totients.
+
 [Six primes giving an exact return](six-prime-return.md) would add equal incoming totients, prime predecessors, an arbitrarily large prescribed drop and exact recovery, assuming Dickson's conjecture for at most six forms. A checked finite example has levels $5,6,7,4,9$.
 
 [Two jumps separated by a drop](experiments/adjacent/alternating/README.md) gives a check on 15,703,905 equal-totient pairs. With $n=1397,v=1333$ both jump errors are below $0.001046$ and equal by an exact weighted cancellation. Requiring a nonzero weighted sum gives a best maximum below $0.0028$ at $n=9657,v=9417$. Two distinct small errors force widely separated scales. On the logarithmic-jump run only one peak can give a vanishing error.
