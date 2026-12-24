@@ -1,4 +1,5 @@
 """An exact two-prime return on the multiplicative parameter set."""
+from fractions import Fraction
 from functools import lru_cache
 from math import prod, isqrt, gcd
 
@@ -73,3 +74,31 @@ assert (n-1-k)%4==0 and (v-1-k)%4==3
 certify(v-1-k)
 print('Verified x, n, v, K:',x,n,v,k)
 print('Verified both prime quotients, levels 5, 3, 7 and odd pairing.')
+
+
+# Local products in the separation bound for smooth-visibility.md.
+def prime_factors(w):
+    factors=set()
+    for l in range(2,isqrt(w)+1):
+        while w%l==0:
+            factors.add(l)
+            w//=l
+    if w>1:
+        factors.add(w)
+    return factors
+
+
+def local_product(c,h):
+    primes=(prime_factors(h)&set(common))|(prime_factors(c+31250*h)-set(common))
+    return prod(Fraction(p-1,p) for p in primes)
+
+
+ratio=Fraction(A,B)
+assert ratio==Fraction(38446,30887)<Fraction(1245,1000)
+assert Fraction(fa,2*B)<Fraction(212,1000)
+truncated=sum((ratio*local_product(38446,j)-local_product(30887,j-1))/2**(j-1)
+              for j in range(2,11))
+assert -3907 < 10**6*truncated < -3906
+assert truncated+Fraction(3,10000)+Fraction(5,4*512)<Fraction(-1,1000)
+assert (1-Fraction(497,1000)+Fraction(245,1000))*Fraction(4,3)<1
+print('Verified real separation and spacing constants. Truncated sum:',float(truncated))

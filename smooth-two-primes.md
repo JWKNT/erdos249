@@ -47,8 +47,9 @@ Indeed $n/v\to A/B<1.25$ so both positions are in
 $[K+5,2K+2]$ at large sizes. The argument takes $v-1-K$
 prime $3\bmod4$ and rules out odd half-totient on the other
 position for all but a negligible fraction of these prime hits.
-The interior level is visible at depth $K+1$. There is no upper
-bound here on $s$ guaranteeing visibility of the outer levels.
+The interior level is visible at depth $K+1$. The [visibility bound](smooth-visibility.md) gives a
+sufficient spacing condition on hits for seeing the outer levels
+as well. It does not ensure their visibility at every hit.
 
 ## 2. Exact cancellation
 

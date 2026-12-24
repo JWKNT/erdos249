@@ -186,6 +186,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [A variable-gap return with middle level two](variable-return.md) would give sublinear real differences at all three slots under Dickson’s conjecture for three linear forms. Four forms would give exact visible levels $(s,2,s+2)$ for any $s\ge3$. Two checked examples have levels $10,2,12$ and $5,2,7$.
 
+[Visibility before primality](smooth-visibility.md) gives a large set of candidates in the construction below with arbitrarily small relative remainder. Among them only $O(\ln Y)$ through $Y$ can have entering level above $.497v$. Two prime-pair hits within a factor $4/3$, the first in this set, guarantee a fully visible strict return at one of them. There is no lower bound on the number of prime-pair hits.
+
 [Two prime tests on four exponents](smooth-two-primes.md) gives an alternative multiplicative construction of a strict two-position return. Every finite set of prime exclusions leaves a positive proportion of the exponent vectors. Infinitude would require simultaneous primes on this sparse set. The [verified example](experiments/adjacent/returns/smooth.py) uses direct prefix checks and has visible levels $5,3,7$ with odd pairing.
 
 [A large sieve refinement](shifted-large-sieve.md) gives the constant $3/2$ in place of $1$ in the shifted-ratio result below, uniformly for $1\le |h|\le X/2$. [Three factors](shifted-pascadi.md) give $13/8$ for fixed nonzero $h$ using Pascadi’s triple convolution estimate. These bounds include every solution of $\varphi(n)=\varphi(n+1)$ and every gap-two return with separate cancellations outside the four-prime family.
