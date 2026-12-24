@@ -40,6 +40,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [Two incompatible rows and sparse binary expansions](lift-gaps.md) give an irrationality criterion on an expanded interval. On the interval with a common legal depth, persistent consistency forces a sparse signed expansion after multiplication by an odd integer. The [exact gap threshold](lift-gaps.md#6-exact-threshold-for-every-odd-denominator) depends on the gcd of that integer with each partial numerator. Ruling out these expansions for the totient series remains open.
 
+[Linear precision inside a sparse expansion](linear-lift.md) strengthens the gap ratio to $8/7$ for the original interval and to two across all fixed legal subintervals. An infinite sparse expansion would also give exponentially small absolute errors at every level from two to $X/5$ with bounded support on unbounded scales.
+
 [One measured bit and no coverage condition](parity-lift.md) uses a forward error tolerance $2^{-t}$ and $O(t)$ signs. An equivalent rank test uses zero prefix bits. Both allow prescribed current pairing one. A [tradeoff](parity-lift.md#7-trading-forward-accuracy-for-additional-low-bits) removes the forward test when $M/X\to\infty$, using $O(\log(M/X))$ signs.
 
 [Distinct middle values for corrections](chen-middle.md) reduce the short-window criterion to 20 signs. The [quadratic precision estimate](chen-middle.md#6-an-unconditional-estimate-at-quadratic-precision) gives disjoint strict returns with at most 22 signs and absolute endpoint error $O(X^{-1+\varepsilon})$. Visibility for these returns remains open.
@@ -842,6 +844,8 @@ The following arguments study what could make every odd witness expensive.
 [Divisibility at odd primes](odd-valuations.md) finds a transition for the actual weighted column $W(n,d)=\sum_{j=1}^d 2^{d-j}\varphi(n+j)$. For any fixed odd prime $p$, a block of length at most $(\ln X)^{1/(p-1)-\delta}$ typically retains order $\ln\ln X$ factors of $p$. At lengths from $(\ln X)^{1/(p-1)}$ to $X$ the valuation is at most $(\ln\ln X)^\epsilon$ at almost every start for every fixed $\epsilon>0$. The same small upper bound holds for the full weighted prefix.
 
 [Higher moments of nearby pairs](valuation-moments.md) strengthen this to a bound $O_k(T^{-k}+(\ln\ln X)^{-k/2})$ for the probability of valuation above $T\ge1$ at any fixed odd prime, for the prefix and for blocks at least $\ln X$ long. Thus any threshold tending to infinity works. A uniform extension to growing primes bounds the mean number of extra digits used by the common modular witness.
+
+[Simultaneous separation beyond a single tail](prime-block-separation.md) uses small prime factors in a block to bound concentration of two nearby tails. At almost every prime start, the resulting two-position predictions give different integers for many partners at a proportion $1-o(1)$ of consecutive offsets. Under rationality they all have to be exact.
 
 [Repeated tails at primes](prime-collisions.md) gives a necessary condition for rationality involving the full series. For almost every prime $P\in[X,2X]$, the exact tail $T_{P-1}$ would occur at least $(\log X)^{2\log 2-1-o(1)}$ times among prime centers in this interval. A particular sum of nearby tails would have multiplicity greater than every fixed power of $\log X$.
 
