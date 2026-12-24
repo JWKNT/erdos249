@@ -370,3 +370,35 @@ for n,d,m,u,k,res in outside:
             both.append(n)
 assert len(strict)==33 and len(separate)==7 and both==[566414,4774598,5369018]
 print('Verified all 84 other gap-two hits, including 3 strict separate cancellations.')
+
+
+# Split the outside list by cofactor type after removing all twos and threes.
+def cofactor_type(w):
+    for prime in (2,3):
+        while w%prime==0:
+            w//=prime
+    if w==1:
+        return '-'
+    return 'P' if phi(w)==w-1 else 'C'
+
+
+breakdown=[[0]*3 for _ in range(5)]
+unit=[]
+parity_hits=[]
+for n,d,m,u,k,res in outside:
+    shape=''.join(cofactor_type(n+j) for j in (0,1,-2,-1))
+    if '-' in shape:
+        unit.append(n)
+    counts=breakdown[shape.count('C')]
+    counts[0]+=1
+    counts[1]+=int(m>u)
+    counts[2]+=int(m>u and res==0)
+    if n%6==2 and shape[0]==shape[-1]=='P' and '-' not in shape:
+        assert n%4==2 and res==0
+        if m>u:
+            parity_hits.append(n)
+    if n==46654:
+        assert shape=='PCCP' and res==15552 and m>u
+assert unit==[5308418] and parity_hits==both
+assert breakdown==[[1,0,0],[3,3,0],[17,7,3],[31,11,0],[32,12,0]]
+print('Verified cofactor breakdown and parity test:',breakdown)
