@@ -263,3 +263,168 @@ $v-2=k_0$ plus (5) at zero. Finally $v_2(a_{N-1})<T$ and
 $2^T\mid P_{N-2}$, so the recurrence gives
 $t=v_2(a_{N-1})$. The count $\gg X\pi/Q$ is at least $X^{1-\eta}$
 for large $X$, proving (1).
+
+## 6. Refinement to a joint normal law
+
+Use the notation of Sections 1–5 and sample $N$
+uniformly from **all** survivors of Section 4. With $B_0=\ln L$,
+$$
+ \frac{(t-t_0,k-k_0,r-r_0)-B_0(1,1,1)}{\sqrt{3B_0}}
+      \ \Longrightarrow\ \mathcal N(0,I_3).                     \tag{6}
+$$
+Here $I_3$ denotes the identity matrix. In particular one can arrange
+any fixed ordering with the two successive valuation spacings between
+$\epsilon\sqrt{B_0}$ and $2\epsilon\sqrt{B_0}$, for arbitrarily
+small fixed $\epsilon>0$, even starting with $t_0=k_0=r_0$.
+The count still exceeds $X^{1-\eta}$ and the real prescriptions
+are unchanged. By a diagonal choice one can make all three pairwise
+spacings $o(\sqrt{B_0})$ while keeping them divergent.
+
+### Large prime factors
+
+We strengthen Section 5 to $J'=\lceil4\log_2 B_0\rceil$ in place
+of $J_*$. Condition (3) persists at this lower precision.
+We use twice the following elementary upper sieve fact. Forbidding
+one residue at each prime $p$ in any subset $\mathcal S$ of
+$(z,Z']$, we may take an upper bound by a linear combination of
+congruence indicators, with mean at most
+$$
+                  2\prod_{p\in\mathcal S}(1-1/p)
+$$
+and sum of absolute coefficients at most $(Z')^{C}$ for an absolute
+constant $C$. Use the same bands as in Section 4 with $Z'$ instead of
+$Y$, and in band $j\ge0$ use just the upper Bonferroni polynomial
+to even order $b_j$ just above $C_1(j+1)$. The mean hit count is
+$O(1)$ and the survival probability bounded below absolutely.
+The relative excess is at most $2^{-j-3}$ by taking $C_1$ large.
+The product of the polynomials has one indicator per squarefree
+product at most $(Z')^{\sum_j 2^{-j} b_j}$, proving the assertion.
+
+First, in counting $s>X^{1/100}$ for each fixed $m$, impose also
+$s\ne0\bmod p$ for $Y<p\le X^\delta$, $p\nmid Q$, taking
+$0<\delta<1/100$ small enough that $C\delta<1/1000$.
+This is valid before dropping primality. These new primes are
+disjoint from all the moduli in the count for $s$. Multiplying
+the upper bound in Section 4 by this extra nonnegative upper
+polynomial gains a factor
+$$
+                  \ll \ln Y/L\ll T/L
+$$
+in the main bound by Mertens' theorem. Omitting the primes of $Q$
+above $Y$ costs a factor $1+o(1)$ since their number is $O(L)$.
+The rounding error per $m$ is now $O(X^{2/1000})$.
+
+Second, in the harmonic sum for $i=\pm1$ retain that $u=m/D_i$
+is coprime to the primes of $\mathcal R$. The sum is now
+$$
+      \ll 2^{-J'}\big(T+L\ln z/\ln Y\big).                     \tag{7}
+$$
+Indeed up to $Y^{C+2}$ the progression $-1$ or $-3\bmod 2^{J'}$
+alone gives $O(T/2^{J'})$, including the first term. On each
+dyadic interval above this cutoff apply the one-residue upper
+bound with $Z'=Y$, $\mathcal S=\mathcal R$. Its mean is
+$O(\ln z/\ln Y)$ by Mertens, since among the primes in $(z,Y]$
+only the $O(T)$ final adjustment primes can be absent.
+The per-interval count has rounding error at most $Y^C$.
+After weighting by reciprocals these errors sum to $O(Y^{-2})$.
+
+Together the estimates give an exceptional proportion
+$$
+             \ll 2^{-J'}(T^2/L+\ln z)+o(1)=o(1).
+$$
+The case $i=0$ works as in Section 5 if one also retains
+the roughness of $u=m/2^v$. Its unrestricted sum through
+$Y^{C+2}$ is $O(T)$ and thereafter the rough sum is
+$O(L\ln z/\ln Y)$ by the same upper bound. The saving $2^{1-J'}$
+comes from the modulus for $s$.
+Hence with probability tending to one the large primes contribute
+$O(J')=o(\sqrt{B_0})$ to each sum (5).
+
+### Smaller prime factors
+
+Put $Z'=X^{1/B_0}$. Between $Z'$ and $X^{1/100}$ the sums (5)
+have mean $O(\ln B_0)$ by (4) and Brun–Titchmarsh as in Section 5.
+More explicitly, for $2^{2j}\le Z'$ the reciprocal sum over primes
+$s=1\bmod2^j$ in this interval is $O((1+\ln B_0)/2^j)$, and
+the remaining $j$ give a negligible total by Section 5.
+
+For $Y<s\le Z'$, $s\nmid Q$, compare to independent choices over
+primes $s$. Each such prime selects at most one of the three
+indices $i$, choosing each with probability $1/s$ and none with
+the remaining probability. Give its selected coordinate weight
+$w_s=v_2(s-1)$. This is the exact uniform residue model since
+the three offsets are distinct modulo $s$. All joint moments of
+any fixed degree $d$ of the three sums in the actual sample differ
+from the model by $o(B_0^{-A})$ for every fixed $A>0$.
+Indeed in a compatible monomial the hit primes specify one
+additional class modulo their product, and incompatible monomials
+vanish in both models. In (4) the relative error on the main term
+is $O(e^{-h/2})$ by its proof. Summing the rounding errors after
+normalizing by the survivor count costs
+$$
+           O_d((L Z')^d X^{1/1000}Q/(X\pi))\ll X^{-1+2/1000+o(1)}.
+$$
+The model moments grow only polynomially in $B_0$, as follows
+also from the estimates below.
+
+For each fixed positive integer $d$, partial summation gives
+$$
+  \sum_{\substack{Y<s\le Z'\\ s\nmid Q}}\frac{w_s^d}{s}
+   =\left(\sum_{j\ge1}\frac{j^d-(j-1)^d}{2^{j-1}}\right)
+       \ln\frac{\ln Z'}{\ln Y}+O_d(1)                            \tag{8}
+$$
+over primes. Indeed for $j\le\lceil4\log_2 B_0\rceil$ use the
+Siegel–Walfisz theorem for the class $1\bmod2^j$, whose modulus
+is at most $2B_0^4<\ln Y$. On dyadic intervals above $Y$ its
+logarithmic savings make the total error negligible. Larger $j$
+are negligible by the bounds in Section 5 weighted by
+$O_d(j^{d-1})$. Removing divisors of $Q$ costs $O_d(L^{d+1}/Y)$.
+
+The first two coefficients in parentheses are two and six, and
+$\ln(\ln Z'/\ln Y)=B_0/2-\ln B_0+O(1)$. Each coordinate therefore
+has model mean $B_0+O(\ln B_0)$ and variance $3B_0+O(\ln B_0)$.
+The cross covariances are $O(\sum_{s>Y}w_s^2/s^2)=o(1)$.
+For any fixed linear combination of the coordinates its cumulant
+of order $d\ge3$ is $O_d(B_0)$ with constant depending on the
+combination. Indeed cumulants add over independent primes, and
+each summand is bounded by a constant times $w_s^d/s$ by the
+moment formula for cumulants. After the normalization in (6)
+these higher cumulants tend to zero, so all moments converge to
+the corresponding normal moments. Moment transfer and determinacy
+of the normal law prove joint convergence for the smaller primes.
+The other primes are negligible in probability as shown above.
+Finally $v_2(a_{N-1})<T$ with probability tending to one, so the
+replacement by $t$ is valid, proving (6).
+
+## 7. Which side gets the higher precision?
+
+Take $t_0=k_0=r_0$. Write $m_i=1+v_2(P_{N+i}-P_{N+i-1})$,
+$D_i'=s_{N+i}-s_{N+i-1}$ and $E_i=|D_i'|/2^{m_i}$.
+Sample the survivors as in Section 6. Regardless of the two real
+prescriptions, the following three cases each have limiting probability
+$1/3$.
+
+| Smallest valuation | Left bit $m_0$ | Right bit $m_1$ |
+|---|---|---|
+| $t$ | $t+1$ | $t+2$ |
+| $k$ | $k+1$ | $k+1$ |
+| $r$ | $1+\min(t,k)$ | $r+1$ |
+
+Here we discard gaps of at most one among the three valuations,
+whose probability tends to zero by (6). The entries follow from the
+two prefix formulas of Section 1. In particular on a set of limiting
+probability $1/3$ the left bit exceeds the right by a gap tending
+to infinity in probability.
+
+With equal prescribed magnitudes $\lambda_0=\lambda_1$ we obtain
+$$
+ \frac{\log_2(E_1/E_0)}{\sqrt{3B_0}}
+ \ \Longrightarrow\ (\min(Z_t,Z_k)-Z_r)_+ ,
+$$
+where the $Z$'s are independent standard normal variables and
+$x_+=\max(0,x)$. Indeed the absolute errors agree up to a
+relative $o(1)$, so the numerator is $m_0-m_1+o(1)$. In the first
+row $E_1/E_0\to1/2$, in the second it tends to one, and in the
+third it tends to infinity in probability. These frequencies
+describe the specific construction of Sections 2–4. They give
+no prediction for the [forty pure powers](dyadic-splits.md#checking-both-sides).
