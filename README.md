@@ -8,6 +8,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 With $a_i=\varphi(i)/2$, the argument gives infinitely many pairs $n>v$ with $2a_n+a_{n+1}=2a_v+a_{v+1}$ and $a_n\ne a_v$. The same two positions use coefficients $+1,-1$ and have odd current pairing. Their visible levels are $m,r,m+2$, where $m\ge(2-o(1))\ln\ln X$ and $r\le(1/3+o(1))\ln\ln X$. The proof allows the gap to vary and uses published prime estimates without a prime-tuple conjecture. The normalized errors at the two ends are identical. Proving that they can tend to zero remains open.
 
+[Dividing both successors by powers of three](chen-vertical.md) gives a strict drop at each of $A$ lower scales, where $A$ can grow proportionally to $B^2/\ln B$ and $B=\ln\ln X$. The top two positions have exact recovery. Each lower pair has the same middle level as the original or one higher, then rises one bit per step for $\gg B$ steps. The proof uses a congruence on the multipliers to control the extra common power of three.
+
 [Grouping by the actual gcd of the multiplier totients](chen-dense.md) gives $\gg X/B$ disjoint strict pairs, with $B=\ln\ln X$. Each prefix difference is divisible by $2^R$, where $R=\lfloor\kappa B\ln B/\ln 2\rfloor$ for any fixed $0<\kappa<1$. Put $b=\sqrt{6B/\ln B}$. The same pairs have rounding error at most $2^{-\beta b}$ and every retained gap occurs at least $2^{Db}$ times for any fixed $\beta,D>0$.
 
 [Using both small-prime choices](chen-frequency.md) raises that count to $\gg X\ln B/B$, matching the order of the total number of sites with the two consecutive valuations in the specified band. Even half the pairs test windows covering a positive fraction of the binary digits at this scale. [Three verified returns](chen-frequency.md#6-three-observed-returns-on-one-fixed-pair) on the same two physical positions have rounded residues $6,26,4\bmod32$. Proving such a split at unbounded scales remains open.
@@ -50,9 +52,13 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [A cycle with odd pairing on every link](chen-odd-chain.md) makes the intermediate physical positions cancel at a common depth. Every link, including the closing pair, has a strict return at its own depth and rounds within $1/\lfloor B\rfloor$ of a nonzero even integer. The proof uses [residue estimates for the signed gaps](chen-gap-residues.md). A nonzero [integer around the cycle](chen-odd-chain.md#7-an-integer-calculated-around-the-cycle) at unbounded scales would prove irrationality. In a [four-edge example](chen-odd-chain.md#8-a-four-edge-cycle-with-nonzero-defect) it is $128\bmod256$, and all four edges yield odd roundings with even prefix differences at earlier depths. The best error is below $1/137488$.
 
+[A four-link cycle](chen-four-cycle.md) suffices for the integer test. All four comparisons use odd pairing and have strict returns. We can put all eight original centers in an interval of length $O(X\exp(-c\ln X/\sqrt{B\ln B}))$. Nonvanishing of the integer at unbounded scales remains open.
+
 [An odd rounding from two depths](chen-two-depth-odd.md) handles a parity change that could spoil an individual odd rounding. A nonzero cycle integer in a version with three prescribed measurements gives a sum or difference near an odd integer on a single link, with the same prefix parity at both depths.
 
 [A limitation of partial multiplicativity](chen-growing-laws.md) gives a dyadic comparison preserving the strict cycles, every prime power and nearly all low bits. Every fixed coprime dilation holds eventually. For primes through $(\ln n)^\alpha$, $0<\alpha<1/3$, the prime law can fail only high in the prime powers. An exact law at just one fixed prime for every sufficiently large input would force eventual equality with the totients under the other assumptions.
+
+[Omitting large prime powers](chen-hidden.md) gives an equivalent irrationality test that reads no totient at $n$ with $p^{v_p(n)}\ge\log_2 n$ for one fixed prime $p$. It uses small-prime divisibility information there. A variant uses two legal positions with odd pairing and weights of magnitude at most nine.
 
 [Translations with the gap held fixed](chen-fixed-translates.md) give every residue of the prefix difference modulo $2^{2h}$ with $h=\lfloor c\sqrt{\ln X}\rfloor$, and either sign for the tail difference. This works at each of at least $X^{1/2+\eta}$ gaps. Rationality would force the tail differences to be integers in the opposite residue classes. The real bound $X\exp(-h)$ still grows.
 
