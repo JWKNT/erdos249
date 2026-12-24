@@ -24,6 +24,8 @@ The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem a
 
 [Common slopes across nearby bins](common-slopes.md) strengthen the repetition bound. Unless there are many disjoint noncollinear triples of close endpoints, almost every digit lies at the center of $\exp(\Omega((\ln X)^{1/4}))$ exact copies of one word. A positive proportion of exceptions would give $\gg X/(\ln X)^{1+o(1)}$ disjoint two-position midpoints at a common depth with odd pairing.
 
+[An explicit estimate for three consecutive labels](affine-entropy.md) raises the exponent gain from $1/42{,}000{,}000$ to $1/3{,}300{,}000$ on the same list of 53 possible scales. The argument uses the affine relation between consecutive half-totients and a count of additions and doublings for the two coefficients.
+
 [Full order with smaller errors](full-order-errors.md) gives a power saving on the same pair as the exact midpoint and odd current pairing. At scales with bounded ratios, the absolute error is at most $X^{1/2-c}$ and the normalized error at most $X^{1/2-2c}$ for some $c>0$. There are at least $c\log_2 X$ levels with at least $X^c$ partners per level at the same legal depths. At every large scale almost every prime center gives full order and normalized error $o(\sqrt X)$.
 
 [Exact copies on the two sides of a close pair](close-copies.md) show what scarcity of full-order gaps would force. After deleting $O(XB/2^k)$ indices, every surviving close pair with zero low labels would agree through $T$ additional bits and have real difference below $2E/(2^{T+1}-1)$, where $B=\ln\ln X$, $k=\lfloor2B\rfloor$, $E=2^k/B$ and $\ln T\asymp\sqrt{\ln X}$. Almost every binary digit would lie in a centered block with $(\ln X)^{2\ln2-o(1)}$ exact repetitions.

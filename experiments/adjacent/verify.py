@@ -36,7 +36,15 @@ assert max(d)<2**40045
 assert h[-1]<2**758
 print('maximum offset and weight bit lengths',
       h[-1].bit_length(), max(d).bit_length())
+max_product_bits = 0
 for j in range(k):
     for i in range(j):
-        assert math.gcd(d[i],d[j]) == h[j]-h[i]
+        gap = h[j]-h[i]
+        assert math.gcd(d[i],d[j]) == gap
+        product = (d[i]//gap)*(d[j]//gap)
+        max_product_bits = max(max_product_bits, product.bit_length())
+assert max_product_bits <= 78532
+assert 2*(2*1023+2*7854)+3*(2+78530) < 272000
+assert 4*(3+3*272000) < 3300000
+print('maximum multiplier product bit length', max_product_bits)
 print('all',k*(k-1)//2,'gcd checks passed')
