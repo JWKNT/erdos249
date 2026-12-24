@@ -7,6 +7,8 @@ one. At a drop, a single new totient determines the exact level.
 The case where its valuation ties the old contribution and the
 level increases by **more** than one is a separate question.
 
+[The direct scan](experiments/adjacent/single_pair.md) checks all three cases at the third depth.
+
 ## 1. Statement
 
 Use $a_i=\varphi(i)/2$ for $i\ge3$, $P_2=0$, $P_i=2P_{i-1}+a_i$,

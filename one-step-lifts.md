@@ -29,6 +29,8 @@ coarse real bound on $s_n$ below does involve $\varphi(n+1)$.
 If that bound is dropped, the selection at $D=1,d=0$ needs
 no values of (1), since the bin for $s_n$ can simply be omitted.
 
+[Two finite checks](experiments/adjacent/one_step_scan.md) cover the one-step test and the longer blocks.
+
 ## 1. The general result
 
 Write $L=\ln X$, $h=\lfloor L^{1/5}\rfloor$, $\sigma=10^{-6}$.
