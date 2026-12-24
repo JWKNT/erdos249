@@ -1,14 +1,14 @@
 # Primes with both a large gcd and a large lcm at three neighbors
 
 Here we supply the prime input for [the height reduction](three-neighbors.md).
-Take any fixed interval $I=[c_1 X,c_2 X]\subset[2.4X,2.7X]$
-with $c_2>c_1$, and use
+Take an interval $I=(x,x+J]\subset[2.4X,2.7X]$
+and use
 $$
- L=\ln X,\quad V=\ln L,\quad \exp(4L/V)\le Y\le X^{1/160},
-              \qquad H=\lceil Y^{17}\rceil .
+ L=\ln X,\quad V=\ln L,\quad \exp(4L/V)\le Y\le X^{1/42},\quad J\ge X Y^{-0.7},
+              \qquad H=\lceil Y^{5.5}\exp(3L/V)\rceil .
 $$
 For all sufficiently large $X$ we obtain at least
-$\gg X Y^{-5.5}L^{-6}$ primes $p\in I$ with the following
+$\gg J Y^{-5.5}L^{-7}$ primes $p\in I$ with the following
 properties. Write $a_i=\varphi(i)/2$ and $a=(p-1)/2$. Then
 $p=3\bmod8$, $a_{p-1},a_{p-2},a_{p+1}$ are all even and
 $$
@@ -19,7 +19,7 @@ $$
  \end{gathered}
 $$
 In a single interval of at most $H$ consecutive integers inside
-$I$, we can keep at least $Y$ such primes with the $a$ values
+$I$, we can keep at least $\exp(2.9L/V)$ such primes with the $a$ values
 pairwise coprime.
 
 The main point is to force a factor $\ell$ of $W_f$ that
@@ -33,82 +33,66 @@ $$
  \begin{aligned}
  Y^{1.1}&\le d<2Y^{1.1},\\
  Y^{3.3}&\le\ell<2Y^{3.3},\qquad \ell=1\bmod d,\\
- Y^9&\le Q<2Y^9,\qquad Q=1\bmod d .
+ Y^{6.3}&\le Q<2Y^{6.3},\qquad Q=1\bmod d .
  \end{aligned}                                                 \tag{2}
 $$
 For all but $o(Y^{1.1}/\ln Y)$ primes $d$ there are
 $\gg Y^{2.2}/\ln Y$ choices of $\ell$ and
-$\gg Y^{7.9}/\ln Y$ choices of $Q$. This follows by
+$\gg Y^{5.2}/\ln Y$ choices of $Q$. This follows by
 [Bombieri–Vinogradov, for example Akbary and Hambrook, Corollary 1.4](https://arxiv.org/pdf/1309.2730#page=3)
 at the endpoints of both intervals. The moduli are prime and
 their exponents relative to the two scales are $1/3$ and
-$1.1/9$. In the cited estimate take the least-prime-factor
+$1.1/6.3$. In the cited estimate take the least-prime-factor
 cutoff $Y^{1.1}/2$ and the modulus bound $2Y^{1.1}$. The
 total error saves a power at both scales.
 
-We remove $O(L^{30})$ individual primes across all three
-ranges, which leaves the stated orders of magnitude unchanged.
-Here is the selection and the estimate it guarantees.
-For primitive Dirichlet characters put
+Use the [prime estimate outside exceptional conductors](experiments/pair_translation/README.md#1-short-intervals-outside-exceptional-conductors)
+with exponent $0.413<5/12$ and log saving $12$.
+It uses in particular [Thorner–Zaman, Theorem 2.1](https://arxiv.org/pdf/2108.10878#page=4).
+There is a list of at most $L^C$ exceptional conductors $e\le X^3$
+such that for a unit class $b\bmod m$ with $m X/J\le X^{0.413}$
+and $m\ge2$,
 $$
- P(\chi)=X^{-1}\sum_{p\in I,\ p\ \mathrm{prime}}(\ln p)\chi(p).
+  \frac{\varphi(m)}J \sum_{\substack{p\in I\\p=b\bmod m}}\ln p
+                       =1+O(L^{-12})                           \tag{3}
 $$
-By [Vaughan's mean value inequality, Akbary and Hambrook, Theorem 1.2](https://arxiv.org/pdf/1309.2730#page=2),
-for $1\le U\le X^{0.4}$,
-$$
- \sum_{f\le U}\sum_{\chi\bmod f}^{*}|P(\chi)|
-   \ll L^4(1+X^{-1/2}U^2+X^{-1/3}U^{3/2}+X^{-1/6}U).           \tag{3}
-$$
-Indeed prime powers contribute $O(U^2 X^{-1/2}L^2)$ and two
-initial segments suffice. Up to $U=X^{1/8}$ this is $O(L^4)$.
-Charge each term in this last sum to each prime dividing $f$,
-for a total $O(L^5)$. Remove primes with charge above $L^{-20}$.
+unless some $e\mid m$. The sum is over primes. Every exceptional
+conductor exceeds $L^{4C+50}$ for large enough $X$.
+Delete from all three ranges in (2) every prime dividing a
+listed conductor, only $O(L^{C+1})$ individual deletions.
+This leaves the stated orders of magnitude unchanged.
 
 For each remaining triple impose
 $$
-     p=3\bmod8,\qquad p=1\bmod dQ,\qquad p=-1\bmod \ell^2.
-                                                                    \tag{4}
+     p=3\bmod8,\qquad p=1\bmod dQ,\qquad p=-1\bmod \ell^2.       \tag{4}
 $$
-The resulting unit class has modulus
-$R=8d Q\ell^2\ll Y^{16.7}\le X^{16.7/160}$ up to a fixed factor.
-For squarefree $l$ coprime to $R$ write $P_l$ for the normalized
-sum defining $P(1)$ with conditions (4) and $p=1\bmod l$.
-Put $z=H+1$, $Z=z^{12/5}$. We claim
+The resulting unit class has modulus $R=8dQ\ell^2\ll Y^{14}$.
+For squarefree $l$ coprime to $R$ write $P_l$ for $1/J$ times
+the sum of $\ln p$ over primes in $I$ with conditions (4)
+and $p=1\bmod l$. Put $B=\lceil Y^{1.2}\rceil$, $z=B+1$,
+$Z=z^{21/10}$. Then
 $$
  \sum_{\substack{l\le Z\\(l,R)=1\\l\ \mathrm{squarefree}}}
-  \left|\varphi(R)P_l-\frac{P(1)}{\varphi(l)}\right|\ll L^{-4}. \tag{5}
+  \left|\varphi(R)P_l-\frac{1}{\varphi(l)}\right|\ll L^{-4}.     \tag{5}
 $$
-
-Apply the [conductor expansion](scaled-anchors.md#12-sieve-errors-in-the-progression).
-All sampled primes exceed $RZ\ll Y^{57.5}<X^{0.36}$.
-Every primitive character of conductor $f>1$ gets coefficient
-in absolute value at most
-$$
- \sum_{\substack{l\le Z\\f\mid Rl}}1/\varphi(l)
-        \ll L/\varphi(f/(f,R)).
-$$
-Up to $X^{1/8}$ those meeting $d Q\ell$ cost $O(L^{-19})$
-by selection. Otherwise $(f,R)\le8$. For $f>L^{30}$ use
-$\varphi(f/(f,R))\gg\sqrt f$ in this range and (3).
-For smaller nonprincipal conductors use
-[Siegel–Walfisz](https://kskedlaya.org/ant/chapter-11.html)
-with arbitrarily large log saving, absorbing the $O(L^{60})$
-characters. Above $X^{1/8}$ the cost on a dyadic interval
-$U<f\le2U$ is
-$$
-       \ll L^6 R\big(U^{-1}+X^{-1/2}U+
-                        X^{-1/3}U^{1/2}+X^{-1/6}\big)
-$$
-by (3) and $n/\varphi(n)\ll\ln(2n)$. This saves a power since
-$R<X^{0.105}$ and $X^{1/8}/2\le U\le X^{0.36}$. This proves (5).
+Indeed $RZX/J\ll Y^{17.22}\le X^{0.41}$ up to fixed factors,
+so (3) applies outside the exceptions, with total error
+$O(L^{-11})$ since $\sum_{l\le Z}1/\varphi(l)\ll L$.
+If $e\mid Rl$ then $b_e=e/(e,R)$ divides $l$ and
+$b_e\ge e/8$ by our deletions. The trivial bound on each
+summand is $O(L/\varphi(l))$ by counting integers in the class,
+since $Rl=o(J)$. Summing over multiples of $b_e$ costs
+$O(L^2/\varphi(b_e))$ by $\varphi(uv)\ge\varphi(u)\varphi(v)$.
+Use $\varphi(b_e)\gg\sqrt{b_e}$ and sum over the list to
+obtain (5).
 
 ## 2. Factoring the predecessor
 
-Sift the primes in (4) by primes $r\le H$ outside $R$, excluding
+Sift the primes in (4) by primes $r\le B$ outside $R$, excluding
 $p=1\bmod r$. By (5) the local densities are $1/(r-1)$ with
-base mass $P(1)\asymp1$ after normalization by $\varphi(R)$.
+base mass one after normalization by $\varphi(R)$.
 The [lower linear sieve, Theorem 2 and (13)](https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/)
-has positive lower factor at parameter $12/5$. To include the
+has positive lower factor at parameter $21/10$. To include the
 omitted primes dividing $R$ in the formulation with densities
 $1/r+O(1/r^2)$ everywhere, split the weights using independent
 artificial hits of probabilities $1/r$ there. Each actual
@@ -117,40 +101,59 @@ $e\mid R$, at bounded total cost. The artificial survival product
 is bounded below. Mertens' theorem gives total survival product
 $\gg1/L$. Consequently the count for **each** triple is
 $$
-                         \gg X/(R L^2).
+                         \gg J/(R L^2).
 $$
 Remove $d^2\mid a$ or $Q^2\mid a$ by counting integers in the
-additional classes, costing $O(X/(Rd)+X/(RQ)+1)$, negligible.
+additional classes, costing $O(J/(Rd)+J/(RQ)+1)$, negligible.
 We have
 $$
                        a=d Q v,\qquad
-             r\mid v\Longrightarrow r>H\quad(r\ \text{prime}).
+             r\mid v\Longrightarrow r>B\quad(r\ \text{prime}).
 $$
 Indeed $a$ is odd, $\ell\nmid a$ and the two exact exponents
 handle the other omitted primes.
 
 We further require $(a,\varphi(a))=d$. The factor $d$ occurs
-because $Q=1\bmod d$. Write $U_0=2X/(d Q)$. If $Q\mid\varphi(a)$
-then $Q\mid\varphi(v)$, so a prime $r=1\bmod Q$ divides $v$.
-There are $O(U_0 L/Q)$ such $v\le U_0$ even ignoring all
-other conditions. A common factor from $v$ itself must also
-divide $\varphi(v)$, since $d,Q<H$. It gives either a square
-$t^2\mid v$ with $t>H$, or primes $t,r\mid v$ with $t>H$
-and $r=1\bmod t$. The cost is
-$$
-       \ll U_0\sum_{t>H}\frac{1+L}{t^2}\ll U_0 L/H
-$$
-by summing the reciprocals of integers in each progression
-through $U_0$. Both errors are negligible compared with
-$X/(R L^2)$, since $\ell^2\ll Y^{6.6}$ and $Q,H\ge Y^9$.
+because $Q=1\bmod d$. Put $U=2X/(d Q)$. Our candidates
+$v\le U$ satisfy $d Q v=-1\bmod\ell^2$, one unit class. The
+count before further exclusions is $\gg U Y^{-0.7}/(\ell^2 L^2)$.
+We give details of the following exclusions, bounding the
+cost in the whole range through $U$ even for a short $I$.
+
+* A prime $t\mid v$ with $t\mid Q-1$ costs in total
+  $O(UL/(B\ell^2)+L)$ by CRT, since $t>B$ and $t=\ell$
+  is impossible. The case $t^2\mid v$ for some prime $t>B$
+  costs $O(U/(B\ell^2)+\sqrt U)$ in the same way.
+* For $Q\mid\varphi(v)$ we must have some prime $r\mid v$
+  with $r=1\bmod Q$, since $Q\nmid v$. For $r\le Y^9$ count
+  $v$ by CRT, costing $O(UL/(Q\ell^2)+Y^9)$ by the harmonic
+  sum over $r=1\bmod Q$. For $r>Y^9$ write $v=r w$ and
+  count $r$ at fixed $w\le U/Y^9$. The class conditions on
+  $r$ modulo $Q$ and $\ell^2$ give total cost
+  $O(UL/(Q\ell^2)+U/Y^9)$.
+* The remaining possibility is distinct primes $t,r\mid v$,
+  $t>B$, $r=1\bmod t$. For $t>Y^8$ the bound even ignoring
+  the class of $v$ is $O(UL/Y^8)$ by summing $U/(tr)$.
+  For $t\le Y^8$, $r\le Y^9$ count $v$ by CRT at cost
+  $O(UL/(B\ell^2)+Y^{17})$ by summing $U/(tr\ell^2)+1$.
+  Otherwise for $t\le Y^8$, $r>Y^9$ write $v=t r w$.
+  For fixed $t,w$ count $r$ in its class modulo $t\ell^2$.
+  Summing $O(U/(t^2 w\ell^2)+1)$ over
+  $w\le U/(tY^9)$ and $B<t\le Y^8$ gives
+  $O(UL/(B\ell^2)+UL/Y^9)$.
+
+All counts are negligible since $U\gg Y^{42-7.4}$,
+$\ell^2\ll Y^{6.6}$, and $L=Y^{o(1)}$. The list exhausts
+the possible extra common factors by the prime-power formula,
+as $d$ occurs only once and $Q>B>d$.
 
 ## 3. Separating a factor of the successor
 
 Fix $d$ among our retained choices. Before any further exclusions
 the number of triples with $p$ (now varying $\ell,Q,p$) is
 $$
-          \gg Y^{2.2+7.9} X Y^{-16.7}L^{-4}
-                       =X Y^{-6.6} L^{-4}.                     \tag{6}
+          \gg Y^{2.2+5.2} J Y^{-14}L^{-4}
+                       =J Y^{-6.6} L^{-4}.                     \tag{6}
 $$
 If $\ell\mid W_2$, put $w=dv=a/Q$. We have
 $$
@@ -161,15 +164,14 @@ since $Q$ occurs exactly once in $a$. Thus
 $$
                    \ell\mid w+(w+1)\varphi(w).
 $$
-For fixed $v\ll X/(dY^9)$ this positive integer is $O(X^2)$,
+For fixed $v\ll X/(dY^{6.3})$ this positive integer is $O(X^2)$,
 giving $O(L)$ choices of $\ell$. For each choice the conditions
 $Q=1\bmod d$ and $Qw=-1\bmod\ell^2$ give at most one residue
-modulo $d\ell^2$. Hence there are $O(Y^9/(dY^{6.6}))$ choices
-of $Q$ even counting all integers, since $9>1.1+6.6$.
-These data determine $p$. The total exclusion at this $d$ is
+modulo $d\ell^2$. This exceeds the length of the $Q$ interval,
+so each choice gives at most one $Q$ and determines $p$.
+The total exclusion at this $d$ is
 $$
-            \ll \frac{X}{dY^9}\,L\,\frac{Y^9}{dY^{6.6}}
-                    \ll X L Y^{-8.8},
+            \ll \frac{X L}{dY^{6.3}}\ll J L Y^{-6.7},
 $$
 negligible in (6).
 
@@ -185,28 +187,59 @@ are even, the first since $a$ has two distinct odd prime
 factors and the second since $4\mid p+1$ with $p$ large.
 For $a_{p-2}$ odd, $p-2=1\bmod4$ would have to be a square,
 since it would be a power of one prime $3\bmod4$. Discard
-the $O(\sqrt X)$ corresponding primes. There are $O(L)$
-representations per $p$ as $d,Q$ are uniquely determined
-by the two prime factors of $a$ below $H$ in disjoint ranges,
-and $\ell\mid a+1$. Summing (6) over $d$ gives
-$\gg X Y^{-5.5}L^{-5}$ representations after this deletion
+the $O(\sqrt X)$ corresponding primes. There are $O(L^2)$
+representations per $p$ as $d$ is the unique prime factor of $a$
+below $B$ and the two numbers $a,a+1$ have $O(L)$ prime
+factors each. Summing (6) over $d$ gives
+$\gg J Y^{-5.5}L^{-5}$ representations after this deletion
 and proves the stated count of primes.
 
 ## 4. Selecting a cluster
 
-By partitioning $I$ there is a piece of at most $H$ consecutive
-integers with $\gg H Y^{-5.5}L^{-5}$ representations.
-Each fixed $d,\ell,Q$ contributes $O(H/Y^{16.7})$ there by
-(4), since $H\ge Y^{17}$. At fixed $d$ count $\ell,Q$ by
-the elementary progression bounds $O(Y^{2.2})$, $O(Y^{7.9})$,
-giving at most $O(H Y^{-6.6})$ representations. At fixed
-$Q$ there are $O(L)$ choices for $d\mid Q-1$ and then
-$O(Y^{2.2})$ choices for $\ell$, giving $O(H L Y^{-14.5})$.
+We remove repeated $d$ values **before** partitioning into short
+intervals. This avoids the need for the gap to exceed the CRT
+modulus. Since $Y\ge\exp(4L/V)$,
+$$
+                      H\le 2Y^{6.25}<Y^{6.6}.
+$$
+Consider two representations with the same $d$ at different primes
+$p,p'$ at distance at most $H$. Their factors $Q,Q'$ are distinct
+since both exceed $H$, and $\ell,\ell'$ are distinct since their
+squares exceed $H$. Fix these auxiliary primes and $h=p'-p$.
+We have $d\mid h$. By (4) the candidate $p$ lies in at most
+one residue class modulo
+$$
+                  d Q Q'\ell^2(\ell')^2\asymp Y^{26.9}.
+$$
+All five primes are distinct. This modulus is $o(J)$, so the count
+is $O(J/Y^{26.9})$. There are $O(Y^{1.1})$ choices for $d$,
+$O(H/Y^{1.1})$ choices for $h$, and at fixed $d$ at most
+$O(Y^{2.2})$ choices for each $\ell$ and $O(Y^{5.2})$ choices
+for each $Q$ by (2). Thus all such pairs cost
+$$
+           \ll J H Y^{2(2.2+5.2)-26.9}
+              = J H Y^{-12.1} \ll J Y^{-5.85}.
+$$
 
-Select one representation at a time and discard all that share
-its $d$ or $Q$. This leaves a selection of size
-$\gg Y^{1.1}L^{-5}\ge Y$ with distinct primes $p$.
-The corresponding $a$ are pairwise coprime. Their small factors
-are disjoint, and a prime above $H$ cannot divide the nonzero
-difference of two such $a$ in the piece. This proves the
-cluster assertion.
+For different $d,d'$ we must also remove pairs sharing a
+prime $t$ of $v,v'$. Such a prime has $B<t\le H$ since it
+divides $h$. It is distinct from all six auxiliary primes,
+since it exceeds $d,d'$, is below $Q,Q'$, and cannot divide
+the respective successors $a+1$ or $a'+1$. The six auxiliary
+primes are distinct as above. There are
+$O(Y^{2(1.1+2.2+5.2)})=O(Y^{17})$ auxiliary choices.
+At each $t$ there are $O(H/t)$ choices of $h$ and at most
+one class for $p$ modulo $d d' Q Q'\ell^2(\ell')^2 t$.
+This modulus is $O(Y^{28}H)=o(J)$. The total is
+$$
+      \ll Y^{17}\sum_{B<t\le H}\frac{H}{t}\frac{J}{Y^{28}t}
+            \ll J H Y^{-11}/B\ll J Y^{-5.95}.
+$$
+
+Discard all primes in the two types of pairs. There are still
+$\gg J Y^{-5.5} L^{-7}$ primes. Partitioning $I$ gives a piece
+of at most $H$ consecutive integers with
+$\gg H Y^{-5.5} L^{-7}\ge\exp(2.9L/V)$ of them.
+The corresponding $a$ are pairwise coprime. Indeed the $d$ are
+distinct and below $B$, no $Q>H$ can divide two such $a$,
+and common primes of the remaining factors have been excluded.

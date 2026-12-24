@@ -16,8 +16,8 @@ even. The order of the two endpoints does not matter.
 The [prime construction](three-neighbor-primes.md) provides
 the local arithmetic input. Put $L=\ln X$, $V=\ln L$ and choose
 $$
-             \exp(4L/V)\le Y\le X^{1/160},\quad
-             H=\lceil Y^{17}\rceil,\qquad T=\lceil X^2/Y\rceil .
+             \exp(4L/V)\le Y\le X^{1/42},\quad
+             H=\lceil Y^{5.5}\exp(3L/V)\rceil,\qquad T=\lceil X^2/Y\rceil .
 $$
 All conclusions are for sufficiently large $X$.
 
@@ -29,18 +29,21 @@ $$
 $$
 The inequality on the error is strict if $S$ is nondyadic.
 
-* At $Y=X^{1/160}$ this gives height $\lceil X^{2-1/160}\rceil$
-  with gap at most $\lceil X^{17/160}\rceil$.
+* At $Y=X^{1/42}$ this gives height $\lceil X^{2-1/42}\rceil$
+  with gap at most $\lceil X^{11/84}\exp(3L/V)\rceil$.
+* At $Y=X^{1/160}$ the gap is $X^{11/320+o(1)}$.
 * At $Y=\exp(4L/V)$ the gap is $X^{o(1)}$ and the height saves
   $\exp(4L/V)$ over the quadratic scale. The [older gap estimate](rough-anchors.md)
   and its [fixed-bit improvement](rough-neighbors.md#4-a-consequence-for-absolute-error-at-fixed-bits)
   use a much shorter gap with quadratic height.
 
-**Irrationality criterion.** Take $Y=X^{1/160}$ and $E=X^{-1/4000}$.
+**Irrationality criterion.** Take $Y=X^{1/42}$ and $E=X^{-1/1050}$.
 Irrationality is equivalent to (1) at unbounded integer scales
-with $\max(A,B)\le T$ and both endpoints in $[2.4X,2.7X]$.
+with $\max(A,B)\le T$, $0<|p-i|\le2 X^{59/60}$ and both
+endpoints in $[2.4X,2.7X]$.
 In the irrational case one may prescribe **any** of the primes
-constructed in $[2.55X,2.6X]$ at those scales. This part uses
+constructed in $(N+J,N+2J]$ at those scales, with
+$N=\lceil2.5X\rceil$ and $J=X^{59/60}$. This part uses
 a longer interval of possible partners. It saves a fixed power
 over the height in [the one-bit test](two-heights.md).
 Neither result proves strict improvement on one unconditionally.
@@ -127,8 +130,8 @@ by (5) and elementary bounds on the tails.
 ## 3. Absolute error at every scale
 
 Use the [cluster of primes](three-neighbor-primes.md#4-selecting-a-cluster)
-inside $[2.47X,2.50X]$ in a piece of at most $H$ consecutive
-integers. There are at least $Y$ of them satisfying (3),
+inside $(2.47X,2.50X]$ in a piece of at most $H$ consecutive
+integers. There are at least $\exp(2.9L/V)$ of them satisfying (3),
 with the $a_p$ pairwise coprime. Suppose we have no conclusion
 (2), including the strict requirement for nondyadic $S$. Use
 the last prime $p_0$ in the piece in Sections 1–2, with $E=1$
@@ -151,7 +154,7 @@ join two primes if some prime factor of one $g_p$ divides
 either coordinate at the other. Each product $b_p c_p\ll X^4$
 meets only $O(L)$ of the disjoint supports. Thus each induced
 subgraph has average degree $O(L)$, and greedy deletion gives
-an independent set of size $\gg Y/L$. At distinct indices of
+an independent set of size $\gg \exp(2.9L/V)/L$. At distinct indices of
 this set, factors of the $g_p$ cannot contribute to cross gcds.
 
 Ignore only the supports of the $g_p$ for vertices **in this
@@ -161,7 +164,7 @@ divisors of $b_p$ are red and those of $c_p$ blue. These
 requirements are compatible and concern at most $(4+o(1))L/V$
 primes, since the product of $k$ distinct primes exceeds $k!$.
 The expected number kept is
-$\gg(Y/L)\exp(-(4\ln 2+o(1))L/V)$, which tends to infinity.
+$\gg(\exp(2.9L/V)/L)\exp(-(4\ln 2+o(1))L/V)$, which tends to infinity.
 Two kept indices in decreasing order give the desired gcd.
 This is the simpler coloring from [the cross-gcd method](rough-anchors.md#2-a-small-cross-gcd).
 
@@ -185,10 +188,12 @@ $S$ is dyadic since $s_p-2^{p-1}S$ is integral. This proves (2).
 
 ## 4. Vanishing error at unbounded scales
 
-For $E=X^{-1/4000}$ let $N=\lceil2.5X\rceil$. If at every
-sufficiently large integer scale some constructed
-$p\in[2.55X,2.6X]$ fails against every permitted partner,
-use (5)–(6) at that prime.
+With $Y=X^{1/42}$ we have $E=X^{-1/1050}=Y^{-1/25}$
+and $J=X^{59/60}=XY^{-0.7}$. Take $N=\lceil 2.5X\rceil$.
+If at every sufficiently large integer scale some constructed
+$p\in(N+J,N+2J]$ fails against every permitted partner,
+use (5)–(6) at that prime. The short interval for $p$ satisfies
+the prime construction and every required partner is within $2J$.
 Since $N_0=N+O(1)$ and $s_{N_0}-2^{N_0-1}S$ is integral,
 there is a rational $R_X$ with denominator dividing $2^{N_0-1}D$
 and
@@ -196,10 +201,10 @@ $$
                          |S-R_X|\ll2^{-p}.
 $$
 Consecutive $R_X,R_{X+1}$ have least common denominator
-$\le 2^{2.5X+O(\ln X)}$, so are equal for large $X$.
+$\le 2^{2.5X+O(\ln X)}$, so are equal for large $X$ since $p>N+J$.
 Hence $S$ is rational. This proves simultaneous success at
 unbounded scales under irrationality. Conversely, under
 rationality with odd denominator part $q$, eventually $q s_i$
 is integral and has the parity of $a_i$ by the recurrence.
 Thus (1) requires $q|A s_p-B s_i|\ge1$, impossible for
-$E=X^{-1/4000}$ at unbounded scales.
+$E=X^{-1/1050}$ at unbounded scales.
