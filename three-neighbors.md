@@ -48,6 +48,13 @@ a longer interval of possible partners. It saves a fixed power
 over the height in [the one-bit test](two-heights.md).
 Neither result proves strict improvement on one unconditionally.
 
+**What would force a smaller error at the short gap?**
+[Section 3](#3-absolute-error-at-every-scale) gives a finite
+test involving only the last $\lceil2\log_2 X\rceil$ half-totients
+at the end of a cluster. Missing error $<E$ forces one particular
+reduced fraction with odd denominator at most $1/E$ to pass that
+test. It then has to agree with the longer block as well.
+
 ## 1. The three integers
 
 Let $p=3\bmod8$ be prime in the working interval with
@@ -132,13 +139,14 @@ by (5) and elementary bounds on the tails.
 Use the [cluster of primes](three-neighbor-primes.md#4-selecting-a-cluster)
 inside $(2.47X,2.50X]$ in a piece of at most $H$ consecutive
 integers. There are at least $\exp(2.9L/V)$ of them satisfying (3),
-with the $a_p$ pairwise coprime. Suppose we have no conclusion
-(2), including the strict requirement for nondyadic $S$. Use
-the last prime $p_0$ in the piece in Sections 1–2, with $E=1$
-and $N$ the start of that piece. The three immediate tests
-and all backward tests then fail with strict bound one.
+with the $a_p$ pairwise coprime. Let $p_0$ be the last selected
+prime. Fix any $Y^{-1/16}\le E\le1$. Suppose there is no pair
+satisfying (1) at height $T$ and gap at most $H$ in
+$[2.46X,2.51X]$. Apply Sections 1–2 at $p_0$ with $N=p_0-H$.
+Indeed all three immediate tests and all backward tests are
+allowed, since $H=o(X)$. Here $N\le N_0\le N+3$.
 
-Discard the first eight positions and all primes within
+Discard the primes in $[N,N+7]$ and all primes within
 $20\log_2 X$ of $p_0$. At each remaining prime put
 $$
         b_p=h_p,\qquad c_p=h_{p-1},\qquad g_p=(b_p,c_p).
@@ -172,7 +180,8 @@ Put $i=r-1$. For both signs choose positive $A,B$ with
 $A b_p-B c_r=\pm1$ and $A\le c_r,\ B\le b_p$ by Bézout.
 Both coordinates $b_p,c_r$ exceed one for large $X$.
 The weights are coprime and $A$ is odd. By (5) their height
-is $O(DX)=o(T)$. Now
+is $O(DX)=o(T)$, since $Y^{-0.1}E^{-3/2}\le Y^{-1/160}$.
+Now
 $$
     D(A s_p-B s_i)=\pm1+(A-2^{i-p}B)(D s_p-h_p).
 $$
@@ -183,28 +192,74 @@ $$
 $$
 by the recurrence. Choose the sign opposite to the perturbation,
 either if it vanishes. The absolute error is at most $1/D$.
-Equality with one requires $D=1$ and $s_p=h_p$, which implies
-$S$ is dyadic since $s_p-2^{p-1}S$ is integral. This proves (2).
+For $E=1$ this proves (2), since equality with one requires
+$D=1$ and $s_p=h_p$, which implies $S$ is dyadic by
+$s_p-2^{p-1}S\in\mathbb Z$.
+
+### A finite obstruction at the short gap
+
+For general $E$ our failure hypothesis gives $E\le1/D$ by
+the same pair. Thus the denominator in (5)–(6) must actually
+satisfy $D\le1/E$. For each $k\le H-3$ put
+$$
+             R_k=\sum_{j=0}^{k-1}2^j a_{p_0-j}.
+$$
+Iterating the recurrence for $h_i$ gives
+$h_{p_0}+D R_k=2^k h_{p_0-k}$. In particular **the same**
+coprime positive integers $D,h$ with $h=h_{p_0}$ must satisfy
+$$
+   D\ \text{odd},\qquad D\le1/E,\qquad h\le2DX,\qquad
+              -D R_k\equiv h\pmod{2^k}\quad(1\le k\le H-3).    \tag{7}
+$$
+They also satisfy $|D s_{p_0}-h|\ll1/(XY^{0.1}\sqrt E)$.
+
+Already $k_0=\lceil2\log_2 X\rceil$ allows at most one
+reduced fraction $h/D$. Indeed two candidates would have
+$2^{k_0}\mid hD'-h'D$ and
+$|hD'-h'D|\le2X/E^2\le2X^{1+1/256}<2^{k_0}$.
+Thus we can use the least nonnegative residue of $-D R_{k_0}$
+for each odd $D\le1/E$, checking the size and gcd in (7).
+If none passes, or if the unique candidate fails at any
+longer length through $H-3$, a pair with error $<E$ exists
+at the **short** gap. The test is sufficient. Passing (7)
+alone gives no conclusion about success or failure.
+
+For example at $Y=X^{1/32}$, eliminating all candidates
+through $D\le X^{1/512}$ on an unbounded sequence would
+prove irrationality. Even eliminating just $D=1$ on such
+a sequence would exclude dyadic $S$. We have not proved
+either exclusion.
+
+The [exact finite experiment](experiments/adjacent/three_neighbors.md)
+tested 225 individual primes using larger denominator ranges.
+Of 46 initial candidates, all failed within five more steps.
+The experiment checks the actual minimum heights separately.
 
 ## 4. Vanishing error at unbounded scales
 
 With $Y=X^{1/32}$ we have $E=X^{-1/512}=Y^{-1/16}$
 and $J=X^{39/40}=XY^{-0.8}$. Take $N=\lceil 2.5X\rceil$.
-If at every sufficiently large integer scale some constructed
-$p\in(N+J,N+2J]$ fails against every permitted partner,
-use (5)–(6) at that prime. The short interval for $p$ satisfies
+Call a scale failing if some constructed
+$p\in(N+J,N+2J]$ fails against every permitted partner.
+At a failing scale use (5)–(6) at that prime. The short interval for $p$ satisfies
 the prime construction and every required partner is within $2J$.
 Since $N_0=N+O(1)$ and $s_{N_0}-2^{N_0-1}S$ is integral,
-there is a rational $R_X$ with denominator dividing $2^{N_0-1}D$
+there is a rational $F_X$ with denominator dividing $2^{N_0-1}D$
 and
 $$
-                         |S-R_X|\ll2^{-p}.
+                         |S-F_X|\ll2^{-p}.
 $$
-Consecutive $R_X,R_{X+1}$ have least common denominator
-$\le 2^{2.5X+O(\ln X)}$, so are equal for large $X$ since $p>N+J$.
-Hence $S$ is rational. This proves simultaneous success at
-unbounded scales under irrationality. Conversely, under
-rationality with odd denominator part $q$, eventually $q s_i$
+In fact two failing scales $X<X'\le X+J/3$ have the same
+approximant for large $X$. The least common denominator
+is $\le 2^{2.5X+5J/6+O(\ln X)}$ and both errors are
+$O(2^{-2.5X-J})$. Thus if all sufficiently large scales fail,
+$S$ is rational. More generally the same follows if successive
+failing scales always eventually have gaps at most $J/3$,
+provided there are infinitely many failures. Consequently
+under irrationality there are arbitrarily large $X$ with
+simultaneous success at every integer scale in $[X,X+J/4]$.
+
+Conversely, under rationality with odd denominator part $q$, eventually $q s_i$
 is integral and has the parity of $a_i$ by the recurrence.
 Thus (1) requires $q|A s_p-B s_i|\ge1$, impossible for
 $E=X^{-1/512}$ at unbounded scales.
