@@ -40,7 +40,17 @@ void scan(int j, const vector<int>& phi) {
         for (int f = head[a]; f >= 0; f = next[f]) {
             pairs++;
             int delta = label[e]^label[f];
-            if (!delta) continue;
+            if (!delta) {
+                auto prefix = [&](int n) {
+                    uint64_t r=0;
+                    for (int i=n-63;i<=n;i++) r=2*r+phi[i]/2;
+                    return r;
+                };
+                uint64_t x = prefix(X+e)^prefix(X+f);
+                assert(x);
+                cerr<<j<<'\t'<<X+f<<'\t'<<X+e<<'\t'<<1+__builtin_ctzll(x)<<endl;
+                continue;
+            }
             ++splits;
             int b = 1 + __builtin_ctz(delta);
             I gap = tail[e] - tail[f];
@@ -83,6 +93,7 @@ int main() {
     for (int p=2;p<=limit;++p) if (phi[p]==p) {
         for (int i=p;i<=limit;i+=p) phi[i]-=phi[i]/p;
     }
-    cout<<"logX\tpairs\tsplits\tunder_half\tunder_1_over_j\ti\tj2\tK\tlevel\tphi_next\tupper"<<endl;
+    cerr<<"logX\ti\tk\tlevel"<<endl;
+    cout<<"logX\tpairs\tsplits\tunder_half\tunder_1_over_j\ti\tk\tK\tlevel\tphi_next\tupper"<<endl;
     for (int j=11;j<=last;++j) scan(j,phi);
 }

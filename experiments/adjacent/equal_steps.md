@@ -47,6 +47,23 @@ error is about $82.008$. At $j=24$ the first absolute error
 is below $0.006565$. The similar normalized errors come
 from very different levels.
 
+## Beyond the original cap
+
+Only 59 of the pairs agreed through all $j$ bits. We checked
+[all 59](equal_steps_high.tsv) through 64 bits. They all split
+by $j+5$, and **all 59** have normalized error below $1/j$ at
+both depths with a checked odd pairing. This raises the total
+from 2,067 to **2,126** when the initial cap is removed. The
+best of these additional rows is at $X=2^{23}$ with
+$i=9{,}722{,}285$, $k=9{,}866{,}555$, $K=3{,}288{,}882$
+and levels 27 and 28. Its normalized error is below $0.00004256$.
+
+A sufficient test using integer data alone would be to find
+equal next totients and finite first split levels with
+$m-j\to\infty$ at unbounded scales, with $m\le X/4$. Indeed
+$|s_i-s_k|<X$ gives normalized error below $2^{j-m}$.
+The observed excess levels are bounded in this finite scan.
+
 ## Verification
 
 The [scanner](equal_steps.cpp) sieves the totients and keeps
@@ -73,8 +90,9 @@ scanner. From this directory run
 
 ```sh
 clang++ -std=c++17 -O3 -Wall -Wextra equal_steps.cpp -o /tmp/equal_steps
-/tmp/equal_steps > /tmp/equal_steps.tsv
+/tmp/equal_steps > /tmp/equal_steps.tsv 2> /tmp/equal_steps_high.tsv
 cmp /tmp/equal_steps.tsv equal_steps.tsv
+cmp /tmp/equal_steps_high.tsv equal_steps_high.tsv
 python3 -B check_equal_steps.py
 ```
 
