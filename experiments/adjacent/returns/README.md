@@ -75,3 +75,30 @@ clang++ -std=c++17 -O3 -Wall -Wextra scan.cpp -o /tmp/scan-returns
 /tmp/scan-returns | cmp - scan.tsv
 python3 -B check.py
 ~~~
+
+## Sign patterns at other equal-totient steps on a fixed pair
+
+The [sign table](signs.tsv) gives examples for
+[the nearby returns argument](../../../nearby-returns.md#7-finite-checks).
+Each row is an offset $u$ with $\varphi(n+u)=\varphi(v+u)$.
+The word lists the signs of $\Delta s_{u+d}$ from $d=-r$ to
+$d=r$, where the radius is two or three. Since the signs at
+$d=-1,0$ coincide, there are $2^{2r}$ possible words.
+The last column gives the smallest midpoint level in that window.
+
+* With $n=2650208$, $v=2648018$, $K=1135193$, positions
+  $1515014,1512824$ give levels $18,4,20$ and half-totient
+  differences $-53160,106320$ in the two-step return.
+  Both endpoint errors have magnitude below $.02113$.
+  This pair gives all 16 five-step words on **each** side.
+* With $n=2285251$, $v=2285131$, $K=979364$, positions
+  $1305886,1305766$ give levels $8,3,10$. This pair gives
+  all 64 seven-step words across both sides together.
+
+These are witnesses from a separate search at fixed gaps.
+The [checker](check.py) uses integer arithmetic. After summing
+80 terms of a signed tail difference at indices $a>b$ and
+scaling by $2^{80}$, the remaining difference has magnitude
+at most $(a+82)/2$. Every recorded sign survives that bound.
+The checker verifies the odd pairing, the full legal depth
+range, the equal totients, the exact split levels and coverage.

@@ -201,3 +201,59 @@ The last upper bound uses the real estimate of (3). Beating
 $\log_2 X-3T/\ln 2$ by an unbounded amount even at one selected
 slot along a sequence of scales would prove irrationality.
 The lower bound here is only $\lfloor T\rfloor+1$.
+
+## 6. How many different patterns occur on a single pair?
+
+For fixed length the answer is all patterns consistent with the
+doubling. Include each of them as its own request at the same $z$,
+extending them arbitrarily to the longer intervals. One can
+likewise do this on both sides of the return.
+
+There is a quantitative version even for growing lengths. Keep
+the same constants for $b$ requests. For each request $i$ take
+a probability distribution $\mu_i$ on its allowed sign words
+of length $2m+1$. There are pairs in the same quantities as in
+Section 1 such that, **for each request**, the words realized
+at least $X^{.0001}$ times on that pair have $\mu_i$-mass at
+least $1/\binom r2$. All the bounds (1)–(3) still apply.
+
+Indeed keep the same tuple of $k$ centers throughout the argument
+in Section 3. For each $r$-subset, the union over its edges of
+the sets of words with at least $X^{.0008}$ good parameters
+is the full set, by the uniformity of the sieve lemma. One edge
+therefore covers mass at least $1/\binom r2$. Apply the coloring
+argument to this property for each request. Section 4 removes
+too few offsets to lose any of these words, even when applied
+separately to each word. The parity selection uses only the pair.
+
+In particular take uniform distributions. On each selected pair
+we get at least $2^{2m}/\binom r2$ distinct words per request.
+Moreover some set of at least $m-O_r(\sqrt m)$ slots per request
+admits **every assignment of signs** on that pair. Delete the
+duplicate coordinate $-1$ and view a word as the subset of the
+$2m$ slots carrying a positive sign. A family with no set of
+$t$ slots supporting all assignments has size at most
+$\sum_{j<t}\binom{2m}j$. To see this, split on the last coordinate
+and use induction on the union and intersection of the two
+projected families. The union cannot support all assignments on
+$t$ slots, and the intersection cannot do so on $t-1$ slots.
+The sum bound now follows by Pascal's identity, starting with
+the empty family for $t=0$. For $t=\lfloor m-C_r\sqrt m\rfloor$
+that sum is strictly less than $2^{2m}/\binom r2$ by Chebyshev's
+inequality for a binomial variable of variance $m/2$, taking
+$C_r$ large enough. These freely assignable slots need not be
+consecutive.
+
+## 7. Finite checks
+
+The [saved examples](experiments/adjacent/returns/signs.tsv)
+include a strict drop with $n=2650208$, $v=2648018$, $K=1135193$.
+The levels are $18,4,20$ and $|e_{-1}|=|e_1|<.02113$.
+All sixteen possible sign words of length five occur at
+equal-totient steps before the return, and all sixteen occur
+again after it. A second pair with $n=2285251$, $v=2285131$,
+$K=979364$ gives all 64 words of length seven counting the
+two sides together. The [checker](experiments/adjacent/returns/check.py)
+bounds each tail remainder and checks every level and the
+original odd pairing. These examples check sign coverage and
+strict drops. They do not test the asymptotic constants.

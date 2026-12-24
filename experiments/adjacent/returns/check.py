@@ -101,3 +101,56 @@ assert k+5 <= n-1-k < v-1-k <= 2*k+2
 assert (phi(n-1-k), phi(v-1-k)) == (162736786, 218363040)
 assert (phi(n-1-k)-phi(v-1-k))%4 == 2
 print('Verified the three-prime return with levels 8, 3, 10.')
+
+
+def tail_sign(n, v):
+    # At denominator 2^80, each uncomputed remainder lies in [0,(n+82)/2].
+    assert n > v
+    z = 0
+    for j in range(1,81):
+        z = 2*z + (phi(n+j)-phi(v+j))//2
+    assert 2*abs(z) > n+82
+    return '+' if z > 0 else '-'
+
+
+def sign_words(radius):
+    return {''.join(s) for s in itertools.product('+-',repeat=2*radius+1)
+            if s[radius-1] == s[radius]}
+
+
+def verify_cover(n,v,k,radius,expected,rows):
+    assert phi(n-1-k)%4 == 2 and phi(v-1-k)%4 == 0
+    assert phi(n) != phi(v)
+    assert 2*(phi(n)-phi(v)) + phi(n+1)-phi(v+1) == 0
+    assert [level(n+d,v+d) for d in (-1,0,1)] == expected
+    before,after = set(),set()
+    for row in rows:
+        assert [int(row[h]) for h in ('n','v','K')] == [n,v,k]
+        u = int(row['offset'])
+        assert abs(u) > radius+1
+        lower, upper = k+1+min(-1,u-radius), k+1+max(1,u+radius)
+        assert upper+3 <= v-1-k < n-1-k <= 2*lower+2
+        a,b = n+u,v+u
+        assert phi(a) == phi(b)
+        assert level(a,b) == level(a-1,b-1)+1
+        levels = [level(a+d,b+d) for d in range(-radius,radius+1)]
+        assert max(levels) <= lower and min(levels) == int(row['min_level'])
+        s = ''.join(tail_sign(a+d,b+d) for d in range(-radius,radius+1))
+        assert row['word'] == s
+        (before if u < 0 else after).add(s)
+    return before,after
+
+
+with Path(__file__).with_name('signs.tsv').open() as f:
+    words = list(csv.DictReader(f,delimiter='\t'))
+assert len(words) == 96
+n,v,k = 2650208,2648018,1135193
+left,right = verify_cover(n,v,k,2,[18,4,20],words[:32])
+assert left == right == sign_words(2)
+assert (phi(n)-phi(v))//2 == -53160
+for d,m in ((-1,18),(1,20)):
+    assert error(n+d,v+d,m)[1]*100000 < 2113 << 245
+n,v,k = 2285251,2285131,979364
+left,right = verify_cover(n,v,k,3,[8,3,10],words[32:])
+assert left | right == sign_words(3)
+print('Verified all 16 five-step sign words on each side, and all 64 seven-step words on a second pair.')
