@@ -56,6 +56,10 @@ Every fixed positive integer divides all gaps eventually, so the
 [two tests with a hypothetical rational denominator](local-equal-clusters.md#6-two-fixed-order-parameters-and-one-short-testing-window)
 still apply. The normalized real bound $O(\eta X/2^{m_i})$ grows.
 
+A [finite check with four gaps](experiments/adjacent/cluster_depths.md)
+isolates the small-prime obstruction and tests two families that
+change the available residues.
+
 ## 2. Moving the common residue
 
 Choose $g_i=iD+i^2$ for $1\le i\le k$, with $D$ a sufficiently
