@@ -22,6 +22,10 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 
 [Moving the first bit earlier](chen-early.md) puts each individual prefix valuation at $(\tau+o(1))\sqrt{B\ln B}$ while their difference has valuation $\gg B$, with $B=\ln\ln X$. A single prescribed predecessor produces the first nonzero bit on both sides. The same pair has the strict return, odd pairing and a forward difference within $2^{-c\sqrt{B\ln B}}$ of a nonzero integer. This trades some of the previous matching length for smaller individual valuations.
 
+[A limitation of the rounding method](chen-rounding-limit.md) constructs a modified sequence preserving the sampled windows, individual valuations and multiplicativity for an infinite set of prime dilations. It can prevent every strict rounded match beyond the leading precision threshold. The construction alters some composite inputs, leaving full multiplicativity as a possible way forward.
+
+[Translates of one pair](chen-translates.md) give equivalent tests for irrationality. Two translated sites with coefficients of magnitude at most two suffice at absolute error $1/3$. Four suffice at error $O(1/X)$. For the original pair an odd multiplier with three signed binary digits preserves the exact return and can force any one of a range of valuation shortfalls under irrationality.
+
 [Exact lifting with both valuations fixed at three](chen-prefix-lift.md) is conditional. For any prescribed $r\ge4$ the prefix difference can be made to have valuation exactly $r$ under Dickson's conjecture for [five affine forms](chen-prefix-lift.md#6-five-prime-forms-at-fixed-precision). An explicit growing prime-tuple hypothesis would allow $r=\lfloor\eta\ln X/B\rfloor$ for $\eta<112/223$. Neither assertion supplies vanishing normalized error.
 
 [Short gaps at the same precision](chen-short.md) give both $n-v$ and $|a_n-a_v|$ at most $X\exp(-c\ln X/B)$ for a fixed $c>0$, while retaining the full endpoint estimate above. The key is to choose large prime factors so that $W(n)/n$ is uniformly close to $5/4$ and $a_n/W(n)$ is close to $2/5$. Matching $W$ then controls both differences automatically.
@@ -63,6 +67,8 @@ The [extra progression estimate](chen-prog.md) lets us prescribe prime factors j
 [Below the required length](sign-transition.md), almost every start has a positive sign among a slowly growing number of neighboring lengths. [Three shorter tests](sign-words.md) already give a positive proportion of hits. At a single shorter length, rationality would force each fixed word of $k$ consecutive signs to have frequency $2^{-k}+o(1)$. We have no proof of a persistent bias or of enough hits at the longer lengths needed for irrationality.
 
 [Comparing two shorter blocks](half-index.md) at $n$ and near $n/2$ gives an exact irrationality criterion using four bits from each residue, or three with a choice of second start. Matching the small prime factors cancels the truncation error up to $o(1)$ after scaling. A mismatch at unbounded scales is still needed.
+
+[Using many earlier pairs](earlier-pairs.md) reduces the later block to $(1-\alpha)\log_2 X+O(1)$ terms for some fixed $\alpha>0$. The choice of earlier starts encodes congruence data from the omitted positions. This reduction still requires detecting a mismatch.
 
 [A square-root bound on simultaneous tail repetitions](prime-two-shifts.md) applies at every prime start, with a stronger estimate outside a small exceptional set. The proof bounds the number of solutions of $An+B\varphi(n)=m$ with positive weights by following the prime factors of $n$ in increasing order. The known repetition counts under rationality still fall short of this bound.
 
