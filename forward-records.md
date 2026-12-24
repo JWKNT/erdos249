@@ -352,3 +352,131 @@ Terms beyond $\lfloor3B\rfloor$ cannot tie the minimum when
 it is below $3B$, which occurs with probability tending to one.
 The expansion of $2P_e$ then identifies the minimum with $m$.
 This proves (8) and completes the matching result.
+
+## 5. A prescribed bit with almost the maximum number of pairs
+
+For this section take $H=X^\eta$ (rounded) with fixed
+$0<\eta\le1$. Write $a,b$ as in (8), and prescribe any
+$m$ with $x=(m-a)/b$ in a fixed compact range. We may match
+**all but $O_A(X/B^A)$** of the indices with
+$A_m(e)=2^{m-1}$, for each fixed $A>0$, to distinct indices
+with $A_m(f)=0$, with the same real, gap and progression
+bounds of Section 1. All pairs are disjoint. This time
+the depth is free. Each pair admits $\gg X/L$ depths with
+odd current pairing by the [pairing sieve](pair-split.md#4-obtaining-the-odd-pairing).
+In particular the [exact level law](midpoint-law.md) gives
+$$
+              (e^{x-e^x}+o(1))\,|I|/b
+$$
+pairs. The matching for one prescribed bit does not need to
+work for other bits.
+
+To prove this, stay in a cell of Section 3. In the conditional
+comparison (5)–(6) use $0\le s\le\lfloor3B\rfloor$ rather
+than $s<r$, and retain the full weights $v_2(p-1)$ on the
+same primes. The sum of the independent hit means is still
+at most $4B^2$ so the same truncation works. Write $W_s(i)$
+for the actual total weight at $i-s$ from $Z<p\le W$ outside
+$D$. We may couple all these sums to the independent
+compound Poisson variables $Z_s$ of the
+[minimum estimate](poisson-extremes.md) with
+$$
+           \max_s |W_s(i)-Z_s|\le C\ln B
+$$
+except with conditional probability $O(B^{-4})$. Indeed (6)
+controls full prime records. After grouping the Poisson
+counts by mark $l$, the difference from the desired intensities
+$B2^{-l}$ costs $O_\eta(\ln B)$ in the weighted sum with weights
+$2^{l/4}$, exactly as in the
+[interval coupling](midpoint-law.md#2-a-simultaneous-approximation-on-intervals).
+Here $\ln\ln W=B-4\ln B+O_\eta(1)$ and $\ln\ln Z=2\ln B$.
+Exponential Markov on unmatched marks proves the coupling.
+
+We handle the difference from the full totient valuations
+**globally**. No prime above $Z$ fixing a forward hit can
+also hit $i-s$, since $J+3B<Z$. Thus every omitted odd prime
+lies outside $(Z,W]$ or divides the single prescribed $q$.
+For these primes through $4X$ the sum of
+$2^{v_2(p-1)/4}/p$ is $O_\eta(\ln B)$ by the same harmonic
+estimates, with the extra divisors of $q$ above $Z$ costing
+$O(L Z^{-3/4})$. For a uniform integer on $I$,
+$\Pr(d\mid i-s)\ll 1/d$ for all $d$ by counting multiples
+and using $i-s\le 4X$. Expand the product for the exponential
+moment of the omitted sum, as in the cited coupling. The moment
+at base $2^{1/4}$ is $B^{O_\eta(1)}$. Also
+$\Pr(2^t\mid i-s)\ll2^{-t}$. A union bound shows that outside
+$O_{A,\eta}(X/B^A)$ indices all omitted contributions are
+at most $C_{A,\eta}\ln B$. Discard these exceptional indices
+as targets only.
+
+Write $T_s=Z_s+s$ and choose $R=C'_{A,\eta}\ln B$ covering
+both errors. Outside conditional coupling failure, a remaining
+target requires either a score $T_s$ within $R$ of $m$, or
+two scores at most $m+R$ within $2R$ of each other. Indeed
+a unique least valuation in the sum for $2P_i$ gives its
+valuation exactly, and a tied minimum giving level $m$ must
+be at most $m$. Terms beyond the list have valuation above
+$m$. The [minimum estimates](poisson-extremes.md#2-the-minimum-and-the-next-values)
+give probability $O(R/b)$ for the union. For the pair bound,
+sum the chance of a first score at most $m+R$, which totals
+$O(1)$, then sum the probabilities for a second score in a
+window of $O(R)$ levels near that first score, totaling
+$O(R/b)$ by independence and the geometric upper bound.
+
+On the other hand, if every $T_s>m+R$ then $A_m(i)=0$
+outside the conditional coupling failure. This uses only
+the retained prime divisors, since omitted weights cannot
+decrease valuations. The model probability is
+$e^{-e^x}+o(1)$, bounded away from zero. Thus in **each**
+cell there are more than enough zero labels for all the
+remaining targets. The discarded forward patterns in Section 3
+cost only $O(X/Y)$ further indices. This proves the claim.
+
+## 6. Finite comparison at a fixed depth
+
+The [experiment](experiments/adjacent/ordinary_partner.py) takes
+$X=2^j$, $14\le j\le21$, $K=X+3$ and $r=4$. These concrete
+tests use much smaller real tolerances than the theorem can
+guarantee. For a target $e$ require $a_{e-K}$ odd and
+$A_4(e)\ne0$. For a partner $f$ require $a_{f-K}$ even and
+$A_4(f)=0$. Always set $m=1+v_2(P_e)$. The restricted prime
+targets use $e=p+3$, $p\equiv3\bmod4$ prime, with
+$2^{j+1}\mid a_{p+j}$ for $1\le j\le3$, so $m=4$.
+Prime partners have the same divisibility screen and
+$p\equiv1\bmod4$ at their own center.
+
+Here are totals of disjoint pairs over the eight scales at
+each specified cap on $|s_e-s_f|/2^m$. The rows overlap.
+The [full table](experiments/adjacent/ordinary_partner.tsv)
+also gives the smallest certified upper bound per run,
+rounded up in $10^{-12}$ units.
+
+| Targets | Partner pool | Target count | $2^{-4}$ | $2^{-7}$ | $2^{-10}$ | $2^{-13}$ |
+|---|---|---:|---:|---:|---:|---:|
+| Prime | Prime | 1,008 | 17 | 3 | 0 | 0 |
+| Prime | All eligible | 1,008 | 322 | 51 | 4 | 1 |
+| All eligible | All eligible | 47,041 | 9,323 | 1,385 | 170 | 27 |
+
+Use 128 forward terms and shrink each target's allowed interval
+by $2^{-128}(\max I+130)$ at each end to cover the remainders.
+Process intervals in order of right endpoint and use the least
+available point in each. This gives maximum cardinality for
+these conservative intervals. Indeed, if there is an available
+point, an optimal matching can use the least one here. A later
+interval using that point can take the present interval's
+former point if there was one, since it lies farther right
+but no farther than the current right endpoint. If no point
+is available we must skip the interval.
+
+For example $K=524291$, $e=1405762$, $f=1360626$ give
+$A_4(e)=8$ and $A_4(f)=0$. At positions $881471,836335$
+the current half-totients are $440735,334532$. The normalized
+error is below $7.183637\cdot10^{-6}$. This prime target uses
+an ordinary zero-label partner.
+
+Run from `experiments/adjacent`.
+
+```sh
+python3 -B ordinary_partner.py > /tmp/ordinary_partner.tsv
+cmp /tmp/ordinary_partner.tsv ordinary_partner.tsv
+```
