@@ -59,6 +59,11 @@ $q\Delta s_i\equiv -q\Delta P_i\equiv 2^{m-1}\bmod 2^m$.
 Thus every split in (1) would have $|\Delta s_i|/2^m\ge1/(2q)$.
 It remains to get normalized errors tending to zero.
 
+The [finite search](experiments/adjacent/double_fiber.md) checked
+45,775 pairs with a verified common starting depth. Eleven had
+normalized error below $1/\log_2 X$ on at least one side. Exactly
+one had normalized errors below $1/2$ on both sides.
+
 ## 2. The two possible splits
 
 Here is the counting principle. Suppose we have $X^{1-o(1)}$
