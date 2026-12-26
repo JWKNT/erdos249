@@ -190,3 +190,64 @@ $$
 for every prescribed constant center $\beta_k$. The starts may depend on the center.
 
 Indeed for each exceptional cutoff take a witnessing center. In one block of $W$ successive cutoffs group the centers modulo $1/2$ in intervals of length at most $\eta$. For two in the same group, one of $0,1/2$ has distance at least $1/2-\eta$ from the difference of the centers modulo one. If their cutoffs are separated by at least seven, (10) gives that grid point with probability $1/2+o(1)$, even after the tail exclusions. Hence at one cutoff the distance from the center is at least $1/4-\eta/2-O(2^{-s})$ on a positive proportion of the common sample. The distinct-start count in Section 6 excludes this. Thus there are at most seven exceptional cutoffs per group in each block.
+
+## 8. A common record at several cutoffs
+
+The conclusion of Section 7 holds also for arbitrary centers $\beta_k(\mathcal R_k(t))$ as in Section 1, with $\delta$ now allowed to depend on $c,C$ and $\eta$.
+
+Choose a fixed integer $N>10/\eta$. We will rule out $N$ exceptional cutoffs
+$$
+            k_1<\cdots<k_N
+$$
+in one block of $W$ successive cutoffs, all congruent modulo $8\prod_{p\le N}p$. This suffices by pigeonholing. Fix witnessing centers and records. Extend each center once to all formal records, using the same extension in every sample. Use $h=1$.
+
+### Parameters and assignments
+
+The following modifications give errors $O(m^{-10N})$ in (8) and (10), with the error in (8) inside the numerator. In Section 2 take $K=100N/\epsilon$ and height $m^{500N}$ in the definition of bad characters. The same estimates apply with $m^{-100N}$ in (3), since the zero contribution up to this height is $O(Lm^{-200N})$. Shrink $\kappa$ accordingly. Set $\delta=\min(c/4,\kappa/(10000N))$. Allow the joint record of all $N$ cutoffs, with $D=\operatorname{lcm}_{i}D_{k_i}\le X^{N\delta}$. Include also $t\bmod 8$, and the prime tests at $t+k_i$ through $Z=2^{\delta\sqrt m}$ for every $i$. The number of shifts is at most $3N\sqrt m$. In Section 4 use $d=\lceil128N\sqrt m\rceil$. The model error is still exponentially small in $\sqrt m$, and the conductor bound holds since
+$$
+              8D Z^{2(d+1)}\prod_{p\le\sqrt m}p < X^{\kappa/2}.
+$$
+
+Choose the assignments on $1\le i<k_1$ in both lists just once, with product $Q_0$. For each $l\in\{k_1,\ldots,k_N\}$ separately complete them as in Section 3 through $l+2s$, using the special $p_0$ at $t+l$. The notation $p_0,Q,Q',b$ and the three prime ranges will refer to this completion. The sample (6) at $l$ satisfies the prime conditions for **every** $k_i\le l$ and (7) holds at $l$. At all $k_i<l$ the endpoint totient divided by $2^{k_i}$ is integral. Indeed each pair of distinct cutoffs has distance at least eight. All additional assignment primes exceed $Z$, since their logarithms to base two are at least $(\alpha c+o(1))\sqrt m$.
+
+### Comparing the record laws
+
+Set
+$$
+           F_0=\operatorname{lcm}\left(8,D,
+                        \prod_{p\le Z,\ p\nmid Q_0} p\right).
+$$
+This modulus is common to all $N$ samples and coprime to $Q$. The whole joint record is determined by $t\bmod F_0$ together with the common fixed class at $Q_0$. Define $E_l$ on the residues modulo $F_0$ by
+$$
+         (t+l,F_0)=1,\qquad t+l\equiv3\pmod4 ,
+$$
+and write $\mu_l$ for uniform probability on $E_l$. Let $\mathbb E_l$ denote expectation in the normalized sample (6) for $l$. For every joint record function $|F|\le1$ we claim
+$$
+ \mathbb E_l F
+     =\mu_l\big(F(1+\lambda_l\chi_*((t+l)/p_0))\big)
+                         +O(m^{-10N}),\qquad |\lambda_l|\le1+o(1). \tag{11}
+$$
+Here division is on units. The second term inside the expectation is omitted unless the exceptional primitive character of Section 2 exists and has conductor dividing $F_0$. In that case $\chi_*$ is its lift to the units modulo $F_0$.
+
+To see this, work on these units for the product $u=pqr$, so that $t=p_0u-l$. Expand $F$ as in (9). Expand also the three residue conditions in (6) on the units modulo eight. In the resulting sum over $\chi,\psi,\xi_i$ as in Section 5, terms with nonprincipal $\chi$ are negligible by (3) and (4). For principal $\chi$, the same argument discards all terms unless the three $\psi\xi_i$ are identical and equal to the principal character or to $\chi_*$. Indeed they have the same odd component, and the exceptional character has nontrivial odd component. For each surviving common character $\rho$ there are at most four possible $\psi$ on the unit group, one for each common twist modulo eight.
+
+The coefficient multiplying $\prod_i S_{A_i}(\rho)$ is therefore the unit-group average of the truncated record weight times the three residue indicators and $\overline{\rho(pqr)}$, using independent uniform units for the three variables. This follows by orthogonality, since multiplication by $\overline{\rho}$ selects exactly the surviving common twist in each variable. We may replace the truncated weight by $F$ here at exponentially small cost by the model mean error. The residue indicators have mean $1/32$, and conditional on them the product is uniform on units congruent to three modulo four, since the first variable is uniform on that coset before multiplication by the other two. As $p_0\equiv1\bmod8$, this induces exactly $\mu_l$ on $t$. Divide by (8), use (3) for the principal term, and take $\lambda_l=\prod_i S_{A_i}(\chi_*)$ with the primitive character used at the primes. It is bounded by $1+o(1)$ by positivity and (3). The exceptional character is real by the cited lemma. This proves (11).
+
+### Simultaneous restrictions and separation
+
+Let $E=\bigcap_i E_{k_i}$. It is visible in the joint record. Indeed all prime tests through $Z$ at these endpoints are included and all larger primes of $F_0$ divide $D$. Under every $\mu_l$ the event has the same probability $a$, and the conditional measure $\mu$ given $E$ is common. We have
+$$
+                     a\gg_N m^{-N/2}.
+$$
+For primes through $N$ all forbidden residues coincide by construction, and the classes at four agree. At primes $p>N$ at most $N$ classes are forbidden. The product of $1-N/p$ for $N<p\le Z$ is $\gg_N(\ln Z)^{-N}$ by Mertens' theorem. Primes of $D$ above $Z$ cost only $o(1)$ in relative error by $\omega(D)=O(m)$.
+
+If present, $\chi_*$ has a prime factor $P$ of its conductor tending to infinity. In the uniform measure on $E$ the local residue at $P$ is independent of the other components and omits at most $N$ classes modulo $P$. Since $\chi_*$ has a nonprincipal local component there, its mean on $(t+l)/p_0$ has modulus at most $N/(P-N)$. This follows by completing the sum over all classes at the full prime power. Consequently (11) gives
+$$
+      \Pr_l(E)=(1+o(1))a,\qquad
+      \Pr_l(E\cap B)\le(2+o(1))a\mu(B)+O(m^{-10N})               \tag{12}
+$$
+for every joint record event $B$.
+
+Let $B_l$ be the event that $\beta_l$ modulo $1/2$ is farther than $\eta$ from every earlier center modulo $1/2$. For each record at most $1+1/(2\eta)$ of these events hold by packing the circle of circumference $1/2$. Thus for some $l$ we have $\mu(B_l)<1/4$. By (12) the sample at that $l$ gives probability $\gg a$ to $E\setminus B_l$. On this event use the record to choose an earlier $k_i$ with center within $\eta$ modulo $1/2$, and then choose the farther of $0,1/2$ from the difference of centers modulo one. By (10) with the joint record the probability of the event and of obtaining that chosen grid point together is half the event probability up to $O(m^{-10N})$. The divisor-tail exclusions cost $O_N(m^4 2^{-s})$ for all earlier cutoffs and $l$ together. The argument of Section 7 now gives a success at one of the $N$ cutoffs on a proportion $\gg a$.
+
+For each common prefix assignment this gives $\gg aX/(m^3Q)$ distinct starts. There are at least $2^{(\alpha-1)k_1^2-o(m)}$ common assignments. The choice of one completion per $l$ suffices since $\log_2 Q=\alpha k_1^2+o(m)$ uniformly in the block. The multiplicity and counting argument of Section 6 yields the claimed contradiction.
