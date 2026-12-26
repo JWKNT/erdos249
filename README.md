@@ -24,7 +24,7 @@ For [controlled gaps](paired-gap-primes.md) and almost all admissible auxiliary 
 
 Allowing [two classes farther apart](paired-spectral-growth.md) gives an unconditional difference of at least $m^{m^{10^{-8}}/5}$ for the actual sums. An [endpoint estimate](paired-spectral-all.md) gives this bound on the full progression at **every** sufficiently large scale for every permitted gap and step. The proof uses the first harmonic and an entering slot detected by simultaneous prime divisibilities.
 
-There is a [limit to tightening the upper bound](paired-product-discrepancy.md). For controlled gaps and every permitted step, the omitted phases alone give even–odd differences of at least $\exp(cm/\ln m)$ on some prefix at $X^{1-o(1)}$ starts. Either this also holds for the actual first harmonic, or each reference separately has $C_i\le .8$ at $X^{.992}$ or more starts. Rationality would force the first alternative.
+The [product of primes construction](paired-product-discrepancy.md) gives a [lower bound on the full even–odd difference](paired-product-full.md) for the omitted phases. For controlled gaps and every permitted step, at $X^{1-o(1)}$ starts this difference is at least $\exp((\sigma\ln 2/8-o(1))m/\sqrt{\ln m})$ for any fixed $0<\sigma<(1-.1/\ln2)/2$. Either this also holds for the actual first harmonic, or each reference separately has $C_i\le .8$ at $X^{1-\sigma-o(1)}$ or more starts. Rationality would force the first alternative.
 
 ### Alternating sums of the integer labels
 

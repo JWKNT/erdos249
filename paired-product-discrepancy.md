@@ -519,3 +519,74 @@ Under rationality $e(D_\infty(2r))$ is independent of $r$ at all
 sufficiently large scales by [affine cancellation](paired-disjoint.md#2-disjointness-and-exact-cancellation).
 Thus $\mathcal D(A_t)=\mathcal D(U_t)$ there. Also $C_i=\rho+o(1)>.8$
 uniformly by the Poisson estimate. This proves part 3.
+
+## 8. Larger products with the linear factors retained
+
+Fix $.8\le\zeta<1-.1/\ln2$ and $0<\sigma<\zeta/2$, put $k=\lfloor\sigma(\ln 2)m/B\rfloor$ and
+take $Z=\lfloor X^\zeta\rfloor$. This permits $Z=N$ if
+$\sigma<.4$. With the other definitions of Sections 2–4 unchanged,
+for every admissible product, start and odd $a$ satisfying (4),
+$$
+       d\left|\mathbb E_{N\le r<N+Z} U_t(r)e(-\alpha r)\right|
+                                  \ge \exp(.2k).                 \tag{8}
+$$
+The prime supply and the construction of (4) apply verbatim, since
+$k\asymp_\sigma m/B$. Now $d=X^{\sigma+o(1)}$ and $d^2/Z$ saves
+a power of $X$. Also $ZH=o(X)$, so the arguments remain below $4X$.
+
+In the independent model retain the affine dependence on $r$ by replacing
+$c_s$ by $c_s b_s(r)$, where
+$$
+ b_s(r)=\frac{a_s(r)}{t+vG}=1+O(\xi),\qquad
+ \xi=\frac{ZH+m}{X}=X^{\zeta+.1/\ln2-1+o(1)}.
+$$
+Write $\mathcal U_r$ for the resulting model. To restore the exact sieve
+identity there is also a deterministic factor
+$$
+ K(r)=e\left(-\sum_s(-1)^{u+v}2^{-L-h}
+     \left[a_s(r)(F_P(a_s(0))-F_s)-\chi(a_s(0))\right]\right),
+ \qquad \chi(a)=\mathbf1_{(a,\Pi)=1}.
+$$
+The factors other than $a_s(r)$ inside the brackets are independent
+of $u$, so $K(r)=1+O(YH/X)$ and it is constant in $r$.
+Apply the stopped expansion on each class modulo $d$ as in Section 2,
+now using the [variation bound](paired-smooth-means.md#4-the-total-cost-of-the-expansion)
+on the interval of length $Z$. The suprema of the coefficients and
+$Z$ times their derivative bounds are still $O(Y2^{-h})$ per slot,
+even after conditioning on selected residues. Thus
+$$
+ d\,\mathbb E_{N\le r<N+Z} U_t(r)e(-\alpha r)
+  =\frac1Z\int_N^{N+Z} K(r)\,
+      d\,\mathbb E\!\left[\mathcal U_r\prod_{p\mid d}\chi_p(y_p)\right]dr
+         +O(dY2^{-3m})+d^2 X^{o(1)}/Z .
+$$
+Both errors are $o(1)$.
+
+For each real $r$ in the integral set $\tau'_s=b_s(r)\tau_s$ with
+$\tau_s$ as in Section 6. The conditional model after summing over
+the selected residues and multiplying by $d$ is
+$$
+       e\left(-\sum_s c_s b_s(r)(1-\tau_s)\right)
+                                       \mathcal T(\tau').
+$$
+Uniformly in $r$, the leading unit factor differs from
+$\mathcal U_0$ of Section 6 by $O(Y\xi)=o(1)$.
+The ratio estimate of that section applies with
+$D'=\sum_s2^{-h}|\tau'_s-1|\le D_0+O(\xi)$.
+Indeed the small-$D'$ argument already allows complex perturbations.
+For larger $D'$ the absolute component bounds work on the entire
+real box $0\le\tau'_s\le2$, since the vertex exponentials still have
+modulus one and $\sum_s|c_s\tau'_s|\ll Y$.
+It follows that
+$$
+ \mathbb E_{\mathcal E}\left|\frac{\mathcal T(\tau')}
+                                    {\mathcal T(\mathbf1)}-1\right|
+       \le \exp(O(kB\xi)+O(1/B))-1=o(1).
+$$
+Here $kB=O(m)$ still suffices for the exponential moment bound.
+The estimate $\mathbb E_{\mathcal E}\mathcal U_0=\rho+o(1)$ uses the
+unweighted model on the original interval as in Section 6, independently
+of the new length. Consequently the integrand is
+$\mathcal T(\mathbf1)(\rho+o(1))$ uniformly, with the same complex
+factor $\mathcal T(\mathbf1)$ throughout. Its modulus is at least
+$\exp(.3k-o(k))$ by Section 5. This proves (8).
