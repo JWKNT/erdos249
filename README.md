@@ -2,6 +2,8 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[Four starts with equal sums](paired-columns.md#5-four-finite-discrepancies-certified-by-proper-divisors) eliminate the affine terms and the deleted totients. On two strict gaps we found four [verified examples](experiments/paired_columns.py) where proper divisors alone certify a forbidden output within three readings. At large scales there are [many eligible quadruples](paired-columns.md#4-four-starts-that-should-agree-under-avoidance). We need a discrepancy on just one at each of unbounded scales. A [second-moment calculation](paired-columns.md) also gives matching exponents for the bias obtainable by separated weights under avoidance.
+
 [A power threshold for bias among large proper divisors](paired-power.md) reduces the full five-weight test to a shorter signed sum on a new sample of forced starts. A bias exceeding $X^{-\kappa}$ for a fixed $\kappa>0$ now suffices. At offsets $i$ proportional to $m$, even the divisors through $2^{(1-\epsilon)i}$ can be removed for any fixed $\epsilon>0$. The fourth prime factor at the deleted site gives the needed power saving. **The lower bound for the remaining bias is open.**
 
 [Reading the deletion at several depths](paired-depths.md) gives another test. Simultaneous avoidance would require nearly $m$ bits to describe the observations after an affine correction, even with separate dictionaries for each small-prime record. Without the correction one still needs nearly $m/2$ bits on a positive fraction of starts.
