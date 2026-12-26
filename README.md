@@ -2,6 +2,10 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[How much the boundary can change with fixed interior data](paired-markers.md) shows that an interval of normalized values of length $\gg1/\ln m$ is attainable to accuracy $2^{-\Omega(\sqrt m)}$ while fixing the high bits in both windows, the full valuations through a constant times $m$ and a prescribed modulus of the start. Under avoidance the remaining bits would have to reproduce this variation.
+
+[Mean square and signed average](paired-mean.md) give a smaller scale for typical comparisons and a signed prediction sensitive to the two ends of the scan. [Removing small primes](paired-rough.md) gives a version with nonnegative multiplicities in each window, using only totient arguments through $4X/J^{1/4-o(1)}$ and a smaller mean threshold.
+
 [How often large residues must occur](paired-frequency.md) refines the maximal bound and gives a test at each start. For every fixed $0<\theta<1$ the fraction above an explicit threshold is at least $\exp(-m^{\theta+o(1)})$. Avoidance forces the matching exponent and requires $m^{\theta-o(1)}$ distinct prime factors in a short list of later arguments, on the side determined by the sign of the residue. A large residue without those factors would give a hit.
 
 [How far the odd proper-divisor sum must move](paired-boundary.md) gives a lower bound at **every sufficiently large scale** for strict pairs with [controlled prime factors near the gap](paired-gap-primes.md). The maximum distance of the integer numerator from a multiple of its modulus is at least $(2.64C-o(1))X$. Avoidance forces at most $(2.64C+o(1))X$, with [computed constant](experiments/paired_boundary.py) $2.64C=2.06237881651717\ldots$. The leading terms agree. A discrepancy from the individual boundary value in [equation (3)](paired-boundary.md#1-the-constant-and-a-computable-upper-bound) would suffice.
