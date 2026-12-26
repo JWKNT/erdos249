@@ -48,6 +48,12 @@ For controlled gaps one can determine the leading constant in the root mean squa
 
 [An integer construction on intact lists](paired-block-interpolation.md#7-exact-cancellation-on-intact-weighted-blocks) gives disjoint trials with signs in $\{-1,0,1\}$, current sum one and exact cancellation on each of up to $\lfloor\sqrt m/\ln m\rfloor-2$ prescribed consecutive blocks through $\lfloor(2-\epsilon)m\rfloor$. Rationality would force an odd integer in the remaining tail. The construction itself can give a tail of $1+o(1)$ unconditionally.
 
+[For a fixed number of blocks](paired-block-threshold.md), disjoint ternary signs reach
+$$
+  M=2m-2\log_2m+\log_2 B-\log_2\ln B-O(1),\qquad B=\ln m.
+$$
+This is within a bounded number of slots of the threshold from the sharp absolute tail bound. At those lengths one can also arrange a combined tail within $X^{-1/2+o(1)}$ of any prescribed fixed odd integer. The needed cancellation toward zero is still missing.
+
 ### Alternating sums of the integer labels
 
 On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
