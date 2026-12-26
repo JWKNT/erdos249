@@ -29,11 +29,18 @@ Use the same lengths with $2N$ replaced by $\lfloor 2N/q\rfloor$.
 These indices all belong to $[N,3N]$ in the variable $r$, as in the
 alternating-sum bounds. For $q=1$ the two sums agree up to $(-1)^N$.
 
-The size $1/B$ is much larger than the root mean square upper bound
-$O(1/\sqrt{mB})$ under rationality. The count in (1) is too small to
-contradict that upper bound. In fact the large values proved here can
-already be explained by the entering terms, which would also be present
-under rationality.
+**Lower bound throughout the deviation range.** Put $\sigma=(mB)^{-1/2}$.
+Under the very same conditions on $H,q,M$, for every center $y$ on
+the circle and $1\le\lambda\le\sqrt{m/B}$, we have
+$$
+ \Pr_{t\in I}\big(\|A_{M,q}(t)-y\|\ge c\lambda\sigma\big)
+                 \ge \exp(-C\lambda^2).                         \tag{1a}
+$$
+Section 6 proves this stronger result. At $\lambda=1$ a positive
+proportion reach the scale of the root mean square upper bound
+under rationality. At $\lambda=\sqrt{m/B}$ this recovers (1).
+These bounds are compatible with rationality, since the entering
+terms giving them would still be present in that case.
 
 ## 2. A single slot
 
@@ -166,7 +173,7 @@ On any one of these classes let $t=t_*+Rj$ run over the chosen
 interval, of length $\asymp J$ in $j$. We show that the root mean
 square contribution to (2) from $d>1$ in (4) is
 $$
-                  O(P^{-1/2}+m\sqrt{M/J})=o(B^{-2}).            \tag{5}
+                  O((PB)^{-1/2}+m\sqrt{M/J})=O(\sigma).            \tag{5}
 $$
 As $\sum_{l\mid L}1/l=O(1)$, it suffices by the triangle inequality
 to prove this for each $l$ and each of the four shifts separately,
@@ -191,8 +198,10 @@ This follows by partial summation on the class of odd step $l$.
 Since $(s,2hql)=1$ and $s$ is odd, summing the squares over reduced
 $u\bmod s$ gives $O(s\min(s,M))$.
 
-In $D\le s<2D$ the sum of squared coefficients is thus
-$O(\min(D,M)/D^2)$. The [additive large sieve](paired-alternating.md#3-two-estimates-used-in-the-mean-square)
+In $D\le s<2D$ there are $O(D/B)$ possible denominators by the
+[elementary upper sieve](paired-alternating.md#3-two-estimates-used-in-the-mean-square),
+since $(s,R)=1$ excludes every prime through $P$. The sum of squared
+coefficients is thus $O(\min(D,M)/(BD^2))$. The [additive large sieve](paired-alternating.md#3-two-estimates-used-in-the-mean-square)
 multiplies this by $O(1+D^2/J)$ for the mean square. The interval in
 $j$ may be translated to start at zero by changing constant phases.
 Summing square roots over dyadic bands from $P$ to $4X$ proves (5).
@@ -201,3 +210,95 @@ It follows that at least half the starts in each chosen class have
 the required bounds on $W(t)$. There are
 $\gg J R c_1^{|\mathcal P|}\ge X\exp(-O(m/B))$ such starts.
 Applying (2) proves (1).
+
+## 6. Varying the bias on the selected primes
+
+We prove (1a). Partition $I$ into blocks of $\lfloor X/m^3\rfloor$
+consecutive integers, omitting the last incomplete block and the last
+full one to keep $t+1$ in range. Sections 4 and 5 apply uniformly to
+each such block with $t_0$ its left endpoint. Fix one block and one
+of the positive proportion of classes modulo $U$ from Section 4.
+Choose $v\bmod p$ independently and uniformly at each $p\in\mathcal P$,
+and write $\mathbb P_0$ for the product measure. This specifies a
+uniform class modulo $R$ among those extending our fixed class, by
+the Chinese remainder theorem.
+
+For each $l\mid L$, $l>1$, let $f_l$ be given by the same formula
+as $f_p$ with modulus $l$ instead of $p$, keeping the same $a,b$.
+Under $\mathbb P_0$ every $f_l$ is bounded by an absolute constant
+and has mean zero, since the selected terms alternate on one class
+modulo odd $l$ and $v\bmod l$ is uniform. Put
+$$
+             Y= -\sum_{l\mid L,\ l>1}\frac{\mu(l)}l f_l(v).
+$$
+This time retain all composite $l$. Freezing $z/2^m$ in the $d=1$
+part of (4) as in Section 4 costs $O(m^{-3}/l)$ at each $l$, by the
+same monotonicity. Thus on **each** class modulo $R$ the root mean
+square of $W(t)-Y$ over that class in our block is $O(\sigma)$ by (5).
+
+Fix either sign $s=\pm1$. For a small constant $\kappa>0$ set
+$\theta=\kappa\lambda\sqrt{B/m}$. Change the probability of a
+residue record by the density
+$$
+    Z=\prod_{p\in\mathcal P}(1+s\theta f_p(v)),\qquad
+    d\mathbb P_s=Z\,d\mathbb P_0.
+$$
+All factors lie in $[1/2,3/2]$ if $\kappa$ is small enough. Each has
+mean one, and the records stay independent under $\mathbb P_s$.
+Section 4 gives $\mathbb E_0 f_p^2\asymp1$ by the Fourier coefficient
+lower bound and boundedness. The prime terms of $sY$ have expectation
+$$
+      \theta\sum_{p\in\mathcal P}\frac{\mathbb E_0 f_p^2}{p}
+                        \asymp \theta/B .
+$$
+For composite $l$, changing one prime distribution at a time gives
+$|\mathbb E_s f_l|\ll\theta\omega(l)$, where $\omega(l)$ counts
+the primes dividing $l$. Indeed each change affects the mean of
+a bounded function by $O(\theta)$, and the other primes do not enter
+$f_l$. Thus the composite terms cost only $O(\theta/B^2)$ in the mean,
+since
+$$
+ \sum_{l\mid L,\ \omega(l)\ge2}\frac{\omega(l)}l
+     =\sum_{p\in\mathcal P}\frac1p
+            \left(\prod_{p'\in\mathcal P,\ p'\ne p}(1+1/p')-1\right)
+     \ll B^{-2}.
+$$
+It follows that $\mathbb E_s(sY)\asymp\theta/B=\kappa\lambda\sigma$
+up to absolute factors.
+
+Changing just the record at $p$ changes $Y$ by at most
+$O(\sum_{p\mid l,\ l\mid L}1/l)=O(1/p)$. Expose the independent
+records one at a time. The successive changes of the conditional mean
+are orthogonal and have these same bounds, giving
+$$
+ \operatorname{Var}_s(Y)\ll\sum_{p\in\mathcal P}p^{-2}\ll\sigma^2.
+$$
+For $\lambda$ above a sufficiently large absolute constant,
+Chebyshev's inequality therefore places $sY$ between two positive
+constant multiples of $\lambda\sigma$ with $\mathbb P_s$-probability
+at least $1/2$. Call this event $\mathcal D$. Under the original
+uniform measure,
+$$
+ \mathbb P_0(\mathcal D)
+ \ge\frac{\mathbb P_s(\mathcal D)^2}{\mathbb E_0 Z^2}
+ \ge\tfrac14\exp(-O(\theta^2|\mathcal P|))
+ \ge\exp(-O(\lambda^2)),
+$$
+by Cauchy–Schwarz and independence, since each squared factor has
+mean $1+O(\theta^2)$.
+
+In every class of $\mathcal D$ at least half the actual starts have
+$sW(t)$ between positive constant multiples of $\lambda\sigma$ by
+the uniform root mean square estimate on $W-Y$, increasing the lower
+cutoff for $\lambda$ by an absolute factor if necessary. Each class
+has $J+O(1)$ starts in the block. Summing over the classes modulo
+$U$ and all blocks proves this estimate for a fraction at least
+$\exp(-O(\lambda^2))$ of $I$, separately for each sign.
+
+Finally use the sign of the representative of $y$ in $[-1/2,1/2)$,
+choosing either sign at zero. Since $\lambda\sigma\le1/B=o(1)$,
+these starts have $\|W(t)+y\|\gg\lambda\sigma$. By (2) at least
+one of $A_{M,q}(t),A_{M,q}(t+1)$ has distance $\gg\lambda\sigma$
+from $y$ on the circle. This costs at most a factor of two in the count.
+For smaller $\lambda\ge1$ use the estimate at the fixed lower cutoff
+and enlarge $C$. This proves (1a).
