@@ -315,3 +315,97 @@ $U_t(r)=e(D_L(2r)-D_\infty(2r))$ in place of $A_t(r)$.
 Sections 2–6 therefore give (1) for $U$ as well, possibly on
 different pairs $(t,p_*)$. The proof uses no feature that can
 distinguish the two discrepancies.
+
+## 8. Finite comparisons on the original odd pair
+
+Take $X=2^{22}$, $m=23$, $L=16$ and the strict pair of centers
+$10826222,10822538$ at depth $K_0=4194314$. Thus $G=3684$ and
+$g=1228$. Both checks verify the odd pairing and the strict drop and
+recovery. Write $s=3n-3+j$ with $4\mid n$ and $0\le j\le11$, and put
+$$
+ \mathcal A=\left|\sum_{r=N}^{2N-1}(-1)^r A_s(r)\right|,\qquad
+ \mathcal U=\left|\sum_{r=N}^{2N-1}(-1)^r U_s(r)\right|.
+$$
+In each row we use $M=N$. The steps and lengths are finite choices
+that fit inside this scan.
+
+| $P$ | $H$ | $N$ | $n$ | $j$ | $\mathcal A$ | $\mathcal U$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2.3 | 628 | 20 | 3580592 | 11 | $\ge8.045$ | $\le3.290$ |
+| 2.3 | 628 | 21 | 3579336 | 11 | $\ge8.712$ | $\le2.387$ |
+| 7 | 140 | 128 | 3607012 | 1 | $[24.239,24.240)$ | $[.058,.059)$ |
+| 7 | 140 | 128 | 3580272 | 3 | $[.979,.980)$ | $[29.584,29.585)$ |
+
+Both methods evaluate $V$ by summing over proper divisors. In $\mathcal U$
+replace $D_\infty$ by $D_h$, with $h=48$ or $60$. At every window start
+$v$ we have $v+G+h+2<3X$. Since $0\le V(a)\le a$, the tail of a single
+list is bounded by $(v+G+h+2)2^{-h}$. This costs at most $6X2^{-h}$
+turns per difference and $42NX2^{-h}$ in the modulus of the sum.
+
+### Checking the endpoint formula and the first two rows
+
+Run [the endpoint verifier](experiments/paired_product_actual_full.py)
+with `python3 -B experiments/paired_product_actual_full.py`. It tests (3)
+coefficient by coefficient on 1,776 choices of $M,R$, the seven
+directions and their 128 translated factors on 343 triples of shifts,
+and the arithmetic of the leading exponents. For Section 6 take
+$t=10817108$, translation index $3$, $b=12$, $p=157,179$,
+$N=20,21$, $a=0,2,4,6$ and $c=0,1$. The two values of $c$ take the
+offset $j$ from 11 to 0 at the next multiple of four. The script checks
+the entering identity using the sieve formula and verifies the conjugation
+and $(-1)^N$ term by term using the divisor sums. It certifies
+$\mathcal A>1$ on 31 of these 32 tests. The first two rows use $p=157$
+and $a=c=0$.
+
+For $0\le x\le1/4$ use
+$$
+ 1-20x^2\le\cos(2\pi x)\le1-16x^2.
+$$
+The lower bound uses $\pi^2<10$ and the upper uses the chord of
+$\sin(\pi x)$ on this interval. Reflection and a half-turn give bounds
+everywhere. The largest of 32 lower bounds on projections in equally
+spaced directions bounds $\mathcal A$ from below. For the omitted sum
+truncated at $h=48$, divide the largest upper projection bound by
+$1-20/64^2$, since the nearest direction is within $1/64$ turn.
+Add the tail allowance above.
+
+### Certifying the last two rows and counting forced hits
+
+Run [the second verifier](experiments/paired_product_models.py) with
+`python3 -B experiments/paired_product_models.py`. It uses the
+[finite step and sieve](paired-disjoint.md#6-a-finite-comparison-on-518-disjoint-intervals)
+and checks spacing at least 96 through $h=60$. Center the turns in
+$[-1/2,1/2)$ and replace $\pi$ by $3.1415926535$, certified within
+$10^{-10}$ by Machin's formula and the alternating arctangent series.
+Evaluate the degree 19 Taylor polynomial of the exponential, rounding
+each component term down to a multiple of $10^{-12}$. Per component
+the error is less than
+$$
+ 10^{-10}+42X2^{-60}+(22/7)^{20}/20!+10\cdot10^{-12}<10^{-8}.
+$$
+For the modulus allow $2N\cdot10^{-8}$ plus $10^{-12}$ for the integer
+square root. Both ends of each resulting enclosure give the same floor
+in thousandths.
+
+Call $r$ a hit if either start $x_{2r},x_{2r+1}$, with
+$x_\ell=n+\ell H$, has a [forbidden output](five-weights.md#1-test-on-the-same-two-positions)
+at one of the times $x,x+1,\ldots,x+8$ starting there. Let $F$ count
+such $r$ and set $t_x=8^{x-1}(8^g-1)S$. Since $4\mid x,g$,
+at every other $r$ each of the two starts $x$ satisfies
+$\|t_x\|\le(14/1024)8^{-6}$ by the
+[nine-time implication](paired-disjoint.md#4-what-avoidance-requires).
+Since $\Pi\mid3H$, the
+[affine identity](paired-disjoint.md#2-disjointness-and-exact-cancellation)
+shows that
+$A_s(r)/U_s(r)=e(D_\infty(2r))$ differs from a common rotation $e(\beta)$
+by at most $7\cdot2^{j+1}(14/1024)8^{-6}$. At a hit use 2 instead.
+The reverse triangle inequality gives
+$$
+ |\mathcal A-\mathcal U|
+ \le 2F+7N\cdot2^{j+1}(14/1024)8^{-6}<2F+.001
+$$
+for the last two rows. The table gives differences greater than
+$24.180$ and $28.604$, respectively. Thus at least **13** and **15**
+distinct remote pairs must hit. Direct evaluation finds all 128 pairs
+hit in each row. These finite discrepancies go in both directions.
+They do not establish separation at unbounded scales.
