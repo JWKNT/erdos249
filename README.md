@@ -2,6 +2,8 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[Forcing a four at the original gap](paired-band.md) works at every sufficiently large dyadic scale after retaining the high and low bits and a selected interior band. It keeps both unit signs and odd pairing. For the full series, avoiding a forbidden output forces the omitted bits to land close to a prescribed half-integer. [Finite examples](paired-band.md#4-checking-the-omitted-bits-on-seven-strict-gaps) gave 629 full hits in 1,726 selected trials with illustrative masks. The [single-center construction](middle-band.md) permits a wider range of bands and proves irrationality for the corresponding truncated series.
+
 [Just the forbidden outputs 3, 4 or 5](five-weights.md) give an equivalent test for irrationality with five fixed weights on the totient term and the same Möbius correction. This uses the original two signed positions at varying depths. The [integer verifier](experiments/five_weights.py) checks the three-step implication, the limit of four fixed weights with actual Möbius digits and a free initial phase, and 795 hits in 896 finite trials.
 
 [Rare bits and many words](mobius-words.md) gives a test at the same two signed positions. Only a vanishing fraction of the predicted parities are odd, yet the number of length-$k$ words is $2^{(6/\pi^2+o(1))k}$ through $k\le c\ln X/\ln\ln X$ for $c<\pi^2/9$. A fixed shortfall in the exponent for the actual rounded parities at unbounded scales would prove irrationality.
