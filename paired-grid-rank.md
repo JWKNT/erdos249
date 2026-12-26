@@ -89,7 +89,8 @@ factor is fixed there, and freezing the linear prefactor at a
 representative of the piece costs $O_C((X^{-.05}+Nh/X)m^{1+o(1)})$
 in the linearized sum, for each fixed character. For primes
 above $P$ other than $p_*$, every label specifies one class
-of the new averaging variable. The prime $p_*$ exceeds the
+of the new averaging variable. The uncancelled $\chi$ terms at a single site
+cost $O(2^{-L})$. The prime $p_*$ exceeds the
 cutoff $U_0$ of the calculation. All distinct labels have
 nonzero differences by $p_*\nmid G+e$ for $|e|\le3m$ and
 $h>3m$. Their absolute differences have logarithm $O_C(m)$, and there
@@ -110,7 +111,7 @@ $m$ is $o(1)$ uniformly.
 
 ## 3. A matrix with few large singular values
 
-Suppose $n$ distinct rows fail (2), with polynomials chosen
+Suppose $n$ distinct rows satisfy (2), with polynomials chosen
 to witness this. Translate the base to $a=t+ih$ and write
 $b_j=2r_j-i$, $1\le j\le n$. Absorb rotations in the
 polynomials $f_j$ and translate their arguments accordingly,
