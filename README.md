@@ -1250,6 +1250,8 @@ The following arguments study what could make every odd witness expensive.
 
 An [independent calculation by odd divisors](lambert-certificate.md) gives $|jS-i|>2^{-50{,}000{,}026}$ for every integer $i$ and $1\le j\le2^{50{,}000{,}024}$. In particular any positive denominator exceeds $2^{50{,}000{,}024}$. The [verifier](experiments/lambert_certificate.cpp) constructs two enclosing fractions with determinant one. Both computations gave exactly the same prefix numerator.
 
+[Shifting and reducing exact relations](paired-dyadic-relations.md) excludes a pole at two in the reduced quotient for arbitrary real relation coefficients and integral rows of height at most $K^6$. The range begins at 32 and reaches $19\,900\,000$ with denominator degree at most $K$, or $33\,200\,000$ with degree at most $4\lceil\log_2 K\rceil$. Allowing the three original differences of total degree at most $K/4$ gives respective endpoints $18\,080\,000$ and $28\,460\,000$. The interval requirement in the test is essential.
+
 ## Reproduce the finite exclusion
 
 Run `python3 certificate.py 1000000` from this directory. It uses only the standard library. The recorded [output](certificate.txt) identifies the integers by their bit lengths and SHA-256 digests of the unsigned big-endian bytes.
