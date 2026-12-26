@@ -1,0 +1,203 @@
+# Large alternating sums of the actual integer labels
+
+Here is an unconditional lower bound on the [alternating sums](paired-alternating.md#1-statement).
+It uses one entering slot of the proper-divisor lists. We keep both the
+strict pair and the original odd pairing. No hypothesis on the series
+or on the five readings is used.
+
+## 1. Result
+
+Keep $t=3n-3+j\in I$, $B=\ln m$ and $N=\lfloor X^{.8}\rfloor$.
+For **every** permitted strict pair and all sufficiently large scales,
+there is an admissible $H$ in the
+[disjoint construction](paired-disjoint.md#1-the-statistic) such that
+$$
+ \#\{t\in I: |A_M(t)|\ge c/B\}\ \ge\ X\exp(-C m/B)                 \tag{1}
+$$
+for absolute constants $c,C>0$. This works for each reference $i$
+and every even $M\in[m,2m]$. It also works for at least a fixed
+positive fraction of the even $M$ in **each** interval of $m$
+consecutive integers in $[2,2N]$, for instance lengths within $m$ of $N$.
+
+For **every** admissible $H$ there is also a version on a subprogression.
+Some $1\le q\le P$ works in (1) with $A_M$ replaced by
+$$
+ A_{M,q}(t)=\sum_{k=0}^{M-1}(-1)^k
+   \operatorname{ctr}\big(D_m(2(N+qk))-D_m(i)\big).
+$$
+Use the same lengths with $2N$ replaced by $\lfloor 2N/q\rfloor$.
+These indices all belong to $[N,3N]$ in the variable $r$, as in the
+alternating-sum bounds. For $q=1$ the two sums agree up to $(-1)^N$.
+
+The size $1/B$ is much larger than the root mean square upper bound
+$O(1/\sqrt{mB})$ under rationality. The count in (1) is too small to
+contradict that upper bound. In fact the large values proved here can
+already be explained by the entering terms, which would also be present
+under rationality.
+
+## 2. A single slot
+
+Write $h=3H$, $U=\Pi p_*$, $F_U(v)=\prod_{p\mid U,\ p\mid v}(1-1/p)$,
+$e(y)=\exp(2\pi i y)$, and $\Delta_a V(v)=V(v+a)-V(v)$.
+Use the leftmost $\lfloor X/m^3\rfloor$ integers of $I$, starting at
+$t_0$. Let $v=t+m+1+2hN$ and $v_k=v+2hqk$. Shifting the lists one
+slot gives
+$$
+ A_{M,q}(t+1)-2A_{M,q}(t)\equiv W(t):=
+ 2^{-m}\sum_{k=0}^{M-1}(-1)^k\Delta_G\Delta_h V(v_k)\pmod1.       \tag{2}
+$$
+The dropped terms are integral and the reference occurs with total
+weight zero. It suffices to force $c'/B\le W(t)\le C'/B$. Then for
+large scales at least one of $|A_{M,q}(t)|,|A_{M,q}(t+1)|$ is
+$\ge c'/(3B)$, with at most twofold counting.
+
+We first arrange many primes $2m<p\le4m$ at which one coefficient
+of the sum in (2) is large. The choices below give $\gg m/B$ such
+primes. For each of them take the residue $a_p$ defined by
+$$
+ 4hq a_p\equiv-1\pmod p .
+$$
+We will require, for a sufficiently small absolute $\eta>0$,
+$$
+ \|a_ph/p\|\ge\eta,\qquad \|a_p G/p\|\ge\eta,\qquad
+                       \|M/(2p)\|\ge\eta.                        \tag{3}
+$$
+Here $\|\cdot\|$ denotes distance to an integer.
+
+## 3. Choosing the step and lengths
+
+The prime number theorem gives $(2+o(1))m/B$ primes in this band.
+At most $(\ln2+o(1))m/B$ divide $G$ by the size of its product of
+prime factors. Discard them.
+
+First take $q=1$, allowing $p_*$ to vary among its admissible primes
+in $[m^3,2m^3]$. The first norm in (3) is $1/4+O(1/p)$. For a fixed
+remaining $p$, the residue $a_pG$ permutes the nonzero classes as
+$p_*$ runs through those classes modulo $p$. The second condition
+therefore removes $O(\eta p+1)$ classes.
+
+Each class contains $O(m^2/B)$ primes in $[m^3,2m^3]$. To see this,
+use the [elementary upper sieve](paired-alternating.md#3-two-estimates-used-in-the-mean-square)
+on the progression of length $D\asymp m^2$ with step $p$ and
+$z=\lfloor m^{1/4}\rfloor$. Each modulus $[d,e]$ of the sieve is
+coprime to $p$, giving the same main term and rounding error,
+$O(D/\ln z+z^4)$. There are $\asymp m^3/B$ admissible primes $p_*$
+since excluding the prime factors of the $6m+1$ integers $G+s$ with
+$|s|\le3m$ removes $O(m^2/B)$. Thus the excluded fraction for any
+one $p$ is $O(\eta+1/m)$. By averaging, some admissible step keeps
+$\gg m/B$ primes satisfying the first two conditions.
+
+For the version with fixed $H$, vary $1\le q\le P$ instead. Each of
+$a_ph$ and $a_pG$ takes distinct nonzero residues modulo $p$ as $q$
+varies. At most $O(\eta p+1)$ of these $q$ fail one of the two tests
+for a given $p$. Again some $q$ keeps $\gg m/B$ primes.
+
+For $m\le M\le2m$ the last condition in (3) holds automatically
+when $\eta<1/8$. In an interval of $m$ consecutive integers only
+$O(\eta m+1)$ even lengths fail it for a given $p$, since
+$2m<p\le4m$. For sufficiently small $\eta$, at least half the even
+lengths in any such interval keep at least half the remaining primes.
+This proves the required supply for each of the lengths claimed.
+
+## 4. Prescribing the prime contributions
+
+Take a set $\mathcal P$ of $\lfloor\delta m/B\rfloor$ primes
+satisfying (3), for a fixed sufficiently small $0<\delta<.01$.
+Write $L=\prod_{p\in\mathcal P}p$ and $R=UL$. Then
+$$
+ \ln R=(.1+\delta+o(1))m,\qquad
+ J:=X/(m^3 R)\gg N X^{.02}.
+$$
+First choose $t\bmod U$ with $F_U(v)\ge1/4$. A positive proportion
+of classes work, since the average of $F_U$ is
+$\prod_{p\mid U}(1-1/p^2)\ge\prod_{n\ge2}(1-1/n^2)=1/2$.
+
+For $z$ equal to any of the four arguments at a slot, expand
+$$
+ V(z)=z F_P(z)-\mathbf1_{(z,\Pi)=1}
+ -z F_U(z)\sum_{l\mid L}\frac{\mu(l)}l\mathbf1_{l\mid z}
+              \sum_{\substack{d\le4X\\(d,R)=1}}
+                     \frac{\mu(d)}d\mathbf1_{d\mid z}.          \tag{4}
+$$
+This follows from the [divisor identity](paired-disjoint.md#2-disjointness-and-exact-cancellation)
+and $z<4X$. The first two terms and the term $l=d=1$ disappear
+from (2) since they are affine on progressions of step $h$.
+
+Take $d=1$ first. For each $l\mid L$, $l\mid z$ selects one
+class of $k$ modulo $l$ since $(l,2hq)=1$. As $l$ is odd, the
+alternating sum of the increasing positive weights $z/2^m$ on
+that class is $O(1)$. Thus all composite $l$ together cost
+$O((\sum_{p\in\mathcal P}1/p)^2)=O(B^{-2})$. For $l=p$ prime,
+replace $z/2^m$ by $t_0/2^m$ on the lower side and
+$(t_0+G)/2^m$ on the upper. The errors are monotone in $k$ and
+$O(m^{-3})$ because $Nh/X$ decays by a power of $X$. The same
+alternation thus costs $O(m^{-3}/p)$ for prime $p$.
+
+Write $a=2^{-m}t_0 F_U(v)$ and $b=2^{-m}(t_0+G) F_U(v+G)$,
+constant in the chosen class since $U\mid h$. Define
+$$
+ L_p(u)=\sum_{k=0}^{M-1}(-1)^k\mathbf1_{p\mid u+2hqk},\qquad
+ f_p(u)=b\Delta_h L_p(u+G)-a\Delta_h L_p(u).
+$$
+The prime contribution after replacement is $f_p(v)/p$. The function
+$f_p$ has mean zero modulo $p$ and bounded magnitude by the odd-step
+alternation. Its Fourier coefficient at $a_p$, with the convention
+$p^{-1}\sum_u f_p(u)e(-a_pu/p)$, equals
+$$
+ (e(a_ph/p)-1)(b e(a_pG/p)-a)
+                \frac1p\sum_{k=0}^{M-1} e(-k/(2p)).
+$$
+Indeed $2hqa_p\equiv(p-1)/2\pmod p$. The last factor has modulus
+$|\sin(\pi M/(2p))|/(p\sin(\pi/(2p)))$. All three factors are
+bounded away from zero by (3) and $a\gg1$, using
+$|b e(y)-a|^2=(b-a)^2+4ab\sin^2(\pi y)$ for $b\ge0$.
+
+Consequently the mean of $|f_p|$ is bounded below. By mean zero and
+boundedness, $f_p\ge c_1$ on at least $c_1p$ classes for an absolute
+$c_1>0$. Choose any such class for $v$ at each prime. The Chinese
+remainder theorem gives $\gg R c_1^{|\mathcal P|}$ classes of $t$
+modulo $R$, including the choices modulo $U$. Throughout each one,
+the $d=1$ terms of (4) in (2) sum to a value between two positive
+constant multiples of $1/B$, since $\sum_{p\in\mathcal P}1/p\asymp1/B$.
+
+## 5. Remaining divisors on the prescribed classes
+
+On any one of these classes let $t=t_*+Rj$ run over the chosen
+interval, of length $\asymp J$ in $j$. We show that the root mean
+square contribution to (2) from $d>1$ in (4) is
+$$
+                  O(P^{-1/2}+m\sqrt{M/J})=o(B^{-2}).            \tag{5}
+$$
+As $\sum_{l\mid L}1/l=O(1)$, it suffices by the triangle inequality
+to prove this for each $l$ and each of the four shifts separately,
+omitting the coefficient $\mu(l)/l$. The factor $F_U(z)$ is constant.
+Restrict $k$ to the class modulo $l$ selected by $l\mid z$, which
+does not change with $j$ since $l\mid R$.
+
+Expand $\mathbf1_{d\mid z}$ in additive characters as in the
+[mean square argument](paired-alternating.md#4-high-divisors-in-mean-square).
+The zero frequency costs $O(\sum_{d>P}d^{-2})=O(1/P)$ by alternation
+on the selected class of $k$. Each other reduced frequency $u/s$ has
+$(s,R)=1$, $s>P$ and coefficient bounded by $\sum_{s\mid d}d^{-2}
+\ll s^{-2}$. The frequencies in $j$ are $Ru/s$, distinct modulo one
+on reduction, still with denominator $s$. Split $z/2^m$ into a
+bounded factor depending on $t$ alone and a bounded weight in $k$
+of bounded variation. In each part the sum over the selected $k$ has
+absolute value
+$$
+ \ll\min(M,1/\|2hqlu/s+1/2\|).
+$$
+This follows by partial summation on the class of odd step $l$.
+Since $(s,2hql)=1$ and $s$ is odd, summing the squares over reduced
+$u\bmod s$ gives $O(s\min(s,M))$.
+
+In $D\le s<2D$ the sum of squared coefficients is thus
+$O(\min(D,M)/D^2)$. The [additive large sieve](paired-alternating.md#3-two-estimates-used-in-the-mean-square)
+multiplies this by $O(1+D^2/J)$ for the mean square. The interval in
+$j$ may be translated to start at zero by changing constant phases.
+Summing square roots over dyadic bands from $P$ to $4X$ proves (5).
+
+It follows that at least half the starts in each chosen class have
+the required bounds on $W(t)$. There are
+$\gg J R c_1^{|\mathcal P|}\ge X\exp(-O(m/B))$ such starts.
+Applying (2) proves (1).

@@ -2,6 +2,8 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[Forcing large alternating sums](paired-alternating-large.md) gives at least $X\exp(-O(m/\ln m))$ exponents with $|A_M|\gg1/\ln m$ unconditionally. One step choice works for every even $M\in[m,2m]$ and for a positive fraction of lengths near $N$. The construction controls the entering slot via selected primes.
+
 [Gaussian fluctuations of the omitted sum](paired-resonance.md) and an [unconditional concentration bound](paired-concentration.md) show how far the actual alternating sums must spread. For almost all choices of auxiliary prime and even length in $[N,2N]$, every arc of radius $1/(\sqrt m(\ln m)^{3/2})$ contains at most $O(1/\ln m)$ of the sums modulo one. The observed mean square is at least of order $1/(m\ln m)$. Rationality predicts that same order with an explicit main term.
 
 [An unconditional comparison for the integer labels](paired-alternating-transfer.md) bounds their mean square from below by the mean square of the alternating omitted sum, up to $O(X^{-c})$. A high-moment estimate saves a power of $X$ at every fixed positive threshold. The unresolved issue is whether the actual labels have excess mean square.
