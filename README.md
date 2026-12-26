@@ -62,6 +62,8 @@ $$
 $$
 This is within a bounded number of slots of the threshold from the sharp absolute tail bound. At those lengths one can also arrange a combined tail within $X^{-1/2+o(1)}$ of any prescribed fixed odd integer. The needed cancellation toward zero is still missing.
 
+[The sharp absolute threshold](paired-block-constant.md) on selected strict pairs is $2\log_2 X-2\log_2 m+\log_2 B-\log_2\ln B-5.9827194\ldots+o(1)$ for the length. Disjoint interpolation reaches any fixed margin below it. Even one representation of the same target at a fixed positive margin above it would rule out rationality. The two bounds meet at the same constant.
+
 [Reciprocal starts](paired-reciprocal.md) give exact multiplicative cancellation on both sides separately. At every offset through $2m$ at most $(3/2+o(1))\ln\ln m/\ln m$ of the weighted pairs survive. Their unknown terms use only odd proper divisors below $O(X\sqrt{\ln m\ln\ln m}/m)$. The full real sum has a quantitative normal law for almost every reflection parameter, with the original two positions and odd pairing retained in each translated comparison. The [integer check](experiments/paired_reciprocal.py) tests 61 matches and 880 surviving pairs on reduced parameters. Integrality at modulus one remains open.
 
 [Long exact blocks on reciprocal starts](paired-reciprocal-block.md) cancel every individual slot for $d\gg m/(B^{3/2}\sqrt{\ln B})$ consecutive offsets, identically in the start parameter. Both the actual proper-divisor sums and the totient sums have magnitude $X^{1-o(1)}$ at both adjacent endpoints on a common set of $X^{1-o(1)}$ parameters. All translates use the original gap inside the scan. The relative geometric tail is at most $2^{-d+o(d)}$, which still allows large absolute values.
