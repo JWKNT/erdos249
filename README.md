@@ -98,6 +98,8 @@ For the [complete coprime counts with one site free](paired-coprime-spread.md), 
 
 [Changing the cutoff on the same pair](paired-mobius-comparison.md) gives a bound for the corrected sums themselves. For parameters in $[A,2A]$ with $m^{2/3}\ll A\le(\ln X)\ln\ln m/(20\ln m)$, only a vanishing proportion can lie within $1/8$ of any one common prediction on all but a vanishing fraction of starts. This includes prediction by zero. The result also allows a growing list of short arcs at each cutoff. The proof counts inputs that change across a short parameter interval and gives the first-order law for the phase change.
 
+[Prescribed changes with many contributing slots](paired-mobius-jump.md) have an angular law when $uR^3=o((\ln X)^3)$, where $u=R-r$. The change is a mixture of a point mass at zero and uniform measure, up to an error of smaller order than the uniform weight. This includes comparison with the original phase at $r=0$. The weight is the probability that at least one cofactor is large enough at its offset. Even when all but one cofactor are revealed, the uniformity estimate on that event survives.
+
 ### Other tests on the same pair
 
 [A two-step comparison modulo three](paired-mod-three.md) detects a forbidden reading within five steps if two centered proper-divisor labels differ. The lists have $m+O(1)$ terms. Multiplicativity makes both entering differences zero modulo three at suitable endpoints. The [finite recurrence check](paired-mod-three.md#3-checking-the-previous-finite-detections) also explains both earlier joint detections and identifies the limitation of that mechanism for longer lists.
