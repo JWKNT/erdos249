@@ -302,3 +302,42 @@ one of $A_{M,q}(t),A_{M,q}(t+1)$ has distance $\gg\lambda\sigma$
 from $y$ on the circle. This costs at most a factor of two in the count.
 For smaller $\lambda\ge1$ use the estimate at the fixed lower cutoff
 and enlarge $C$. This proves (1a).
+
+## 7. Every step and every even length
+
+A smaller count removes the restrictions on $H,q,M$. For each fixed
+$\epsilon>0$, every allowed gap and $H$, every $q\ge1$ and even
+$M\ge2$ with $q(M-1)\le2N$, either reference and any center $y$,
+we have at all sufficiently large scales
+$$
+ \#\{t\in I:\|A_{M,q}(t)-y\|\ge c_\epsilon/B\}
+                         \ge X^{1-\epsilon}.                    \tag{6}
+$$
+The successful starts may depend on these choices.
+
+Take $\lfloor\delta m/B\rfloor$ primes $3m<p\le6m$ avoiding $qMG$,
+where $\delta=\min(.005,\epsilon\ln 2/2)$. The prime number theorem
+supplies them since $qM\le4N$ and $\ln(qMG)\le(1.8\ln2+o(1))m$.
+Keep the notation and classes modulo $U$ from Section 4. For each
+selected prime, $L_p$ is nonzero since the $M$ indices visit some
+class modulo $p$ an odd number of times. Indeed the counts take two
+consecutive values as $p\nmid M$, and the signs in a class alternate.
+As $L_p$ has mean zero and $p\nmid h$, the integer function
+$D=\Delta_h L_p$ is nonzero and takes both signs.
+
+On the single cycle $u\mapsto u+G\bmod p$, some $u$ has
+$D(u)<0\le D(u+G)$. This gives $f_p(u)\ge a\gg1$. Likewise
+$D(u)>0\ge D(u+G)$ gives $f_p(u)\le-a$. Prescribe just one class
+for $v$ at each prime, with the sign chosen as in Section 6.
+The $d=1$ part of (4) in $W$ now has the chosen sign and magnitude
+$\asymp_\epsilon 1/B$ by the same composite and freezing bounds.
+
+For arbitrary $q$, (5) still holds. In the squared geometric sum
+bound put $s'=s/(s,q)$. Since $(s,2hl)=1$, the arguments over all
+$u\bmod s$ are $1/2+j/s'$ with multiplicity $s/s'$. The oddness
+of $s'$ gives $O(s\min(s',M))$ for the sum of squares as in
+[the alternating estimate (9)](paired-alternating.md#4-high-divisors-in-mean-square).
+All other steps of Section 5 apply unchanged. Thus even on the first
+block at least a constant times $UJ$ starts give the required signed
+bounds on $W$. Equation (2) gives (6), since
+$UJ=X/(m^3L)=X^{1-\delta/\ln2+o(1)}$.
