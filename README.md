@@ -40,6 +40,8 @@ For controlled gaps one can determine the leading constant in the root mean squa
 
 [Five-bit readings of signed prefix sums](paired-prefix-recovery.md) on a grid of $O(\sqrt m)$ consecutive starts and $O(\sqrt m)$ shortened lengths also recover the row, despite an arbitrary small constant fraction of corruptions. This uses $O(m)$ bits in total. Even on the same grid of starts, all four omitted lists **at the original cutoff** read to $o(\sqrt m)$ bits per slot give exponentially small recovery probability. At the shortened cutoffs the omitted lists would include the intervening terms. The single prescribed first harmonic remains open.
 
+In an [exact finite test](paired-recovery-test.md) at $X=2^{22}$ with 128 rows, five-bit signed grids identify every row at both cutoffs. All four omitted lists at the same four starts give 83–107 optimal guesses at $K=23$. At $K=16$ even a one-bit omitted grid identifies all 128 rows.
+
 ### What can be separated inside the actual lists
 
 [Marking one interior argument](paired-product-overlap.md) and retaining every term whose totient argument divides it gives an unconditional distinction. On a positive fraction of each parity at almost every start, the projected actual phase has circle discrepancy $O(X^{-.005})$. The projected omitted angle is $O(X^{-.43+o(1)})$. The complementary terms could still cancel the marked contribution.
