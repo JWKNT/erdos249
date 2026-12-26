@@ -22,6 +22,8 @@ For [controlled gaps](paired-gap-primes.md) and almost all admissible auxiliary 
 
 [Comparing smooth residue classes](paired-smooth-means.md) gives an absolute error $X^{o(1)}$ on each sum of omitted phases against the same independent-prime integral. For the actual lists, rationality would force class means to agree within $X^{-.1+o(1)}$ for all $P$-smooth $q\le X^{.7}$ with $P=m/10$. On the full progression, [a first-harmonic lower bound](paired-class-lower.md) gives two neighboring classes whose **unnormalized** sums differ by $\gg\sqrt m/(\ln m)^{1/4}$ at unbounded scales, by $\gg\sqrt m/(\ln m)^{3/4}$ on a set of scales of density one, and by $\gg(\ln m)^{1/4}$ at every sufficiently large scale. All three bounds are within the $X^{o(1)}$ allowed by rationality.
 
+Allowing [two classes farther apart](paired-spectral-growth.md) gives an unconditional difference of at least $m^{m^{10^{-8}}/5}$ for the actual sums. This holds for every permitted gap and step at each sufficiently large scale after dropping at most $X^{.71}$ terms from the end, and on the full progression at unbounded scales. The proof uses the first harmonic and an entering slot detected by simultaneous prime divisibilities.
+
 ### Alternating sums of the integer labels
 
 On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
