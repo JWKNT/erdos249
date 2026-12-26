@@ -185,3 +185,79 @@ $$
                                       -\frac12\right)>5.7204 .
 $$
 This leaves room for the error in (1). In fact for each sufficiently large $m$ some integer scale of bit length $m$ gives $y=2-O(2^{-m})$. Take the unique $Z=m\exp(w/4)2^k$ in $[2^{m-1},2^m)$ with $k$ integral. Use the largest integer strictly below $Z$ if it stays in that interval, and otherwise use $2^m-1$, just below $2Z$. The coefficient then gains $\rho+o(1)$ over the bound with $y=1$, so at these scales (1) holds with $6.555$ in place of $5.72$. Both margins still vanish as $m$ grows, and both are consistent with (2).
+
+## 6. Counting starts below the leading constant
+
+The second term improves a [frequency estimate](paired-density.md)
+at shrinking thresholds. Under the parameter restrictions of Section 1,
+each reference separately satisfies, unconditionally,
+$$
+ \#\{t\in I:C_i(t)\le\rho-5.72/\sqrt B\}\gg X/\sqrt B .             \tag{9}
+$$
+In fact, restrict to the final $10^{-4}X$ exponents of $I$. Either
+both statistics meet this bound in value throughout the first half of
+that interval, or for each reference there is a single progression of
+translated starts in the interval with $\gg N/\sqrt B$ values at most
+$.8$. These latter starts need not be the same for the two references.
+
+We give a direct comparison valid at much finer precision. This part
+works for **all** the parameters of the disjoint construction. Keep
+$h_0=3H$ and use
+$$
+ R(t)=\left|\mathbb E_{N\le r<2N} e(-T(t,r))\right|,\qquad
+ f_{i,s}(t)=\frac1N\#\{N\le r<2N:C_i(t+(2r-i)h_0+s)\le .8\}.
+$$
+For either $i$ and every positive integer $W$ such that all indicated
+translates through $s=W-1$ stay in the scan,
+$$
+        \big||M(t)|-R(t)\big|
+          \ll 2^{-W}+\sum_{s=0}^{W-1}2^{-s} f_{i,s}(t).             \tag{10}
+$$
+In particular, this compares both signs of deviation from the exact
+omitted modulus with no error from the prime approximation.
+
+Partition $N\le r<2N$ into 32 consecutive blocks with sizes differing
+by at most one. Put $z_r=e(d_\infty(t+2rh_0))$. For two indices in
+the same or consecutive blocks, the means at their two translated
+starts at step $s$ differ by at most $2|r-r'|/N\le1/8+O(1/N)$.
+If both tests at this step exceed $.8$, the two phases
+$z_r^{2^s},z_{r'}^{2^s}$ have projections above $.6$ on a common
+direction by the uniform reference error. They are therefore less
+than $1/3$ of a turn apart. Until the first failed step their circular
+distance doubles exactly as in Section 5. Hence
+$$
+ |z_r-z_{r'}|\ll 2^{-W}+
+    \sum_{s<W}2^{-s}\big(\mathbf1_{r\ {\rm fails\ at}\ s}
+                         +\mathbf1_{r'\ {\rm fails\ at}\ s}\big).
+$$
+Here failure means a value at most $.8$ in the definition of $f_{i,s}$.
+
+For any two blocks take independent uniform indices in those blocks
+and in each intervening block. Apply the triangle inequality along
+the chain, using the same-block estimate if the two blocks coincide.
+Every block has at least $N/33$ indices. Thus the expected distance
+of the two endpoint phases is bounded by the right side of (10) up
+to an absolute factor, since the sum of the block failure proportions
+is at most $33 f_{i,s}(t)$. Averaging over the two blocks shows that
+some $z_{r_*}$ differs from the $z_r$ in mean absolute value by at
+most that bound. Replacing all $z_r$ by this one phase in
+$M(t)=\mathbb E_r z_r e(-T(t,r))$ proves (10).
+
+For (9), let $J$ be the final $\lfloor 10^{-4}X\rfloor$ points of
+$I$, and $J_1$ its first half. Throughout $J$ we still have
+$a(t)>2.6338$ eventually, so the numerical calculation with
+$5.1088$ in place of $5.1089$ gives $\rho D(t)>5.7203$.
+Thus (3) implies
+$$
+          R(t)\le \rho-5.7202/\sqrt B .
+$$
+Use $W=\lceil\log_2 B\rceil$ in (10). All translates of $J_1$
+in that estimate stay in $J$ since $Nh_0=o(X)$. Whenever
+$|M(t)|>\rho-5.72/\sqrt B$ in $J_1$, the weighted sum in (10)
+is $\gg1/\sqrt B$ for either $i$. In particular one $s$ has
+$f_{i,s}(t)\gg1/\sqrt B$, proving the progression assertion.
+If at most half of $J_1$ has this excess then (9) follows at once
+from $C_i\le |M|$. Otherwise sum the weighted bound over these
+$t$. For fixed $r,s$ the translation in $f_{i,s}$ is injective,
+and $\sum_s2^{-s}\le2$, so $\gg X/\sqrt B$ points in $J$ have
+$C_i\le .8$. This also implies (9) at sufficiently large scales.
