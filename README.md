@@ -2,6 +2,8 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[A local coefficient rule](paired-local-sieve.md) uses nonnegative multiplicities and proper divisors at most $2\sqrt X$ on disjoint lists. It allows one neighboring input, even complementary divisors and growing multiplicities, outside the earlier denominator obstruction. The [finite conversion check](experiments/paired_local_sieve.py) covers all 8,102 inputs in its range. This reduces the queried totient arguments and leaves the cancellation problem open.
+
 [Deviation estimates](paired-alternating-deviations.md) give a Gaussian upper bound for the omitted sums up to $1/\ln m$. For suitable parameters the [actual alternating sums](paired-alternating-large.md#6-varying-the-bias-on-the-selected-primes) stay at least $c\lambda/\sqrt{m\ln m}$ away from any prescribed center modulo one on a fraction at least $\exp(-C\lambda^2)$, for $1\le\lambda\le\sqrt{m/\ln m}$. The exponents agree up to constants.
 
 [Forcing large alternating sums](paired-alternating-large.md) gives at least $X\exp(-O(m/\ln m))$ exponents with $|A_M|\gg1/\ln m$ unconditionally. One step choice works for every even $M\in[m,2m]$ and for a positive fraction of lengths near $N$. The construction controls the entering slot via selected primes.
