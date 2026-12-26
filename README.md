@@ -36,6 +36,8 @@ For controlled gaps one can determine the leading constant in the root mean squa
 
 [Intact comparisons at high harmonics](paired-intact-harmonics.md) have a total squared bias at most $1+o(1)$ including the ordinary first harmonic and a family of $\asymp\sqrt m$ dyadic harmonics at shifted starts. This remains true conditionally on prime data predicting the full-length omitted angle to $\exp(-\Omega(\sqrt m))$. Equivalently, at one fixed start, [shortening the remote list](paired-intact-harmonics.md#8-shortening-just-the-remote-list-at-a-single-start) by $j$ slots for $(\ln m)^2/\ln2\le j<c\sqrt m$ gives mean conditional circle discrepancy $O((\ln m)m^{-1/4})$. At the original length the first harmonic can still use the entire conditional bound.
 
+[Reading individual slots near the cutoff](paired-word-recovery.md) distinguishes the amount of information in the actual and omitted lists at every start. On the full progression the final $m^{3/4}$ slots in one actual list recover the remote index with probability $1-o(1)$ using $O(\sqrt{m/\ln m})$ bits per angular coordinate. At that precision **all** omitted slots of all four lists give at most $2^{-(.8-o(1))m}$ probability of recovery. The required precision on the omitted side has order $\sqrt m$.
+
 ### What can be separated inside the actual lists
 
 [Marking one interior argument](paired-product-overlap.md) and retaining every term whose totient argument divides it gives an unconditional distinction. On a positive fraction of each parity at almost every start, the projected actual phase has circle discrepancy $O(X^{-.005})$. The projected omitted angle is $O(X^{-.43+o(1)})$. The complementary terms could still cancel the marked contribution.
