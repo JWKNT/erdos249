@@ -91,3 +91,75 @@ Suppose $|M(t)|>\rho+\epsilon$ for fixed $\epsilon>0$. Take $\tau=.83$ and choos
 By the [avoidance estimate](paired-poisson.md#1-statements), each such statistic has a hit at one of its two reference starts within eight steps, or at least $.001N$ remote pairs with a hit within eight steps of one of their starts. If the latter occurs even once, these give $.001N$ distinct times. Otherwise use the reference hits. The two reference starts for a given $r$ correspond to $t+2rh+w$ and $t+(2r+1)h+w$. They have the same offset $j$ after decomposing into $3n-3+j$, and all these starts for different indices are separated in $n$ by at least $H$. The nine-time intervals are disjoint, giving the assertion.
 
 The argument controls an excess in the actual mean without assuming independence of its integer phases. It is compatible with $C_i=\rho+o(1)$ throughout the scan, the prediction under rationality. We have no proof of an excess or a fixed deficit at unbounded scales.
+
+## 4. A density estimate at a threshold tending to zero
+
+For either reference separately, let
+$$
+  f=\Pr_{t\in I}(C_i(t)\le 500/B),\qquad
+  H_2(x)=-x\ln x-(1-x)\ln(1-x)
+$$
+with $0\ln0=0$. Then unconditionally
+$$
+ \boxed{\displaystyle
+  \mathbb E_{t\in I}(|M(t)|-\rho)_+
+       \le \sqrt{2(1-\rho)\big(H_2(f)+f\ln2\big)}+o(1).}       \tag{7}
+$$
+In particular, if the modulus exceeds $\rho+\epsilon$ on a positive proportion of trials, then a positive proportion of trials have $C_i\le500/B$ for each $i$. This complements the [short-period argument](paired-bootstrap.md) by estimating a proportion over the full interval.
+
+### Counting possible reference phases
+
+Fix a positive integer $T$, held fixed as $X$ grows. Use the same $u_r=t+2rh$ and length-$\asymp N/m$ blocks $J$ as in Section 2. For $0\le s<T$, call step $s$ bad at $r$ if $C_i(u_r-ih+s)\le 500/B$. Otherwise $d(u_r+s)$ modulo one lies in a common closed arc $I_s$ of length strictly less than $1/2$, for all $r$ in the block good at that step. Indeed the error in (4) is at most $120\pi/B$ eventually, by [the explicit truncation estimate](paired-bootstrap.md#2-moving-arcs-and-gaps), and replacing all the means at this step by a common one costs $O(1/m)$. Thus each good point has strictly positive projection on the same direction. If there are no good points use any such arc.
+
+For a mask $V\subseteq\{0,\ldots,T-1\}$ of bad steps, consider all $x$ on the circle satisfying $2^s x\bmod1\in I_s$ for $s\notin V$. These points meet at most
+$$
+                      (4T+2)2^{|V|}
+$$
+dyadic cells of length $2^{-T}$. To see this, every cell meeting the set has in its closure a point of the set on the cell boundary or mapping to an arc endpoint at some good step. Indeed move within the closed cell until a boundary is met. For the cell boundaries, pull zero back $T$ times under doubling. For an endpoint at step $s$, pull it back $s$ times. At each earlier good step there is at most one preimage in the prescribed arc since doubling is injective there. At each bad step there are at most two preimages. Thus at most $(2T+1)2^{|V|}$ boundary points are needed, each incident with at most two closed cells.
+
+### The cost of matching the omitted phases
+
+Choose complex $a_s$ of modulus at most one so that
+$$
+        (|M(t+s)|-\rho)_+=\Re(a_s M(t+s))-\rho |a_s|.
+$$
+Put $L_0=\sum_s |a_s|$. For $r$ uniform on $J$ write $x_r=d(u_r)$, $z_r=d(u_r)-d_L(u_r)$ modulo one. The [joint offset proof](paired-poisson.md#5-offsets-and-the-comparison-with-the-observed-lists) applies for any fixed $T$ and any initial offset. Indeed the same one-slot error there tends to zero in probability at each of the $T-1$ advances, including when $j$ passes from 11 to 0 and $n$ increases by four. Hence $z_r$ tends in law to $\rho\delta_0+(1-\rho)\,dz$ on the circle, with $dz$ uniform probability, and
+$$
+  d_L(u_r+s)\equiv 2^s(x_r-z_r)+o_{\Pr}(1)\pmod1
+                   \qquad(0\le s<T).
+$$
+Here $d(u_r+s)\equiv 2^s x_r$ by shifting the series. These estimates are uniform in $J,t$.
+
+For each allowed pair of a mask and cell, let $p$ be the left endpoint of the cell and put
+$$
+  g_p(z)=\sum_{s<T}\Re\big(a_s e(2^s(p-z))\big),\qquad
+  w_{V,p}=\frac{q^{|V|}(1-q)^{T-|V|}}{(4T+2)2^{|V|}}
+$$
+for a fixed $0<q<1$. The weights sum to at most one. Replacing $x_r$ by the left endpoint costs at most $2\pi$ in the sum of the $T$ projections, since $\sum_{s<T} 2^{s-T}<1$.
+
+Fix $\lambda>0$ and define
+$$
+      F(z)=\max_{V,p}\left(g_p(z)+\frac{\ln w_{V,p}}\lambda\right).
+$$
+We have $F(0)\le L_0$ and
+$$
+ \int F(z)\,dz\le \frac1\lambda\ln
+       \left(\sum_{V,p} w_{V,p}\int \exp(\lambda g_p(z))\,dz\right)
+     \le \lambda T/2 .
+$$
+For the second inequality, under uniform measure condition the step-zero summand on $2z\bmod1$. Its two possibilities are opposite reals of magnitude at most one, giving a conditional exponential moment at most $\cosh\lambda\le\exp(\lambda^2/2)$. All later summands are fixed by $2z$. Iterating proves the bound.
+
+The family of functions $F$ for fixed $T,q,\lambda$ is uniformly bounded and equicontinuous, so the uniform limiting law for $z_r$ applies by a finite uniform approximation. Thus $\mathbb E_{r\in J} F(z_r)\le\rho L_0+(1-\rho)\lambda T/2+o(1)$. For the actual mask $V_r$ and cell, $g_p(z_r)$ is bounded by $F(z_r)$ plus
+$$
+ \lambda^{-1}\left(\ln(4T+2)+|V_r|\ln(2/q)
+                          +(T-|V_r|)\ln(1/(1-q))\right).
+$$
+This bound allows arbitrary dependence of the actual reference phases on the omitted phases.
+
+Average over the blocks with their relative sizes and then over $t\in I$. The mean of $|V_r|/T$ is $f+o(1)$ by the translation estimate in Section 2. The mean over $t$ of the $T$ positive parts, divided by $T$, also differs from the left side of (7) by $o(1)$. Subtracting $\rho L_0$ and dividing by $T$ now gives the upper bound
+$$
+ \frac{2\pi}{T}+\frac{(1-\rho)\lambda}{2}
+ +\frac1\lambda\left(\frac{\ln(4T+2)}T+f\ln(2/q)
+                              +(1-f)\ln(1/(1-q))\right)+o(1).
+$$
+Along any subsequence where $f$ has a limit, first let $X$ tend to infinity and then $T$ tend to infinity. Take $q$ tending to the limit of $f$ and optimize over $\lambda>0$. This gives (7), including the endpoint cases by limits.

@@ -21,7 +21,7 @@ $$
                         \qquad (i=0,1).                           \tag{2}
 $$
   Thus the threshold $1/2+o(1)$ in the earlier necessity argument drops to $o(1)$. The constant 500 is for convenience.
-* **Unconditionally**, fix $\epsilon>0$. If a single $C_i(t)>\rho+\epsilon$ with $t\le V-5Nh$, there are $\gg_\epsilon N/m^{K(\epsilon)}$ distinct tests satisfying $C_{i'}\le 500/B$ for **each** choice $i'=0,1$. There are at least that many distinct times with forbidden outputs in the original scan. Here $K(\epsilon)$ is a fixed constant.
+* **Unconditionally**, fix $0<\epsilon<1$. If a single $C_i(t)>\rho+\epsilon$ with $t\le V-5Nh$, there are $\gg \epsilon^3 N/\ln(2/\epsilon)$ distinct tests satisfying $C_{i'}\le 500/B$ for **each** choice $i'=0,1$. There are at least that many distinct times with forbidden outputs in the original scan.
 
 The key point is that even weak positive lower bounds throughout an interval force a short period in the progression index for the phases of the long sums, to exponential precision. The unknown period can be accommodated by the uniform prime estimate. We have no unconditional proof of (2) at unbounded scales or of the excess required in the last assertion.
 
@@ -96,13 +96,55 @@ since $Dh=o(X)$. Multiplying the difference of the two approximants by $2^{\max(
 
 ## 5. How one excess forces many small values
 
-Take the test $t$ in the third assertion. Fix $i'$ independently. Partition $[N,2N)$ into consecutive blocks of length $F=\lceil m^K\rceil$ with a leftover of length less than $F$. Choose $K$ large enough in terms of $\epsilon$ so the omitted-prime estimate on any full block in each class modulo $k\le D$ has error at most $\epsilon/4$. This is possible since each class has $\gg F/D$ terms.
+Take $t\le V-5Nh$ and fix $i'$ independently. We shall use only $|M(t)|>\rho+\epsilon$, which follows from the hypothesis of the third assertion.
 
-For a full block starting at $r_0$ use the test interval
+### The omitted phases on consecutive pairs
+
+Fix an integer $F\ge 2$ independent of $X$. For $r$ uniform in $[N,2N-F]$, the $F$ phases
 $$
- u=t+(2r_0-2D-1)h,\qquad
- v=t+(2r_0+2F+2D)h+2m .
+                         (T_j(r+s))_{0\le s<F}
 $$
-It lies in $[U,V]$, and (7) covers all $t+2rh$ of this block. If all $C_{i'}>500/B$ on this interval, Section 3 bounds the modulus of the block average of $e(D_L(2r))$ at $t$ by $\rho+\epsilon/3$. As $|M(t)|>\rho+\epsilon$, a fraction $\gg_\epsilon 1$ of full blocks must therefore have a test with $C_{i'}\le500/B$. Select every other one of these blocks in order. Their test intervals are separated by $\gg Fh$, giving $\gg_\epsilon N/F$ distinct small values.
+converge jointly modulo one to **independent** variables, each with mass $\rho$ at zero and the rest uniform. This holds for the omitted phases alone.
+
+Indeed take any fixed integer Fourier vector $(k_s)$ with $\ell$ nonzero entries. In the [prime argument](paired-poisson.md#2-reduction-to-individual-large-primes) use $A=1$ and include the labels of each active coordinate, using its own multiplier $k_s$. The linearization errors sum to $o(1)$. With $a$ denoting the slot index, the possible differences between arguments now have the form
+$$
+     (2(s-s')+u-u')h+(v-v')G+a-a',
+      \qquad u,u',v,v'\in\{0,1\}.
+$$
+Distinct labels give nonzero differences, by the exclusion at $p_*$ if $v\ne v'$, and by $h$ exceeding the slot range otherwise. There are still only $O_F(K)$ distinct differences for $K$ slots. Thus [discarding collision primes and replacing the prime record by independent residues](paired-poisson.md#3-which-primes-can-have-two-labels) costs $o(1)$ as before, replacing $4K$ by $4\ell K$ labels. In the logarithm of the resulting product the linear terms add over the active coordinates, with Taylor error $O_F(K^2\sum_{p>P}p^{-2})=o(1)$. Each coordinate contributes $\ln\rho+o(1)$ by [the prime sum estimate](paired-poisson.md#4-the-poisson-exponent-and-cancellation). This proves the joint Fourier limit $\rho^\ell$, uniformly in the original test.
+
+### A restriction on cyclic order
+
+Call a block starting at $r$ good if every test $C_{i'}$ on the integer interval
+$$
+                [\,t+(2r-i')h,\ t+(2r+2F-i')h\,]                 \tag{8}
+$$
+exceeds $500/B$. The interval lies in $[U,V]$. Put $y_s=d(t+2(r+s)h)\bmod 1$ for $0\le s<F$. On a good block, for every $0\le w\le 2h$ the points $2^w y_s$ lie in a common arc shorter than a semicircle, by (3) and (4) as in Section 2, using $2F/N=o(1/B)$. Hence multiplication by $2^{2h}$ preserves cyclic order and is injective on these points. It sends $y_s$ to $y_{s+1}$ through $s=F-2$.
+
+It follows that the order of the $y_s$ going around the circle from $y_0$ is one of $O(F^2)$ permutations, using increasing index to break ties. To see this, first suppose all are distinct. Extend $y_s\mapsto y_{s+1}$ for $s<F-1$ to an increasing circle homeomorphism by linear interpolation on the arcs. After moving $y_0$ to zero, use an increasing lift $f$ satisfying $f(x+1)=f(x)+1$. Put $x_s=f^s(0)$, $a_s=\lfloor x_s\rfloor$. For $1\le l,s<F$,
+$$
+                         l a_s < x_{ls}< s(a_l+1),
+$$
+by iterating $a_s<x_s$ and $x_l<a_l+1$. Choose $\theta$ strictly between $\max_s a_s/s$ and $\min_l (a_l+1)/l$ over these positive indices. Then $\lfloor s\theta\rfloor=a_s$ and the order of the fractional parts of the $x_s$ equals that of the $s\theta$. Indeed for $s>l$ the position of $x_s$ relative to $x_l+z$ for any integer $z$ is the position of $x_{s-l}$ relative to $z$ by applying $f^{-l}$. The same comparisons hold for $s\theta$.
+
+If any points coincide, injectivity allows us to pull the first repetition back to $y_0$. The sequence repeats a cycle of $p<F$ distinct points, and the shift acts by rotation on their cyclic ordering. Thus the same description holds with $\theta$ an integer multiple of $1/p$. As $\theta$ varies modulo one, the orders change only at rationals of denominator below $F$, giving the claimed count.
+
+### Correlation with the ordered points
+
+Put $Z_s=e(-T_j(r+s))-\rho$ and let $W$ be the largest absolute partial sum of the $Z_s$ in any of these orders, including the full sum. On every good block, summation by parts gives
+$$
+ \left|\frac1F\sum_{s=0}^{F-1}e(y_s)e(-T_j(r+s))\right|
+                        \le \rho+\frac{1+2\pi}{F}W.              \tag{9}
+$$
+Indeed the total variation of $e(y_s)$ in cyclic order is at most $2\pi$.
+
+As $W$ is a continuous function of the omitted phases alone, its mean over $r$ tends to the expectation for the independent limiting variables. This expectation is $O(\sqrt{F\ln(2F)})$. For each of the $O(F^3)$ partial sums in the maximum the real and imaginary parts have exponential moments at real $\lambda$ bounded by $\exp(F\lambda^2/2)$. Each independent summand is centered and supported in an interval of length two, so its log moment generating function has second derivative at most one by the variance bound under exponential tilting. The expected maximum of the signed real and imaginary parts is therefore at most $\ln(O(F^3))/\lambda+F\lambda/2$ for $\lambda>0$, by summing the exponential moments. Take $\lambda=\sqrt{\ln(2F)/F}$ and use the bound of $\sqrt{2}$ times that maximum for $W$.
+
+Averaging the complex block sums in (9) over all $r$ reproduces $M(t)$ up to $O(F/N)$ by the endpoints. Using the trivial bound one on bad blocks yields
+$$
+ |M(t)|\le \rho+O\left(\sqrt{\frac{\ln(2F)}F}\right)
+              +\Pr(\text{bad block})+o_F(1).
+$$
+Choose $F$ a sufficiently large constant multiple of $\epsilon^{-2}\ln(2/\epsilon)$, rounded up. For large scales at least $\epsilon/2$ of the blocks are bad. By greedily taking the earliest remaining bad block and skipping the next $2F$ possible starts each time, we obtain $\gg\epsilon N/F$ intervals (8) separated by at least $2Fh$. Each contains a distinct test with $C_{i'}\le500/B$.
 
 For large scales each such value is below $.60$. The [disjoint-list implication](paired-disjoint.md#1-the-statistic) gives more than $.015N$ distinct hitting times if even one test has no reference hit. Otherwise all the selected tests have a reference hit. Their reference times are disjoint by the spacing, giving the claimed count in this case as well.
