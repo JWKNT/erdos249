@@ -78,6 +78,8 @@ This is within a bounded number of slots of the threshold from the sharp absolut
 
 [Transferring Hankel minors](multiplicative-transfer.md) constructs an integral right inverse on a linear interval with both log coefficient mass and log common numerator multiple $O(d^2)$. Each index separately has logarithm at most $d^{1+o(1)}$. The proof keeps the same integer normalization by removing powers of two at each stage.
 
+[Isolating a prime square](paired-reciprocal-square.md) extends the valuation progression on intact labels to $d\gg m/(B^{3/2}\sqrt{\ln B})$ shifts with any one fixed remote row and either fixed reference. One active prime square gives a nonzero digit even after both progression differences. A spaced alternating spline gives $X^{1-o(1)}$ successful parameters. The remaining real tail can still have the required valuation.
+
 ### Alternating sums of the integer labels
 
 On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
