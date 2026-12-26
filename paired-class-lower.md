@@ -240,3 +240,92 @@ Thus the telescoping formula of Section 5 still holds with the
 full interval in the definition of $F$. Applying (3) on this
 range of $c$ and then (4) gives
 $\gg\sqrt D/B^{1/4}\gg (\ln m)^{1/4}$ as asserted.
+
+## 7. The full interval on a set of density one
+
+On a set of integer scales $X$ of natural density one, the left side
+of (1) with $I=[N,2N)$ is
+$$
+                        \gg \frac{\sqrt m}{(\ln m)^{3/4}}
+$$
+for some two neighboring classes of equal size and some $t$ as in
+Section 1. The modulus is still $P$-smooth, $X^{.7+o(1)}\le X^{.7}$,
+and need not divide $N$. The set of scales works simultaneously
+for every allowed gap and step.
+
+Work on a dyadic block $X_0\le X<2X_0$, $X_0=2^{m-1}$. Fix
+$$
+ D=\lfloor 10^{-5}m/B\rfloor,\qquad k=30D,\qquad
+ L_0=\operatorname{lcm}(1,\ldots,D),\qquad
+ Q=2^{\lfloor\log_2(X_0^{.7}/(D m^k))\rfloor}.
+$$
+We have $\ln L_0=(1+o(1))D$. By the prime number theorem there
+are $(.05+o(1))m/B$ primes in $(P/2,P]$. Take $2k$ of them and
+form $k$ pairs. Each binary word of length $k$ specifies a product
+$u$ by choosing one prime from each pair. Retain a family
+$\mathcal U$ of at least $\exp(3D)$ such products whose distinct
+words differ in at least $k/4$ positions. Indeed a greedy choice
+discards at most
+$$
+              \sum_{j\le k/4}\binom kj
+                      \le 3^{k/4}(4/3)^k
+$$
+words per choice, and $2^k$ divided by this bound exceeds
+$\exp(3D)$. For every retained product the candidate $q_0=Qu$
+is $P$-smooth and
+$$
+        \frac{X_0^{.7}}{2D\,20^k}\le q_0\le \frac{X_0^{.7}}D .
+$$
+In particular $q_0=X^{.7+o(1)}$ uniformly, since $k=o(m)$.
+
+Let $w=\lfloor N/Q\rfloor$. First sample $w$ uniformly over the
+interval of integers between its two extreme values on the block.
+Its length $T$ satisfies $T\asymp X_0^{.8}/Q\gg X_0^{.1}$.
+For $u\in\mathcal U$ consider
+$$
+                   \mathcal E_u=\{w\bmod (L_0u)<u/4\},
+$$
+using least nonnegative residues. Uniformly over the products and
+distinct pairs of products,
+$$
+ \Pr(\mathcal E_u)=\frac{1+o(1)}{4L_0},\qquad
+ \Pr(\mathcal E_u\cap\mathcal E_v)=\frac{1+o(1)}{16L_0^2}.
+$$
+For the joint estimate use the common period
+$L_0uv/(u,v)\le L_0 m^{2k}=X_0^{.0006/b+o(1)}=o(T)$.
+Two residues in the respective windows give one class in this period
+exactly when they agree modulo $g=L_0(u,v)$ by the Chinese remainder
+theorem. In each window the counts per residue modulo $g$ have
+relative error $o(1)$, since
+$$
+             \frac{g}{\min(u,v)}\le L_0(20/m)^{k/4}=o(1).
+$$
+Thus the number of compatible pairs is $(1+o(1))uv/(16g)$.
+Dividing by the common period proves the joint estimate on a full
+period, and a final incomplete period changes it by a relative
+$O(L_0 m^{2k}/T)$. The single estimate follows by the same counting.
+
+In fact the relative errors in both probability estimates are
+$O(e^{-2D})$ by the bounds for $g/\min(u,v)$ and the period divided
+by $T$. For $Z=\sum_{u\in\mathcal U}\mathbf1_{\mathcal E_u}$ this gives
+$$
+ \mathbb E Z\gg |\mathcal U|/L_0\ge e^{(2+o(1))D},\qquad
+ \operatorname{Var}(Z)\le \mathbb E Z+O(e^{-2D}(\mathbb E Z)^2).
+$$
+Hence at most $O(Te^{-D})$ integers $w$ satisfy no event by
+Chebyshev's inequality. Each $w$ arises from at most $O(QX_0^{.2})$
+integer scales by the mean value theorem applied to $X^{.8}$.
+It follows that all but $O(X_0e^{-D})$ scales in the block satisfy
+some event, giving natural density one by summing the blocks.
+
+For such a scale choose the corresponding $u$ and $q_0=Qu$. There
+is a multiple $M_0$ of $L_0$ with
+$$
+          0\le N/q_0-M_0<1/4+1/u<1/3.
+$$
+Use $N'=q_0M_0$ in (3). The extra indices in
+$[N+N',2N)$ miss both classes $N+c,N+c+1$ modulo every
+$q=q_0d$, $1\le d\le D$, when $q_0/3\le c\le 2q_0/3$.
+Indeed $q\mid N'$ and the extra interval has length less than
+$q_0/3$. As in Section 6, (3) and (4) now give the lower bound
+$\gg\sqrt D/B^{1/4}$ for the full interval, as required.
