@@ -17,7 +17,7 @@ $$
        -\sum_{\substack{N\le r<N+N'\\ r\equiv c'\bmod q}} A_t(r)\right|
                      \ge m^{m^\delta/5}.                            \tag{1}
 $$
-At unbounded integer scales one can take $N'=N$.
+At unbounded integer scales one can take $N'=N$. A [second bilinear estimate](paired-spectral-all.md) extends this to every sufficiently large integer scale.
 
 The lower bound is still $X^{o(1)}$, within the [upper bound under rationality](paired-smooth-means.md#1-bounds). The advance concerns the size of a discrepancy proved for the actual lists. There is no contradiction to rationality.
 
