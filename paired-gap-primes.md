@@ -76,3 +76,20 @@ $$
 Here the sum uses only products in (3) avoiding $S$. Sum over $|e|\le m$ and all surviving lines. The total cost is again $Xm^{-\omega(1)}$. After deleting both endpoints of these matches, every remaining match has fewer than $2s$ prime divisors in the specified band for each shift. In particular $G+e$ cannot vanish. Primes above $m^2$ cost $O(1/m)$ in reciprocal sum since $0<|G+e|\ll X$. This proves (1).
 
 All these losses are negligible compared with the center supply. Make the [original deletions](two-unit-return.md#4-removing-every-bad-match) as well and proceed with the [same keys and visibility argument](paired-one.md#3-paying-for-the-larger-gap-divisor). The remainder cost is unchanged and (1) holds throughout every final group.
+
+## 4. Bringing the cutoff closer to the prescribed primes
+
+Put $B=\ln m$, $W=\ln B$. The same groups can be chosen to satisfy
+$$
+  \#\{p:BW^4<p\le m^2,\ p\mid G+e\}=O(B),\qquad
+  \sum_{\substack{p>BW^4\\p\mid G+e}}\frac1p=O(W^{-4})
+                    \qquad (|e|\le m).                           \tag{4}
+$$
+To check this, run the argument with $BW^4$ as the lower cutoff. On each line temporarily omit primes dividing $cc'dd'$. There are $O(B)$ such primes even counting multiplicities, since $cc'dd'\le L^{O(1)}$. This omission depends only on the fixed multipliers. On the remaining primes the constant term $c'd'c\ell'$ in Section 2 is still a unit. The product bound, factorial moment and rounding bounds in Sections 2 and 3 are unchanged. In the inactive case $|S|\le L^{O(1)}$ gives $O(B/\ln B)<s$ prime divisors in the enlarged interval. Restoring the omitted primes costs $O(B)$ in the count. Primes above $m^2$ contribute $O(1/m)$ to the reciprocal sum as before.
+
+For example, (4) is compatible with imposing
+$$
+      Q=3Q_X\,2^{\lceil1.08\log_2 m\rceil}
+                  \prod_{p\le .005 B}p .
+$$
+The prime number theorem gives $Q=L^{1.085+o(1)}$ in this case. Thus the gap can contain every prime through $.005 B$, while for $H=O(\sqrt W)$ the union of the prime factors above $BW^4$ of all $G+e$ with $|e|\le H$ costs $o(1)$ in reciprocal sum.
