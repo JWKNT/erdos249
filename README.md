@@ -26,6 +26,8 @@ Allowing [two classes farther apart](paired-spectral-growth.md) gives an uncondi
 
 The [product of primes construction](paired-product-discrepancy.md) gives a [lower bound on the full even–odd difference](paired-product-full.md) for the omitted phases. For controlled gaps and every permitted step, at $X^{1-o(1)}$ starts this difference is at least $\exp((\sigma\ln 2/8-o(1))m/\sqrt{\ln m})$ for any fixed $0<\sigma<(1-.1/\ln2)/2$. Either this also holds for the actual first harmonic, or each reference separately has $C_i\le .8$ at $X^{1-\sigma-o(1)}$ or more starts. Rationality would force the first alternative.
 
+The [uniform upper bound](paired-product-upper.md) for the omitted phases on every prefix is $\exp((\ln 2/5+o(1))m/\sqrt{\ln m})$. This determines the order of the logarithm of their maximum even–odd difference, with a gap in the leading constant.
+
 ### Alternating sums of the integer labels
 
 On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
