@@ -1246,7 +1246,9 @@ The following arguments study what could make every odd witness expensive.
 
 ## Finite tests of shifted multiples
 
-[A single chain of two-dimensional lattices](paired-dyadic-chain.md) tests all binary shifts of a 50-million-term prefix. If $2^b u$ with $u$ odd and positive is a denominator, then $b+2\log_2 u>49\,999\,942$. The estimate also gives a positive distance to every integer for each tested multiple. The [C++ calculation](experiments/paired_dyadic_chain.cpp) uses exact congruences and a uniform bound on rounding errors.
+[A single chain of two-dimensional lattices](paired-dyadic-chain.md) tests all binary shifts of a 100,000,128-term prefix. If $2^b u$ with $u$ odd and positive is a denominator, then $b+2\log_2 u>100\,000\,070$. The estimate also gives a positive distance to every integer for each tested multiple. The [C++ calculation](experiments/paired_dyadic_chain.cpp) uses exact congruences and a uniform bound on rounding errors.
+
+An [independent calculation by odd divisors](lambert-certificate.md) gives $|jS-i|>2^{-50{,}000{,}026}$ for every integer $i$ and $1\le j\le2^{50{,}000{,}024}$. In particular any positive denominator exceeds $2^{50{,}000{,}024}$. The [verifier](experiments/lambert_certificate.cpp) constructs two enclosing fractions with determinant one. Both computations gave exactly the same prefix numerator.
 
 ## Reproduce the finite exclusion
 

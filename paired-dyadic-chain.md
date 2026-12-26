@@ -1,7 +1,7 @@
 # Testing every binary shift of one totient prefix
 
 Let $S=\sum_{j\ge1}\varphi(j)2^{-j}$. For **each** of
-$N=2\,000\,128$ and $N=50\,000\,000$, the
+$N=2\,000\,128$, $50\,000\,000$ and $100\,000\,128$, the
 [calculation](experiments/paired_dyadic_chain.cpp) proves the following
 finite estimate for all integers $0\le n\le N$ and $u$:
 $$
@@ -12,7 +12,7 @@ $$
  \quad}                                                        \tag{1}
 $$
 In particular a possible denominator $2^b u$ with $u$ odd and positive
-satisfies $b+2\log_2 u>49\,999\,942$. Each bit of the power of two
+satisfies $b+2\log_2 u>100\,000\,070$. Each bit of the power of two
 increases the lower bound on $\log_2(2^b u)$ by half a bit until
 the estimate is vacuous. The calculation gives no bound for an
 unbounded sequence of $N$.
@@ -44,8 +44,11 @@ preserves all required bits. Each right shift discards one bit
 after checking evenness. The final determinant and both residues
 are checked again in full precision.
 
-The sieve starts with $\varphi(j)$ provisionally equal to $j$ and
-removes the fraction $1/p$ at every multiple of each prime $p$.
+For each descending block ending at $H$ the sieve starts with
+$\varphi(j)$ provisionally equal to $j$. It removes the fraction
+$1/p$ at every multiple of each prime $p\le\sqrt H$, stripping all
+copies of $p$ from a separate residual. A residual above one is
+a single larger prime, whose fraction is removed as well.
 Descending from $N$ it adds each totient to a carry, emits the low
 bit and halves. The remaining carry belongs above the $N$ emitted
 bits. The carry before halving is at most $2N$. Each signed product
@@ -68,14 +71,16 @@ $$
      F_{n-1}=\sum_{i=1}^{n-1} b_i^{-1} R_i .
 $$
 Use $\|\cdot\|_{\max}$ for the largest absolute entry and
-$\|\cdot\|_1$ for the maximum absolute column sum. If all earlier
-$\|b_i\|_{\max}\le M=16768$, the adjugate formula gives the same
-bound for their inverses. Hence
+$\|\cdot\|_1$ for the maximum absolute column sum. Use $M=16768$ for the
+two smaller runs and $M=8350$ for the longest. If all earlier
+$\|b_i\|_{\max}\le M$, the adjugate formula gives the same bound
+for their inverses. Hence
 $$
-       \|F_{n-1}\|_1\le 4M\cdot2^{-47}\cdot25\,000\,000<.012 .
+       \|F_{n-1}\|_1\le 4M\cdot2^{-47}\cdot(N/2)<.012 .
 $$
-The recorded peaks are below $16510\cdot2^{46}$. Consequently
-$\|b_n\|_{\max}\le(16510+2^{-47})/(1-.012)<M$, closing the induction.
+The program checks $\|\widehat b_n\|_{\max}\le P$ with $P=16510$
+for the smaller runs and $P=8192$ for the longest. Consequently
+$\|b_n\|_{\max}\le(P+2^{-47})/(1-.012)<M$, closing the induction.
 The last error was split off to use only earlier inverse bounds.
 
 For a nonzero $(u,r)\in\Lambda_n$, take its determinant with an
@@ -89,7 +94,7 @@ Under the multiplier bound in (1), the second coordinate must
 attain this maximum. Take $r=uT-2^n v$ for any integer $v$.
 Since $0<2^N S-T<N+2$ and
 $$
-       \frac{2^{13}}{2M}-\frac{50\,000\,002}{2^{29}}>\frac18,
+       \frac{2^{13}}{2M}-\frac{N+2}{2^{29}}>\frac18,
 $$
 we obtain (1).
 
@@ -102,13 +107,15 @@ including the C++ bindings, run from the repository root
 c++ -O3 -std=c++17 experiments/paired_dyadic_chain.cpp $(pkg-config --cflags --libs gmpxx) -o /tmp/dyadic_chain
 /tmp/dyadic_chain 2000128
 /tmp/dyadic_chain 50000000
+/tmp/dyadic_chain 100000128
 ~~~
 
 | $N$ | Low 64 bits of $T$, hexadecimal | Peak fixed-point magnitude | First depth |
 | ---: | --- | ---: | ---: |
 | 2,000,128 | `d3e374fcdc9ea3c0` | 576460752303423488 | 0 |
 | 50,000,000 | `f2e19e6934d9c910` | 1161758887744004068 | 33198899 |
+| 100,000,128 | `e416fc91df24fe34` | 576460752303423488 | 0 |
 
 The low bits are diagnostic. The proof uses the whole numerator.
-If reduction choices differ, verify the reported peak is below
-$16510\cdot2^{46}$ in addition to the internal range checks.
+For all three runs the entire integer also agreed with the output
+of the [odd-index Möbius expansion](lambert-certificate.md).

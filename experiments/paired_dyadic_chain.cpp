@@ -17,7 +17,7 @@ using U = uint64_t;
 using W = __int128;
 constexpr I ONE = I(1) << 46;
 constexpr I LIMIT = I(1) << 62;
-constexpr int MAX_N = 50000000;
+constexpr int MAX_N = 100000128;
 constexpr int LEAF = 32;
 
 static void check(bool condition, const char *why) {
@@ -31,18 +31,38 @@ static I narrow(W value) {
 }
 
 static mpz_class numerator(int n) {
-    std::vector<uint32_t> phi(n + 1);
-    for (int i = 0; i <= n; ++i) phi[i] = i;
-    for (int p = 2; p <= n; ++p)
-        if (phi[p] == static_cast<uint32_t>(p))
-            for (int j = p; j <= n; j += p)
-                phi[j] -= phi[j] / p;
+    constexpr int block = 1 << 18;
+    std::vector<int> primes;
+    for (int i = 2; i*i <= n; ++i) {
+        bool prime = true;
+        for (int p : primes) {
+            if (p*p > i) break;
+            if (i % p == 0) { prime = false; break; }
+        }
+        if (prime) primes.push_back(i);
+    }
+    std::vector<int> phi(block), rem(block);
     std::vector<unsigned char> bytes((n + 7) / 8);
     U carry = 0;
-    for (int j = 0; j < n; ++j) {
-        carry += phi[n - j];
-        bytes[j / 8] |= static_cast<unsigned char>((carry & 1) << (j % 8));
-        carry >>= 1;
+    for (int hi = n; hi > 0; hi -= block) {
+        const int lo = std::max(1, hi-block+1);
+        for (int j = lo; j <= hi; ++j) phi[j-lo] = rem[j-lo] = j;
+        for (int p : primes) {
+            if (p*p > hi) break;
+            for (int j = ((lo+p-1)/p)*p; j <= hi; j += p) {
+                int k = j-lo;
+                phi[k] -= phi[k]/p;
+                do { rem[k] /= p; } while (rem[k] % p == 0);
+            }
+        }
+        for (int j = hi; j >= lo; --j) {
+            int k = j-lo;
+            if (rem[k] > 1) phi[k] -= phi[k]/rem[k];
+            int bit = n-j;
+            carry += phi[k];
+            bytes[bit/8] |= static_cast<unsigned char>((carry & 1) << (bit % 8));
+            carry >>= 1;
+        }
     }
     mpz_class t;
     mpz_import(t.get_mpz_t(), bytes.size(), -1, 1, 0, 0, bytes.data());
@@ -169,8 +189,10 @@ int main(int argc, char **argv) {
                   << t.get_ui() << std::dec << std::endl;
         Chain chain;
         Matrix m = chain.visit(n,mod2(t,n),mod2(-1,n));
-        if (n == 2000128 || n == MAX_N)
+        if (n == 2000128 || n == 50000000)
             check(chain.peak < 16510 * ONE, "peak exceeds certificate threshold");
+        if (n == MAX_N)
+            check(chain.peak <= ONE << 13, "peak exceeds longer certificate threshold");
         check(chain.depth == n, "wrong depth");
         check(abs(m.a*m.d-m.b*m.c) == (mpz_class(1)<<n), "bad final determinant");
         check(mod2(m.a*t-m.b,n) == 0 && mod2(m.c*t-m.d,n) == 0,
