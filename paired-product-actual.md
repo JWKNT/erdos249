@@ -394,3 +394,48 @@ The argument uses no low cosine hypothesis. It requires variation
 of the auxiliary prime, and gives neither a specified step nor a
 prescribed prefix length. The size of (1) still leaves a gap to a
 contradiction with rationality.
+
+## 8. A larger range of auxiliary primes
+
+With the same notation except for
+$$
+                 K=\lceil m^{.002}\rceil,\qquad D=m^K ,
+$$
+we get discrepancy at least $D^{.0008}$ for a fraction at least
+$D^{-.15}$ of the pairs. The bound $R\le D^{.0751}$ is unchanged.
+This gives a larger absolute lower bound than (1) at the cost of
+using a different interval of auxiliary primes. We still have
+$D=X^{o(1)}$.
+
+In Section 3 split the prime interval into $M=\lceil\sqrt K\rceil$
+equal pieces. This gives $\gg X/M$ starts, $\lambda\gg1/(MB)$ and
+the cosine bound in (4) with $M$ in place of $K$. The product
+$\cos(.01/M)^K$ is bounded below by an absolute positive constant.
+Use the stronger normalization
+$$
+             \psi=K!\Phi\mathbf1_{Z_j^*\le J}/(1+J)^K .
+$$
+Indeed $K!|\Phi|\le(1+Z_j^*)^K$ by summing ordered products.
+The multiplier $K!/(1+J)^K$ is still at most one, so the truncation
+and the use of (9) are unchanged. All the estimates for (5)
+continue to apply, since $KB^2=o(m)$, $K^2/Y=o(1)$ and
+$K^2/(Y\lambda)=o(1)$. The resulting correlation is at least
+$$
+       (c/(K^{3/2}B^2))^K = D^{-.003+o(1)}
+                            \ge\epsilon_0:=D^{-.0031}.
+$$
+
+Take $B_0=2D^{.0008}$. The exponents now obey
+$e_i=3e_{i-1}+.0016+o(1)$, hence
+$$
+ e_3=.1045+o(1),\qquad \ln R_3/\ln D=.0702+o(1).
+$$
+Thus (7) holds, and in (8) we retain the lower bound
+$\epsilon_3=D^{-.1045+o(1)}$. In Section 6 the partition count
+is at most $D^{8\cdot.002+o(1)}$, and
+$(1+CK)^K m^{-K}\le D^{-1+.002+o(1)}$.
+This gives an upper bound in (9) of
+$D^{-.89+9\cdot.002+o(1)}$. Its eighth root is
+$D^{-.109+o(1)}$, still a contradiction.
+Finally Section 7 gives a proportion at least
+$D^{.0016-2\cdot.0751+o(1)}\ge D^{-.15}$ as claimed.
