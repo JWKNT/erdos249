@@ -359,3 +359,28 @@ on each fiber and sum with its mass for the conditional
 discrepancy. The count event alone with the same weights gives
 the total variation assertion. This proof conditions on the
 intact data, without assuming any distribution for $T-U$.
+
+## 6. Finite check
+
+Run [the integer check](experiments/paired_single_divisor.py) with
+`python3 -B experiments/paired_single_divisor.py`. It uses the
+strict pair from the [disjoint calculation](paired-disjoint.md#6-a-finite-comparison-on-518-disjoint-intervals),
+$X=2^{22}$, $H=140$, $P=7$, $N=128$ and the same 60 divisor
+indices at all 96 starts. The selected primes are $163,347,373$.
+The program enumerates proper divisors on 66,801 distinct inputs.
+It includes repeated primes, prime squares and coincidences
+between remote and reference hits. Only remote terms are deleted.
+
+Each row of the table pools 12,288 comparisons per reference.
+The last two columns bound the magnitude of the first harmonic
+of $T'-U'$ on $\mathcal E$.
+
+| $K$ | count on $\mathcal E$ | maximum $\lvert U'-U\rvert$ at most | $i=0$ | $i=1$ |
+|---|---:|---:|---:|---:|
+| 16 | 1,897 | .05646 | .019005 | .031191 |
+| 23 | 1,572 | .000442 | .016801 | .036624 |
+
+The bounds include the infinite remainder after slot 64 and
+rounding in the trigonometric evaluations. This reduced sample
+tests the arithmetic. Its progression length is too short for
+the asymptotic hypotheses.
