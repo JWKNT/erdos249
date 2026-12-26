@@ -50,6 +50,8 @@ On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alter
 
 [Prescribing powers of two on the pair](paired-periodic-lift.md) forces a half-integer contribution at $X^{1-c^2-o(1)}$ starts for $0<c<\sqrt{.4736\cdot55/82}$. The remaining sum counts coprime integers and uses Möbius values only through $O(\sqrt X\,2^{-c\sqrt m/2})$ with at most two Möbius factors per term. Rationality would require this remaining sum to approach a half-integer on all selected starts. The divisor tests still involve the original large inputs.
 
+[Smoothed coprime counts](paired-smoothed-lift.md) give a density-one version without a prescribed CRT class. A weighted second moment bounds the sum of absolute smoothing errors on average by $O(m^{\sqrt2-1/2})$. With two Möbius factors the cutoff is $O(\sqrt X/m^{.23604-\epsilon})$ outside a vanishing fraction of starts. This controls the approximation error and leaves the fractional part of the sum open.
+
 ### Other tests on the same pair
 
 [A two-step comparison modulo three](paired-mod-three.md) detects a forbidden reading within five steps if two centered proper-divisor labels differ. The lists have $m+O(1)$ terms. Multiplicativity makes both entering differences zero modulo three at suitable endpoints. The [finite recurrence check](paired-mod-three.md#3-checking-the-previous-finite-detections) also explains both earlier joint detections and identifies the limitation of that mechanism for longer lists.
