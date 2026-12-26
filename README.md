@@ -102,6 +102,8 @@ For the [complete coprime counts with one site free](paired-coprime-spread.md), 
 
 [Almost every short interval contains a contributing input](paired-mobius-cover.md) once $uR^2/(\ln X)^2\ge(\ln X)^\epsilon$ for fixed $\epsilon>0$. In the range of the prescribed-jump law the change then becomes uniform on the circle. This includes the error from the original phase for $(\ln X)^{(2+\epsilon)/3}\le R=o((\ln X)^{3/4})$. The corrected sums themselves are equidistributed for almost all parameters on slightly smaller ranges, consistently with rationality.
 
+[Removing the fixed power](paired-mobius-density.md) gives the same uniform law as soon as $\rho_*=uR^2/(\ln X)^2\to\infty$ and $\rho_*R=o(\ln X)$ in the jump range. At $r=0$ this reaches every $(\ln X)^{2/3}=o(R)$ with $R=o((\ln X)^{3/4})$. For any one prediction and any fixed discrepancy threshold, the [number of exceptional corrected sums](paired-mobius-density.md#6-consequences-on-the-original-odd-pair) among integer parameters in $[A,2A]$ is $O((\ln X)^2/A^2+A^2/\ln X)$. The limiting law at the transition $R\asymp(\ln X)^{2/3}$ remains open.
+
 ### Other tests on the same pair
 
 [A two-step comparison modulo three](paired-mod-three.md) detects a forbidden reading within five steps if two centered proper-divisor labels differ. The lists have $m+O(1)$ terms. Multiplicativity makes both entering differences zero modulo three at suitable endpoints. The [finite recurrence check](paired-mod-three.md#3-checking-the-previous-finite-detections) also explains both earlier joint detections and identifies the limitation of that mechanism for longer lists.
