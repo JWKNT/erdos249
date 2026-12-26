@@ -69,7 +69,7 @@ $$
  W_d(u)=\mathcal W_r\mathbf1_{d\mid u+6Hr}
 $$
 has magnitude at most one for $(d,U)=1$, including on each prefix of
-the operator, by oddness and coprimality of the step. In particular
+the operator, since the alternating progression selects at most one class of odd modulus $d/(d,q)$, and in the difference operator both progressions select a class modulo $d$ by smoothness of $q$. In particular
 $|\mathcal W_r[r\mathbf1_{d\mid u+6Hr}]|\ll N$ by partial summation.
 For the difference operator, use a common weight $a+qk$ and bound
 the extra term by $M|a-b|\ll N$. This proves the stated cost after
@@ -130,7 +130,7 @@ $$
 In the complete mean the residues of $u$ at distinct primes are independent.
 If a prime $p>Y$ occurs in just one of the $d_i$, averaging over that residue
 replaces $W_{d_i}(u)$ by $W_{d_i/p}(u)/p$. This follows term by term
-from the divisibility test, with $W_1=0$. Perform all such averages
+from the divisibility test, with $W_1=0$. Even if $p\mid q$ for the alternating operator, each fixed term selects one residue of $u$ modulo $p$. Perform all such averages
 and bound the remaining functions by one.
 
 Put $\gamma=\alpha/(4(1+\alpha))$. For each divisor insert the majorant

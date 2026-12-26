@@ -22,7 +22,7 @@ $$
     \sum_{k=0}^{M-1}(-1)^k f(a+qk),\qquad
     \sum_{k=0}^{M-1}\big(f(a+qk)-f(b+qk)\big)                     \tag{2}
 $$
-on the same functions of $r$, with $|a-b|<q$, every prime factor of $q$ at most $P$, and all indices in $[0,3N]$. In the second sum $M$ can also be odd. Write $\mathcal W_r$ for the chosen operator. The bounds hold separately for every such choice, fixed as $t$ varies. All starts still fit in the scan since $NH=o(X)$.
+on the same functions of $r$, with all indices in $[0,3N]$. The first sum allows **any positive integer step** $q$ and requires even $M$. For the second sum require $|a-b|<q$ and every prime factor of $q$ at most $P$. In this case $M$ can also be odd. Write $\mathcal W_r$ for the chosen operator. The bounds hold separately for every such choice, fixed as $t$ varies. All starts still fit in the scan since $NH=o(X)$.
 
 **Bounds.** Uniformly over the stated parameters,
 $$
@@ -56,7 +56,7 @@ $$
                      E_M=E_{M,4X}+O(N/X).                        \tag{6}
 $$
 
-Every contributing $d$ is coprime to $6Hq$ (take $q=1$ in (1)). For a fixed slot $v=t+c+6Hr$ the factor $F_U(v)$ is constant in $r$ and $d\mid v$ selects one class of progression indices modulo $d$. In an alternating sum the selected terms alternate in sign since $d$ is odd. In a difference of two sums the selected classes of $k$ have counts differing by at most one on every prefix. Thus in all cases
+Every contributing $d$ is odd and coprime to $6H$. Take $q=1$ in (1). For a fixed slot $v=t+c+6Hr$ the factor $F_U(v)$ is constant in $r$. On $r=a+qk$, the test $d\mid v$ selects either no indices or one class of $k$ modulo $d/(d,q)$. This modulus is odd, so in an alternating sum the selected terms alternate in sign. For a difference of two sums the smoothness of $q$ gives $(d,q)=1$, so both progressions select one class modulo $d$ and the counts differ by at most one on every prefix. Thus in all cases
 $$
               |\mathcal W_r[v\mathbf1_{d\mid v}]|\ll X .
 $$
@@ -64,14 +64,19 @@ For the difference apply partial summation with common weight $t+c+6H(a+qk)$. Th
 
 Through $m(\ln m)^4<P^2$ the sum of $1/d$ on these rough divisors $d>1$ is $O((\ln\ln m)/\ln m)$ by the prime counting upper bound on dyadic intervals. This proves (5).
 
-For (3) set $Y=\max(P,M)$. The squarefree $d$ supported on primes through $Y$ cost at most a constant times
+For (3) put $Y=\max(P,M)$. Write each squarefree $d=d_0d_1$ with $d_0\mid q$ and $(d_1,q)=1$. In a difference of two sums $d_0=1$. In an alternating sum $d_0\mid v$ is constant as a condition on $k$, and $q\le 3N$ since $M\ge2$. The total loss from summing over $d_0$ is at most
+$$
+    \prod_{\substack{p\mid q\\p>P}}(1+1/p)
+       \le \exp\big(O(m/(P\ln P))\big)\ll1.
+$$
+Thus it suffices to sum over $d_1$ coprime to $q$, allowing $d_1=1$. Those supported on primes through $Y$ cost at most a constant times
 $$
                    \prod_{P<p\le Y}(1+1/p)\ll\ln Y/\ln P
 $$
-by Mertens' theorem. For $d$ having a prime factor above $Y$, sum absolute values at each slot $v$. There the sum of $1/d$ is at most
+by Mertens' theorem. For $d_1$ having a prime factor above $Y$, sum absolute values at each slot $v$. There the sum of $1/d_1$ is at most
 $$
          \prod_{\substack{p\mid v\\p>P}}(1+1/p)
-                  \sum_{\substack{p\mid v,\ p\nmid U\\p>Y}}1/p.
+                  \sum_{\substack{p\mid v,\ p\nmid Uq\\p>Y}}1/p.
 $$
 The product is bounded since $v$ has $O(m/\ln P)$ prime factors above $P$. Each prime in the sum hits at most once per progression since the step is coprime to it. Through $mY$ their reciprocal sum is $O(1)$ by Mertens' theorem. Above $mY$ the product of the $M$ arguments has logarithm $O(mM)$, so their reciprocal sum is also $O(1)$. This proves the uniform bound.
 
@@ -105,7 +110,12 @@ $$
  \sum_{\substack{1\le u<l\\(u,l)=1}}
    |\mathcal W_r[w(r)e(6Hru/l)]|^2 \ll l\min(l,M).              \tag{9}
 $$
-For alternating sums, partial summation and the geometric series bound each modulus by a constant times $\min(M,1/\|6Hqu/l+1/2\|)$, where the inner norm denotes distance to an integer. Since $l$ is odd and $(6Hq,l)=1$, the distances are at least $1/(2l)$, with $O(1)$ per interval of length $1/l$. Summing their squared bounds proves (9). For the difference use the two progressions separately with distances $\|6Hqu/l\|\ge1/l$.
+For alternating sums, partial summation and the geometric series bound each modulus by a constant times $\min(M,1/\|6Hqu/l+1/2\|)$, where the inner norm denotes distance to an integer. Put $l'=l/(l,q)$. Over all $u\bmod l$ the arguments modulo one are $1/2+j/l'$ for $j\bmod l'$, each with multiplicity $l/l'$, since $(6H,l)=1$. As $l'$ is odd the distances are at least $1/(2l')$, with $O(1)$ per interval of length $1/l'$ before multiplicities. Thus the sum of squares is
+$$
+ \ll (l/l')\sum_{j=1}^{l'}\min(M,l'/j)^2
+ \ll l\min(l',M)\le l\min(l,M).
+$$
+For the difference the smoothness condition gives $(6Hq,l)=1$. Use the two progressions separately with distances $\|6Hqu/l\|\ge1/l$, obtaining (9) in this case too.
 
 In a band $D\le l<2D$ the sieve count, (8) and (9) bound the sum of squared coefficients by
 $$
