@@ -28,6 +28,8 @@ The [product of primes construction](paired-product-discrepancy.md) gives a [low
 
 The [uniform upper bound](paired-product-upper.md) for the omitted phases on every prefix is $\exp((\ln 2/5+o(1))m/\sqrt{\ln m})$. This determines the order of the logarithm of their maximum even–odd difference, with a gap in the leading constant.
 
+For controlled gaps one can determine the leading constant in the root mean square over starts in two settings. With $N=\lfloor X^{.8}\rfloor$ and the auxiliary prime enlarged to $[\exp(R),2\exp(R)]$, $R=m/\sqrt{\ln m}$, [the lower bound](paired-product-variable.md) and [the upper bound](paired-product-rms.md) give $\exp((\ln2/10+o(1))R)$ for almost every such prime. With the original auxiliary prime, any fixed length exponent $0<\theta<(1-.1/\ln2)/2$ gives [the corresponding constant](paired-product-rms.md#7-shorter-intervals-with-the-original-auxiliary-prime) $\theta\ln2/8$. These are estimates for the omitted phases and would apply to the actual lists under rationality.
+
 ### Alternating sums of the integer labels
 
 On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
