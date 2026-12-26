@@ -213,3 +213,23 @@ $$
      \|t_n\|\ge 8^{-(k-n)}/16\ge 8^{-4N_*}/16.
 $$
 By (1), $|R(n)|\ge B_J 8^{-4N_*}/16-3X>4X$ since $J\ge2m$. This proves the dichotomy. In particular one can look for a missing central half of the empirical distribution on a block with length smaller than any fixed power of $m$. This still leaves the existence of the indicated blocks unproved.
+
+## 7. Exact finite checks
+
+Run `python3 -B experiments/paired_typical.py` for the [integer verifier](experiments/paired_typical.py). It uses the seven [finite strict pairs](experiments/paired_power.py) with $X=2^{m-1}$ and $J=12\lceil 2m/12\rceil$. It checks the original pairing, the depth inequalities, the cancellation at every slot against a separate totient sieve and the shift of the signed residue modulo $B_J$. In these small examples $D$ can be smaller than $J+3$, so we include the divisor one at **every** exceptional offset, with the sum empty when the odd part is one. An adjusted trial has at least one such offset.
+
+| $m$ | $g$ | $J$ | Trials | Adjusted | $\lvert R\rvert>4X$ (count) | Largest delay |
+|---:|---:|---:|---:|---:|---:|---:|
+| 17 | 120 | 36 | 482 | 482 | 482 | 2 |
+| 18 | 2420 | 36 | 974 | 974 | 974 | 3 |
+| 19 | 6208 | 48 | 1954 | 1587 | 1954 | 3 |
+| 20 | 4140 | 48 | 3919 | 3919 | 3919 | 4 |
+| 21 | 4020 | 48 | 7852 | 7852 | 7852 | 4 |
+| 22 | 5336 | 48 | 15716 | 15716 | 15716 | 3 |
+| 23 | 1228 | 48 | 31445 | 31445 | 31445 | 5 |
+
+All 62,342 trials exceed $4X$, including 367 requiring no adjustment. The delay is the number of integer time steps to the first [forbidden output](five-weights.md#1-test-on-the-same-two-positions), allowing zero. This check recomputes the five readings from the totients and Möbius values, independently of the divisor sums. For the latter, if $C(r)$ sums totients over all proper divisors of an odd $r$ including one when $r>1$, then for a new prime power
+$$
+ C(rp^e)=p^e C(r)+p^{e-1}\varphi(r)\qquad(p\nmid r).
+$$
+The first term uses all powers through $p^e$ on the old proper divisors, the second all powers through $p^{e-1}$ on the old endpoint. These finite checks verify the arithmetic and do not estimate a limiting frequency for the gaps in Section 1.
