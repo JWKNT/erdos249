@@ -2,6 +2,8 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[The limiting bias from omitted primes](paired-poisson.md) is $\rho=\exp(-1/(8\ln2))=0.83498887288\ldots$. The four contributions at each slot give an unconditional Fourier estimate for the omitted sum. Rationality would force $C_i=\rho+o(1)$ uniformly. Nine-time avoidance alone forces $C_i>.832$ for all sufficiently large scales.
+
 [Comparing smooth residue classes](paired-smooth-means.md) gives an absolute error $X^{o(1)}$ on each sum of omitted phases against the same independent-prime integral. For the actual disjoint lists, rationality would force class means to agree within $X^{-.1+o(1)}$ for all $P$-smooth $q\le X^{.7}$. A power-sized discrepancy in the sums would supply many forbidden readings. We lack a lower bound of that size.
 
 [How small can the totient arguments be?](paired-sieve-span.md) Combining translated readings of the same odd pair gives an irrationality criterion with nonnegative divisor multiplicities and arguments $O(X^{3/4}/m^{1/4})$ on disjoint lists. Allowing signed multiplicities gives $O(\sqrt{Xm})$. The [denominator bound](paired-sieve-span.md#5-the-cost-of-nonnegative-multiplicities) explains the cost of positivity in this method. An [explicit construction](paired-sieve-span.md#6-explicit-shifts-without-a-subset-search) avoids the large subset search at intermediate cutoffs.
