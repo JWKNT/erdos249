@@ -100,6 +100,8 @@ This is within a bounded number of slots of the threshold from the sharp absolut
 
 [After summing across offsets](paired-dyadic-slopes.md), many coefficients at distinct ratios still survive. The [complete signed real tail](paired-slope-tail.md) on these starts takes both signs with magnitude at least $X2^{-O(m/\ln m)}$ on fractions $2^{-o(m/\ln m)}$ in each sufficiently long small-prime class. This includes the two-gap construction before spline weighting, where the initial zeros give a uniform upper bound $X2^{-\Omega(m/\ln m)}$. The lower estimate allows integer values throughout.
 
+[Exact signed-tail checks](experiments/paired_slope_tail.py) at $X=2^{22}$ certify both signs beyond $X/8$ in six reduced cases at all ends from four onward, including the infinite sum. The six-slope case has two exact initial zeros and uses a wider input interval and a reduced row.
+
 The [prime-square arithmetic check](experiments/paired_reciprocal_square.py) evaluates 28,060 proper-divisor sums at reduced parameters. With two prime squares it checks 680 exact zero rows, 48 spline valuations and 60 controls across the two references.
 
 ### Alternating sums of the integer labels
