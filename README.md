@@ -2,29 +2,40 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
-[Sharp moderate deviations](paired-moderate.md) give a leading exponent for how often the actual alternating sums must leave any given arc of radius $\lambda/\sqrt{m\ln m}$, where $\lambda\to\infty$ and $\lambda=o(\sqrt{m/\ln m})$. For almost all admissible auxiliary primes and lengths the guaranteed frequency matches the prediction under rationality at zero on the logarithmic scale. The proof uses a polynomial approximation to exponential tilting on residue classes.
+## Disjoint lists on the original odd pair
 
-[A local coefficient rule](paired-local-sieve.md) uses nonnegative multiplicities and proper divisors at most $2\sqrt X$ on disjoint lists. It allows one neighboring input, even complementary divisors and growing multiplicities, outside the earlier denominator obstruction. The [finite conversion check](experiments/paired_local_sieve.py) covers all 8,102 inputs in its range. This reduces the queried totient arguments and leaves the cancellation problem open.
+The [cosine test](paired-disjoint.md#1-the-statistic) uses only nontrivial proper divisors below $40X/m$, with $m$ the bit length of $X$. It compares length-$L$ lists on a progression with two length-$m$ references. The original positions and signs stay fixed. Put
+$$
+              \rho=\exp(-1/(8\ln 2))=0.83498887288\ldots .
+$$
 
-[Deviation estimates](paired-alternating-deviations.md) give a Gaussian upper bound for the omitted sums up to $1/\ln m$. For suitable parameters the [actual alternating sums](paired-alternating-large.md#6-varying-the-bias-on-the-selected-primes) stay at least $c\lambda/\sqrt{m\ln m}$ away from any prescribed center modulo one on a fraction at least $\exp(-C\lambda^2)$, for $1\le\lambda\le\sqrt{m/\ln m}$. The exponents agree up to constants.
+| Hypothesis | Conclusion for the actual averages |
+|---|---|
+| None | [Using all twelve offsets](paired-bootstrap.md), each reference separately has $\min_{n,j} C_i\le\rho+o(1)$ at every sufficiently large scale. |
+| Nine-time avoidance at the tested starts | [The omitted-prime estimate](paired-poisson.md) gives $C_i>.832$ at all sufficiently large scales. |
+| Rationality | $C_i=\rho+o(1)$ uniformly. |
+| Irrationality | At unbounded scales each reference has a minimum at most $500/\ln m$. |
 
-[Forcing large alternating sums](paired-alternating-large.md) gives at least $X\exp(-O(m/\ln m))$ exponents with $|A_M|\gg1/\ln m$ unconditionally. One step choice works for every even $M\in[m,2m]$ and for a positive fraction of lengths near $N$. The construction controls the entering slot via selected primes.
+**The missing step** is a strict separation at unbounded scales. The [frequency estimate](paired-density.md) puts a positive proportion below $\rho+\epsilon$ for any fixed $\epsilon>0$. Even one excess above $\rho+\epsilon$ in the modulus of the remote mean forces $\gg_\epsilon N$ distinct forbidden readings. The [finite comparison](paired-disjoint.md#6-a-finite-comparison-on-518-disjoint-intervals) on 518 disjoint intervals gives a certified upper bound of $.361$ against an avoidance lower bound of $.924$.
 
-[Gaussian fluctuations of the omitted sum](paired-resonance.md) and an [unconditional concentration bound](paired-concentration.md) show how far the actual alternating sums must spread. For almost all choices of auxiliary prime and even length in $[N,2N]$, every arc of radius $1/(\sqrt m(\ln m)^{3/2})$ contains at most $O(1/\ln m)$ of the sums modulo one. The observed mean square is at least of order $1/(m\ln m)$. Rationality predicts that same order with an explicit main term.
+[Comparing smooth residue classes](paired-smooth-means.md) gives an absolute error $X^{o(1)}$ on each sum of omitted phases against the same independent-prime integral. For the actual lists, rationality would force class means to agree within $X^{-.1+o(1)}$ for all $P$-smooth $q\le X^{.7}$ with $P=m/10$. We lack a contradictory lower bound.
 
-[An unconditional comparison for the integer labels](paired-alternating-transfer.md) bounds their mean square from below by the mean square of the alternating omitted sum, up to $O(X^{-c})$. A high-moment estimate saves a power of $X$ at every fixed positive threshold. The unresolved issue is whether the actual labels have excess mean square.
+### Alternating sums of the integer labels
 
-[Alternating sums on length-$m$ lists](paired-alternating.md) have omitted tails of root mean square $O(1/\sqrt{m\ln m})$ even without dividing by the number of pairs. A [smooth weight](paired-smooth-alternating.md) gives a power saving and a uniform $O(1/\ln m)$ bound. Rationality transfers these estimates to the centered labels. A [finite check](paired-alternating-finite.md) on 564 disjoint lists gives $14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
+On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
 
-[Using all twelve offsets](paired-bootstrap.md) gives $\min_{n,j} C_i(n,j)\le\rho+o(1)$ unconditionally for each reference separately, matching the prediction under rationality. Irrationality would force minima at most $o(1)$ at unbounded scales. [The frequency bound](paired-density.md) puts a positive proportion below $\rho+\epsilon$ for each fixed $\epsilon>0$. One excess above $\rho+\epsilon$ in the modulus of the remote mean forces $\gg_\epsilon N$ distinct forbidden readings.
+* [Mean square](paired-alternating-transfer.md). The actual mean square is at least that of $E_M$ up to $O(X^{-c})$. The root mean square of $E_M$ is $O(1/\sqrt{m\ln m})$ even without dividing by the number of pairs. A [smooth weight](paired-smooth-alternating.md) gives a power saving and a uniform $O(1/\ln m)$ bound on the corresponding errors.
+* [Concentration](paired-concentration.md). For almost all auxiliary primes and even lengths in $[N,2N]$, every arc of radius $1/(\sqrt m(\ln m)^{3/2})$ contains at most $O(1/\ln m)$ of the actual sums modulo one. A [Gaussian mixture](paired-resonance.md) gives the law of the omitted sum and its mean square of order $1/(m\ln m)$.
+* [Large values](paired-alternating-large.md). For suitable parameters and any prescribed center, a fraction at least $\exp(-C\lambda^2)$ of the actual sums stay at least $c\lambda/\sqrt{m\ln m}$ from that center modulo one, for $1\le\lambda\le\sqrt{m/\ln m}$. The [upper bound for the omitted sums](paired-alternating-deviations.md) has the same exponential order.
+* [Sharp moderate deviations](paired-moderate.md). For $\lambda\to\infty$ with $\lambda=o(\sqrt{m/\ln m})$, the unconditional lower bound matches the leading exponent predicted at zero under rationality for almost all admissible auxiliary primes and even lengths in $[N,2N]$. The [integer computation](paired-moderate.md#integer-check-of-the-constant) bounds the constant for controlled gaps.
 
-[The limiting bias from omitted primes](paired-poisson.md) is $\rho=\exp(-1/(8\ln2))=0.83498887288\ldots$. The four contributions at each slot give an unconditional Fourier estimate for the omitted sum. Rationality would force $C_i=\rho+o(1)$ uniformly. Nine-time avoidance alone forces $C_i>.832$ for all sufficiently large scales.
-
-[Comparing smooth residue classes](paired-smooth-means.md) gives an absolute error $X^{o(1)}$ on each sum of omitted phases against the same independent-prime integral. For the actual disjoint lists, rationality would force class means to agree within $X^{-.1+o(1)}$ for all $P$-smooth $q\le X^{.7}$. A power-sized discrepancy in the sums would supply many forbidden readings. We lack a lower bound of that size.
+### Size of the proper divisors
 
 [How small can the totient arguments be?](paired-sieve-span.md) Combining translated readings of the same odd pair gives an irrationality criterion with nonnegative divisor multiplicities and arguments $O(X^{3/4}/m^{1/4})$ on disjoint lists. Allowing signed multiplicities gives $O(\sqrt{Xm})$. The [denominator bound](paired-sieve-span.md#5-the-cost-of-nonnegative-multiplicities) explains the cost of positivity in this method. An [explicit construction](paired-sieve-span.md#6-explicit-shifts-without-a-subset-search) avoids the large subset search at intermediate cutoffs.
 
-[A disjoint-list bias test](paired-disjoint.md) uses only nontrivial proper divisors below $40X/m$ for a fixed strict odd pair. Avoidance forces a cosine average above $.63$. Irrationality would force a value at most $1/2+o(1)$ at unbounded scales. The [finite check](paired-disjoint.md#6-a-finite-comparison-on-518-disjoint-intervals) certifies a separation on 518 disjoint intervals with explicit tail bounds. The unbounded-scale separation remains open.
+[A local coefficient rule](paired-local-sieve.md) uses nonnegative multiplicities and proper divisors at most $2\sqrt X$ on disjoint lists. It allows one neighboring input, even complementary divisors and growing multiplicities, outside the earlier denominator obstruction. The [finite conversion check](experiments/paired_local_sieve.py) covers all 8,102 inputs in its range. This reduces the queried totient arguments and leaves the cancellation problem open.
+
+### Other tests on the same pair
 
 [A two-step comparison modulo three](paired-mod-three.md) detects a forbidden reading within five steps if two centered proper-divisor labels differ. The lists have $m+O(1)$ terms. Multiplicativity makes both entering differences zero modulo three at suitable endpoints. The [finite recurrence check](paired-mod-three.md#3-checking-the-previous-finite-detections) also explains both earlier joint detections and identifies the limitation of that mechanism for longer lists.
 
