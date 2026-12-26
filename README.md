@@ -2,6 +2,10 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[A power threshold for bias among large proper divisors](paired-power.md) reduces the full five-weight test to a shorter signed sum on a new sample of forced starts. A bias exceeding $X^{-\kappa}$ for a fixed $\kappa>0$ now suffices. At offsets $i$ proportional to $m$, even the divisors through $2^{(1-\epsilon)i}$ can be removed for any fixed $\epsilon>0$. The fourth prime factor at the deleted site gives the needed power saving. **The lower bound for the remaining bias is open.**
+
+[Reading the deletion at several depths](paired-depths.md) gives another test. Simultaneous avoidance would require nearly $m$ bits to describe the observations after an affine correction, even with separate dictionaries for each small-prime record. Without the correction one still needs nearly $m/2$ bits on a positive fraction of starts.
+
 [How much survives a sieve](paired-nonresonance.md) shows that almost every lower slot still has a composite cofactor with a nonzero phase, even on rare selections of starts. After conditioning on the small primes and another congruence, the mean sum of the individual distances to integers is $m/4+o(m)$. A bias in the signed sum could still come from cancellation across slots.
 
 [Deleting one middle totient on the forced trials](paired-deletion.md) gives a quantitative test for the **full** series. For almost every interior offset a single contribution is equidistributed even on the thin sample forcing a four with three retained bands. If the full scan has no hits, removing that contribution must change the omitted sum from a narrow arc at $1/2$ to near-uniformity. [Only proper divisors of composite cofactors](paired-deletion.md#6-removing-the-contribution-from-small-primes-and-all-prime-cofactors) are needed in the resulting bias test.
