@@ -92,6 +92,8 @@ For the [complete coprime counts with one site free](paired-coprime-spread.md), 
 
 [The angular error of the corrected sum](paired-mobius-law.md) exceeds $e^{-r}$ on a fraction asymptotic to $8r^3/(3\ln 2\,(\ln X)^2)$ of starts throughout $(\ln m)^2\le r=o(m^{2/3})$. Conditional on this event the limiting distribution is one quarter uniform on the circle and three quarters concentrated at zero. Rationality predicts this law for the corrected sum itself. The [finite check](experiments/paired_mobius_law.py) verifies the two-prime errors and the signed weighted identity at $5112$ starts.
 
+[Changing the cutoff on the same pair](paired-mobius-comparison.md) gives a bound for the corrected sums themselves. For parameters in $[A,2A]$ with $m^{2/3}\ll A\le(\ln X)\ln\ln m/(20\ln m)$, only a vanishing proportion can lie within $1/8$ of any one common prediction on all but a vanishing fraction of starts. This includes prediction by zero. The result also allows a growing list of short arcs at each cutoff. The proof counts inputs that change across a short parameter interval and gives the first-order law for the phase change.
+
 ### Other tests on the same pair
 
 [A two-step comparison modulo three](paired-mod-three.md) detects a forbidden reading within five steps if two centered proper-divisor labels differ. The lists have $m+O(1)$ terms. Multiplicativity makes both entering differences zero modulo three at suitable endpoints. The [finite recurrence check](paired-mod-three.md#3-checking-the-previous-finite-detections) also explains both earlier joint detections and identifies the limitation of that mechanism for longer lists.
