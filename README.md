@@ -2,6 +2,8 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[Using all twelve offsets](paired-bootstrap.md) gives $\min_{n,j} C_i(n,j)\le\rho+o(1)$ unconditionally for each reference separately, matching the prediction under rationality. Irrationality would force minima at most $o(1)$ at unbounded scales. [The frequency bound](paired-density.md) puts a positive proportion below $\rho+\epsilon$ for each fixed $\epsilon>0$. One excess above $\rho+\epsilon$ in the modulus of the remote mean forces $\gg_\epsilon N$ distinct forbidden readings.
+
 [The limiting bias from omitted primes](paired-poisson.md) is $\rho=\exp(-1/(8\ln2))=0.83498887288\ldots$. The four contributions at each slot give an unconditional Fourier estimate for the omitted sum. Rationality would force $C_i=\rho+o(1)$ uniformly. Nine-time avoidance alone forces $C_i>.832$ for all sufficiently large scales.
 
 [Comparing smooth residue classes](paired-smooth-means.md) gives an absolute error $X^{o(1)}$ on each sum of omitted phases against the same independent-prime integral. For the actual disjoint lists, rationality would force class means to agree within $X^{-.1+o(1)}$ for all $P$-smooth $q\le X^{.7}$. A power-sized discrepancy in the sums would supply many forbidden readings. We lack a lower bound of that size.
