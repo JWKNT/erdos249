@@ -56,6 +56,8 @@ $$
 $$
 This is within a bounded number of slots of the threshold from the sharp absolute tail bound. At those lengths one can also arrange a combined tail within $X^{-1/2+o(1)}$ of any prescribed fixed odd integer. The needed cancellation toward zero is still missing.
 
+[Reciprocal starts](paired-reciprocal.md) give exact multiplicative cancellation on both sides separately. At every offset through $2m$ at most $(3/2+o(1))\ln\ln m/\ln m$ of the weighted pairs survive. Their unknown terms use only odd proper divisors below $O(X\sqrt{\ln m\ln\ln m}/m)$. The full real sum has a quantitative normal law for almost every reflection parameter, with the original two positions and odd pairing retained in each translated comparison. The [integer check](experiments/paired_reciprocal.py) tests 61 matches and 880 surviving pairs on reduced parameters. Integrality at modulus one remains open.
+
 ### Alternating sums of the integer labels
 
 On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
