@@ -96,6 +96,8 @@ This is within a bounded number of slots of the threshold from the sharp absolut
 
 [The slope cost of individual zeros](paired-slope-cost.md) is sharp in order. If proportional inputs must cancel at each of $d$ offsets and the slot factors divide the slopes, one integer slope has logarithm $\gg d\ln d$. This holds with arbitrary integer offsets. For offsets bounded by $d^{1.001}$ the divisibility condition can be dropped and only slots with a large prime numerator need a partner.
 
+[After summing across offsets](paired-dyadic-slopes.md), many coefficients at distinct ratios still survive. The [complete signed real tail](paired-slope-tail.md) on these starts takes both signs with magnitude at least $X2^{-O(m/\ln m)}$ on fractions $2^{-o(m/\ln m)}$ in each sufficiently long small-prime class. This includes the two-gap construction before spline weighting, where the initial zeros give a uniform upper bound $X2^{-\Omega(m/\ln m)}$. The lower estimate allows integer values throughout.
+
 The [prime-square arithmetic check](experiments/paired_reciprocal_square.py) evaluates 28,060 proper-divisor sums at reduced parameters. With two prime squares it checks 680 exact zero rows, 48 spline valuations and 60 controls across the two references.
 
 ### Alternating sums of the integer labels
