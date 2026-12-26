@@ -24,6 +24,8 @@ For [controlled gaps](paired-gap-primes.md) and almost all admissible auxiliary 
 
 Allowing [two classes farther apart](paired-spectral-growth.md) gives an unconditional difference of at least $m^{m^{10^{-8}}/5}$ for the actual sums. An [endpoint estimate](paired-spectral-all.md) gives this bound on the full progression at **every** sufficiently large scale for every permitted gap and step. The proof uses the first harmonic and an entering slot detected by simultaneous prime divisibilities.
 
+For [modulus two on short prefixes](paired-product-actual.md), the actual first harmonic has an unconditional discrepancy at least $m^{1/80}$ for a proportion at least $m^{-.429}$ of pairs of starts and admissible auxiliary primes, using just three predetermined even lengths. Enlarging the range of auxiliary primes gives growth faster than every polynomial in $m$.
+
 The [product of primes construction](paired-product-discrepancy.md) gives a [lower bound on the full even–odd difference](paired-product-full.md) for the omitted phases. For controlled gaps and every permitted step, at $X^{1-o(1)}$ starts this difference is at least $\exp((\sigma\ln 2/8-o(1))m/\sqrt{\ln m})$ for any fixed $0<\sigma<(1-.1/\ln2)/2$. Either this also holds for the actual first harmonic, or each reference separately has $C_i\le .8$ at $X^{1-\sigma-o(1)}$ or more starts. Rationality would force the first alternative.
 
 The [uniform upper bound](paired-product-upper.md) for the omitted phases on every prefix is $\exp((\ln 2/5+o(1))m/\sqrt{\ln m})$. This determines the order of the logarithm of their maximum even–odd difference, with a gap in the leading constant.
