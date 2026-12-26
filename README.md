@@ -116,6 +116,8 @@ For the [complete coprime counts with one site free](paired-coprime-spread.md), 
 
 [Removing the fixed power](paired-mobius-density.md) gives the same uniform law as soon as $\rho_*=uR^2/(\ln X)^2\to\infty$ and $\rho_*R=o(\ln X)$ in the jump range. At $r=0$ this reaches every $(\ln X)^{2/3}=o(R)$ with $R=o((\ln X)^{3/4})$. For any one prediction and any fixed discrepancy threshold, the [number of exceptional corrected sums](paired-mobius-density.md#6-consequences-on-the-original-odd-pair) among integer parameters in $[A,2A]$ is $O((\ln X)^2/A^2+A^2/\ln X)$. The limiting law at the transition $R\asymp(\ln X)^{2/3}$ remains open.
 
+[The logarithmic mass of the contributing cofactors](paired-mobius-mass.md) extends uniformity to $c(x)\rho_*R\le(1-\epsilon)\ln X$ as $\rho_*\to\infty$, where $x=r/R$ and $c(x)=(1+x+x^2+x^3)/(3\ln 2)$. For the error from the original paired phase this reaches $R\le((1-\epsilon)3\ln 2)^{1/4}(\ln X)^{3/4}$. Below this threshold one can still reveal all contributing cofactors except one. Above it by a fixed factor those observations determine the start with probability tending to one. The unconditional law above the threshold remains open.
+
 ### Other tests on the same pair
 
 [A two-step comparison modulo three](paired-mod-three.md) detects a forbidden reading within five steps if two centered proper-divisor labels differ. The lists have $m+O(1)$ terms. Multiplicativity makes both entering differences zero modulo three at suitable endpoints. The [finite recurrence check](paired-mod-three.md#3-checking-the-previous-finite-detections) also explains both earlier joint detections and identifies the limitation of that mechanism for longer lists.
