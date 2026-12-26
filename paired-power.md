@@ -215,3 +215,19 @@ On hitting starts compare first with the exact unit exponential, losing at most 
 Finally apply (4) to each character of $F$, absorbing $vC$ into the polynomial twist. Even after summing over all records the normalized cost is at most $2\cdot2^{-\nu_1m/2}$. The errors above and the exceptional proportion are absorbed by $X^{-\kappa}$ for some sufficiently small $\kappa>0$. This proves (2).
 
 The unsolved step is to bound the bias of (1) **from below**. All the estimates on an individual deleted site and the expansions of discarded terms are compatible with complete cancellation in the remaining sum.
+
+## 6. Finite check of the split
+
+The [integer verifier](experiments/paired_power.py) uses the [1,726 starts on seven strict pairs](paired-band.md#4-checking-the-omitted-bits-on-seven-strict-gaps) selected with illustrative masks. It checks the two signs, the odd pairing at the initial depth and the decomposition of both windows through offset 64, including the edge and smooth terms exactly. It uses $\ell=\lfloor m/2\rfloor$, $Y=7$, $2\le i\le m-4$ and $\epsilon=1/8$. The table gives the modulus of the empirical mean of $e(V)$ at frequency one. The three columns use all proper divisors in this range of offsets, just $d_a f>B_i$, and just $d_a f\le B_i$, respectively.
+
+| $m$ | $g$ | Starts | All | Large | Small |
+|---:|---:|---:|---:|---:|---:|
+|17|120|21|.11693|.10978|.99407|
+|18|2420|29|.01721|.01513|.99561|
+|19|6208|69|.10232|.10607|.99361|
+|20|4140|110|.12787|.13124|.99335|
+|21|4020|202|.08403|.08236|.99366|
+|22|5336|460|.05494|.05598|.99449|
+|23|1228|835|.03546|.03730|.99346|
+
+These small examples illustrate the split. The small terms have little effect on the empirical modulus here. The examples do not impose the asymptotic sieve or the four prime conditions. The observed biases of the large terms alone give no lower bound at unbounded scales.
