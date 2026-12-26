@@ -24,6 +24,8 @@ For [controlled gaps](paired-gap-primes.md) and almost all admissible auxiliary 
 
 Allowing [two classes farther apart](paired-spectral-growth.md) gives an unconditional difference of at least $m^{m^{10^{-8}}/5}$ for the actual sums. This holds for every permitted gap and step at each sufficiently large scale after dropping at most $X^{.71}$ terms from the end, and on the full progression at unbounded scales. The proof uses the first harmonic and an entering slot detected by simultaneous prime divisibilities.
 
+There is a [limit to tightening the upper bound](paired-product-discrepancy.md). For controlled gaps and every permitted step, the omitted phases alone give even–odd differences of at least $\exp(cm/\ln m)$ on some prefix at $X^{1-o(1)}$ starts. Either this also holds for the actual first harmonic, or each reference separately has $C_i\le .8$ at $X^{.992}$ or more starts. Rationality would force the first alternative.
+
 ### Alternating sums of the integer labels
 
 On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
