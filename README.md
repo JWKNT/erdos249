@@ -40,7 +40,7 @@ For controlled gaps one can determine the leading constant in the root mean squa
 
 [Deleting subsets of interior offsets](paired-interior.md) leaves the entire earlier part of the actual sum intact. For $s\asymp\sqrt m$ chosen offsets, all but an exponentially small fraction of the $2^s$ deletions give exponential cancellation against the omitted phase, including arbitrary linear twists. The exceptional fraction can include the undeleted sum.
 
-[Keeping the whole upper list](paired-gap-correlation.md) gives cancellation against the lower list with one interior offset, its first $(2-o(1))\ln m$ terms and its last $o(\sqrt m)$ terms. This holds in the mean over all starts for $X^{1-o(1)}$ strict pairs representing at least $X^{1/2+\delta-o(1)}$ gaps for some $\delta>0$. The omitted phases at arbitrary translates can stay in the comparison. The proof leaves the remaining middle offsets on the lower side open.
+[Keeping the whole upper list](paired-gap-correlation.md) gives cancellation against the lower list with one interior offset, its first $(2-o(1))\ln m$ terms and its last $o(\sqrt m)$ terms. This holds in the mean over all starts for $X^{1-o(1)}$ strict pairs representing at least $X^{1/2+\delta-o(1)}$ gaps for some $\delta>0$. The omitted phases at arbitrary translates can stay in the comparison. On at least $X^{1-\epsilon}$ selected starts one can keep both lower end blocks of length $c_\epsilon\sqrt m$ with error $\exp(-\Omega_\epsilon(\sqrt m))$. The other middle offsets on the lower side remain open.
 
 ### Alternating sums of the integer labels
 

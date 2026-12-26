@@ -95,6 +95,12 @@ additional $o(1)$ error. The estimates with the roles of the sides
 reversed hold as well if the base of the marked side lies in
 $[2X,3X]$ throughout.
 
+**Longer end blocks on a progression.** For any $\epsilon>0$,
+Section 7 gives $\exp(-\Omega(\sqrt m))$ cancellation with the entire upper
+list and the first and last $\gg_\epsilon\sqrt m$ offsets plus
+one interior offset on the lower side, on at least $X^{1-\epsilon}$
+starts. The estimate still allows omitted phases.
+
 ## 2. Spectral bound at one argument
 
 Use a cyclic group $\mathbb Z/M\mathbb Z$ with $M=16X$ and
@@ -590,3 +596,99 @@ The unrestricted upper list in this argument depends on the
 translated variable $a+G$. The estimates do not allow inserting
 the intervening lower offsets as an arbitrary weight in $a$.
 Controlling those offsets in the intact pair remains open.
+
+## 7. Both end blocks of order $\sqrt m$ on a progression
+
+Fix $\epsilon>0$ and an integer $A\ge 0$. Choose $\lambda>0$
+sufficiently small in terms of $\epsilon,A$ and put $d=\lfloor\lambda\sqrt m\rfloor$. The same family
+can be chosen to have the following additional property. Take
+any set $E$ of positive offsets with $\sum_{h\in E}h\le d^2$,
+for example $E=\{1,\dots,d\}$. There is a class $a\bmod Q$ with
+$Q\le X^{\epsilon/2}$, depending only on the scale and $E$, on
+which (1) with the following changes holds. Restrict $\mathcal T$
+further to $a=t+c$ in that class, leaving at least $X^{1-\epsilon}$
+starts. Keep the same $B_{G,i}(a)$, and include the factors
+$$
+       \prod_{h\in E}B_{G,h}(a)\,
+       \prod_{m-d\le h\le L} B_{G,h}(a).
+$$
+Raise the resulting product to any power $1\le |v|\le2^d$.
+One can insert up to $d$ arbitrary terms $e(\gamma_j V(t+b_j))$
+with $X|\gamma_j|\le 2^{3d}$ and $I+b_j\subset[X,4X]$.
+Up to $A$ omitted factors $U_k^*$ as in (1), even raised to
+integer powers of magnitude at most $2^d$, are also allowed. The normalized bound is
+$\exp(-\Omega(d))$. As before the entire upper endpoint may
+replace its indicated factors, by taking a prescribed function
+$g(a+G)$ in (6). In particular **every** offset from $1$ to $L$
+can be kept on the upper side, together with both end blocks and
+one offset in $[.1m,.9m]$ on the lower side.
+
+Here is the proof. Use $\lambda$ small enough that $d^2<.1m$.
+For each $h\in E$ take a distinct odd prime $p_h>m$ with
+$2^h\mid p_h-1$ and $\ln p_h=O(h+B)$.
+Indeed take a reduced class $1+u2^h$ modulo $2^{h+\lceil4\log_2 m\rceil}$
+with $m<u\le 2m$ and apply the [least-prime theorem used for
+congruence prescriptions](paired-periodic-lift.md). At most
+$|E|\le2d$ previously chosen primes can block a candidate class.
+Impose $p_h\mid a+h$ by the Chinese remainder theorem. This gives
+$2^h\mid\varphi(a+h)$ on one class of modulus
+$$
+                 Q=\prod_{h\in E}p_h\le\exp(O(d^2)).
+$$
+Decrease $\lambda$ so $Q\le X^{\min(.0001,\epsilon/2)}$.
+The count of $\mathcal T$ in the class is $\gg X/Q$ by the
+four-prime count of Section 2, omitting from the four intervals
+the at most $2d$ primes of $Q$. The reciprocal sums still have
+constant lower bounds, each product times $Q$ is at most
+$X^{.966}$, and the global repeated-prime error $O(X2^{-.005m})$
+is negligible.
+
+Take (6) at $W=m$ with the four-prime mask. Use $g(a+G)$ for the
+upper factors. Truncate the omitted phases after $4d$ further terms
+at error $O(m^{1+o(1)}2^{-3d})$ for a fixed number of them.
+For the remaining terms record hits of all primes through
+$Y=2^{6d}$ on $O(d)$ arguments, including all $a+h$ for $h\in E$.
+The implied constant can depend on $A$. The early lower positions
+reduce exactly
+to $(a+h)F_P(a+h)-\chi(a+h)$ in the phase by the congruences.
+The later or inserted positions are approximated by the formula
+of Section 6 with $F_Y$, at total phase error $O(md2^{-3d})$.
+All of these estimates use the absolute coefficient bound
+$2^{3d}/X$ at those later positions.
+
+Use the point mass expansion of Section 6 on the chosen class,
+taking the data at primes dividing $Q$ as fixed. At the other
+primes the progression parameter still gives uniform residues in
+the independent model. The expansion and its nonnegative error
+bound cost $\exp(O(d^2))$ in total absolute coefficients and
+moduli, using truncation order a large constant times $d$ in
+each prime group. The mean error on the class is
+$O(\exp(-c d)+(Q/X)\exp(O(d^2)))$ for some $c>0$. This error can
+be used on the selected subset since its relative density in
+the class is bounded below.
+
+On each formal record the early exponential has linear frequency
+$$
+                     -v\sum_{h\in E}2^{-h}F_P(a+h),
+$$
+where the products are evaluated on the formal record. The
+possible frequencies lie in a prescribed set of size $\exp(O(d^2))$
+independent of $G$ and the other shifts. Indeed, at each prime
+group the support of the expansion has at most the truncation
+order of primes with nonblank states outside $Q$. Each such prime has at most
+$|E|+1$ states on the early labels alone. Counting just these
+projected records gives the same product bound as in Section 6.
+Primes in $Q$ have their early states fixed. Include all choices
+of $E$ at cost at most $(m+1)^{2d+1}$, and allow (6) for $f$
+multiplied by every one of these linear twists, using (2).
+The upper functions encoding the corresponding blocks also fit
+in this bound. The remaining phase has variation $O(d2^{3d})$.
+Each term is supported on a class modulo at most
+$Q\exp(O(d^2))$. Applying (6) by summation by parts and dividing
+by the selected count costs at most
+$Q\exp(O(d^2)-\kappa m)$. Choosing $\lambda$ sufficiently small
+for all these fixed constants leaves the asserted estimate.
+
+This larger set of retained offsets comes at the cost of selecting
+a progression inside the four-prime sample. In particular it gives
+no information about arbitrary choices of the missing middle terms.
