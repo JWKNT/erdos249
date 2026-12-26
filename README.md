@@ -1244,6 +1244,10 @@ The following arguments study what could make every odd witness expensive.
 
 [A test via a single deletion](deleted-powers.md) puts $C_p=S-1/2-\sum_{r\ge1}\varphi(p^r)2^{-p^r}$. Then $S$ is irrational with finite irrationality exponent if and only if **some** prime $p\ge3$ gives irrational $C_p$ with $\mu(C_p)<p$. For $p=5$, rational $S$ would give $\mu(C_5)=5$ and algebraic irrational $S$ would give $\mu(C_5)\le7/2$. The actual exponent remains unknown.
 
+## Finite tests of shifted multiples
+
+[A single chain of two-dimensional lattices](paired-dyadic-chain.md) tests all binary shifts of a 50-million-term prefix. If $2^b u$ with $u$ odd and positive is a denominator, then $b+2\log_2 u>49\,999\,942$. The estimate also gives a positive distance to every integer for each tested multiple. The [C++ calculation](experiments/paired_dyadic_chain.cpp) uses exact congruences and a uniform bound on rounding errors.
+
 ## Reproduce the finite exclusion
 
 Run `python3 certificate.py 1000000` from this directory. It uses only the standard library. The recorded [output](certificate.txt) identifies the integers by their bit lengths and SHA-256 digests of the unsigned big-endian bytes.
