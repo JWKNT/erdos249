@@ -94,6 +94,8 @@ This is within a bounded number of slots of the threshold from the sharp absolut
 
 [Using two strict pairs at one scale](paired-reciprocal-two.md) gives $d\gg_\epsilon m/\ln m$ exact shifts and an initial valuation of the same order. Taking the difference of the gaps leaves each original comparison unchanged. The full square-root spline has at least $X^{1-\epsilon}$ successful parameters.
 
+[The slope cost of individual zeros](paired-slope-cost.md) is sharp in order. If proportional inputs must cancel at each of $d$ offsets and the slot factors divide the slopes, one integer slope has logarithm $\gg d\ln d$. This holds with arbitrary integer offsets. For offsets bounded by $d^{1.001}$ the divisibility condition can be dropped and only slots with a large prime numerator need a partner.
+
 The [prime-square arithmetic check](experiments/paired_reciprocal_square.py) evaluates 28,060 proper-divisor sums at reduced parameters. With two prime squares it checks 680 exact zero rows, 48 spline valuations and 60 controls across the two references.
 
 ### Alternating sums of the integer labels
