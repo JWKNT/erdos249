@@ -1,12 +1,11 @@
 # Even–odd differences of the actual lists at full length
 
-**Working draft. The full argument still needs independent review.**
-
 The [three-prefix theorem](paired-product-actual.md) detects growth
 at some short length by testing one entering slot. We can force
 growth on the **actual full progression at every large scale**.
 The proof uses no estimates on the omitted phases, no avoidance
-hypothesis and no extra conditions on the gap.
+hypothesis and no extra conditions on the gap. Section 7 explains
+why the argument gives the same bound for the omitted phases.
 
 ## 1. Statement
 
@@ -47,7 +46,8 @@ $$
  T=\lfloor X^{.83}\rfloor,\qquad k=\lceil6K\sqrt B\rceil,
  \qquad J=\lceil k B\rceil,\qquad Y=X2^{-L}.
 $$
-Write $p$ for the uniform admissible $p_*$ and average $j$ uniformly
+Write $p$ for the uniform admissible $p_*$. In the proof $j$ is a
+new translation index, independent of $p$, sampled uniformly
 on $[0,T)\cap\mathbb Z$. We have $b(T+10ND)=o(X)$ since
 $.83+.1/\ln2<1$. For $t\in[2.57X,2.58X]$ take
 $$
@@ -73,13 +73,31 @@ $$
  |\mathbb E_j\psi(j)w(j)|&\ge \epsilon_0:=D^{-.00002}.           \tag{2}
  \end{aligned}
 $$
-Here the construction in that calculation uses $k$ in place of
-its $K$ throughout, independently of the auxiliary prime range.
-Indeed $k=m^{o(1)}$, $kB^2=o(m)$, and
+Here is the selection in detail. On each class of $t\bmod\Pi$,
+$F=F_P(a_j)$ is constant. Its average over classes is
+$\prod_{p\le P}(1-p^{-2})\ge1/2$, so a positive proportion have
+$F\ge1/4$. On each such class, take primes in $[5.145FY,5.155FY]$
+after removing divisors of $G$. The prime number theorem gives
+$\gg Y/B$ primes since the removal costs $O(m/B)$ and $Y/m\to\infty$.
+Split the interval into **$k$ equal pieces** and use the primes in
+a piece containing $\gg Y/(kB)$ of them. Take all $t$ in the class
+with $2\xi=2tF2^{-L}$ in that piece. This selects an interval of
+length $.005X/k$ inside $[2.57X,2.58X]$ before restriction to the
+class. Since $k\Pi=o(X)$, summing over classes gives $\gg X/k$ starts.
+Choose $\gamma_q$ to make $\gamma_q(e(-\xi/q)-1)$ positive real.
+Its value is at least $2\cos(.01/k)$.
+
+In the linked calculation replace the degree throughout by $k$,
+independently of $K$. Indeed $k=m^{o(1)}$, $kB^2=o(m)$, and
 $1\ge\lambda=\sum_{\mathcal Q}1/q\gg 1/(kB)$, so
 $k^2/(Y\lambda)=o(1)$. The change to $T$ still gives
-$k(bT+m)/X=o(1)$. The truncation costs $D^{-\omega(1)}$ in mean
-absolute value by the factorial moment of order $J$. The lower
+$k(bT+m)/X=o(1)$ and $m^{2k}YB/T=o(1)$, as needed when conditioning
+on products of up to $k$ primes. The factorial moment of order $J$
+bounds the mean absolute truncation cost before normalization by
+$$
+          (1+m^2)^k\left(1/J!+m^{2J}/T\right)=D^{-\omega(1)}.
+$$
+The lower
 bound before comparison with $\epsilon_0$ is $(c/(k^3B^2))^k$,
 and
 $$
@@ -103,7 +121,8 @@ $$
  &= S_M(x,\bar x)(j,p)- S_M(x,\bar x)(j+2Rp,p).
  \end{aligned}                                                   \tag{3}
 $$
-This is exact by cancellation of the common terms, and
+This follows by splitting $S_{R+M}$ first at $R$ and then at $M$.
+Only $R$ must be even. In particular
 $|B_R(x)|\le2R$.
 
 For $|f|\le1$ write $\mathcal C_R(f)$ for the maximum of
@@ -282,3 +301,17 @@ All these $s$ lie in $I$. For fixed $j,p$ each output has at most
 eight preimages $t$ since $a$ takes at most four values. Summing
 over $t$ and allowing all $T$ choices of $j$ proves a fraction
 $\gg D^{-.0076}/k\ge D^{-.008}$ as $k=D^{o(1)}$. This proves (1).
+
+## 7. Scope of the argument
+
+Let $Z_\infty(v)$ be the series defining $Z(v)$ with no upper
+cutoff. Then
+$$
+ Z_\infty(v+1)-2Z_\infty(v)=V(v+1)-V(v+G+1)\in\mathbb Z.
+$$
+Replacing $Z$ by $Z-Z_\infty$ leaves $w(j)$ unchanged. It also
+preserves the translation rule, now with
+$U_t(r)=e(D_L(2r)-D_\infty(2r))$ in place of $A_t(r)$.
+Sections 2–6 therefore give (1) for $U$ as well, possibly on
+different pairs $(t,p_*)$. The proof uses no feature that can
+distinguish the two discrepancies.
