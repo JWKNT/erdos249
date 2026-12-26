@@ -40,6 +40,8 @@ For controlled gaps one can determine the leading constant in the root mean squa
 
 [Deleting subsets of interior offsets](paired-interior.md) leaves the entire earlier part of the actual sum intact. For $s\asymp\sqrt m$ chosen offsets, all but an exponentially small fraction of the $2^s$ deletions give exponential cancellation against the omitted phase, including arbitrary linear twists. The exceptional fraction can include the undeleted sum.
 
+[Keeping the whole upper list](paired-gap-correlation.md) gives cancellation against the lower list with one interior offset, its first $(2-o(1))\ln m$ terms and its last $o(\sqrt m)$ terms. This holds in the mean over all starts for $X^{1-o(1)}$ strict pairs representing at least $X^{1/2+\delta-o(1)}$ gaps for some $\delta>0$. The omitted phases at arbitrary translates can stay in the comparison. The proof leaves the remaining middle offsets on the lower side open.
+
 ### Alternating sums of the integer labels
 
 On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
