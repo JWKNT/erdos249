@@ -130,3 +130,12 @@ $$
 Indeed the [simplification of the variance](paired-resonance.md#5-size-of-the-variance-and-a-constant-for-controlled-gaps) gives $v(t)\le v_*+o(1)$. For each fixed $\eta>0$, a positive fraction depending on $\eta$ have $v(t)\ge v_*-\eta$. To see this, retain a sufficiently large fixed number of slots, take $t$ in a sufficiently short fixed final fraction of $I$, and choose $t+m$ in a maximizing residue class for fixed large $z$. Since $Q_X\mid g$, every prime through $z$ divides $G$ eventually, giving the same record on both sides. Conditional on this class the mean loss per retained factor from primes $z<p\le P$ is $O(1/z)+o(1)$ by counting divisibility with probability $1/p+O_{\eta,z}(1/X)$ and using $1-(1-1/p)^2\le 2/p$. Markov's inequality proves the positive fraction assertion. Bounding the exponential average above and below and then letting $\eta$ tend to zero gives the formula.
 
 Thus even the leading constant of the guaranteed deviations is compatible with rationality. No estimate above proves that larger deviations occur more frequently than that prediction permits.
+
+### Integer check of the constant
+
+Run `python3 -B experiments/paired_boundary.py` for the [integer computation](experiments/paired_boundary.py). It gives
+$$
+             0.2742578644923234319264\le C_2
+                         \le 0.2742578644923234319265.
+$$
+At width $k=40$ maximize $\sum_{h=1}^k4^{-h}F_k(a+h)^2$ by choosing a residue at each prime through $k$, allowing every class even at two and three. The common denominator is $(2^k\prod_{p\le k}p)^2$. Further prime factors only decrease the sum, so the search prunes a branch whenever its current integer sum is at most the best completed one. The maximum for these $k$ terms is a lower bound on $C_2$ since each further prime can be assigned residue zero for $a$, avoiding all first $k$ slots. Adding $4^{-k}/3$ bounds the entire remaining tail from above.
