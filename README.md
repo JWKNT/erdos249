@@ -998,6 +998,8 @@ $$
 $$
 for all sufficiently large $K$. The proof uses signed sets of points with equal counts on lines of many slopes. Multiplicativity then isolates a single term. A weighted condition on the remaining shifts would still be needed for irrationality.
 
+[Multiplicative determinants](multiplicative-minors.md) give unconditional ternary interpolation on any $d=o(\sqrt{\ln Y/\ln\ln Y})$ shifts in a fixed polylogarithmic range, with support in fixed proportional intervals at scale $Y$. In particular one can prescribe $F_0=1$ and cancel the next $d-1$ shifts individually. The geometric tail after these shifts is uncontrolled. The [integer verifier](experiments/multiplicative_minors.py) checks the exceptional multiplication and the denominator argument.
+
 [Lifting to prime squares](prime-squares.md) goes beyond the endpoint $c=(\ln 2)/2$ in the preceding construction. One may use more than $2^{R/2}$ consecutive shifts, where $R$ is the largest number of initial odd primes whose product is at most $\ln K$. The proof counts projections modulo prime squares and controls all rational approximations by a common denominator. Section 5 treats a growing number of additional arbitrary shifts.
 
 [The earlier construction](compressed-cube.md) uses a different encoding of the same multiplicative identities. On any fixed proportional interval $[aK,bK]$ with $0<a<b$, one can achieve $F_0=1$ and $F_j=0$ for $1\le j\le d(K)$ **unconditionally at height one**, where $d(K)$ grows faster than every fixed power of $\log\log K$. This number of cancelled shifts is still far too small relative to the column indices for an irrationality proof.
