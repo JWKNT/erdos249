@@ -38,6 +38,8 @@ For controlled gaps one can determine the leading constant in the root mean squa
 
 [Reading individual slots near the cutoff](paired-word-recovery.md) distinguishes the amount of information in the actual and omitted lists at every start. On the full progression the final $m^{3/4}$ slots in one actual list recover the remote index with probability $1-o(1)$ using $O(\sqrt{m/\ln m})$ bits per angular coordinate. At that precision **all** omitted slots of all four lists give at most $2^{-(.8-o(1))m}$ probability of recovery. The required precision on the omitted side has order $\sqrt m$.
 
+[Five-bit readings of signed prefix sums](paired-prefix-recovery.md) on a grid of $O(\sqrt m)$ consecutive starts and $O(\sqrt m)$ shortened lengths also recover the row, despite an arbitrary small constant fraction of corruptions. This uses $O(m)$ bits in total. Even on the same grid of starts, all four omitted lists **at the original cutoff** read to $o(\sqrt m)$ bits per slot give exponentially small recovery probability. At the shortened cutoffs the omitted lists would include the intervening terms. The single prescribed first harmonic remains open.
+
 ### What can be separated inside the actual lists
 
 [Marking one interior argument](paired-product-overlap.md) and retaining every term whose totient argument divides it gives an unconditional distinction. On a positive fraction of each parity at almost every start, the projected actual phase has circle discrepancy $O(X^{-.005})$. The projected omitted angle is $O(X^{-.43+o(1)})$. The complementary terms could still cancel the marked contribution.
