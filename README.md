@@ -86,6 +86,8 @@ For the [complete coprime counts with one site free](paired-coprime-spread.md), 
 
 [Smoothed coprime counts](paired-smoothed-lift.md) give a density-one version without a prescribed CRT class. A weighted second moment bounds the sum of absolute smoothing errors on average by $O(m^{\sqrt2-1/2})$. With two Möbius factors the cutoff is $O(\sqrt X/m^{.23604-\epsilon})$ outside a vanishing fraction of starts. This controls the approximation error and leaves the fractional part of the sum open.
 
+[One fixed two-factor Möbius formula](paired-mobius-error.md) gives a smaller cutoff $Y=\sqrt X e^{-r/2}$ with error $O(e^{-r})$ on a density-one set of starts for $(\ln m)^2\le r=o(m^{.07925})$. Both signs of the individual slot error have matching frequency bounds. [Correcting the formula from the prime powers through $Y$](paired-mobius-correction.md) extends the paired estimate to $r=o(m^{2/3})$. The smallest possible single-slot error rate for exact prediction from this information is asymptotic to $(r/\ln X)^2$. These results leave the fractional part of the corrected sum open.
+
 ### Other tests on the same pair
 
 [A two-step comparison modulo three](paired-mod-three.md) detects a forbidden reading within five steps if two centered proper-divisor labels differ. The lists have $m+O(1)$ terms. Multiplicativity makes both entering differences zero modulo three at suitable endpoints. The [finite recurrence check](paired-mod-three.md#3-checking-the-previous-finite-detections) also explains both earlier joint detections and identifies the limitation of that mechanism for longer lists.
