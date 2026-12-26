@@ -43,6 +43,8 @@ On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alter
 
 [A local coefficient rule](paired-local-sieve.md) uses nonnegative multiplicities and proper divisors at most $2\sqrt X$ on disjoint lists. It allows one neighboring input, even complementary divisors and growing multiplicities, outside the earlier denominator obstruction. The [finite conversion check](experiments/paired_local_sieve.py) covers all 8,102 inputs in its range. This reduces the queried totient arguments and leaves the cancellation problem open.
 
+[Prescribing powers of two on the pair](paired-periodic-lift.md) forces a half-integer contribution at $X^{1-c^2-o(1)}$ starts for $0<c<\sqrt{.4736\cdot55/82}$. The remaining sum counts coprime integers and uses Möbius values only through $O(\sqrt X\,2^{-c\sqrt m/2})$ with at most two Möbius factors per term. Rationality would require this remaining sum to approach a half-integer on all selected starts. The divisor tests still involve the original large inputs.
+
 ### Other tests on the same pair
 
 [A two-step comparison modulo three](paired-mod-three.md) detects a forbidden reading within five steps if two centered proper-divisor labels differ. The lists have $m+O(1)$ terms. Multiplicativity makes both entering differences zero modulo three at suitable endpoints. The [finite recurrence check](paired-mod-three.md#3-checking-the-previous-finite-detections) also explains both earlier joint detections and identifies the limitation of that mechanism for longer lists.
