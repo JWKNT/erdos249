@@ -2,6 +2,8 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[A disjoint-list bias test](paired-disjoint.md) uses only nontrivial proper divisors below $40X/m$ for a fixed strict odd pair. Avoidance forces a cosine average above $.63$. Irrationality would force a value at most $1/2+o(1)$ at unbounded scales. The [finite check](paired-disjoint.md#6-a-finite-comparison-on-518-disjoint-intervals) certifies a separation on 518 disjoint intervals with explicit tail bounds. The unbounded-scale separation remains open.
+
 [A two-step comparison modulo three](paired-mod-three.md) detects a forbidden reading within five steps if two centered proper-divisor labels differ. The lists have $m+O(1)$ terms. Multiplicativity makes both entering differences zero modulo three at suitable endpoints. The [finite recurrence check](paired-mod-three.md#3-checking-the-previous-finite-detections) also explains both earlier joint detections and identifies the limitation of that mechanism for longer lists.
 
 [A joint test on the actual small-prime record](paired-profiles.md) bounds every signed combination of consecutive trials. At $m=19$ two blocks passed all four individual inequalities but violated the joint bound. The [exact check](paired-profiles.md#4-a-finite-test-where-two-trials-detect-more-than-either-alone) confirmed forbidden outputs 4 and 5 on the same odd pair. At large scales the attainable future sums fill the predicted region to vanishing error. We still need violations by the actual integer residues at unbounded scales.
