@@ -54,6 +54,8 @@ On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alter
 
 [Prescribing powers of two on the pair](paired-periodic-lift.md) forces a half-integer contribution at $X^{1-c^2-o(1)}$ starts for $0<c<\sqrt{.4736\cdot55/82}$. The remaining sum counts coprime integers and uses Möbius values only through $O(\sqrt X\,2^{-c\sqrt m/2})$ with at most two Möbius factors per term. Rationality would require this remaining sum to approach a half-integer on all selected starts. The divisor tests still involve the original large inputs.
 
+For the [complete coprime counts with one site free](paired-coprime-spread.md), almost every integer $k$ in $[c\sqrt m,.3\sqrt m]$ for fixed $0<c<.3$ gives at least $X^{1-k^2/m-o(1)}$ starts where the residual is at distance at least $1/4-1/m$ from any prescribed center. The starts retain the other prefix divisibilities. The proof needs variation in the last site's totient modulo $2^k$, which the half-integer condition removes.
+
 [Smoothed coprime counts](paired-smoothed-lift.md) give a density-one version without a prescribed CRT class. A weighted second moment bounds the sum of absolute smoothing errors on average by $O(m^{\sqrt2-1/2})$. With two Möbius factors the cutoff is $O(\sqrt X/m^{.23604-\epsilon})$ outside a vanishing fraction of starts. This controls the approximation error and leaves the fractional part of the sum open.
 
 ### Other tests on the same pair
