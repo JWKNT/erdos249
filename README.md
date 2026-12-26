@@ -74,6 +74,8 @@ This is within a bounded number of slots of the threshold from the sharp absolut
 
 [An explicit inverse](multiplicative-explicit.md) with $O(d^2)$ offsets has total coefficient mass $\exp(O(d\ln(2d)))$ and allows a common multiplier with logarithm $O(d^3)$. The [exact check](experiments/multiplicative_inverse.py) verifies a short two-row inverse and tests 720 field specializations of the linear range.
 
+[A determinant on intact integer labels](paired-spline-block.md) survives both progression differences and alternating weights with a cubic spline. For $d\asymp\sqrt{m/(B^{3/2}\sqrt{\ln B})}$ it gives exact valuations $1,\ldots,d+1$ at consecutive shifts on $X^{1-o(1)}$ parameters. The entering half-totient totals vanish identically on the intervening block. The real tail estimate still allows the odd integer required by rationality.
+
 ### Alternating sums of the integer labels
 
 On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
