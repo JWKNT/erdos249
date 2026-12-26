@@ -194,3 +194,87 @@ $$
                    \qquad\text{through }4X .
 $$
 This proves (3). On each slot $Y=o(X)$, so only the unit and nontrivial proper divisors occur as Möbius arguments. Summing the cutoffs over $h>H$ through $2m$ preserves the same order as the first cutoff. The estimate (1) controls the error in (2) and leaves open the fractional part of the actual smoothed sum.
+
+## 7. Signed errors on consecutive starts
+
+There is further cancellation across starts. Use $D_h=2^h/T$ with fixed $1\le T\le m^2$. For an integer $u$ put
+$$
+ \mathcal E(u)=\sum_{\substack{h\in\mathbb Z\\u+h\ge1}} E_{D_h}(u+h),
+ \qquad
+ \mathcal E_{>H}(u)=\sum_{h>H} E_{D_h}(u+h)
+$$
+where $H$ is as in (2) and the second sum is used at positive $u$. Average over the scan of $t$ in Section 1. For any integers $-X\le l<r\le X$ and either $\nu=0$ or $\nu=G$,
+$$
+ \begin{aligned}
+ \mathbb E_t\left|\sum_{j=l}^{r-1}\mathcal E(t+\nu+j)\right|
+       &\ll m^{1-\lambda},\\
+ \mathbb E_t\left|\sum_{j=l}^{r-1}\mathcal E_{>H}(t+\nu+j)\right|
+       &\ll m^{1-\lambda}+(r-l)\ln m .
+ \end{aligned}                                                 \tag{13}
+$$
+The same estimates hold for the difference between the two sides of the pair. They are uniform in the endpoints, with no maximum inside the average. The first bound is independent of the length. The second sum has an explicit boundary term, which can be subtracted to recover that independence.
+
+**A primitive on the dyadic scales.** Put
+$$
+ j_0(v)=\frac{\{v\}(1-\{v\})}{v},\qquad
+ P_D(a)=\sum_{d\mid a}\mu(d)j_0(a/(Dd)).
+$$
+Then $g(v)=j_0(2v)-j_0(v)$ by Section 2, so
+$$
+                 E_{D_h}(a)=P_{D_{h-1}}(a)-P_{D_h}(a).         \tag{14}
+$$
+We claim the following analogue of (1),
+$$
+ \frac1X\sum_{X\le a\le4X}\sup_{T>0}
+                  \sum_{h\in\mathbb Z}|P_{2^h/T}(a)|
+                   \ll m^{1-\lambda}.                         \tag{15}
+$$
+
+To prove it, write $j_0(e^v)=U(v)+V(v)$ with $V(v)=\min(1,e^{-v})$. The function $U$ is Lipschitz and $O(e^{-|v|})$, so Sections 3–5 give the upper bound in (1a) for its contribution. For $a>1$ the function
+$$
+                    V_a(v)=\sum_{d\mid a}\mu(d)V(v-\ln d)
+$$
+vanishes for $v\le0$ and decays exponentially at positive infinity for fixed $a$. Differentiating and taking Fourier transforms gives
+$$
+            \widehat V_a(\xi)=
+              -\frac{\prod_{p\mid a}(1-p^{-i\xi})}
+                     {i\xi(1+i\xi)}\qquad(\xi\ne0).
+$$
+Its singularity at zero is removable. Apply (8) to $V_a$, which is continuous and has an absolutely integrable transform. On $|\xi|\ge1$ the bound (10) suffices since $(1+|\xi|)^{4/3}/|\xi(1+i\xi)|^2$ decays like $|\xi|^{-8/3}$.
+
+For $1/m\le|\xi|\le1$, the proof of (10) gives
+$$
+ \frac1X\sum_{X\le a\le4X} B_\xi(a)
+              \ll m^{2y-1}|\xi|^{2y}.                          \tag{16}
+$$
+Here $B_\xi$ in (16) is the multiplicative weight of Section 4. Indeed (11) and (12) give the factor $|\zeta(1+1/\ln(4X)+i\xi)|^{-2y}$, which is $O(|\xi|^{2y})$ near the pole in this range. Away from the pole use (10). The integral against $|\xi|^{-2}$ is $O(m^{2y-1})$ since $2y>1$. For $|\xi|\le1/m$ use $\omega(a)\ge1$ and $|1-p^{-i\xi}|\le|\xi|\ln p$ to get
+$$
+ B_\xi(a)\le (m|\xi|)^2\prod_{p\mid a} y(\ln p/m)^2 .
+$$
+The product has mean $O(1/m)$ by (11), since $\sum_{p\le4X}(\ln p)^2/p\ll m^2$ and the local factors are uniformly bounded for $p\le4X$. The integral on this last range therefore costs $O(1)$.
+
+Together these give the upper bound in (1a) for the primitive. For $1\le T\le2$, the tails $|h|>2m$ again cost $O(\tau(a)/X)$ in absolute sum. At negative $h$ use $j_0(v)\le1/v$, and for large positive $h$ use $P_{D_h}(a)=-\varphi(a)/D_h$ when $D_h>a>1$ by $\sum_{d\mid a}\mu(d)=0$. The same Cauchy–Schwarz argument as in Section 5 proves (15).
+
+**Telescoping in the start.** Define
+$$
+ C(u)=\sum_{\substack{h\in\mathbb Z\\u+h\ge1}} P_{D_h}(u+h),
+ \qquad C_{>H}(u)=\sum_{h>H}P_{D_h}(u+h)
+$$
+on the ranges used in (13). The tails $|h|>3m$ cost $o(1)$ uniformly. Indeed for $h<-3m$ the absolute value of a term is at most $D_h\sum_{e\mid u+h}1/e\ll m2^h$, and for $h>3m$ it is at most $(u+h)T2^{-h}$. For $|h|\le3m$ and either endpoint $i=l,r$, the arguments $t+\nu+i+h$ lie in $[X,4X]$ and are injective in $t$. By (15),
+$$
+ \mathbb E_t\big(|C(t+\nu+i)|+|C_{>H}(t+\nu+i)|\big)
+                         \ll m^{1-\lambda}.
+$$
+Reindexing (14) gives exact identities
+$$
+ \begin{aligned}
+ \mathcal E(u)&=C(u+1)-C(u),\\
+ \mathcal E_{>H}(u)&=C_{>H}(u+1)-C_{>H}(u)+P_{D_H}(u+H+1).
+ \end{aligned}
+$$
+The lower endpoint $u+h=1$ in the first sum is preserved by the change $(u,h)\mapsto(u+1,h-1)$. The last term of the second identity has mean absolute value $O(\ln m)$ at each translated start. In fact $j_0(v)\le\min(1,1/v)$, so counting complementary divisors bounds this mean by
+$$
+             \ll\sum_{e\le4X}\frac1e\min(1,D_H/e)
+               \ll 1+\ln(1+D_H)\ll\ln m.
+$$
+Summing the identities over the interval of starts proves (13).
