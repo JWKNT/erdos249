@@ -2,6 +2,8 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[Typical size and the transition in binary digits](paired-typical.md) identify the first unmatched prime governing most bounded residues. Under avoidance the limiting distribution at one binary modulus is half concentrated at zero and half uniform. The [short-interval dichotomy](paired-typical.md#6-a-local-dichotomy-for-the-median) gives a test using only the integer proper-divisor lists. Rationality would put half the starts below a specified threshold in every such interval, while irrationality would force intervals with none at unbounded scales.
+
 [How much the boundary can change with fixed interior data](paired-markers.md) shows that an interval of normalized values of length $\gg1/\ln m$ is attainable to accuracy $2^{-\Omega(\sqrt m)}$ while fixing the high bits in both windows, the full valuations through a constant times $m$ and a prescribed modulus of the start. Under avoidance the remaining bits would have to reproduce this variation.
 
 [Mean square and signed average](paired-mean.md) give a smaller scale for typical comparisons and a signed prediction sensitive to the two ends of the scan. [Removing small primes](paired-rough.md) gives a version with nonnegative multiplicities in each window, using only totient arguments through $4X/J^{1/4-o(1)}$ and a smaller mean threshold.
