@@ -298,3 +298,33 @@ $M/w\gg m^{2+8\epsilon}/B$ the union still costs $o(1)$.
 This proves (4). The discrepancy bounds the first harmonic
 up to an absolute factor by integration by parts, and (5)
 then gives the comparison claimed above.
+
+## 5. An exact finite check
+
+Run `python3 -B experiments/paired_one_priority.py` for the
+[128-row example](experiments/paired_one_priority.py) from the
+[disjoint test](paired-disjoint.md#6-a-finite-comparison-on-518-disjoint-intervals).
+The illustrative bands here use slots $9$ through $16$ and
+$\max(7,Y_s/512)<p\le\min(256,Y_s/4)$. One ordering with
+seed 249 was used at all twelve starts and four possible choices
+of endpoint. Among the 6,144 lists, the script counts 29,792
+candidate occurrences and nine uses of the fallback. At both
+cutoffs $16,23$ and both references all 24,576 comparisons
+remove exactly one summand. The earliest subsequent occurrence
+in any of these lists is at slot 86,565 and
+$|U-U'|\le2^{-86548}$.
+
+The following upper bounds hold for **each** of $\Theta,A',A'-U'$
+across all these tests.
+
+| Record | Mean conditional discrepancy below |
+|---|---:|
+| None | $.196$ |
+| $r$ modulo 16 | $.475$ |
+| First four fractional bits of intact $A$ | $.478$ |
+
+For the last record the conditional discrepancy of $A$ itself
+exceeds $.947$ throughout. The discrepancy checks use integer
+arithmetic and the error bound after 80 slots. The finite
+experiment uses reduced parameters and does not test the
+asymptotic rates.
