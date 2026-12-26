@@ -2,6 +2,8 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[Alternating sums on length-$m$ lists](paired-alternating.md) have omitted tails of root mean square $O(1/\sqrt{m\ln m})$ even without dividing by the number of pairs. A [smooth weight](paired-smooth-alternating.md) gives a power saving and a uniform $O(1/\ln m)$ bound. Rationality transfers these estimates to the centered labels. A [finite check](paired-alternating-finite.md) on 564 disjoint lists gives $14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
+
 [Using all twelve offsets](paired-bootstrap.md) gives $\min_{n,j} C_i(n,j)\le\rho+o(1)$ unconditionally for each reference separately, matching the prediction under rationality. Irrationality would force minima at most $o(1)$ at unbounded scales. [The frequency bound](paired-density.md) puts a positive proportion below $\rho+\epsilon$ for each fixed $\epsilon>0$. One excess above $\rho+\epsilon$ in the modulus of the remote mean forces $\gg_\epsilon N$ distinct forbidden readings.
 
 [The limiting bias from omitted primes](paired-poisson.md) is $\rho=\exp(-1/(8\ln2))=0.83498887288\ldots$. The four contributions at each slot give an unconditional Fourier estimate for the omitted sum. Rationality would force $C_i=\rho+o(1)$ uniformly. Nine-time avoidance alone forces $C_i>.832$ for all sufficiently large scales.
