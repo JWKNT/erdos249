@@ -9,8 +9,8 @@ characteristic, including two.
 One application is an exact identity on a family of reciprocal starts.
 It leaves a single freely varying input at a designated offset and
 cancels all other offsets in a prescribed block, identically in the
-parameter. The identity gives no useful bound yet on the sizes or
-ratios of the slopes. We give the result directly for the series and
+parameter. An [explicit construction on a larger interval](multiplicative-explicit.md)
+gives size bounds for the slopes. We give the result directly for the series and
 specify which paired conclusions follow.
 
 ## 1. Statement

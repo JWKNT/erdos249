@@ -66,6 +66,8 @@ This is within a bounded number of slots of the threshold from the sharp absolut
 
 [Integral multiplicative interpolation](multiplicative-inverse.md) gives a Laurent right inverse over the integers for the normalized totient monomials on $d$ consecutive shifts using offsets from $3$ through $33d$. It isolates one freely varying actual totient and cancels every other offset in the block identically. The odd endpoint survives the original signed gap for $\gg_d X/\ln X$ choices. The slopes need not stay in the scan, and their size prevents the absolute tail estimate from giving a contradiction.
 
+[An explicit inverse](multiplicative-explicit.md) with $O(d^2)$ offsets has total coefficient mass $\exp(O(d\ln(2d)))$ and allows a common multiplier with logarithm $O(d^3)$. The [exact check](experiments/multiplicative_inverse.py) verifies a short two-row inverse and tests 720 field specializations of the linear range.
+
 ### Alternating sums of the integer labels
 
 On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
