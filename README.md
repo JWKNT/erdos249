@@ -2,6 +2,8 @@
 
 The target is $S=\sum_{n\ge1}\varphi(n)/2^n$. **Unresolved.** See the [problem and research survey](https://erdosproblems.ai/wiki/problems/irrationality/E0249). These are working proofs and reproducible calculations. They have no external peer review or claim of priority.
 
+[Comparing smooth residue classes](paired-smooth-means.md) gives an absolute error $X^{o(1)}$ on each sum of omitted phases against the same independent-prime integral. For the actual disjoint lists, rationality would force class means to agree within $X^{-.1+o(1)}$ for all $P$-smooth $q\le X^{.7}$. A power-sized discrepancy in the sums would supply many forbidden readings. We lack a lower bound of that size.
+
 [How small can the totient arguments be?](paired-sieve-span.md) Combining translated readings of the same odd pair gives an irrationality criterion with nonnegative divisor multiplicities and arguments $O(X^{3/4}/m^{1/4})$ on disjoint lists. Allowing signed multiplicities gives $O(\sqrt{Xm})$. The [denominator bound](paired-sieve-span.md#5-the-cost-of-nonnegative-multiplicities) explains the cost of positivity in this method. An [explicit construction](paired-sieve-span.md#6-explicit-shifts-without-a-subset-search) avoids the large subset search at intermediate cutoffs.
 
 [A disjoint-list bias test](paired-disjoint.md) uses only nontrivial proper divisors below $40X/m$ for a fixed strict odd pair. Avoidance forces a cosine average above $.63$. Irrationality would force a value at most $1/2+o(1)$ at unbounded scales. The [finite check](paired-disjoint.md#6-a-finite-comparison-on-518-disjoint-intervals) certifies a separation on 518 disjoint intervals with explicit tail bounds. The unbounded-scale separation remains open.
