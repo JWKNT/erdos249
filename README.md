@@ -82,6 +82,8 @@ This is within a bounded number of slots of the threshold from the sharp absolut
 
 [Using two strict pairs at one scale](paired-reciprocal-two.md) gives $d\gg_\epsilon m/\ln m$ exact shifts and an initial valuation of the same order. Taking the difference of the gaps leaves each original comparison unchanged. The full square-root spline has at least $X^{1-\epsilon}$ successful parameters.
 
+The [prime-square arithmetic check](experiments/paired_reciprocal_square.py) evaluates 28,060 proper-divisor sums at reduced parameters. With two prime squares it checks 680 exact zero rows, 48 spline valuations and 60 controls across the two references.
+
 ### Alternating sums of the integer labels
 
 On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
