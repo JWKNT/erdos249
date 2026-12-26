@@ -44,6 +44,10 @@ For controlled gaps one can determine the leading constant in the root mean squa
 
 [Keeping the whole upper list](paired-gap-correlation.md) gives cancellation against the lower list with one interior offset, its first $(2-o(1))\ln m$ terms and its last $o(\sqrt m)$ terms. This holds in the mean over all starts for $X^{1-o(1)}$ strict pairs representing at least $X^{1/2+\delta-o(1)}$ gaps for some $\delta>0$. The omitted phases at arbitrary translates can stay in the comparison. On at least $X^{1-\epsilon}$ selected starts one can keep both lower end blocks of length $c_\epsilon\sqrt m$ with error $\exp(-\Omega_\epsilon(\sqrt m))$. The other middle offsets on the lower side remain open.
 
+[Exact interpolation on the odd pair](paired-block-interpolation.md) gives a loss of at least $X^{-o(1)}$ from perfect prediction by the omitted phase after **every** nontrivial deletion with few boundaries, except removal of the integral first term alone. There are strict pairs at every large scale allowing $\lfloor\sqrt m/\ln m\rfloor-1$ boundaries. The intact comparison remains exceptional.
+
+[An integer construction on intact lists](paired-block-interpolation.md#7-exact-cancellation-on-intact-weighted-blocks) gives disjoint trials with signs in $\{-1,0,1\}$, current sum one and exact cancellation on each of up to $\lfloor\sqrt m/\ln m\rfloor-2$ prescribed consecutive blocks through $\lfloor(2-\epsilon)m\rfloor$. Rationality would force an odd integer in the remaining tail. The construction itself can give a tail of $1+o(1)$ unconditionally.
+
 ### Alternating sums of the integer labels
 
 On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
