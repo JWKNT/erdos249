@@ -34,6 +34,12 @@ The [uniform upper bound](paired-product-upper.md) for the omitted phases on eve
 
 For controlled gaps one can determine the leading constant in the root mean square over starts in two settings. With $N=\lfloor X^{.8}\rfloor$ and the auxiliary prime enlarged to $[\exp(R),2\exp(R)]$, $R=m/\sqrt{\ln m}$, [the lower bound](paired-product-variable.md) and [the upper bound](paired-product-rms.md) give $\exp((\ln2/10+o(1))R)$ for almost every such prime. With the original auxiliary prime, any fixed length exponent $0<\theta<(1-.1/\ln2)/2$ gives [the corresponding constant](paired-product-rms.md#7-shorter-intervals-with-the-original-auxiliary-prime) $\theta\ln2/8$. These are estimates for the omitted phases and would apply to the actual lists under rationality.
 
+### What can be separated inside the actual lists
+
+[Marking one interior argument](paired-product-overlap.md) and retaining every term whose totient argument divides it gives an unconditional distinction. On a positive fraction of each parity at almost every start, the projected actual phase has circle discrepancy $O(X^{-.005})$. The projected omitted angle is $O(X^{-.43+o(1)})$. The complementary terms could still cancel the marked contribution.
+
+[Deleting subsets of interior offsets](paired-interior.md) leaves the entire earlier part of the actual sum intact. For $s\asymp\sqrt m$ chosen offsets, all but an exponentially small fraction of the $2^s$ deletions give exponential cancellation against the omitted phase, including arbitrary linear twists. The exceptional fraction can include the undeleted sum.
+
 ### Alternating sums of the integer labels
 
 On [length-$m$ lists](paired-alternating.md#1-statement), let $A_M$ be the alternating sum of $M$ individually centered differences, with each integer label divided by $2^m$. Write $E_M$ for the corresponding signed sum of truncation errors. Rationality would give $A_M=E_M$ exactly at all sufficiently large scales. The [finite test](paired-alternating-finite.md) on 564 disjoint lists gives $|A_M|>14.789$ against an avoidance upper bound of $5.556$, without evaluating the omitted divisor sums.
