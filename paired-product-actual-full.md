@@ -409,3 +409,31 @@ $24.180$ and $28.604$, respectively. Thus at least **13** and **15**
 distinct remote pairs must hit. Direct evaluation finds all 128 pairs
 hit in each row. These finite discrepancies go in both directions.
 They do not establish separation at unbounded scales.
+
+### All admissible starts for the second step
+
+Run [the census](experiments/paired_product_census.py) with
+`python3 -B experiments/paired_product_census.py`. For $P=7$,
+$H=140$ and $N=128$, allowing all twelve offsets and requiring room
+for the nine readings at every remote start gives $137676$ choices
+of $s$. These are enclosures of the means over those choices.
+
+| Cutoff | Mean of $\mathcal A^2$ | Mean of $\mathcal U^2$ |
+|---:|---:|---:|
+| 16 | $[125.0022,125.0026)$ | $[129.5587,129.5591)$ |
+| 22 | $[129.3448,129.3453)$ | $[5.8166,5.8168)$ |
+| 23 | $[131.2763,131.2768)$ | $[.7730,.7731)$ |
+
+The census evaluates $V$ by the sieve identity. It splits the first
+36 fractional bits of each turn into three blocks of twelve and
+multiplies their approximated exponentials in exact fixed-point
+arithmetic. By the previous component estimate the complex error
+per term is at most
+$$
+ (1+2\cdot10^{-8})^3-1+7\cdot2^{-36}+42X2^{-60}<7\cdot10^{-8}.
+$$
+The sum is updated along the step $6H$ using its two endpoints.
+At cutoff 16 at least 37,032 starts have $\mathcal A-\mathcal U>4.25$
+and at least 39,837 have $\mathcal U-\mathcal A>4.25$. Each forces
+three or more hitting pairs since the rotation allowance is below
+$1/4$ even at $j=11$. Different choices of $s$ can reuse the same hits.
