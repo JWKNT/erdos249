@@ -16,6 +16,8 @@ $$
 | Rationality | $C_i=\rho+o(1)$ uniformly. |
 | Irrationality | At unbounded scales each reference has a minimum at most $500/\ln m$. |
 
+[On the unchanged lists at frequency one](paired-intact-row-signs.md), every $2h+2$ consecutive starts contain a start where **the same $10^{-7}N/\sqrt{\ln m}$ or more rows** give both cosine gains at least $.28$ times the respective circular discrepancies between the actual and omitted phases. This holds at every legal gap and step. The proof follows the same remote point at two different reference pairs. Other rows can have negative gains, and the lower bound allows exact agreement.
+
 [An exact simultaneous comparison](paired-intact-simultaneous.md) holds **unconditionally** at frequency one. In every interval of length $\omega(Nm^3h_0)$, $h_0=2\Pi$, for all but $o(1)$ of the legal auxiliary primes there is a common start with **both** $C_i\le C_i^o$. The start may depend on the prime. If a positive proportion of primes never yield a simultaneous gain above $1/N$, then **every** prime has exponentially close row phases for reference zero in the interior and simultaneous comparisons on at least $1/4-o(1)$ of starts. Exact agreement remains possible.
 
 [A lower bound in terms of the actual discrepancies](paired-intact-relative.md) uses the largest circular row error $\Delta_i$ for each reference over **all steps** on the middle half of an interval $I$ as above. For almost every legal prime there is a single start in $I$ with **both** $C_i^o-C_i\ge\min(1/N,2^{|I|/5}\Delta_i)$. Both gains can also use $\Delta_0$. This preserves every row and both cutoffs. Proving a nonzero discrepancy on unbounded scales remains open.
