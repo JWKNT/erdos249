@@ -245,3 +245,162 @@ deviation at most $B^{2/3}$ eventually off that exceptional set.
 
 In these examples neither selecting the list nor computing the
 rank uses a totient or any comparison measurement.
+
+## 6. Selection among all significant terms
+
+The [two-part argument](paired-active-divisors.md#9-every-proper-partition-gives-two-long-words)
+lets us use **every active term** in this result. In particular
+the one-deletion list may consist of the last $K$ complementary
+divisors in increasing order for any $K\to\infty$ present with
+high probability. These are the smallest active indices $n/d$. The
+complements may use primes outside the range of Section 1.
+
+Use $\mathcal I,Y_d,Y_0,\mathcal D$ from
+[the active site](paired-active-divisors.md#1-statements), with the same fixed
+interior slot $j$, $P=m/10$ and scan of $t$. Put
+$D=(\mathcal D,[Y_0]_q)$, where $q=o(m)$ now denotes the
+word length of the site total, independent of the prime in (2). Choose from $D$ an
+ordered list of $K=K(D)$ distinct subsets
+$S_1,\ldots,S_K$ of $\mathcal I$. Allow all subsets, even the empty one.
+Assume $s=s(D)$ satisfies
+$2^s/K\to0$ in probability. Use defaults on failures of total
+probability $o(1)$.
+
+For $Z_u=\sum_{d\in S_u}Y_d$, we have
+$$
+ \boxed{\quad
+ \mathbb E_t\sup_{\theta\in\mathbb R}
+ d_{\rm TV}\left(
+    \frac1K\sum_{u\le K}\delta_{[\theta-Z_u]_s},
+           {\rm Unif}_{2^s}\right)=o(1).
+ \quad}                                                        \tag{6}
+$$
+The rotation may use **all** the observations. The conclusion is
+uniform in the choice rule. One may also let the rule depend
+on $w=o(m)$ arbitrary additional bits of $t$ under the stronger
+hypothesis $2^{s+w}/K\to0$ in probability.
+
+The conclusions for the selector in (2) hold on this
+larger family. For example, with $M=|\mathcal I|$, choosing
+all singletons gives $\lfloor\log_2 M-a_m\rfloor$ bits and
+all nonempty subsets give $M-\lceil a_m\rceil$ bits for any
+sufficiently slowly diverging $a_m$. Here
+$M=m^{\ln2+o(1)}$ in probability. Masks can involve large
+complementary primes and the rank can use their recorded order.
+
+### The coefficient test
+
+If $q>0$ and the list contains both the empty and full masks,
+omit the empty one **in the empirical estimate**. This changes
+TV by at most $1/K=o(1)$ in probability. For $u\ne v$ and
+$0<|l|\le X^{o(1)}$, every phase
+$$
+                 c_0Y_0+l(Z_u-Z_v),\qquad |c_0|\le X^{o(1)}
+$$
+with integer frequencies has some nonzero active coefficient on
+the retained boxes of
+[Section 9 of the active proof](paired-active-divisors.md#9-every-proper-partition-gives-two-long-words).
+Use $c_0=0$ when $q=0$. Indeed for $q>0$ the mask difference
+is nonconstant by construction.
+In particular the power saving of [the monomial estimate](paired-active-divisors.md#3-the-maximal-surviving-monomial) holds for every such
+off-diagonal on the retained boxes. **Without** the site word
+one can immediately divide by $l$ at $c_0=0$, dispensing with
+the coprimality argument. The proof also works for coefficient
+vectors of height $H=P^{o(1)}$ in place of binary masks using
+height $4H$ in the no-relation condition. For $q>0$ require
+distinct vectors modulo constant vectors.
+
+### A positive bound for the empirical energy
+
+Discard failures of $|\mathcal I|\le m^{.75}$ once, and
+restrict to $2^{s+w}/K\le\alpha_m$ with $\alpha_m\downarrow0$
+slowly. In the binary case $K\le 2^{m^{.75}}$. For the signed vectors the number of possibilities also has
+a deterministic cap $X^{o(1)}$ on the retained set, since
+$(2H+1)^{m^{.75}}=X^{o(1)}$.
+Put
+$$
+ U=2^s,\qquad L=\lceil\alpha_m^{-1/3}\rceil,\qquad F=UL,
+ \qquad \mu=K^{-1}\sum_{u\le K}\delta_{Z_u\bmod1}.
+$$
+Take a deterministic $F_{\max}=X^{o(1)}$ dominating $F$ and let
+$H_*=\lceil m F_{\max}^2\rceil$. On the retained inputs the
+energy of interest is
+$$
+ \mathcal E=\sum_{0<|l|\le H_*}
+    \left|\frac{\sin(\pi l/F)}{\pi l/F}\right|^2
+                           |\widehat\mu(l)|^2 .
+$$
+We claim that its expectation **with the retained indicators**
+is $O(\alpha_m L)+o_\rho(1)$. A separate qualitative error
+per mode would be insufficient.
+
+Use positive upper bounds for exact records as follows.
+Keep the cell and input residue separate. For each group of
+hits of the prime record use its usual order $d_i$, discarding
+actual counts above $d_i$ once. For a prescribed pattern with
+at most $d_i$ hits require its hits and majorize absence of
+further hits by the even Bonferroni sum through $2d_i$.
+These products are nonnegative. If there are $N$ true hits
+in a group, the sum of its majorants over prescribed patterns
+is at most
+$$
+ 1+\sum_{h=0}^{d_i}\binom Nh\binom{N-h}{2d_i+1}
+ \le 1+\sum_{b=2d_i+1}^{3d_i+1}2^b\binom Nb .
+$$
+The product of these bounds has mean at most $1+o(1)$ by the
+[record factorial estimates](paired-odd-resampling.md#2-finding-both-primes-after-selection).
+Tripling the orders still costs $X^{o(1)}$ in all CRT rounding
+and formal terms.
+
+For each digit of $Y_0$ use a nonnegative majorant obtained
+by enlarging its interval by $2^{-q}/10$ on both sides and
+convolving with a Fejér kernel of order $\lceil m^2 2^q\rceil$,
+dividing by the kernel mass inside that radius. Their pointwise
+sum is bounded by three by overlap. Omit this step if $q=0$.
+For arbitrary extra messages sum over their at most $2^w$
+possible labels, ignoring the actual message indicator.
+The box data in $\mathcal D$ are held fixed. On each formal
+record use its prescribed energy, or zero for invalid lists and
+parameters. This majorizes the true retained energy by positivity.
+
+Expand the squares and the record majorants. Every off-diagonal
+has a nonzero active coefficient by the preceding coefficient test. The signed expansion
+has $X^{o_\rho(1)}$ terms including all masks, frequencies, digit
+labels and residue splits, so the box saving makes their total
+$o_\rho(1)$. For the diagonal keep the original positive
+majorants. By Parseval on an interval of length $1/F$, the
+sum of the squared sinc weights over all integers is $F$.
+Thus the diagonal is at most $F/K\le\alpha_m L/2^w$ per
+formal choice. The preceding mean bounds prove the claim.
+All exceptional exposures were discarded before this calculation.
+
+### Rotation and transfer
+
+Convolve $\mu$ with uniform measure on an interval of length
+$1/F$ centered at zero. By Parseval the squared $L^2$ distance
+of its density from one is at most $\mathcal E+O(1/m)$, using
+the squared sinc tail beyond $H_*$. For every rotation and every
+set of accepted words, the preimage is a union of at most $U$
+arcs. Enlarge it by $1/(2F)$ at each end. Its smoothed mass
+dominates its original mass and its Haar mass increases by at
+most $1/L$. Thus the empirical TV is at most
+$1/L+\tfrac12\sqrt{\mathcal E+O(1/m)}$. Apply the retained
+expectation bound and charge excluded inputs at unit cost.
+First $X\to\infty$, then $\rho\downarrow0$ proves (6), restoring the omitted mask if necessary.
+
+At the reference endpoint these mask lists give exactly the
+tables in [the selector transfer](#4-transfer-to-2).
+The table is a function of the marked endpoint and its rank, even though the
+actual values of exposed primes enter the deleted terms.
+For the remote endpoint interchange the endpoints as there.
+For the variant deleting indices everywhere, restrict to fixed
+row intervals. Isolation is then required
+for a random pair $(t,r)$. Its failure probability is
+$X^{-\varepsilon+o(1)}$ uniformly at each fixed row by Section 2 of
+the active proof. Averaging this error costs $o(1)$ directly,
+without summing over rows. Any tail change past $2m$ on
+the isolation event is $O(X^{-1})$, negligible at these word
+depths by applying (6) with one more slowly growing block of
+bits within the slack in $2^{s+w}/K$. Keep the observations of
+the original intact phases throughout. For start-dependent intervals we
+use just the indicated occurrences, as in (2).
