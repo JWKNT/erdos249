@@ -42,6 +42,8 @@ For controlled gaps one can determine the leading constant in the root mean squa
 
 [The least possible maximum weight](paired-intact-height.md) needed to make a constant product with nonzero coefficient polynomial is $X^{.2+o(1)}$. For $s$ references and $J$ legal steps, put $C=sN(2^{m-L}+3)$. The sharp answer is $\lceil 2^{m-1}/C\rceil$ at one step and $\lceil 2^{m-1}/(2JC)\rceil$ at two or more. Thus even arbitrarily many distinct trials used once with a sign cannot give an exact constant on just one side of the comparison.
 
+[Before centering, the integer lattice is exact](paired-intact-real.md) with no extra modulus. No noninteger real multiple of a single comparison can be reproduced modulo one by a product of ordinary harmonics at the same gap, even up to a constant rotation. A nonconstant ratio with the true omission is guaranteed outside the half-integers. Frequency one remains open.
+
 [The exact lattice of all centered labels](paired-intact-lattice.md) has full affine rank $2N$ for a single reference when the two lengths are tested together. Its Smith factors are explicit at both references even with consecutive shifts. The reduced calculation realizes binary ranks 1,418 and 1,037 after division by the prescribed powers of two.
 
 [At frequency one, consecutive translates are linearly independent](paired-intact-rank.md) through length $\delta X$ for an absolute $\delta>0$, for every fixed row, reference, gap and step at every sufficiently large scale. This holds separately for the ordinary complex harmonic, its cosine and the centered angles at both original lengths. A number $3^s7^c$ with bounded $c$ isolates one bit of a difference of the intact labels. The rank proof gives no quantitative separation from the omitted angles.
