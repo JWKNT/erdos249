@@ -16,6 +16,8 @@ $$
 | Rationality | $C_i=\rho+o(1)$ uniformly. |
 | Irrationality | At unbounded scales each reference has a minimum at most $500/\ln m$. |
 
+[Finite separation across a whole reduced scan](paired-intact-scan.md) holds at **all 137,676 starts** on the strict pair at $X=2^{22}$ with $P=7,H=140,N=128$. At lengths 22 and 23 the actual cosine mean falls more than .100 below the omitted mean for both references. The [integer check](experiments/paired_intact_lattice.py) also separates each of the 35,245,056 individual comparisons. This uses finite parameters and gives no unbounded sequence of scales.
+
 For [controlled gaps](paired-gap-primes.md) and almost all admissible auxiliary primes, the [second term](paired-second-order.md) gives $C_i\le\rho-5.72/\sqrt{\ln m}$ at [at least a constant times $X/\sqrt{\ln m}$ starts](paired-second-order.md#6-counting-starts-below-the-leading-constant), separately for each reference at every sufficiently large scale. The coefficient increases to $6.555$ at some scale of each sufficiently large bit length. Rationality predicts the same negative correction, including its dependence on the floor in $L$.
 
 **The missing step** is a strict separation from the rational prediction at unbounded scales. The [frequency estimate](paired-density.md) puts a positive proportion below $\rho+\epsilon$ for any fixed $\epsilon>0$. Even one excess above $\rho+\epsilon$ in the modulus of the remote mean forces $\gg_\epsilon N$ distinct forbidden readings. The [finite comparison](paired-disjoint.md#6-a-finite-comparison-on-518-disjoint-intervals) on 518 disjoint intervals gives a certified upper bound of $.361$ against an avoidance lower bound of $.924$.
