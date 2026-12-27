@@ -18,6 +18,8 @@ $$
 
 [Across the auxiliary primes](paired-intact-many.md), a positive proportion of prime and start pairs have **both** $C_i\le\rho+\epsilon$ for each fixed $\epsilon>0$. This holds in every interval of length $\omega(Nm^3h_0)$ with $h_0=2\Pi$. If the maximum stays above $\rho-o(1)$ almost everywhere, then $C_0$ and the modulus of the remote mean must both converge to $\rho$ in probability. The proof includes a version localized to individual progressions.
 
+[A common periodic model](paired-intact-model.md) follows if $\max_i C_i\ge\rho-o(1)$ throughout such an interval for any fixed positive proportion of the auxiliary primes. The complex remote means then agree up to $o(1)$ with the model on the interior, uniformly even for every prime outside that family. The two parities have an explicit relative phase.
+
 [A simultaneous comparison](paired-intact-joint.md) holds on the original odd pairing at frequency one. Put $B=\ln m$. In every interval of $5Nh$ starts, either **both** references individually reach $500/B$ or below, possibly at different times, or both satisfy $C_i(t)\le C_i^o(t)$ **simultaneously** at $(1/4-o(1))Nh$ or more starts. The inequalities on the counted starts are strict unless all the phases agree on the interior interval. This last case remains open.
 
 [For each reference separately](paired-intact-block.md), a lower bound $C_i>500/B$ throughout that interval forces $C_i\le C_i^o$ on at least $(1/2-o(1))Nh$ starts. Here $C_i^o$ is the true omitted mean. At one common start in every block of $\lceil\log_2(8B)\rceil$ interior starts the omitted cosine mean exceeds the actual one by more than **.3529** for both references if the approximating orbit has more than one point.
