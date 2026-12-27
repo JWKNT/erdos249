@@ -311,7 +311,7 @@ $$
  L=\tau/(2S),\qquad \kappa=Ld/2,\qquad
  \beta_0=1-2(1+\lambda)\kappa,\qquad q=\gamma-\lambda D .
 $$
-The first two terms of (9) increase separately in $U,V$
+The sum of the first two terms of (9) increases in each of $U,V$
 on the relevant range. Substitute the two upper bounds,
 subtract the constant in (11) and divide by $\tau S/2$.
 Since $P_A+P_C=1+\lambda+q$, the result is
