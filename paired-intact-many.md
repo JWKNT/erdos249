@@ -134,8 +134,8 @@ sequence with uniform error $O(L_0/N)$, by sliding. Thus dual
 phases for $|M_p(j)-b_{p,e}|$ may be chosen periodic with
 the same error in the dual average. Subtract their complete
 mean on parity $e$, costing $O(M/L_0)$ in replacing the block
-mean of those phases. It remains to bound $\mathbb E_{p,j}
-c_p(j)M_p(j)$ for these centered phases.
+mean of those phases. It remains to bound
+$\mathbb E_{p,j} c_p(j)M_p(j)$ for these centered phases.
 
 For this last step the prime set may be partitioned into
 intervals of width $M/\ln M$. Discard bins with fewer than
