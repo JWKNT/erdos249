@@ -25,6 +25,13 @@ Here the gains are the true omitted cosine means minus the actual means, $H_i$ i
 
 [A discrete margin at both references](paired-intact-discrete.md) adds $1.101/N$ to each fixed linear bound **if a complete discrepancy is nonzero**. A bounded list of starts covers a window, including every intermediate row count. At those starts an integer test using the original two depth-$m$ references detects whether the margin applies. The [rational checks](experiments/paired_intact_discrete.py) verify the constants. Proving that the test is positive at unbounded scales remains open.
 
+[A discrete margin at many separated starts](paired-intact-moving.md) gives both gains at least
+$$
+    \frac{2^{-C\sqrt{\ln m}}}{N}\mathbf1_{\{H_0+H_1>0\}}
+           + c\big(H_0+H_1+\max_{a\in\mathcal L_p(t)}\|Y_{a,0}\|\big).
+$$
+This holds at $cm^3/\ln m$ starts separated by $h_0$ for all but any prescribed fraction of the legal step primes of most retained pairs on arbitrarily late cells. The allowed rows include the last one. The proof uses two moments for prime divisors at a moving neighbor of the last large change. It allows agreement everywhere.
+
 [Many separated starts](paired-intact-fixed-count.md) satisfy the same fixed bounds. With $T=m^3\lfloor X^{.8}\rfloor h_0$, we obtain at least $c_{\eta,\delta}X/T$ such starts at mutual distances at least $\lfloor T^2/X\rfloor$. The proof recovers a periodic approximation before taking the gap difference, then transfers it across changes of $h_0$ using an [exact recurrence](experiments/paired_intact_fixed_count.py).
 
 [Both signed gains over all rows](paired-intact-signed-mean.md) at a common start are at least
