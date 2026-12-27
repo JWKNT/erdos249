@@ -16,6 +16,13 @@ $$
 | Rationality | $C_i=\rho+o(1)$ uniformly. |
 | Irrationality | At unbounded scales each reference has a minimum at most $500/\ln m$. |
 
+[Fixed linear gains for strict pairs](paired-intact-fixed-linear.md) give, at one common start,
+$$
+       g_{0,p},g_{1,p}\ \ge\ c_{\eta,\delta}
+                    (H_0+H_1+\mathcal R_p).
+$$
+Here the gains are the true omitted cosine means minus the actual means, $H_i$ is the mean circular discrepancy at reference $i$, and $\mathcal R_p$ measures variation among the remote sites. This holds throughout arbitrarily large windows $[X,(1+10^{-6})X]$ for at least a $1-\delta$ fraction of the constructed strict pairs and at least a $1-\eta$ fraction of their legal step primes. The pair and prime sets work throughout each window. The argument uses additive relations between genuine gaps and rational approximations on overlapping intervals. **Exact agreement is still possible.**
+
 [Both signed gains over all rows](paired-intact-signed-mean.md) at a common start are at least
 $$
         c_\eta\big(H_0+J_i+\Lambda_* H_i\big),\qquad
