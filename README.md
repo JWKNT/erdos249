@@ -27,6 +27,8 @@ where $H_i,J_i$ are the mean and mean square circular discrepancies from the tru
 
 [The second linear coefficient](paired-intact-joint-rate.md) can be increased using a finite calculation of prime hits on the two sides of the gap. This preserves the interval lengths above. For a controlled gap the coefficient is comparable to $(\ln m)/(m\ln\ln m)$ times the largest weighted small-prime factor at the first few slots beyond $m$. With one arbitrary common scalar and the true omissions, no uniformly diverging multiple of the new coefficient works when the first coefficient is fixed.
 
+[Almost every selected strict pair](paired-intact-gap-rate.md) attains the order of the best second coefficient over **all** legal strict gaps at the successful start. The pair loss is at most $\exp(-(\ln m)^A)$ for fixed $A\ge1$. This holds on prescribed intervals of length $X^{1-\beta}$ for $0<\beta<2\delta$, with $\delta$ from the center construction. The exceptional pairs can depend on the interval.
+
 [A simultaneous estimate for all residues](paired-intact-maximal.md) lets us choose the residue modulo $h_0$ after seeing the start. Both gains control the largest sum of local diameters over these residues, normalized by the row count. The periodic factor is fitted on just two step primes using finite divisor sums.
 
 [Both gains control variation among the remote rows](paired-intact-spread.md) with a fixed linear coefficient even on intervals of length $O_\eta(T)$. The bound covers every coupling of two uniform rows simultaneously, as well as the variation between them after fitting a common periodic factor. It permits a separate prescribed time shift in each residue class modulo $h_0$ and has a version using only finite divisor sums.
