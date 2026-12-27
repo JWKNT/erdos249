@@ -233,3 +233,100 @@ consecutive starts forces rationality of $S$. Conversely under
 rationality all such products are constant at every sufficiently
 large scale by the gap divisibility. Thus the classification
 isolates a case in which the comparison is still unresolved.
+
+## 6. Which products can survive at the threshold?
+
+In fact suppose $Z$ is constant, $P\ne0$, and
+$$
+                       W<\frac{3q}{B+1}.
+$$
+This allows nearly $1.5$ times the minimum weight. Then for
+some admissible step $h$ used in the product and distinct
+nonnegative exponents $u,v$ one necessarily has
+$$
+                    P=q(x^h-1)(x^u-x^v).                        \tag{3}
+$$
+In particular **every** such nonzero polynomial has $P(2)\ne0$.
+
+To prove this, repeat the edge count in Section 4. The total
+absolute edge weight is below three. Two occupied classes
+would each have weight below two, ruled out by the same cycle
+argument using (2). For a single occupied class $a$, that
+argument forces $H_a=0$ even without oddness, since only one
+term can remain in the cycle sum. The positive coefficient
+mass of $F$ cannot be one, as the two exponents would be
+distinct with zero difference of first moments. Thus the
+mass is two. Some contributing edge joins opposite signs,
+since otherwise pairing with the sign of $F$ would give
+$4\le (B+1)W/q$. Remove one unit of mass of each sign at
+these endpoints. The two remaining units have the opposite
+displacement by $H_a=0$. This proves (3).
+
+At $W=2q/B$ the absolute edge weight in class $a$ must be
+exactly two. Since $B>2$ eventually, every nonzero trial has
+length $L$ and its remote edge lies in that class. All the
+reference edges cancel exactly in class $a+b$. There is no
+cancellation of remote coefficients. The only possible steps
+are $h$ and $|u-v|$, by inspecting all opposite-sign pairs in
+(3). If just one step $h$ occurs, then $h\mid u-v$. Indeed
+after dividing the reference sum by $x^h-1$ the signed list of
+reference bases vanishes. Each remote base is its reference
+base minus $b$ modulo $h$, so dividing the remote sum by the
+same factor gives zero modulo $x^h-1$.
+
+For a fixed reference index $i$, a second distinct step is
+impossible at the minimum. If both spans are steps, they are
+odd multiples of $h_0$. Order the exponents and orient the
+overall sign so the polynomial is
+$q x^w(x^h-1)(x^k-1)$ with both $h,k$ steps.
+Negative remote weights then start at $w$ and positive ones
+at $w+h$ or $w+k$. Moving each remote base back to its reference
+adds $b-(2r-i)h_j$, the same residue modulo $2h_0$ for every
+term. All signed reference edges therefore point the same
+way between two distinct classes modulo $2h_0$, precluding
+cancellation. With just one step the preceding divisibility
+improves to $2h\mid u-v$ by the same base calculation modulo
+$2h$.
+
+### An equality case with two different steps
+
+Assume $1-\eta>.1/\ln2$ so shifts of size $O(h_0m^6)$ fit. Choose
+two distinct legal steps $h=h_0p$, $k=h_0l$ with $p,l$ in the same
+interval $[m^3,1.2m^3]$, available by the prime number theorem
+and the bound on excluded primes. Take a common multiple $C$ of
+$2h,2k$ such that $C/h,C/k\in[2.2N,3.8N]$, possible by the ratio
+bound and $m^3=o(N)$.
+
+In the following table a row with step $s$, sign $w$, reference
+offset $a$ and remote offset $c$ contributes
+$w(x^s-1)(Bx^{L+C+c}-x^{m+a})$. All have length $L$.
+
+| Step | Weight | $a$ | $c$ | Range |
+|---|---:|---:|---:|---|
+| $h$ | $+1$ | $jh+k$ | $k$ | $1\le j<l$ |
+| $h$ | $-1$ | $jh$ | $0$ | $1\le j<l$ |
+| $k$ | $+1$ | $h$ | $h$ | once |
+| $k$ | $-1$ | $lh$ | $0$ | once |
+
+Indeed $z=(C+c-a)/s$ is integral and well inside $[2N,4N)$.
+Use $i=z\bmod2$, $r=(z+i)/2$, $d=a-is$. These are all legal.
+The row with $a=h,s=k$ has $i=0$ by construction and every other
+row has $a\ge s$. All shifts are $O(h_0m^6)$.
+
+After removing $x^m$, the signed reference sum equals
+$$
+ (x^h-1)(x^k-1)\sum_{j=1}^{l-1}x^{jh}
+                  +(x^k-1)(x^h-x^{lh})=0.
+$$
+The remote sum equals $Bl x^{L+C}(x^h-1)(x^k-1)$ at cost
+$W=2l$. Swapping the two steps gives the same formula with $p$
+in place of $l$ at cost $2p$. Since $q/B$ exceeds $pl$ and the
+primes are coprime, write $q/B=\alpha l+\beta p$ with nonnegative
+integers $\alpha,\beta$ by choosing $0\le\alpha<p$ in the needed
+residue class. Adding the two constructions with those multiplicities
+yields
+$$
+             W=2^L,\qquad P=q x^{L+C}(x^h-1)(x^k-1).
+$$
+This is a genuine two-step equality case. It cannot arise with one
+step by the divisibility condition following (3).
