@@ -139,3 +139,36 @@ Indeed the counted intervals of the blocks are disjoint
 and cover all but a vanishing fraction, and
 $T+\ln(Nm)=o(|I|)$. This holds for **every** admissible
 prime on the contrary sequence, proving (1).
+
+## 3. A separate lower bound for each reference at the same start
+
+For $i=0,1$ let $\Delta_i$ be the maximum of
+$\|A_{r,i}^q(t)-U_{r,i}^q(t)\|$ over all legal $q$, all rows
+and all $t\in J$. In (1) the same start can be chosen to
+satisfy **both** bounds
+$$
+ \begin{aligned}
+ C_0^{o,p}(t)-C_0^p(t)&\ge\min(1/N,2^{\sigma|I|}D_J),\\
+ C_1^{o,p}(t)-C_1^p(t)&\ge\min(1/N,2^{\sigma|I|}\max(D_J,\Delta_1)).
+ \end{aligned}                                                 \tag{6}
+$$
+In particular each reference can use its own $\Delta_i$.
+Again this holds for $1-o(1)$ of the individual primes.
+
+Indeed a failure of (6) on a fixed positive proportion of
+primes implies (H) on that proportion too. If $\Xi=1$,
+equation (3) gives $\Delta_1\le\Delta_0\le D_J$ and §2 applies.
+If $\Xi\ne1$, choose a class modulo $2h_0$ where the magnitude
+$d$ of its centered argument in turns is maximal. We have
+$d\ge1/3$, since otherwise the nearest integers in the
+doubling orbit double exactly through a period, which would
+force the zero orbit. At every start of this class in the
+later interval, (3) and the uniform mean of the omissions give
+$$
+       C_1^{o,p}-C_1^p=\rho(1-\cos(2\pi d))+o(1)>1.25
+$$
+for large scales. For each $p$ take any class modulo $2h$
+above this one. The [last-row sign law on that class](paired-intact-joint.md#3-coupling-the-last-row-and-reference-tails)
+gives the reference-zero sine event of §2 at a proportion
+$1/2+o(1)$ of its starts in the counted part of a late block.
+This proves (6) at a common start.
