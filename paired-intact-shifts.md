@@ -3,7 +3,7 @@
 Here we keep all eight lists at their original positions and
 signs. The same real coefficient multiplies every term. At every
 fixed row we get a strict separation from the omitted phase at
-$1\pm m^{1.1}/X$, and a stronger one at every
+$1\pm m^{1.07}/X$, and a stronger one at every
 $1\pm 2^u/X$ with $\ln m=o(u)$ and $u=o(m)$. The argument also
 gives an unconditional upper bound at the odd **integer**
 frequencies $1\pm 2^u$, but these have a different omitted
@@ -30,6 +30,8 @@ $\lambda A_K(t)-a U_K(t)$.
   $$
   At $C=1.1,1.5,\infty$ the bounds improve respectively to
   **$.8338,.6912,.6775$** for all sufficiently large scales.
+  Section 9 further gives **$.79964$** at $C=1.1$ and
+  **$.83404$** at $C=1.07$.
 * For every integer $u$ with $\ln m=o(u)$ and $u=o(m)$,
   $$
     |\mathbb E_t e(Z_t)|<.6775,\qquad
@@ -43,8 +45,8 @@ For $a=1$ in (1), the omitted mean $\mathbb E_t e(\lambda U_K)$ is
 $\rho+o(1)$ for $K=L$ and $1+o(1)$ for $K=m$ by
 [the omitted calculation](paired-first-slot.md#3-the-omitted-law-survives-selection)
 on the unselected scan. Indeed $|\alpha U_K|=o(1)$ uniformly by
-the tail bound $|U_K|\ll m e^{\sqrt{\ln m}/4}$. At $C=1.1$ the
-improved bound gives a modulus strictly below $.8338$ eventually, whereas
+the tail bound $|U_K|\ll m e^{\sqrt{\ln m}/4}$. At $C=1.07$ the
+improved bound gives a modulus strictly below $.83404$ eventually, whereas
 $\rho=\exp(-1/(8\ln 2))>.83498$. The integer part of $A_K-U_K$
 can affect (1) even if $S=\sum_{n\ge1}2^{-n}\varphi(n)$ is rational.
 For the rotated test the omitted counterpart is $e(\alpha U_K)$,
@@ -362,3 +364,95 @@ Apply the [joint law](paired-upper-blocks.md#1-general-statement) with a single
 mark, parameter $u'=u-1$, $C=12$, and $O(u)$ sites. The
 coefficients have magnitude at most $e^{2u'}$ for large $u$, and
 $O(u)u'=o(m)$. This gives the asserted vanishing.
+
+## 9. Short runs of doubled angles
+
+There is a useful improvement to (1) when $C$ is close to one.
+With $q=C^{-8}$ and $p=1-q$, one has
+$$
+ \limsup |\mathbb E_t e(Z_t)|
+       \le 1-p(.305+.127q+.046q^2+.013q^3).                    \tag{8}
+$$
+Call the fresh steps successes and the others failures.
+We keep the cosine on every step. In particular a failure doubles
+the previous offset in turns **before** the common rotation $c$.
+
+Conditional on any past and a run consisting of one success
+and $\ell-1$ failures, the expected total spatial gain for
+$\ell=2,3,4$ is respectively at most
+$$
+                2-.432,\qquad 3-.478,\qquad 4-.491.             \tag{9}
+$$
+We give a [short finite certificate](experiments/paired_intact_runs.py). Write $Q=2^\ell$,
+use turns in this section, and put
+$$
+  P(x)=\pi^2/18-(2\pi^2/3)\|x\|^2,\qquad
+  H(y,c)=\sum_{k=0}^{\ell-1}\cos(2\pi(2^k y+c)).
+$$
+From the inverse itineraries $B''\ge -1/3$ in radians.
+Thus $B-\int B$ is a convex mixture of translates of
+$P$, whose second derivative in radians is a mass of
+$1/3$ at its minimum minus the constant $1/3$.
+In detail convolve $P$ with the translate through $\pi$
+of the probability measure $3B''+1$ in radians.
+
+For the $Q$ preimages of the terminal point the old profile
+is read at $x+j/Q$ for $0\le j<Q$. The success makes the
+first argument of the cosine uniform, and the subsequent
+failures double it before adding the same rotation $c$.
+Thus Jensen for the maximum, followed by translation invariance,
+bounds the gain by
+$$
+        \int_0^1\int_0^1\max_{0\le j<Q}
+           \{P(x+j/Q)+H(y+j/Q,c)\}\,dx\,dy .
+$$
+The common uniform variable $y$ is independent of $x$.
+One may integrate $x$ over a single interval of length $1/Q$
+with normalized measure since shifting $x$ by $1/Q$ just
+permutes the indices and translates $y$.
+
+Use uniform grids of orders $64,64Q,256$ in $x,y,c$. The
+integral for arbitrary $c$ is at most the greatest grid
+average over the $c$ grid plus
+$$
+ \frac{\pi^2}{2}\left(\frac1{3\cdot64^2}
+                  +\frac{Q^2-1}{3(64Q)^2}+\frac{\ell}{256^2}\right).
+$$
+This follows by linear interpolation one variable at a time.
+Each negative second derivative is bounded above by the
+corresponding numerator times $4\pi^2$. The upward corners
+of $P$ preserve the lower bound on its second derivative.
+Interpolation of an upper bound passes to the maximum.
+The periodic trapezoidal averages are the indicated grid
+averages. Reflection permits $0\le c\le1/2$.
+
+The code reduces the cosine arguments by reflection to
+$[0,\pi]$, uses the lower bound $3.14159$ for $\pi$ in them,
+and then the upper Taylor polynomial through degree twenty.
+The remaining alternating tail begins with a negative term
+and decreases in absolute value. For $P$ use $3.1416$ in its
+positive constant and $3.14159$ in the term being subtracted.
+Each function value is rounded upwards to a multiple of
+$10^{-7}$. The grid average uses $(64/Q)\cdot64Q=64^2$
+points at each rotation.
+
+For the sum of gains in the window, charge one per step
+initially. At a success use the following savings on the block
+starting there, ending just before the next success or after
+four steps, whichever comes first. If a success immediately
+follows, use the single fresh-step bound $.695$ from Section 7.
+Otherwise use (9). Each bound holds conditionally on the past
+and the flags specifying the block, since the fresh rotation is
+independent of these flags. Every failure outside such blocks
+has spatial mean gain at most one by Section 6. Ignore the last
+three possible block starts at a cost bounded independently
+of the window length. The expected saving per step, up to an
+error tending to zero with inverse window length, is at least
+$$
+        p^2(.305)+p^2 q(.432)+p^2 q^2(.478)+p q^3(.491).
+$$
+Expanding gives (8) by the same maximum-to-mean bound and
+order of limits as in Section 7. The right side decreases with
+$C$ since the polynomial after multiplying by $1-q$ has only
+negative nonconstant coefficients. Thus the separation persists
+for every $C\ge1.07$ in (1) with $a=1$.
