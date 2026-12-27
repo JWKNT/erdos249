@@ -19,27 +19,46 @@ $T=NMh_0$, and the relative thresholds (2) of [the moments proof](paired-intact-
 with $D_0=h_0$. Define $K_p$ to count $g_p>1/N$, and $B_p(H)$
 to count the starts satisfying both thresholds and $g_p<H/N$.
 
-**Theorem.** Both assertions below hold on each such tile.
+**Theorem.** If a fixed positive fraction of the legal primes
+have $K_p\le X^k$, then for a proportion $1-o(1)$ of all the
+legal primes $p$, either
 
-1. For a proportion $1-o(1)$ of the legal primes, individually,
-   $K_p>X^k$ or $B_p(1)>h_0 X^d$.
-2. With a common choice for a proportion $1-o(1)$ of primes,
-   $K_p>X^k$ or $B_p(X^{.04809})>h_0 X^d$.
+* $B_p(1)>h_0 X^d$, or
+* more than $N/m^9$ starts in the tile satisfy
+  $$
+                  X^d/N<g_p(t)<X^{.04809}/N.                 \tag{A}
+  $$
 
-The full scan then has exponents **$.10381$ and $.237153$**
-respectively, with each counted start using its tile's discrepancies.
-For the individual version, average the fractions of primes passing
-neither test over disjoint full tiles. Almost every prime passes
-one test on at least a third of the tiles. For the common version
-keep the more frequent type of tile before averaging. In the second count the gains can be taken positive if $S$
-is irrational. This conclusion
-leaves open the common version with upper cutoff $1/N$.
+The second count exceeds both $X^k$ and $h_0X^d$. Its gains
+automatically meet both relative thresholds. Thus on each tile
+a proportion $1-o(1)$ of the primes individually have either
+$K_p>X^k$ or $B_p(1)>h_0 X^d$. With a common choice for those
+primes one gets $K_p>X^k$ or $B_p(X^{.04809})>h_0 X^d$.
+
+**Full scan.** One of the following holds for a proportion
+$1-o(1)$ of all the primes, with a common choice between 1 and 2.
+
+1. More than $X^{.10381}$ starts have $g_p>1/N$.
+2. Each prime in this proportion has either more than
+   $X^{.237153}$ weak starts with $g_p<1/N$ and both relative
+   bounds, or more than $X^{.85573}$ starts in (A). This
+   last choice can depend on the prime.
+
+Indeed, if a fixed positive fraction fail 1, on all but a
+vanishing fraction of the $X^{f+o(1)}$ disjoint full tiles at
+least half of this family have $K_p\le X^k$, by counting their
+strong starts and using $f+k>.10381$. Average the theorem
+over those tiles. Almost every prime passes one of its tests
+on at least a third of the tiles. Use each contributing tile's
+own relative bounds. We have $f+\gamma+d=.2371535$ and
+$f+.8=.85573049\ldots$.
 
 ## 1. The prime family and an average over offsets
 
-In the first case suppose both counts fail on one positive-density
-family. In the second case take a positive-density family for each
-failure, possibly disjoint. Use the first failure, [the angular
+Suppose the positive-density family with $K_p\le X^k$ exists,
+and on a second positive-density family each prime fails both
+the weak and intermediate counts of the theorem. The two
+families may be disjoint. Use the first failure, [the angular
 estimate](paired-intact-angular.md) and propagation as in §1 of [the drift estimate](paired-intact-drift.md) to obtain a
 common model and at most $X^{k+o(1)}$ events at **every** legal
 prime on the middle $19/20$. Screen the family failing the second
@@ -47,22 +66,11 @@ count, retaining positive density in a band of ratio $1.01$.
 Denote the retained family by $\mathcal P$, and use it for every
 remaining test.
 
-Here are the two forms of the upper bound on the number of
-successes that will be needed. A success means both gains meet
-the relative thresholds.
-
-* On the tests at the deep backward shifts, including the source
-  itself, the gain at reference zero is $o(1/N)$. There are thus
-  at most $h_0 X^d$ such successes per prime, since $g_p<1/N$.
-* On selected starts in the final compact comparison remove first
-  the sources with either incident chord above $X^{-5}$. In case 2
-  the remaining reference-zero gains have magnitude at most
-  $X^{k+o(1)}/N<X^{.04809}/N$ by the exact formula in §3 of
-  [the simultaneous theorem](paired-intact-simultaneous.md).
-  Indeed a remote chord above $X^{-5}$ forces an event within
-  $10m$ further ordinary times, and all rows at the start are
-  distinct. In case 1 discard the strong gains only. The clipped
-  comparison in §5 works for every $g_p\le1/N$, including equality.
+A success means both gains meet the relative thresholds. On
+the deep backward shifts tested below, including the source
+itself, the gain at reference zero is $o(1/N)$. Thus on those
+tests there are at most $h_0X^d$ successes per retained prime.
+We use the failure of the intermediate count only in §5.
 
 Write $D=NM$, $h=ph_0$, $B=\ln m$. In the notation of
 [the simultaneous proof](paired-intact-simultaneous.md) we have
@@ -314,68 +322,60 @@ energy bound, and in replacing the incident chord pair by
 its two-neighbor chord. The taper estimate on the larger
 $O_\theta(M)$ enlargement does not need isolation there.
 
-## 5. A clipped comparison with no loss at equality
+## 5. Counting the intermediate gains
 
-Use the selector, spatial weights, receive ramp and compact
-comparison of §§5–6 of the simultaneous proof with $R=20$
-and temporal weights $b_s$ of §3 above. The boundary cost on
-every fixed-width strip at $L_1$ is $o(\mathcal Q)$. Indeed
-at any one $s$, $\sum_{|j|\le50D} l_p\le X^{k+o(1)}$ by
-doubling the chords exceeding $X^{-5}$ through another $10m$
-ordinary steps. Thus the weighted cost is
-$$
- X^{k+.30\log_2(.96)+o(1)}=o(X^{d_1-o(1)}).
-$$
+Use the selector and spatial weights of §§5–6 of the
+simultaneous proof at $R=20$ with the temporal weights of §3
+above. The terminal strip at $L_1$, including any fixed number
+of ordinary shifts on either side, costs $o(\mathcal Q)$.
+Indeed at each such shift $\sum_{|j|\le50D} l_p\le X^{k+o(1)}$
+by doubling the chords exceeding $X^{-5}$ through another $10m$
+ordinary steps. We have $k+.30\log_2(.96)<.031<d_1$.
 
-In case 1 discard only strong successes in addition to the
-two source chord exclusions of §1. Every remaining selected source
-has $g_p\le1/N$. In case 2 discard the counted successes in addition
-to those exclusions. By §1 every remaining selected source has
-$g_p\le2^{-h_0}<1/N$. In both cases this deletes at most
-$X^{\gamma+d+o(1)}$ out of $N$ preimages of any one receiver
-even after the source chord exclusions. The reverse mean (10)
-of the simultaneous theorem is therefore unchanged, since this
-bound is $o(N/m^7)$ and the partition proof works separately
-on each subinterval.
+At the selected sources discard those with **either incident
+reference chord** above $X^{-5}$ and those in (A). Do not discard
+sources based on their remote chords. Indeed this could remove
+every preimage of a large receiver. On the remaining sources
+the reference-zero gain has absolute value
+$\le X^{k+o(1)}/N<X^{.04809}/N$ since at most $X^{k+o(1)}$
+remote positions can have chords above $X^{-5}$. Thus
+$g_p\le X^d/N$, including equality. The open upper endpoint
+of (A) has already been ruled out on the clean sources.
+For each receiver the count of discarded preimages is at most
+$N/m^9+X^{k+o(1)}=o(N/m^7)$, so the partition proof of the reverse
+density holds with unchanged coefficient $\kappa+o(1)$.
 
-Use the clipped (5a) of that theorem with
-$D_p=(l_p^2/2-1)_+$,
-$E_p=(u(t)+u(t+h))(D_p+l_p)$, where $u(t)$ is the clipped
-single endpoint amplitude there, unrelated to the parity
-parameter. The discarded source chord tests ensure the remaining
-reference terms cost at most $O(mD X^{-5})=o(\mathcal Q)$.
-The usual change of variables gives
+Apply the untruncated (5) of
+[the simultaneous proof](paired-intact-simultaneous.md).
+The bound $X^d/N=o(1)$ still forces the chosen $Q_i=1+o(1)$.
+The selector gives $\Im V_1\Im\Xi\le0$, so there is no
+additive parity cost. The total reference and threshold error is
 $$
-             \langle D_p\rangle\le1.01\langle E_p\rangle
-                                               +o(\mathcal Q).
+          O\big(mD(X^{-5}+X^d/N)\big)=o(\mathcal Q)
 $$
-By the active-block comparison in §6 there, applied with
-the bad blocks of §4 above discarded,
+because $D/N=m^3$ and $d_1-d=10^{-7}>0$.
+Use $u(t)=\min(1,|1-w(t)|)$ and
+$R_p(t)\ge d_p(t)-2(u(t)+u(t+h))l_p(t)$,
+$d_p=l_p^2/2$. The same reverse weighting and active-block
+estimate with $f(x)=x$ now give
 $$
- \langle E_p\rangle\le 2\mu_*\omega
-                  (\langle D_p\rangle+\mathcal Q)+o(\mathcal Q).
+ \langle d_p\rangle
+ \le 2.02\langle(u(t)+u(t+h))l_p(t)\rangle+o(\mathcal Q)
+ \le (4.04\mu_*\omega+o(1))\mathcal Q.
 $$
-For inactive blocks the small-chord shift costs
-$O(\theta^{1+\log_2 b}\mathcal Q)$ for each fixed activation
-threshold $\theta$, since $b_{s+1}\ge b b_s$ and the terminal
-strip has negligible cost. The limit $\theta\downarrow0$
-is taken last.
+For the second inequality use the active-block proof with $f(x)=x$.
+Discard the blocks meeting a bad pair on their $20M$ enlargement.
+All walks and incident replacements on the remaining blocks use
+isolated pairs. The taper beyond the enlargement requires no such
+condition. On inactive blocks the small-chord shift costs
+$O(\theta^{1+\log_2(.96)}\mathcal Q)+o_\theta(\mathcal Q)$.
+Send $\theta$ down to zero last.
 
-The telescoping inequality (G) there holds with $a=.182$,
-$b=.96$, $K=a/(2b-1)$. Through $\pi/4$ use
-$\sin\phi\le\phi$. From $\pi/4$ to $\pi/3$ the derivative of
-the difference is at least
-$\sqrt3/2-a-(1+2b)K>.10$. From there to $\pi/2$ it is
-strictly concave, with terminal difference
-$.5-a-K\pi/2>.007$. Thus doubling and $b_{s+1}\ge b b_s$
-give
+The sine identity $l_{\rm next}=2l\sqrt{1-l^2/4}$ gives
+$d_p\ge l_p-l_{\rm next}/2$ since $1-\cos x\le\sin x$
+on $[0,\pi/2]$. Sum with the same weights, using
+$b_{s+1}\ge .96 b_s$ and the negligible terminal strip, to obtain
 $$
-              \langle D_p\rangle\ge .182\mathcal Q-o(\mathcal Q).
+ \langle d_p\rangle\ge (1-1/1.92)\mathcal Q-o(\mathcal Q).
 $$
-This is impossible since $2.02\mu_*\omega<.153$ and
-$.182(1-.153)>.153$.
-
-In case 1 the last comparison uses only the sparse strong count,
-whereas the deep source tests in §4 require the weak bound at
-those same primes. In case 2 the wider upper threshold ensures
-that the compact comparison can use the second family alone.
+This contradicts $4.04\mu_*\omega<.306$.
