@@ -6,7 +6,7 @@ and [the consecutive cuts](paired-intact-cuts.md).
 Write $Y=2^{m-1}$, $n=\lfloor Y^{.8}\rfloor$,
 $\gamma=.1/\ln2$, $f=.2-\gamma$. For any fixed $0<a<.2$, outside
 $$
-                   Y^{1-f/3+o(1)}=Y^{.9814231680\ldots+o(1)}
+                   Y^{1-f/2+o(1)}=Y^{.9721347520\ldots+o(1)}
                                                                 \tag{1}
 $$
 integer scales one common alternative holds at frequency one
@@ -18,7 +18,7 @@ as in the consecutive cut theorem. Use only scales where the
 gap is legal, with the original odd pairing and all rows.
 The exceptional set bound is uniform in the gap.
 In particular the conclusion holds simultaneously for up to
-$Y^{f/3-\epsilon}$ prescribed gaps, with at most
+$Y^{f/2-\epsilon}$ prescribed gaps, with at most
 $Y^{1-\epsilon+o(1)}$ exceptional scales. The weak count uses
 both relative tests of the contributing common tiles as before.
 The weak bound permits exact agreement. Under irrationality
@@ -29,12 +29,14 @@ the **signed imaginary parts** at one length. The rectangle
 argument averaged over the other available lengths has to control
 only the drift in these signed parts. Consequently it can afford
 polynomial-in-$m$ total errors at the anchors in the real distance
-estimate. There is no need to find sign patterns on an arbitrary
-thin set of lengths.
+estimate. For the remaining loss we express a short interval
+as the difference of two actual windows in two distinct ways.
+The short interval is used only in the estimates. All counted
+trials still use the full lengths.
 
 ## 1. A thin set of lengths and one interval of offsets
 
-Fix $0<\alpha<f/3$, $0<k<\gamma$, $\ell>0$. Work at fixed prime
+Fix $0<\alpha<f/2$, $0<k<\gamma$, $\ell>0$. Work at fixed prime
 tolerance as in the common-scale setup. The full-scan exponents
 can be any numbers strictly below $f+k$ and $.2-\ell$,
 respectively. On a common tile supporting a sparse strong failure
@@ -215,119 +217,165 @@ costs just $C$, with no need to bound a general $o(1)$ error
 by $o(1/C)$. Use the signed transfer after multiplying by both
 squared denominators exactly as there.
 
-Here are the remaining losses in detail, with
-$$
- M_0=\max_{N\in\mathcal N}n^{-1}\sum_jT_{[j,j+N)},\qquad
-                       Z=R+Y^{-f}M_0 .
-$$
-The bound (9) there costs $CZ$. The first shortest path has
-$O(C)$ steps since alternate translates of the partners have
-size $\gg n/C$ and are disjoint inside an interval of size
-$O(n)$. Thus (10) costs $C^2 Z$. The second shortest path
-has the same length bound, so (11) and (12) cost $C^3 Z$
-after dividing by $n$. Unit steps cost $O(1/n)\ll R$ as
-before. The centered summation by parts gives
-$$
-         M_0\lesssim C^3 Z,\qquad M_0\lesssim C^3 R,
-                     \qquad Z\lesssim R                       \tag{4}
-$$
-since $3\alpha<f$. In particular for a suitable $m_N$ one has
-$n^{-1}\sum_j|S(j,N)-m_N|\lesssim C^2 R$.
+### Mean on an arbitrary large set
 
-### Averaging over the sparse shifts
+Let $d=|\mathcal N|\gg n/C$ after exclusions, $K=Y^{k+o(1)}$
+bound the occupation count, $U=\lfloor nY^{-.35}\rfloor$,
+$v=Y^{-f}$, $R=H^{-1}+Y^{-.16}$. Write $\lesssim$ for a
+uniform loss $Y^{o(1)}$. On fitting starts use the norm
+$$
+ [A]=\frac1d\sup_{|E|\le d}\sum_{j\in E}|A(j)|.
+$$
+Extend by zero, restricting each comparison to starts on
+which every displayed interval fits. Translation preserves
+the norm and restriction only decreases it. It controls the
+average over any set of $d$ distinct starts, in particular
+over all translates of the length set. It also controls
+$n^{-1}$ times the total absolute sum on an array of length
+$O(n)$, up to an absolute constant, by partition. Write
+$$
+ \mathcal M=\max_{N\in\mathcal N}[T_N],\quad
+ R_0=R+UK/d+1/d,\qquad Q=R_0+v\mathcal M .
+$$
+Here $T_N(j)$ is the sum of absolute centered moments from
+the cut proof. We have
+$$
+            D R_0=o(1)
+$$
+by a fixed power, since $D/H$ has power saving,
+$k<.16$ and $2k-.35+\alpha<0$. By (3), $[\mathbb E_s d_I]\lesssim Q$ for every available
+length. Indeed one can take the irregularity term $p_I$ to be
+the indicator of the excluded horizontal packets, of total
+$O(UK)$, as in [the cut proof §2](paired-intact-cuts.md). Also $[b]\le 1/d$.
 
-Let $A\ge0$ be defined on a consecutive integer interval $J$.
-Let $\mathcal L\subset[n,2n]$ have $d$ distinct elements and
-$I$ be an interval of at least $n$ consecutive integers such
-that $u+L$ and $u+L+L'$ are in $J$ whenever $u\in I$ and
-$L,L'\in\mathcal L$. Then for every $x\in I$,
+Let $\Omega(t)$ denote the supremum over shifts $a$ of
+$[S_t(j)-S_t(j+a)]$, on fitting pairs, with
+$S_t(j)=\sum_{i=j}^{j+t-1}b_i$. For every $N\in\mathcal N$,
 $$
- \mathbb E_{L\in\mathcal L} A(x+L)
- \ll \frac1n\sum_{j\in J} A(j)
-    +\frac1{d^2}\sum_{L\in\mathcal L}\sum_j |A(j+L)-A(j)|
-    +\frac1d\sum_j|A(j+1)-A(j)|.                       \tag{4a}
+                    \Omega(N)\lesssim C^2 Q.                      \tag{4}
 $$
-The sums use all fitting pairs.
+Indeed the ordinary rectangle at two lengths separated
+by $\gg n/C$ gives $[S_N(j)-S_N(j+L)]\lesssim C Q$.
+Apply just the first shortest path of §4 of the cut
+proof. Differences of two partners can be realized in
+two steps through a common translated start, splitting
+into the two possible fitting domains. Unit shifts cost
+$2/d$. The path has length $O(C)$ by disjointness of
+alternate translates of the partner set. Averages over
+every possible displacement in (4) also show
+$[S_N-m_N]\lesssim C^2Q$ for the ordinary mean $m_N$.
+For fixed $j$ every other start occurs exactly once
+among those displacements for which it fits.
 
-By integrating over level sets it suffices to prove (4a) for
-an indicator. Denote its three right-hand terms by $a,b,c$.
-Write $r(u)=\mathbb E_L A(u+L)$. For any $u\in I$,
-$$
- 2r(u)(1-r(u))=\mathbb E_{L,L'}|A(u+L)-A(u+L')|\le 2b,
-$$
-using the intermediate point $u+L+L'$ and distinctness of
-the shifts. Also $|r(u+1)-r(u)|\le c$. If $b$ or $c$ is
-at least $1/10$ we are done. Otherwise $r$ stays throughout
-$I$ either below $1/4$ or above $3/4$. In the first case
-$r(x)\le 2b$, and in the second $a\ge3/4$ by averaging over
-$I$. This proves (4a). No assumptions on the diameter,
-spacing, or common divisors of the shifts enter beyond those
-displayed.
+### Two representations of a short interval
 
-Fix $N\in\mathcal N$ and one orientation. Apply (4a) to
+For $1\le l\le n$ write
+$\mathcal A_l=\{L:L,L+l\in\mathcal N\}$ and suppose
+$w=\max\mathcal A_l-\min\mathcal A_l\ge Y^{.7}$. Then
 $$
-        A(j)=T_{[j,j+N)},\qquad \mathcal L=\mathcal N
+            \Omega(l)\lesssim (n/w+(l/n)C^2) Q.                    \tag{5}
 $$
-on all fitting starts. The oriented fixed cuts $x$ are
-nonpositive, and from the left endpoint of the array through
-zero there is room on the right for $L+L'+N\le6n$.
-This gives a common $I$ for all these $x$, also after
-reflection.
+Take $L<L'$ the two extreme representatives, $B=L+l$ and
+$B'=L'+l$. Express the same short interval $[j,j+l)$
+as a difference $I\setminus J$ of nested windows of lengths
+$B,L$ and also $I'\setminus J'$ of lengths $B',L'$.
+Extend both decompositions to the same side, which always
+fits on the long array. Put $U_I=|I|W_I$ temporarily.
+The identity $F_I-F_J=F_{I'}-F_{J'}$ and the analogous
+identity for $U$ hold exactly.
 
-The unit variation is $O(1)$ by $\sum|b_i|=1$ and bounded
-variation of each centered weight extended by zero.
-For every $L\in\mathcal N$ the moment translation formula of
-[the consecutive cuts](paired-intact-cuts.md#5-returning-to-the-consecutive-cuts)
-and subtraction of $m_L$ give
+At each shift, if the labels of $I,J$ agree, then
+$(L/B)F_I/W_I-F_J/W_J$ has modulus at most $d_I+d_J$.
+Otherwise the coefficient of $\theta_s$ in the identity
+has modulus $\gg w$. If the other pair agrees, complement
+all labels when needed to leave just one long term.
+If both pairs disagree, either the two surviving terms add
+with the same sign or they are nested with common endpoint
+and length difference $w$. Use the omitted row law on
+that difference. Consequently in all cases
 $$
- \sum_j |A(j+L)-A(j)|\ll\sum_z|S(z,L)-m_L|
-                                  \lesssim n C^2 R.       \tag{4b}
+ \left|(L/B)F_I/W_I-F_J/W_J\right|
+           \ll (n/w)(d_I+d_J+d_{I'}+d_{J'}).
 $$
-Indeed the endpoint and successive difference coefficients
-in that formula have bounded absolute sum, and each of their
-translations runs injectively over fitting starts. Since
-$d\gg n/C$, (4a) and (4) yield
+Multiplying by both squared denominators and applying
+the four-copy transfer as in the original rectangle gives
 $$
-      \mathbb E_L T_{[x+L,x+L+N)}
-             \lesssim M_0+C^3 R+C/n\lesssim C^3 R.        \tag{4c}
+           [S_l(j)-(l/B)S_B(j_*)]\lesssim(n/w)Q
 $$
+on either fitting domain, with $j_*$ the start of $I$.
+The positive multiplier is the same for both terms before
+taking absolute values and is uniformly bounded below.
+Subtract the relation at $j+a$ and use (4) on the at most
+four domains for the two extensions to obtain (5).
 
-### The two orientations
+For $r\le2n$ with $r\ge cC$ and $c$ sufficiently large,
+partition $[n,2n]$ into $O(n/r)$ intervals of diameter
+at most $r$. Pairs within intervals and Cauchy give
+$$
+ \sum_{l\le\min(n,r)}|\mathcal A_l|\gg d^2r/n .
+$$
+The diagonal loss $O(d)$ is absorbed by the choice of $c$.
+Thus there is a step $l$ with
+$l|\mathcal A_l|\gg d^2 r/(n\log n)$, and hence
+$w\gg n r/(C^2 l\log n)\gg Y^{.7}$.
+At remaining length $r$ choose this step and subtract it.
+Its cost in (5) is $\lesssim C^2(l/r)Q$. The sum of
+$l/r$ over the decreasing residuals is $O(\log n)$ by
+the harmonic series. Complete the last $O(C)$ unit steps
+at $O(C/d)$. Since oscillations are subadditive under
+concatenation, this gives
+$$
+                 \Omega(t)\lesssim C^2Q\quad(1\le t\le2n).
+$$
+In particular, the cyclic-interval comparison (12) of
+the cut proof holds in this norm with that bound, by
+using $\Omega(t)$ on the nonwrapping sums and $\Omega(N-t)$ on
+complements. Centered summation by parts gives
+$\mathcal M\lesssim C^2 Q$. Since $2\alpha<f$, absorption gives
+$\mathcal M\lesssim C^2R_0$, $Q\lesssim R_0$.
 
-Reflect the right anchors as in §5 of the consecutive cut proof and take left and right
-orientations separately. Write $x$ for the resulting fixed cut
-and $M_1=\sum_x\mathbb E_{N\in\mathcal N} T_{[x,x+N)}$.
-The partner-averaged rectangle gives
-$$
- \sum_x\mathbb E_N|S(x,N)-m_N|
-       \lesssim C^3 DR+C(1+Y^{-f} M_1).                       \tag{5}
-$$
-Indeed the translated $S(x+L,N)$ costs $C^3R$ per cut by
-(10) and the partner density. The two translated edges cost
-$C^2 Z$ per cut including the rectangle factor. For the
-edge at $x+N$ condition on $L$ or use the joint density
-$O(C^2/n^2)$ directly on the available lengths, since the
-partner law is also bounded by a constant times the uniform
-product law on $\mathcal N^2$. The two anchored edges use (3).
+### Return to the anchors
 
-In the translation formula for (14) there use independent
-$L,N\in\mathcal N$. Its first cut costs (5), the second and
-interior terms cost at most $C^3 DR$, and the translated
-moment costs $C^3 R$ by (4c) per cut. Hence
+Use each orientation separately, reflecting the array for the
+right anchors as in §5 of the cut proof. This leaves both
+absolute centered moments unchanged, with estimates on the
+corresponding original windows. The fixed left endpoints $x$
+are nonpositive in these coordinates and have room for at
+least two lengths to the right. Put
+$M_1=\sum_x\mathbb E_N T_N(x)$. Apply the rectangle at $x$,
+averaging over $N$ and then its partners $L$, those
+lengths in $\mathcal N$ at distance at least $d/10$ from $N$.
+Use $e_I$ in (3) on the two edges starting at $x$ and $p_I$
+on the others. The translated sum $S_N(x+L)-m_N$ now costs
+$\lesssim C^2 R_0$ per anchor on average, by (4) in
+the norm above. Each translated distance cost is
+$\lesssim R_0$ per anchor. Here the partner distribution
+is bounded by a constant times the product measure, so
+one can also condition on $L$ for the start $x+N$.
+It follows that
 $$
-       M_1\lesssim C^3 DR+C(1+Y^{-f} M_1),\qquad
-                        Y^{-f}M_1=o(1)                        \tag{6}
+  \sum_x\mathbb E_N|S_N(x)-m_N|
+       \lesssim C^2 D R_0+C(1+vM_1).                     \tag{6}
 $$
-with a fixed power saving as $3\alpha<f$ and $DR$ is bounded.
-By (2) $DR$ itself tends to zero by a power. By summing (6)
-for the two orientations and using the first line of (3), there
-is a length $N\in\mathcal N$ for which
+Now take $N,L$ independently uniform in $\mathcal N$. In the
+[translation formula preceding (14)](paired-intact-cuts.md#5-returning-to-the-consecutive-cuts)
+subtract $m_L$ from all the sums of length $L$. Use (6) at
+$x$. After summing and averaging,
+the translated moment costs $\lesssim C^2 R_0$ per anchor,
+as do the second endpoint and the whole interior term.
+For the latter use the norm bound on $n^{-1}$ times the
+sum over every fitting start and the $O(1/n)$ coefficients.
+Thus $M_1\lesssim C^2 DR_0+C(1+vM_1)$, and $vM_1=o(1)$
+by a power. Use the signed estimate (3) and $DR=o(1)$ for its first term.
+Summing over both orientations shows there is a length
+$N\in\mathcal N$ such that
 $$
-               \sum_{j\ \mathrm{anchored}}
+              \sum_{j\ \mathrm{anchored}}
                      |\mathbb E_s V_{[j,j+N)}|=o(1).           \tag{7}
 $$
-The real distance estimate at the anchors was used only in
-(5), where even a polynomial-in-$m$ error suffices.
+Only the real distance estimates at the anchors could incur
+a total error as large as $Y^{o(1)}$. The factor $Cv$ makes
+that error negligible here.
 
 ## 4. The signed loss at this one length
 
@@ -435,7 +483,7 @@ $\eta/10$. At each surviving length all but at most $2\eta/5$
 of the primes pass on at least half of these tiles.
 There are $Y^{f+o(1)}$ contributing tiles in either case.
 Each has $O(Y^{.2})$ integer scales, and the number of common
-subintervals is bounded. Diagonalizing in $\alpha\uparrow f/3$
+subintervals is bounded. Diagonalizing in $\alpha\uparrow f/2$
 and decreasing the tolerance proves (1). The argument bounds the
 number of exceptional scales for each gap. It does not assume
 that their positions are independent for different gaps.
