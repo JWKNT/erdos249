@@ -260,7 +260,69 @@ Take $u=a$, $v=a+2h/s$ to realize the full overlap and distribute
 $q/B$ as evenly as possible on those bases. All these shifts
 are legal by Section 2. This proves the formula with $P(2)\ne0$.
 
-## 7. Arithmetic checks
+## 7. How far must the trials shift?
+
+If all shifts are bounded by the same $D$, the least $D$
+attaining (1) with $P\ne0$ is
+$$
+                   (4+o(1))N h_{\max},\qquad h_{\max}=\max h.
+$$
+The same holds with $P(2)\ne0$ required.
+
+For the lower bound take $D\le(4-\epsilon)Nh_{\max}$
+with $0<\epsilon<1$ fixed. Consider any coefficient of
+$Q_{h_{\max}}$. Above $m+D+h_{\max}$ all the outgoing
+trials in (2) are missing. At or below this exponent all
+incoming short trials with $2rh_{\max}>D+h_{\max}+b$
+are missing, as their required shift would be negative.
+Either way the capacity drops by $\gg_\epsilon NM$.
+This exceeds even $2JC$ since $J\le2m^3$, $B=m^{1+o(1)}$
+and $M=X^{.2+o(1)}$. At one step the loss exceeds
+$CM-q<C$. For several steps it exceeds $2JCM-q<2JC$
+even if charged only once when bounding a coefficient of
+$P$. In either case the divisibility test now forces $P=0$.
+
+For the upper bound run the construction above with center
+$$
+ a=m+(4N+\lceil\sqrt N\rceil)h_{\max}.
+$$
+At the targets in Section 2, all incident edges have lower
+endpoints between $a-4Nh_{\max}-m^{O(1)}h_{\max}$
+and $a+m^{O(1)}h_{\max}$. For routing on the left, the
+lower endpoints are the outer vertices of the moves. They
+satisfy the same bounds. On the right, in each move choose
+$$
+           r=2N-1-l'-j,\qquad 0\le j\le \lfloor N^{1/3}\rfloor.
+$$
+All these choices are in range as $l'\le N/2+m^{O(1)}$.
+The lower endpoint shared by the two edges is the higher
+outer vertex minus $(4N-2-i-2j)h$. Thus it is at least
+$a-(2N+o(N))h$ and at most $a+O(N^{1/3})h$. There are
+still more choices than the polynomial number excluded.
+Subtracting $m+ih$ from these lower endpoints always gives
+a shift in $[0,(4N+2\lceil\sqrt N\rceil)h_{\max}]$ for
+large scales. The rest of the proof is unchanged.
+
+For **one step** the least total absolute weight at the
+optimal maximum (1) is $(8+o(1))q/B$. Indeed let $E=CM-q$.
+Every nonzero coefficient of $Q_h$ is $\pm q$ since $E=o(q)$.
+There must be at least two, since $B-1$ divides $Q_h(1)$
+and does not divide $q$. Each such vertex needs incident
+absolute weight at least
+$$
+                 q-sN(B-1)M=4sNM-E,
+$$
+subtracting the possible extra contribution at the incoming
+short edges. At most one trial can join any two vertices,
+since their difference determines $b$ or $0$ modulo $h$
+up to sign as in (2), then $2r-i$ and the shift. So the
+total weight is at least $8sNM-2E-M$. This suffices as
+$E<C=o(NM)$. Conversely the two targets in Section 2 use
+at most $8sNM$ weight initially and the corrections use
+only $m^{O(1)}M=o(NM)$ more. This also works with the
+shorter shift range proved here.
+
+## 8. Arithmetic checks
 
 The [integer checks](experiments/paired_intact_height.py) use
 reduced parameters to test the polynomial constructions, independently
@@ -272,3 +334,11 @@ It does this at nine parameter and reference choices. The
 script does not test the mixed flow in Sections 3–5. It checks the
 [two-step equality example](paired-intact-identities.md#an-equality-case-with-two-different-steps)
 for six ordered pairs of primes.
+
+A [separate integer check](experiments/paired_intact_flow.py)
+uses the generators $3,5,7$ for Sections 3–4. It verifies the
+two lists before and after folding modulo $2p$, the final
+polynomial, sign compatibility and the bound on each entry.
+With $A=8400$ the initial translation already balances all
+residues. With $A=8404$ it needs 76 four-cycles for the first
+list and 24 or 34 for the second, depending on the remainder.
