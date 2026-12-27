@@ -23,6 +23,8 @@ $$
 $$
 Here the gains are the true omitted cosine means minus the actual means, $H_i$ is the mean circular discrepancy at reference $i$, and $\mathcal R_p$ measures variation among the remote sites. This holds throughout arbitrarily large windows $[X,(1+10^{-6})X]$ for at least a $1-\delta$ fraction of the constructed strict pairs and at least a $1-\eta$ fraction of their legal step primes. The pair and prime sets work throughout each window. The argument uses additive relations between genuine gaps and rational approximations on overlapping intervals. **Exact agreement is still possible.**
 
+[A discrete margin at both references](paired-intact-discrete.md) adds $1.101/N$ to each fixed linear bound **if a complete discrepancy is nonzero**. A bounded list of starts covers a window, including every intermediate row count. At those starts an integer test using the original two depth-$m$ references detects whether the margin applies. The [rational checks](experiments/paired_intact_discrete.py) verify the constants. Proving that the test is positive at unbounded scales remains open.
+
 [Many separated starts](paired-intact-fixed-count.md) satisfy the same fixed bounds. With $T=m^3\lfloor X^{.8}\rfloor h_0$, we obtain at least $c_{\eta,\delta}X/T$ such starts at mutual distances at least $\lfloor T^2/X\rfloor$. The proof recovers a periodic approximation before taking the gap difference, then transfers it across changes of $h_0$ using an [exact recurrence](experiments/paired_intact_fixed_count.py).
 
 [Both signed gains over all rows](paired-intact-signed-mean.md) at a common start are at least
