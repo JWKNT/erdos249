@@ -740,3 +740,88 @@ any active coefficient. Hence Section 3 and the same two-coordinate
 majorants prove joint uniformity, also with a common odd multiplier.
 This joint assertion conditions on $\mathcal D$ alone. Given the
 total word as well, the two parts can be strongly dependent.
+
+## 10. Adaptive middle bits with separate odd multipliers
+
+Let $V=V(n)$, $Z_*=\sum_{d\in\mathcal I}e_d\varphi(n/d)$, with
+integer $|e_d|\le H=P^{o(1)}$ and nonconstant $e$ on the active
+indices. Use $\mathcal D$ of Section 1. For each
+of $V,Z_*$ use its own arbitrary odd multiplier and integer translation.
+Read $o(m)$ distinct bits per number at positions $J-1$ numbered from zero with
+$$
+             \epsilon' m\le J\le j+o(m)
+$$
+for fixed $\epsilon'>0$. This includes any $o(m)$ leading fractional
+bits of both $2^{-j}V$ and $2^{-j}Z_*$. The answers are independent
+fair bits up to $o(1)$ mean conditional TV given $\mathcal D$.
+
+The $V$ parameters may depend on $\mathcal D$. Choose the mask
+and the $Z_*$ parameters **after** any initial queries of $V$ and
+before the first query of $Z_*$. All positions may be chosen after
+previous answers, also interleaving queries once the mask is fixed.
+The precise comparison is with the same decision tree driven by
+independent fair bits, with a uniform $o(m)$ bound on path length.
+In particular the conditional TV for a subsequent fixed-length
+$Z_*$ word remains small in mean after the initial $V$ transcript,
+even maximizing over the subsequent mask choice inside that mean.
+
+### Minimum valuation of an active coefficient
+
+Use the retained boxes of Section 9 with the no-relation bound
+at height $2H$. On active blocks form two integer columns
+$$
+ A_S=\sum_v\varphi(a/v),\qquad B_S=\sum_v e_{d(S,v)}\varphi(a/v),
+$$
+over the allowed $v\mid B_a$. They have rank two. Indeed if
+$B_S=rA_S$ throughout, dividing by $\varphi(a/B_a)$ shows both
+$r B_a$ and $r(B_a-\varphi(B_a))$ are integral. Coprimality gives
+$r\in\mathbb Z$ and the weighted averages give $|r|\le H$.
+The no-relation condition then forces $e_d=r$ throughout.
+
+Take a nonzero two-row determinant $D_0$, so $|D_0|\le 2Ha^2$.
+For any integers $u,v$ with at least one odd the adjugate gives
+$$
+ r_*:=\min_S v_2(uA_S+vB_S)\le v_2(D_0)
+                            \le (\rho/4+o(1))m .
+$$
+Fix all primes outside a minimizing $S$. Every strict superset
+is active and contributes an extra even factor $p_i-1$, so the
+top coefficient retains **exactly** valuation $r_*$. For the
+phase $(uV+vZ_*)/2^J$ its reduced denominator therefore lies between
+$X^{\epsilon'/2}$ and $X^{-\rho/3}\prod_{i\in S} P_i$ for fixed
+sufficiently small $\rho$. This gives the prime or multilinear
+saving of Section 3 even for unbounded numerators.
+
+Use bounded record truncation on a centered test of the transcript.
+On each formal record expand into at most $2^{o(m)}$ paths. Each
+path is a product of bit indicators with fixed choices on that
+path. Its all-constant term is the fair path probability.
+Expand the remaining Walsh products by
+[the middle-bit argument](paired-proper-middle.md#3-adaptive-record-and-bits).
+Their Fourier absolute cost is $X^{o(1)}$. At the largest used
+$J$ at least one numerator is odd, even after the two independent
+odd multiplications. Thus the saving sums as required. This
+argument requires no smoothing. At formal records the rules extend by selecting
+any valid mask, or using zero for invalid records. The total
+constant contribution cancels by centering under the fair tree.
+
+One cannot permit an arbitrary extra observed bit before choosing
+a single mask. For instance choose $e$ or $-e$ according to the
+first fractional bit of $2^{-j}Z_*$ so that the chosen angle lies
+in the first half-circle, except for the negligible boundary.
+Nor is simultaneous independence of all differences asserted.
+
+The same proof applies to any fixed number $r$ of such sums,
+including the total if used, when their columns on the active
+blocks have rank $r$ on every retained box and path. Use one
+multiplier and translation per sum, fixed before its first query.
+A nonzero $r$-row minor is bounded by $r!(Ha)^r$. Choose
+$\rho$ sufficiently small in terms of $r,\epsilon'$ and apply
+the adjugate as above. Independence of the original masks alone
+does not ensure this rank condition, since terms sharing a
+single block are all multiples of the same monomial.
+
+The [finite check](experiments/paired_active_divisors.py) tests
+(5) and extracts the top coefficient by exact mixed differences.
+It covers maximal monomials with one, two and three variables,
+and exhibits two collisions without the relation hypothesis.
