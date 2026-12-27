@@ -72,6 +72,8 @@ In an [exact finite test](paired-recovery-test.md) at $X=2^{22}$ with 128 rows, 
 
 ### What can be separated inside the actual lists
 
+[Keeping all repeated divisors and the full tails](paired-shared-middle.md) gives a separation at every fixed row on the whole consecutive scan. For $T=m^\alpha$, $0<\alpha<1/2$, the projection keeps one entire interior argument and at least $1-e^{-2T}$ of the unsigned weight of each list on $1-o(1)$ of starts. Its actual first harmonic tends to zero while the unchanged omitted mean tends to $\rho$ or one. The first $\lfloor T\rfloor$ fractional bits of their angle difference are asymptotically fair even given the prime record. The discarded terms can still cancel that difference, since their absolute weight need not be small.
+
 [Marking one interior argument](paired-product-overlap.md) and retaining every term whose totient argument divides it gives an unconditional distinction. On a positive fraction of each parity at almost every start, the projected actual phase has circle discrepancy $O(X^{-.005})$. The projected omitted angle is $O(X^{-.43+o(1)})$. The complementary terms could still cancel the marked contribution.
 
 [Moving the mark closer to the end](paired-overlap-complement.md) gives equidistribution for **both the shared component and its entire complement** on a common sample, separately, even conditional on the shared-divisor data. One ordering per remote pair can be fixed throughout the scale and gives a mark except on $O((\ln m)/m)$ of either parity. The marked omitted contribution is uniformly at most $X^{-.7+o(1)}$. The two actual parts can still cancel exactly against the omitted angle when added.
