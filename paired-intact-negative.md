@@ -321,4 +321,15 @@ $$
 $$
 so is algebraic over the field of §5 extended by $z,\overline z,\kappa$. This extension has transcendence degree at most three. Infinite lines use just the rotated common direction as before. Thus (5) still holds with an absolute constant, and §6 proves (7).
 
+### A positive fraction on the same path
+
+The conclusion survives deleting any $\lfloor .0416\cdot 2b\rfloor$ points from each hull in (7), possibly using different deletions. In particular at least $4.16\%$ of the sites on each successful path give the negative bound for each fixed rotation and each reference separately, and likewise for the positive bound. Indeed failure now permits at most $\lfloor .0416\cdot 2b\rfloor$ violations of the rotated inequality per path. In the sign count of (5) specify the subset of independent tested coordinates with **strictly negative** projected sign. At every coordinate whose projection cannot vanish on the specified face this determines the choice of root. The zero vectors and perpendiculars are still charged as in §7. Thus no separate description of a deletion set is needed.
+
+For $H_2(p)=-p\log_2p-(1-p)\log_2(1-p)$ the extra cost per path is at most
+$$
+ \log_2\sum_{l\le .0416\cdot 2b}\binom{2b}{l}
+       \le 2b H_2(.0416)< .24959\cdot 2b .
+$$
+The first inequality follows by bounding each binomial weight $p^l(1-p)^{2b-l}$ from below by $2^{-2bH_2(p)}$ at $p=.0416$ on this range. The arithmetic can be checked by raising $p^p(1-p)^{1-p}>2^{-.24959}$ to the power $100000$ and comparing integers. The increase in (6) is at most $.24959m_0$ per array. As $4\cdot.24959<1$ and $n_0/n\to1$, the contradiction persists on taking $D,b$ sufficiently large before choosing $c$.
+
 The possible exception in (7) has not been identified with the one for the [simultaneous $.8319$ estimate](paired-intact-every.md).
