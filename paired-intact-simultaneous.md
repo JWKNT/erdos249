@@ -21,10 +21,10 @@ $$
 The start may depend on the prime. If $S$ is irrational,
 both inequalities can be made strict.
 
-More precisely, let $\epsilon_X>0$ tend to zero at any rate. Along **any sequence** where a fixed positive
+More precisely, put $\epsilon=1/3$. Along **any sequence** where a fixed positive
 proportion of primes satisfy
 $$
-              g_p(t)\le\epsilon_X/N\qquad(t\in I),             \tag{H}
+              g_p(t)\le\epsilon/N\qquad(t\in I),             \tag{H}
 $$
 the following conclusions hold for **every** admissible prime.
 
@@ -230,7 +230,7 @@ $$
  C_i^p-C_i^{o,p}=\Re\big(e(T_i)\Delta_p Q_i+
                           e(T_i)W_p(Q_i-1)\big).
 $$
-Take $i$ with left side at least $-\epsilon_X/N$. Then
+Take $i$ with left side at least $-\epsilon/N$. Then
 $Q_i=1+o(1)$ uniformly since $T_i=o(1)$ and $W_p=\rho+o(1)$.
 Consequently
 $$
@@ -250,9 +250,26 @@ $$
 Here $i$ is the reference index. Thus on these starts
 $$
  \mathcal A_p R_p(t)
- \le o(1)\mathcal A_p l_p(t)+\epsilon_X/N+
+ \le o(1)\mathcal A_p l_p(t)+\epsilon/N+
         O(m^{-1/2})(l_p(t)+l_p(t+h)).                           \tag{5}
 $$
+
+To keep the fixed margin $\epsilon/N$ even for a single large
+row, put $u(t)=|1-w(t)|$ and
+$$
+        D_p(t)=(d_p(t)-\epsilon)_+,\qquad
+        E_p(t)=(u(t)+u(t+h))l_p(t).
+$$
+We have $R_p\ge d_p-E_p$. Since the sum of $(a_j-\epsilon)_+$
+over nonnegative numbers is at most $(\sum a_j-\epsilon)_+$,
+(5) gives
+$$
+ \mathcal A_p D_p(t)\le\mathcal A_p(E_p+o(1)l_p)(t)
+              +O(m^{-1/2})(l_p(t)+l_p(t+h)).                 \tag{5a}
+$$
+Indeed multiply (5) by $N$, move the errors to the right and
+take the positive part on the left after subtracting $\epsilon$.
+The right side is nonnegative, taking a nonnegative $o(1)$.
 
 ## 4. A local bound against arbitrary neighbors
 
@@ -347,7 +364,7 @@ $$
 with the average restricted to the retained primes. We prove the contraction
 $$
        Q_R(t_0)\ll_R m^{-1/2}Q_{R+20}(t_0)
-                          +\epsilon_X M+D e^{-.005m^2}.       \tag{9}
+                          +D e^{-.005m^2}.       \tag{9}
 $$
 All implied constants can depend on the original lower proportion of primes in (H). In this proof all translations in the physical start are $O_R(T)$ in size.
 
@@ -376,17 +393,37 @@ $$
 $$
 Partition the row interval into subintervals of lengths between $N/m^7$ and $2N/m^7$. Within any one, the log change of the weight is $O(m^{-5})$. The integral approximation uses mesh $2p$ under $u=2(r-N)p$ and likewise has relative error $O(m^2/N)$. The formula without $H_p$ has coefficient one instead.
 
-Let brackets denote the unnormalized sum in $j,s$ with weights $V(j)b^s$ on the receiving range and uniform prime average. Set $Q=\langle l_p\rangle$. Sum (5) on the source range with weights $B_p(j)b^s H_p(t)$. The reference terms cost $O_R(m^{-1/2})Q_{R+20}$ and the last error costs $O_R(\epsilon_X M)$ because $\sum_s b^s$ is bounded. Changing variables in the remote average and using (10) and $|R_p|\le l_p$ gives
+Let brackets denote the unnormalized sum in $j,s$ with weights $V(j)b^s$ on the receiving range and uniform prime average. Set $Q=\langle l_p\rangle$. Sum (5a) on the source range with weights $B_p(j)b^s H_p(t)$.
+The reference terms cost $O_R(m^{-1/2})Q_{R+20}$. Change
+variables in the remote average and use (10). Since $D_p,E_p$
+are nonnegative and $V/1.01\le V_p\le V$, after division by
+$\kappa$ we obtain
 $$
- \langle R_p\rangle\le(.01+o(1))Q+
-   O_R(m^{-1/2}Q_{R+20}+\epsilon_X M+D e^{-.005m^2}).           \tag{11}
+ \langle D_p\rangle\le 1.01\langle E_p\rangle+o(Q)+
+   O_R(m^{-1/2}Q_{R+20}+D e^{-.005m^2}).                       \tag{11}
 $$
 
 ## 6. The matching lower bound
 
-For $l=l_p(t)$, $l_p(t+1)=l\sqrt{4-l^2}$, and $2-\sqrt{4-l^2}\le l$. The doubling inequality $2l_p(t)-l_p(t+1)\le2d_p(t)$ summed in $s$ yields
+For the exact doubling orbit we have
 $$
- \langle d_p\rangle\ge(1-e^{.01}/2)Q-O_R(D e^{-.005m^2}).
+ D_p(t)+\tfrac14l_p(t+1)+\tfrac18 l_p(t+2)\ge .76l_p(t).
+$$
+To see this let $a=l_p(t)/2$ and $b'=\sqrt{1-a^2}$.
+For $a>0$, divide the left side by $2a$, obtaining
+$$
+           (a-1/(6a))_+ + b'\max((b')^2,a^2).
+$$
+Up to $a=1/\sqrt6$ this is at least $(5/6)^{3/2}>.76$.
+From there to $1/\sqrt2$ it is concave since both
+$a-1/(6a)$ and $(1-a^2)^{3/2}$ are concave in this range.
+For $a\ge1/\sqrt2$, $a+b'a^2\ge1$ since
+$a^2(1+a)\ge b'$. The expression is then at least
+$1-\sqrt2/6>.76$. This checks both endpoints too.
+Summing in $s$ gives
+$$
+ \langle D_p\rangle\ge(.76-e^{.01}/4-e^{.02}/8)Q
+                  -O_R(D e^{-.005m^2}).
 $$
 For any fixed small $\theta>0$, chords $l_p(t)\le\theta$ contribute at most
 $$
@@ -434,7 +471,7 @@ $$
                          Q_{20}(t_0)\gg_\theta M .            \tag{12}
 $$
 
-Write $u(t)=|1-w(t)|$. We have $R_p(t)\ge d_p(t)-(u(t)+u(t+h))l_p(t)$. Translating the second endpoint, the subtracted term in brackets is
+Translating the second endpoint, $\langle E_p\rangle$ is
 $$
        \langle u(t)(l_p(t)+l_p(t-h))\rangle+o(Q)
                                     +O_R(D e^{-.005m^2}).
@@ -445,15 +482,15 @@ $$
 $$
 Here $1/(8\ln2)$ at a single weighted vertex multiplies at most twice the total chord sum. The estimate applies to our restricted prime family since only its size $\gg M/\ln M$ enters that Fourier proof. On inactive intervals use $u\le2$ and the preceding small-chord estimate, translating the incoming terms by $O(M)$ indices. Thus, taking $\theta$ sufficiently small and fixed,
 $$
-           \langle R_p\rangle\ge .1Q-O_R(D e^{-.005m^2})
+           \langle D_p\rangle-1.01\langle E_p\rangle\ge .005Q-O_R(D e^{-.005m^2})
 $$
-for all sufficiently large scales, since $1-e^{.01}/2-1/(4\ln2)>.13$. This with (11) and $Q\ge Q_R$ proves (9).
+for all sufficiently large scales, since $.76-e^{.01}/4-e^{.02}/8-1.01/(4\ln2)>.010$. This with (11) and $Q\ge Q_R$ proves (9).
 
 ## 7. A second selection and propagation to every prime
 
 Iterate (9) sixty-four times. The trivial bound $Q_{1300}\ll D$ yields
 $$
-               Q_{20}(t_0)\ll Dm^{-32}+\epsilon_X M .
+               Q_{20}(t_0)\ll Dm^{-32} .
 $$
 For each individual retained prime and every possible interior center $y$,
 $$
@@ -461,11 +498,11 @@ $$
        \ll |\mathcal P|\,Q_{20}(y)/N
        \ll m^{-26},\qquad i=0,1 .
 $$
-Indeed $|\mathcal P|\le 2M$, $D=NM$, and $\epsilon_X M^2/N$ is exponentially small in $m$. Further restrict $H_p(t)$ in (3) to starts where both chords $l_p(t),l_p(t+h)$ are at most $e^{-m^2}$. Formula (3) persists. If a chord exceeds this bound, some ordinary forward shift by at most $2m^2$ has chord at least $1/2$, by exact doubling and growth by at least $1.9$ below $1/2$. Use the previous estimate at the shifted centers, Markov and a union bound. The extra removed proportion is $O(m^{-24})$ before restricting to a subinterval in (3).
+Indeed $|\mathcal P|\le 2M$, $D=NM$, and the sampled $j$ are distinct indices inside $[-20D,20D]$ at $s=0$. Further restrict $H_p(t)$ in (3) to starts where both chords $l_p(t),l_p(t+h)$ are at most $e^{-m^2}$. Formula (3) persists. If a chord exceeds this bound, some ordinary forward shift by at most $2m^2$ has chord at least $1/2$, by exact doubling and growth by at least $1.9$ below $1/2$. Use the previous estimate at the shifted centers, Markov and a union bound. The extra removed proportion is $O(m^{-24})$ before restricting to a subinterval in (3).
 
 Repeat the proof of (9) once at $R=20$ with this new source restriction. Now the reference charge in (11) is $O_R(D e^{-m^2})$. We obtain
 $$
-               Q_{20}(t_0)\ll \epsilon_X M+D e^{-.005m^2}=o(M).
+               Q_{20}(t_0)\ll D e^{-.005m^2}=o(M).
 $$
 By (12), **every** retained prime has $x_p(t_0)=1+o(1)$ uniformly in the center throughout any fixed strict interior $I'$, allowing the fixed extra buffers above. The argument works also if these errors initially concentrate on a single edge.
 
