@@ -21,7 +21,7 @@ $$
 The start may depend on the prime. If $S$ is irrational,
 both inequalities can be made strict.
 
-More precisely, put $\epsilon=1/3$. Along **any sequence** where a fixed positive
+More precisely, put $\epsilon=1$. Along **any sequence** where a fixed positive
 proportion of primes satisfy
 $$
               g_p(t)\le\epsilon/N\qquad(t\in I),             \tag{H}
@@ -254,59 +254,98 @@ $$
         O(m^{-1/2})(l_p(t)+l_p(t+h)).                           \tag{5}
 $$
 
-To keep the fixed margin $\epsilon/N$ even for a single large
-row, put $u(t)=|1-w(t)|$ and
+To retain the margin of one row let
 $$
-        D_p(t)=(d_p(t)-\epsilon)_+,\qquad
-        E_p(t)=(u(t)+u(t+h))l_p(t).
+ \tau(y)=y-\min(1,y_+),\qquad u(t)=\min(1,|1-w(t)|),
 $$
-We have $R_p\ge d_p-E_p$. Since the sum of $(a_j-\epsilon)_+$
-over nonnegative numbers is at most $(\sum a_j-\epsilon)_+$,
-(5) gives
+$$
+        D_p(t)=(d_p(t)-1)_+,\qquad
+        E_p(t)=(u(t)+u(t+h))(D_p(t)+l_p(t)).
+$$
+Then $\tau(R_p)\ge D_p-E_p$. Indeed $\tau(d_p)=D_p$,
+$\tau$ is 1-Lipschitz and
+$|R_p-d_p|\le l_p(|1-w(t)|+|1-w(t+h)|)$.
+If either endpoint cost is clipped at one, use
+$\tau(R_p)\ge-l_p$ instead. For any real numbers $y_j$,
+$$
+            \sum_j \tau(y_j)\le\left(\sum_j y_j-1\right)_+.
+$$
+If $\sum (y_j)_+\le1$ the left side is nonpositive.
+Otherwise the total subtracted is at least one.
+Multiply (5) by $N$ and apply this observation to the $N$
+remote values of $R_p$. Dividing back gives
 $$
  \mathcal A_p D_p(t)\le\mathcal A_p(E_p+o(1)l_p)(t)
               +O(m^{-1/2})(l_p(t)+l_p(t+h)).                 \tag{5a}
 $$
-Indeed multiply (5) by $N$, move the errors to the right and
-take the positive part on the left after subtracting $\epsilon$.
-The right side is nonnegative, taking a nonnegative $o(1)$.
+Here we take the error bounds nonnegative.
 
 ## 4. A local bound against arbitrary neighbors
 
 Fix an interval of $M=m^3$ consecutive indices, with physical
-starts $t_j=t_*+jh_0$ in the interior. Put $b(t)=|1-w(t)|$ and take $p$ uniform on $\mathcal P$. Write $B=\ln m$ and
-$Y=X2^{-L}$. We claim
+starts $t_j=t_*+jh_0$ in the interior. Take $p$ uniform
+on $\mathcal P$. For every fixed continuous nonnegative
+$f$ on $[0,2]$, put $F(j,p)=f(|U(t_{j-p})-U(t_{j+p})|)$.
+With $\mu_*,\omega$ given below we have
 $$
- \mathbb E_{j,p} b(t_j)|U(t_{j-p})-U(t_{j+p})|
- \le \left(\frac1{8\ln2}+o(1)\right)
-       \mathbb E_{j,p}|U(t_{j-p})-U(t_{j+p})|+o(1).            \tag{6}
+ \mathbb E_{j,p} u(t_j)F(j,p)
+ \le \mu_*\omega\,\mathbb E_{j,p}F(j,p)+o(1).                 \tag{6}
 $$
-All additive errors are uniform. This even holds with arbitrary
+The additive error is uniform. This even holds with arbitrary
 unit sequences at the two neighbors.
 
-For the two labels $t_j+vG+L+a$, $v=0,1$, $a\ge1$, form
-the hit count $H(j)$ for primes $P<q\le Y2^{-a}$, including
-multiplicities of labels. Its model mean is
+For the two labels $t_j+vG+L+a$, $v=0,1$, $a\ge1$, consider
+hits by dividing primes $P<q\le Y2^{-a}$, with each hit counted with weight
 $$
-           \mu=2\sum_{a\ge1}\sum_{P<q\le Y2^{-a}}1/q
-                           \le1/(16\ln2)+o(1)
+ \mathcal H(\vartheta)=\min(1,|1-e(\vartheta)|),\qquad
+ \vartheta=Y2^{-a}\frac{t_*+vG}{X}
+                     F_P(t_*+vG+L+a)/q .
 $$
-by the [original estimate](paired-disjoint.md#3-why-the-other-lists-can-be-shorter).
-Then $b(t_j)\le2H(j)+r(j)$ with $r\ge0$ and
-$\mathbb E_j r(j)=o(1)$. Indeed use $b\le2$ on any hit.
-The remaining costs are bounded in mean by
+Here translate the interval to $0\le j<M$, so $t_j=t_*+jh_0$.
+Write $H(j)$ for this positively weighted sum of indicators.
+Then $u(t_j)\le H(j)+r(j)$ with $r\ge0$ of mean $o(1)$.
+Indeed the omitted primes at each label outside the retained
+range cost $o(1)$ in mean by the reciprocal-square bound
 $$
  \ll\sum_{a\ge1}Y2^{-a}
      \left(1/(z_a\ln z_a)+B/M\right)+O(2^{-m}),
                   \qquad z_a=\max(P,Y2^{-a}),
 $$
-using slots through $3m$ and the geometric tail. Every
-prime above $P$ is invertible along the progression.
+using slots through $3m$ and the geometric tail. Every prime
+above $P$ is invertible along the progression. Removing them from
+a product costs at most the sum of the removed reciprocals.
+At a retained label the product linearization error is bounded
+by the sum of $1/(qq')$ over distinct dividing prime pairs.
+Each has hit probability at most $1/(qq')+1/M$, giving a
+combined weighted mean error $O(Y(P^{-2}+B^2/M))=o(1)$.
+Freezing the linear coefficients costs
+$O(YB(Mh_0+m)/X)=o(1)$, and the $\chi$ terms cost $O(2^{-L})$.
+Finally $\mathcal H$ is even and subadditive on the circle.
+The discarded errors can be bounded in mean by its Lipschitz
+constant times the phase error.
+
+Put $\mu_*=1/(16\ln2)$. The model mean $\mu$ of $H$ is
+$$
+ \sum_{v,a}\sum_{P<q\le Y2^{-a}}\mathcal H(\vartheta)/q
+      =\mu_*\,\omega+o(1),\qquad
+ \omega=\int_0^1 \mathcal H(x)\,dx
+        =\frac23+\frac4\pi(1-\sqrt3/2)<.838 .
+$$
+For the evaluation use the [prime cancellation in §4](paired-poisson.md#4-the-poisson-exponent-and-cancellation)
+at each fixed nonzero Fourier mode and uniform polynomial
+approximation to $\mathcal H$. The cutoff is the one for frequency one.
+For a fixed other frequency replacing it by that frequency's
+cutoff costs $O(1/\sqrt B)$ in reciprocal mass. The frozen
+coefficient is between $\gg1/B$ and $O(1)$, as required.
+No independence between distinct hits is used in this mean.
+
 It remains to show that $H-\mu$ is orthogonal to arbitrary
 products $f(j-p)g(j+p)$ averaged on this short interval and
-over $\mathcal P$. The absolute distance in (6) follows
+over $\mathcal P$. The bound (6) follows
 by fixed uniform polynomial approximation on the product of
-two circles, since $\mathbb E_j H=O(1)$.
+two circles, since $\mathbb E_j H=O(1)$ by counting each residue with
+error at most one among the $M$ indices and summing over
+$m^{1+o(1)}$ labels and primes.
 
 Put $B_0(j)=H(j)-\mu$ without an interval restriction.
 It has a finite exponential expansion at nonzero fractions
@@ -405,25 +444,24 @@ $$
 
 ## 6. The matching lower bound
 
-For the exact doubling orbit we have
+Take $a=.185$, $K_0=a/(2b-1)<.189$, and
+$\phi=\arcsin(l_p/2)$. We have on $[0,\pi/2]$
 $$
- D_p(t)+\tfrac14l_p(t+1)+\tfrac18 l_p(t+2)\ge .76l_p(t).
+ (\sin^2\phi-1/2)_+-a\sin\phi
+          \ge K_0(\phi-b\min(2\phi,\pi-2\phi)).                 \tag{G}
 $$
-To see this let $a=l_p(t)/2$ and $b'=\sqrt{1-a^2}$.
-For $a>0$, divide the left side by $2a$, obtaining
+Through $\pi/4$ this is $\sin\phi\le\phi$. From $\pi/4$
+to $\pi/3$ the derivative of the difference is at least
+$\sqrt3/2-a-(1+2b)K_0>0$. From $\pi/3$ to $\pi/2$ the second
+derivative $2\cos2\phi+a\sin\phi$ is negative. At $\pi/2$
+the difference is $.5-a-K_0\pi/2>.018$.
+
+Since $x_p(t+1)=x_p(t)^2$, the next angle is $\min(2\phi,\pi-2\phi)$.
+Twice (G), summed with the receiving brackets, telescopes
+exactly in $s$ with a nonnegative initial contribution and gives
 $$
-           (a-1/(6a))_+ + b'\max((b')^2,a^2).
-$$
-Up to $a=1/\sqrt6$ this is at least $(5/6)^{3/2}>.76$.
-From there to $1/\sqrt2$ it is concave since both
-$a-1/(6a)$ and $(1-a^2)^{3/2}$ are concave in this range.
-For $a\ge1/\sqrt2$, $a+b'a^2\ge1$ since
-$a^2(1+a)\ge b'$. The expression is then at least
-$1-\sqrt2/6>.76$. This checks both endpoints too.
-Summing in $s$ gives
-$$
- \langle D_p\rangle\ge(.76-e^{.01}/4-e^{.02}/8)Q
-                  -O_R(D e^{-.005m^2}).
+               \langle D_p\rangle
+                  \ge .185 Q-O_R(D e^{-.005m^2}).
 $$
 For any fixed small $\theta>0$, chords $l_p(t)\le\theta$ contribute at most
 $$
@@ -471,20 +509,36 @@ $$
                          Q_{20}(t_0)\gg_\theta M .            \tag{12}
 $$
 
+Put $f(x)=x+(x^2/2-1)_+$ for $0\le x\le2$.
 Translating the second endpoint, $\langle E_p\rangle$ is
 $$
-       \langle u(t)(l_p(t)+l_p(t-h))\rangle+o(Q)
+       \langle u(t)(f(l_p(t))+f(l_p(t-h)))\rangle+o(Q)
                                     +O_R(D e^{-.005m^2}).
 $$
-On active intervals replace the parenthesis by $|U(t+h)-U(t-h)|+o(1)$ by the uniform estimate (4). The additive errors sum to $o_\theta(Q)+O_{R,\theta}(D e^{-.005m^2})$ by the preceding weight bound. The local correlation estimate (6) therefore bounds the active contribution by
+On active intervals the parenthesis is
+$f(|U(t+h)-U(t-h)|)+o(1)$ by (4), continuity and $f(0)=0$.
+The additive errors sum to $o_\theta(Q)+O_{R,\theta}(D e^{-.005m^2})$
+by the preceding weight bound. Thus (6) bounds the active
+contribution by
 $$
-     (1/(4\ln2)+o_\theta(1))Q+O_{R,\theta}(D e^{-.005m^2}).
+      2\mu_*\omega\langle D_p+l_p\rangle+o_\theta(Q)
+                                  +O_{R,\theta}(D e^{-.005m^2}).
 $$
-Here $1/(8\ln2)$ at a single weighted vertex multiplies at most twice the total chord sum. The estimate applies to our restricted prime family since only its size $\gg M/\ln M$ enters that Fourier proof. On inactive intervals use $u\le2$ and the preceding small-chord estimate, translating the incoming terms by $O(M)$ indices. Thus, taking $\theta$ sufficiently small and fixed,
+Indeed after applying (6) replace the neighbor expression
+back by the two incident terms, each with weighted sum at
+most $\langle D_p+l_p\rangle$ up to the same errors. The
+weights are constant to a relative $o(1)$ on each interval
+and under the incident translations. On inactive intervals
+use $u\le1$, $f(x)\le2x$ and the small-chord estimate,
+translating incoming terms by $O(M)$ indices.
+Since $2.02\mu_*\omega<.153$, first fixing $\theta$ small
+enough and then increasing the scale gives
 $$
-           \langle D_p\rangle-1.01\langle E_p\rangle\ge .005Q-O_R(D e^{-.005m^2})
+  1.01\langle E_p\rangle\le
+         .153\langle D_p\rangle+.154Q+O_R(D e^{-.005m^2}).
 $$
-for all sufficiently large scales, since $.76-e^{.01}/4-e^{.02}/8-1.01/(4\ln2)>.010$. This with (11) and $Q\ge Q_R$ proves (9).
+As $.847\cdot.185>.156$, (11) and the lower bound for
+$\langle D_p\rangle$ prove (9) using $Q\ge Q_R$.
 
 ## 7. A second selection and propagation to every prime
 

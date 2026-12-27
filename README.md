@@ -16,7 +16,7 @@ $$
 | Rationality | $C_i=\rho+o(1)$ uniformly. |
 | Irrationality | At unbounded scales each reference has a minimum at most $500/\ln m$. |
 
-[An exact simultaneous comparison](paired-intact-simultaneous.md) holds **unconditionally** at frequency one. In every interval of length $\omega(Nm^3h_0)$, $h_0=2\Pi$, for all but $o(1)$ of the legal auxiliary primes there is a common start with **both** $C_i\le C_i^o$. The start may depend on the prime. If a positive proportion of primes never yield a simultaneous gain above $1/(3N)$, then **every** prime has exponentially close row phases for reference zero in the interior and simultaneous comparisons on at least $1/4-o(1)$ of starts. Exact agreement remains possible.
+[An exact simultaneous comparison](paired-intact-simultaneous.md) holds **unconditionally** at frequency one. In every interval of length $\omega(Nm^3h_0)$, $h_0=2\Pi$, for all but $o(1)$ of the legal auxiliary primes there is a common start with **both** $C_i\le C_i^o$. The start may depend on the prime. If a positive proportion of primes never yield a simultaneous gain above $1/N$, then **every** prime has exponentially close row phases for reference zero in the interior and simultaneous comparisons on at least $1/4-o(1)$ of starts. Exact agreement remains possible.
 
 [Across the auxiliary primes](paired-intact-many.md), a positive proportion of prime and start pairs have **both** $C_i\le\rho+\epsilon$ for each fixed $\epsilon>0$. This holds in every interval of length $\omega(Nm^3h_0)$ with $h_0=2\Pi$. If the maximum stays above $\rho-o(1)$ almost everywhere, then $C_0$ and the modulus of the remote mean must both converge to $\rho$ in probability. The proof includes a version localized to individual progressions.
 
