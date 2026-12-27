@@ -401,7 +401,7 @@ the adjacent-start proof, with $c_i$ in place of its
 coefficients, hence with the factor $1/N$ already included
 and the angular unit changed accordingly. Slide back to get
 $$
-                 V'_j\ll U'_j+X^{-3}.
+                 (V'_j)_+\ll U'_j+X^{-3}.
 $$
 This is an upper bound only. In particular it has **no**
 $Y_j$ cost. For the second test choose constant signs as if
@@ -410,7 +410,7 @@ Use $\operatorname{sgn} R'_j$ at both references except for
 large parity, where the second sign is $-\operatorname{sgn}u$.
 This gives
 $$
- V'_j+m^{-1-o(1)}|\Re(F'_j\overline W_j)|
+ \left(V'_j+m^{-1-o(1)}|\Re(F'_j\overline W_j)|\right)_+
                     \ll U'_j+Y_j+X^{-3}.
 $$
 Indeed in the gain projection the matched sine term divided
@@ -422,7 +422,7 @@ and restoring small parity costs $O(X^{-5}/N)$.
 The positive coefficients of the radial term $V'_j$
 are bounded above and away from zero in the small-angle
 test, as $\Re(e(T_i)W_j)=\rho+o(1)$. If the second angle
-is large the first test alone must fail the cap.
+is large, the first reference must fall below the cap.
 
 On excluded offsets use $O(C_p)$ on the left of both
 bounds. Take expectations, using $|\mathbb E V'_j|\le E_j$
@@ -482,7 +482,16 @@ $$
 $$
 The assertion is trivial if $C_p=0$.
 
-At a match use (11) there with §4 above. The same search
+At a match use (11) there **before sliding back** to $j$.
+The matched value is at most
+$$
+     o_l(1)\sum_{|\ell|\le4l}u_{j+2p\ell}
+                          +O_l(X^{-3}+C_p/N).
+$$
+Indeed the cost of moving the real projection multiplies
+the uniform $o(1)$ imaginary part of the reference mean,
+as in (5) there. Keeping the change in $V'$ itself on
+the left preserves the median contribution. The same search
 at dyadically increasing lengths through the polynomial
 list costs
 $$
@@ -745,3 +754,33 @@ in §2. The cost of the excepted blocks was charged only at
 their indicated times, leaving all earlier chords available
 to that lemma. Its contradiction rules out the two families
 of §1 on the same tile and proves the theorem.
+
+## 9. Widely spaced large gains
+
+In the second bullet of the precise theorem one may require
+that the $>X^{a_1}$ starts with $g_p>1/N$ be pairwise at
+distance at least $h_0$. Here are the changes.
+
+Partition the scan into bins of length $h_0$, shortening the
+last one if needed. Count bins containing such a gain.
+Choosing alternate occupied bins gives a separated set
+of size at least half this count. Each occupied bin meets
+at most two tiles. Thus if the strengthened conclusion
+fails, §1 again supplies a tile and two families, now with
+at most $X^{.8-\eta}$ occupied bins on the tile per prime
+of $\mathcal B$. Keep the actual counts for $\mathcal A$
+and for weak successes. Including bins with simultaneous
+gains at least $2^{-h_0}$ still leaves at most
+$X^{.8-\eta+o(1)}$ bins per prime by the equality bound.
+
+Count spatial indices $j$ with some such success at
+$y+jh_0+n$, $|n|\le4h_0$. Each bin contributes at most
+ten indices. Repeat the selection of the two strips using
+these indices. On the whole array and in the strips at every
+fixed offset, the number of successes has the respective
+bounds used in the receiver lemma. This suffices since in
+§2 of that lemma the deletion estimate for successes only
+counts sources of the form $z+jh_0+t$ for one fixed $t$ at
+a time. Everything else in §§2–8 uses only the original
+weak count or the events from $\mathcal A$. This proves
+the strengthened claim.
