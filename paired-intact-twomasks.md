@@ -5,8 +5,8 @@ $\le-d/N$ together on a positive proportion of starts, outside
 at most **two masks** and a bounded number of step primes per
 mask and gap. For a prescribed gap the mask count drops to one.
 The same bound of one holds across all gaps $\le .025X$.
-In the full range, if two masks are exceptional, one of
-them has at most **two exceptional gaps**.
+Across all gaps one can exclude just **one mask and one
+additional mask and gap pair**.
 
 There is also a transfer from a failure at **one individual
 reference and one step**. It forces simultaneous negative
@@ -84,15 +84,16 @@ row and can differ between rows. In the last row they may
 depend on the prescribed gap. Step exceptions may depend on
 the mask and gap.
 
-More precisely, call a gap bad for a mask if more than
-$K$ legal primes fail at that gap. If two masks have
-bad gaps, the one with the larger least bad gap has at
-most two bad gaps. If it has two, they are consecutive
-multiples $kD_0,(k+1)D_0$ with $1\le k\le26$ and
-$D_0\ge .0027X$. Also any two bad gaps $A<B$ for distinct
-masks satisfy $A+2B-3\gcd(A,B)\ge .0777X$. See §10.
-Thus one can also exclude one mask and at most two additional
-individual mask and gap pairs.
+Call a gap bad for a mask if more than $K$ legal step primes
+fail there. Across the entire range one can exclude **one mask
+and at most one further mask and gap pair**.
+
+More precisely, any bad gaps $A<B$ for distinct masks satisfy
+$A+2B-3\gcd(A,B)\ge .077899X$. If two masks have bad gaps,
+the one with the larger least bad gap has at most two bad gaps.
+If it has two, they are $kD,(k+1)D$ with $1\le k\le24$ and
+$D\ge .002899X$. The other mask then has just one bad gap $G$,
+with $G+2D-3\gcd(G,D)\ge .077899X$. See §10.
 
 **Transfer.** Suppose at some mask $S$, gap $F$ and step $h$
 fewer than $aX$ starts have a path in $I$ satisfying
@@ -863,181 +864,129 @@ and all conditioning on continuous omission components were
 performed at fixed finite grid size before any limit in
 the number of prime directions.
 
-## 10. How many gaps can the second exceptional mask have?
+## 10. One mask and one further pair
 
-Suppose one mask has a bad gap $G$ and a different mask has
-bad gaps
-$$
-                G\le F_1<\cdots<F_j,\qquad j=2\text{ or }3 .
-$$
-We prove that $j=3$ is impossible, and for $j=2$ obtain the
-divisibility restriction in §1. The prime sets witnessing
-the different gaps need not coincide.
+We prove that two distinct masks cannot both have two bad
+gaps. The prime sets witnessing the different gaps can differ.
 
-### A count using forests
+### Forests on finite sets
 
-Take a bounded set $V$ of distinct offsets, all multiples
-of the primorial through $\sqrt{\ln\ln X}$. For each mask
-draw a graph on $V$ with edges $x,x+F$ at its bad gaps $F$.
-Require that for some common integer $z$ each edge's smaller
-endpoint $x$ has $z+x\in I'$ of §2. All vertices used below
-have $z+x\asymp X$. Let $R_s$ be the number of edges in
-a spanning forest of graph $s$, including all components.
-Write $k_0$ for the number of components in the union of
-the two graphs. The necessary bound is
+Take a bounded set $V$ of offsets divisible by the primorial
+through $\sqrt{\ln\ln X}$. Draw one graph per mask on $V$,
+using any edges $x,x+F$ at its bad gaps $F$. For some common
+integer $z$ require $z+x\in I'$ of §2 at every smaller
+endpoint and $z+x\asymp X$ at all vertices. Write $R_i$
+for the rank of each graph, the number of edges of a spanning
+forest, and $R_0$ for the rank of the union. Then
 $$
-                       2(R_1+R_2)\le3(|V|-k_0).               \tag{15}
+                    2(R_1+R_2)\le3R_0.                        \tag{15}
 $$
-As in §2 the bound is used for configurations of bounded
-size fixed before choosing $K,c$. If a forbidden configuration
-occurred on a contrary sequence, choose $H$ prime directions
-for each gap separately, avoiding collisions as in case 1.
-Use the same vector of raw turns for the two masks at every
-$x\in V$ and test all indicated edges of each gap in its own
-family. The proof of (11) applies to every edge.
+As in §2 we need this only for configurations of bounded size
+fixed before choosing $K,c$. On a contrary sequence choose $H$
+directions per gap separately, avoiding all collisions as in
+case 1. At every vertex use one raw angle per mask across all
+its gap families. Test each edge in its own gap family. This gives
+(11) for each edge with the same law of the root type.
 
-Choose a distinguished vertex in each component of the
-union. For each mask separately subtract the raw angle at
-the distinguished vertex from the other angles of that
-component and set the distinguished angle to zero.
-The resulting $|V|-k_0$ differences between masks away
-from the distinguished vertices are still conditionally
-independent Haar by the product Haar law of the original
-raw differences. In (14) specify one unrestricted cell per
-tree of each mask except the $k_0$ trees with a known zero,
-then one cell per forest edge. Recover the normalized raw
-angles to $O_V(2^{-U_*})$ by walking through the trees.
-Thus
+In each union component distinguish one vertex and subtract
+its angle separately in each mask throughout the component.
+The differences between the two normalized fields at the
+$R_0$ other vertices are still conditionally independent Haar,
+by the product Haar law of the original differences. Per mask,
+specify one unrestricted cell in each tree without a known
+zero, then one cell per forest edge by (14). These are
+$R_0-R_i$ unrestricted and $R_i$ constrained cells. Walking
+along the trees recovers the normalized fields to
+$O_V(2^{-U_*})$. As in §8 the conditional Haar law requires
 $$
- (|V|-k_0)U_*\le 2(|V|-k_0)U_*-\sum_{\text{forest edges}}n_*
-                                          +O_V(\log(2U_*)).
+       R_0 U_*\le 2R_0 U_*-\sum_{\rm forest\ edges} n_*
+                              +O_V(\log(2U_*)).
 $$
-Taking expectations and using (11) gives (15).
+Take expectations and use (11), then let $U_*\to\infty$.
 
-### One bad gap per mask
+### Passing to the whole interval
 
-For two distinct masks, any two bad gaps $A<B$ satisfy
+Translate $I'$ to the integer points of $[0,W)$, where
+$W=.0779X+O(1)$. Use any graphs with edges at the indicated
+bad gaps starting there, with a bounded number of gap lengths.
+For their full ranks we have
 $$
-                      A+2B-3\gcd(A,B)\ge .0777X.              \tag{16}
+             2(R_1+R_2)\le3R_0+W-w,\qquad w=.077899X.         \tag{16}
 $$
-First, $A+2B<.0778X$ is impossible. Use the sums $D_k$
-of the two gaps as in §2, taking $|D_{k+1}|/|D_k|$ as
-close to one as needed. For each integer $z$ take all
-$A$ edges from the bases $x\in D_k$ with $z+x\in I'$,
-and all $B$ edges from the same set with $I'$ shortened
-at the right by $B-A$. With $W=|I'|$, the sum of their
-ranks over $z$ is $(2W-B+A)|D_k|$, since each graph is
-a forest. The number of vertices summed over $z$ is at
-most $(W+A)|D_{k+1}|$. The assumed inequality gives
-$2(2W-B+A)>3(W+A)$ with fixed slack times $X$,
-contradicting (15).
+Indeed retain a spanning forest of each graph. Use the sets
+$D_k$ of §2 generated by all the gaps together. For some
+bounded $k$ we have $|D_{k+1}|\le(1+10^{-6})|D_k|$ by
+polynomial growth. At each integer $y$ retain the forest
+edges whose smaller endpoint belongs to $y+D_k$. Both
+endpoints belong to $y+D_{k+1}$. Subtract $y$ and apply
+(15) with $z=\min I'+y$. The individual ranks sum over $y$
+to $R_i|D_k|$, since each retained graph is a forest.
 
-Now if (16) fails, $g=\gcd(A,B)> .0001X/3$. Write
-$A=ag,B=bg$ with $a<b$ bounded integers. Take vertices
-$0,g,\ldots,(s-1)g$ with $s=2(a+b)-2$ and every edge of
-the two lengths within this list. The last smaller endpoint
-is $(s-1-a)g=(a+2b-3)g<.0777X$, so the required bases fit
-in $I'$ after translation. These offsets are integer
-combinations of the gaps. Each graph is a forest and
-$2(R_1+R_2)=2(2s-a-b)=3(s-1)+1$, contradicting (15).
+The union rank in a translate is at most the number of its
+vertices other than minima of full union components. Indeed
+any nonempty part of one component contributes at most its
+size minus one. Summing gives at most $R_0|D_{k+1}|$. This
+proves (16) since $R_0\le W+.075X$. Only the bounded
+translated configurations enter the arithmetic argument.
 
-### Available displacements
+### Two pairs
 
-Put $W=|I'|=.0779X+O(1)$ and identify $I'$ with
-$[0,W-1]$ by translation. Write $F=F_1$ and $d_i=F_i-F$.
-Consider moves of lengths $F$ and $d_i$ for $i>1$ in either
-direction, keeping both positions inside $I'$. In the
-second graph a move of length $F$ is one edge. A move
-$x\mapsto x+d_i$ uses two edges since $x+F_i=(x+d_i)+F$.
-Call a positive length $u$ available if every pair of
-positions $x,x+u$ in $I'$ can be connected by a bounded
-number of these moves within $I'$, with a common absolute
-bound. We use only the explicit constructions below.
+Take all allowed edges of the specified lengths on $[0,Y)$
+with $Y=W+Q$ for integer $Q\ge0$,
+still requiring starts in $[0,W)$. A single
+gap $G\le Q$ gives rank $W$. For two gaps $A<B$, if
+$Q\le B$ and $Y\ge2A$, their rank is at least
+$$
+                  Y-u,\qquad u=\min(A,B-A).
+$$
+Every $x\ge A$ descends by $A$ if $x<W+A$ and by $B$
+otherwise. For $u\le x<A$ we have $u=B-A$, and the path
+$x,x+A,x-u$ stays in the graph. Hence every component has
+its smallest vertex below $u$.
 
-We show that (15) rules out every such $u$ satisfying
+Suppose the masks have pairs $A<B$ and $C<E$, ordered so
+$E\le B$. Take $Q=\max(E,2A-W)\le B$. The first rank is
+at least $Y-u$. If $Q=2A-W$, the second is at least $W$.
+By (16) this requires $w\le A+u\le B$, impossible.
+Thus $Q=E$. The second rank is then at least
+$Y-v$ with $v=\min(C,E-C)$, since $2C<W+E$.
+Now (16) gives
 $$
-                         W-F-2u\ge .0001X.                   \tag{17}
+                w+E\le2u+2v\le B+E,
 $$
-Let $B_k$ be the set of sums of $G,F,d_i,u$ with integral
-coefficients in $[-k,k]$. For fixed $L_0$ greater than the
-number of moves needed and any fixed small $\gamma>0$ we
-can take $k$ bounded with
-$|B_{k+L_0}|\le(1+\gamma)|B_k|$ by polynomial growth.
-Write $B=B_k$. For all but $O_{L_0}(\gamma)|B|$ points $x\in B$,
-all translates of $x$ by up to $L_0$ signed generator moves
-remain in $B$. Indeed for each fixed translate the number
-leaving is at most $\gamma|B|$ by injectivity, and the list
-is bounded. Call the remaining points interior.
+again impossible. Together with §8 this proves the count.
 
-At each integer $z$ take
-$$
- E_z=\{x\in B:z+x\in I'\},\qquad
- V_z=E_z\cup(E_z+G)\cup(E_z+F).
-$$
-Use all $G$ edges from $E_z$ on the first graph and all
-$F$ edges there on the second. On the second include also
-the $F_i$ edge from $x$ whenever $x,x+d_i\in E_z$.
-Its larger endpoint is already in $E_z+F$. The first graph
-has rank $|E_z|$, since equal positive increments form paths.
-In the second graph restricted to $E_z\cup(E_z+F)$ every
-component contains a base. Its largest base $x$ must either
-be noninterior in $B$ or satisfy $z+x+u\notin I'$, since
-otherwise the available moves connect it to the larger base
-$x+u$. Summed over $z$, these possibilities count at most
-$(u+O_{L_0}(\gamma)W)|B|$ components.
+### Sizes of the exceptional gaps
 
-Moreover
-$$
- \begin{aligned}
-    \sum_z|V_z|&\le(W+F)(1+\gamma)|B|,\\
-    \sum_z|E_z\cup(E_z+F)|&\ge(W+F)(1-\gamma)|B|.
- \end{aligned}
-$$
-For the first inequality every vertex is in $B_{k+L_0}$ and
-the allowed positions span at most $W+F$ integers since
-$G\le F$. For the second count each point of $B\cap(B+F)$.
-It occurs for $W+F$ choices of $z$ since $F<W$.
-Thus the sum of the two ranks over $z$ is at least
-$(2W+F-u-O_{L_0}(\gamma)W)|B|$. Under (17), choosing
-$\gamma$ small gives some $z$ violating (15).
-All generators used for offsets are integer combinations
-of legal gaps.
+If a mask has a list of bad gaps with minimum $A$ and maximum
+$B$, take $A\le Q\le B$. Its rank is exactly $Y-D$, where
+$D$ is the gcd of the list. Indeed the $A$ edges contract
+$[0,W+A)$ to residues modulo $A$. Each other length links
+all $A$ residues to their translates by that length, using
+starts $0,\ldots,A-1$ and endpoints below $W+A$. Vertices
+beyond this interval attach by $B$ edges. All edges preserve
+residues modulo $D$.
 
-### Applying the obstruction
-
-We use a subtraction rule. If $0<A<B'$ are available,
-$A+B'\le W$ and $A$ is at least a fixed positive multiple
-of $X$, then $B'-A$ is available. From $x$ move down by
-$A$ repeatedly to the residue in $[0,A)$. Move up by
-$B'$, down by $A$, then undo the initial descent.
-The intermediate positions stay in $[0,W-1]$, and the
-number of moves is bounded. We will use the rule only a
-bounded number of times.
-
-If $F<W/4$, length $F$ already satisfies (17). Otherwise
-for $j=3$ we can use
+For different masks with bad gaps $A<B$, take $Q=A$.
+The individual ranks are $W,W+A-B$ and the union has rank
+$Y-\gcd(A,B)$ by the preceding calculation. Thus (16) gives
 $$
-                      u=\min(d_2,d_3-d_2).
+                  A+2B-3\gcd(A,B)\ge w.
 $$
-For the second option descend first by $F$ repeatedly,
-then move up by $d_3$ and down by $d_2$, and undo the
-descent. This works since $F+d_3=F_3<W$ and $F\ge W/4$.
-Thus $2u\le .075X-F$, which satisfies (17) and is impossible.
 
-Finally suppose $j=2$ and put $d'=F_2-F$. Using $u=d'$
-in (17) shows
+Finally suppose one mask has a bad gap $G$ and the other
+has a list of two or three bad gaps whose extremes $A,B$
+satisfy $G\le A<B$. At $Q=A$ the ranks are $W,Y-D$ and the union
+rank is at most $Y-g$ for $g=\gcd(G,D)$. Hence
 $$
-      F_2+d'=F+2d'> W-.0001X,\qquad d'\ge .0027X .
+                    A+2D-3g\ge w.
 $$
-If $d'$ does not divide $F$, let $r$ be the positive
-remainder of $F$ modulo $d'$. Repeated subtraction gives
-the available length $r$, since $F+d'=F_2<W$ and
-$F/d'$ is bounded. If $r>d'/2$, subtract $r$ from $d'$,
-which is permitted since $r$ is then bounded below by a
-fixed multiple of $X$ and $r+d'\le F+d'$. Thus
-$u=\min(r,d'-r)$ is available and
-$W-F-2u\ge W-F_2>.0001X$, impossible. Hence $F=kd'$
-with $k\le26$, as $(k+1)d'\le.075X$.
+Since $B<w$, only two gaps are possible and $B=A+D$.
+It follows that $D\ge w-B\ge .002899X$ and
+$A=kD$ with $k\le24$.
 
-Choosing $G$ to be the smaller of the two masks' least
-bad gaps proves the additional assertion in §1.
+Take $Q=\max(G,2A-W)$. As for two pairs, the case
+$Q=2A-W$ is impossible using just rank $W$ for the $G$
+edges. Thus $Q=G$ and $Y>2A$. The two-gap bound gives
+rank at least $Y-D$ and the union rank is at most $Y-g$.
+Now (16) gives $G+2D-3g\ge w$, as claimed.
