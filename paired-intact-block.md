@@ -39,6 +39,8 @@ One of the following holds simultaneously for the retained references.
           =(\rho+o(1))\sum_{t\in I} E_i(t),\qquad
                         \sum_{t\in I}E_i(t)\ge 1/5.          \tag{2}
    $$
+   At one common start in each such block the gap is greater
+   than $.3529$ for **both** references, even if only one was retained.
 
 Thus each reference separately has a value at most $500/B$
 or an exact non-strict comparison on at least $(1/2-o(1))|J|$
@@ -129,10 +131,9 @@ of $y(s)$. To see this, take
 $k=\lfloor\log_2(.001/\Delta)\rfloor\le D$.
 For $0\le j\le k$,
 $$
-          M(s+j)=\rho e(2^j y(s))+O(2\pi\cdot .001)+o(1)
+          |M(s+j)-\rho e(2^j y(s))|\le 2\pi\cdot .001+o(1)
 $$
-where the coefficient of $2\pi\cdot .001$ is at most one, by
-(5). Therefore (3), (4) give $\|2^j(v-y(s))\|<.26$ for every
+by (5). Therefore (3), (4) give $\|2^j(v-y(s))\|<.26$ for every
 $v\in F_{s+h}$. There is no wrap in these doublings since
 $3\cdot.26<1$, giving the claim.
 
@@ -208,6 +209,44 @@ $\sum_{t\in I} F_i^*(t)\ge (q-1)/(2q)\ge 1/4$.
 Since $D\ln B/\sqrt B=o(1)$, (7) proves (2).
 Both (1) and (2) in fact hold for **both** references in
 this case, since (7) tests against either direction.
+
+### A fixed deficit somewhere in every block
+
+At one common start in **each** block $I$ of (2),
+$$
+       C_i^o(t)-C_i(t)\ge \rho(1-1/\sqrt3)-o(1)>.3529,
+                           \qquad i=0,1.                      \tag{8}
+$$
+Fix a retained index $i$. Two distinct labels in $F_{t+ih}$
+reach distance at least $1/4$ in the first $D-1$ times of $I$,
+since otherwise their initial distance at least $1/(2B)$
+would double $D-2$ times. Use $t$ for such a time.
+
+By (3)–(4), both points have positive projection on the
+direction of $M(t)$, and both doubled points have positive
+projection on the direction of $M(t+1)$. We claim that
+$$
+                \Re(M(t+1)\overline{M(t)}^{\,2})\le0.
+$$
+Otherwise the direction at $t+1$ differs from twice the
+direction at $t$ by some $w$ in $(-1/4,1/4)$ in turns.
+For either label take its centered offsets $v,v'$ from
+the two respective directions. Both are in $(-1/4,1/4)$.
+Since $2v-w-v'$ is an integer of absolute value less than
+one, $v'=2v-w$. Subtracting the two labels' identities,
+the difference of their offsets has doubled as a real
+number. It was at least $1/4$ in absolute value and is
+now less than $1/2$, a contradiction.
+
+Thus $\Re(Z_{t+1}\overline{Z_t}^{\,2})\le o(1)$ by (5).
+Averaging $(e(v)-Z_t)^2$ over $v\in F_t$ gives
+$$
+        |Z_{t+1}-Z_t^2|\le 1-|Z_t|^2 .
+$$
+Squaring yields $2|Z_t|^2+|Z_{t+1}|^2\le1+o(1)$.
+At one of these two times $s$, (5) gives
+$C_j(s)\le |M(s)|\le\rho/\sqrt3+o(1)$ for both $j$.
+Since $C_j^o(s)=\rho+o(1)$, this proves (8).
 
 ## 4. The one-point case
 
