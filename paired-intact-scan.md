@@ -36,7 +36,7 @@ Moreover every one of the $35\,245\,056$ triples $t,r,i$
 satisfies $\|A_K-U_K\|>5.23\cdot10^{-8}$ in turns, a test
 independent of $K$. For every permitted $n$, **all 259 starts**, including
 the three reference starts, yield a forbidden five-weight
-reading at the start or within the next eight times.
+reading at the start or within the next six times.
 
 ## 2. Integer certification
 
@@ -85,8 +85,14 @@ at offset zero. The minimum distance in grid units is
 $7\,858\,679\,857\,079\,446\,364$. Subtracting $6X$ grid units
 for the two remaining tails still gives
 $\|2^{3x-3}(2^G-1)S\|>6.5\cdot10^{-6}$, exceeding
-$(14/1024)8^{-6}$. This proves the stated hit count. The
-nine-time windows at a fixed $n$ are disjoint since $H=140$.
+$(14/1024)8^{-4}$. Indeed seven consecutive avoidances give the
+[three-time bound](five-weights.md#2-the-local-implication)
+at the first five times. The nearest integers to twice the phase
+multiply by eight for four steps, and the
+[half-integer exclusion](paired-one.md#2-why-the-affine-terms-disappear)
+applies at $x$ since $4\mid x,g$. This proves the stated hit
+count. The seven-time windows at a fixed $n$ are disjoint since
+$H=140$.
 
 ## 3. First-harmonic bounds
 
@@ -118,3 +124,6 @@ As a separate check on the first 4,096 starts the script also
 uses $1-20\|x\|^2\le\cos(2\pi x)\le1-8\|x\|^2$. These coarser
 bounds alone certify the sign of the gap at 4,094 or 4,095
 of the starts in each case. The table method covers them all.
+
+The same script checks [the joint lattice](paired-intact-lattice.md#3-finite-certificate-for-both-lengths-and-both-references)
+of the two cutoffs on the first 4,096 starts.

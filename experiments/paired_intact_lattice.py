@@ -60,7 +60,8 @@ def labels():
                              for j in range(1, TOP+1))), t)
                    for t in range(0, end, 12))
     print("Single starts and least grid distance", end//12, smallest)
-    assert smallest[0]-6*X > (14 << (TOP-28))
+    assert (smallest[0]-6*X)*10**7 > 65*UNIT
+    assert smallest[0]-6*X > (14 << (TOP-22))
     gap = [v-u for u, v in zip(vals, vals[G:])]
     out = {}
     for k in LENGTHS:
