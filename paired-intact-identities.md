@@ -28,18 +28,17 @@ these choices,
 1. $Z$ is constant on the common scan if and only if every
    coefficient of $P$ is divisible by $2^{m-1}$. The only
    possible constant is one.
-2. For a **fixed step** $h$, if $\sum_j |w_j|<2^L$, a constant
+2. Even with **varying steps**, if $\sum_j |w_j|<2^L$, a constant
    product requires $P=0$ as a polynomial over the integers.
    Then $Z=Z_o=1$ exactly. The least weight allowing a constant
    actual product with $P(2)\ne0$ is **exactly $2^L$**.
-   With varying steps the same exclusion holds below $2^{L-1}$.
 3. For any **one trial** at either cutoff, its first harmonics
    at all the consecutive shifts $0\le d\le X^{1-\eta}$ have
    no multiplicative relation constant on the scan except
    those with every exponent divisible by $2^{m-1}$.
 
-Thus every such low-weight constant product of actual phases
-transfers exactly to the omitted phases. The theorem
+Below this threshold, constancy of **either** product forces
+both products to be identically one. The theorem
 concerns constancy, and does not preclude a quantitative separation
 of actual and omitted averages.
 
@@ -142,36 +141,65 @@ a nonzero product over $\mathbb F_2$. This proves assertion 3.
 
 ## 4. The least weight that can retain a full phase
 
-Write $q=2^{m-1}$ and $B=2^{m-L}$, so $B\ge2$ eventually.
-If the step is fixed, divide $P$ by $x^h-1$ to obtain
-$$
-       Q(x)=\sum_j w_j(c_j x^{b_j}-x^{a_j}),\qquad
-       c_j=2^{m-K_j}\in\{1,B\},\quad
-       b_j=d_j+2r_jh+K_j>a_j=d_j+i_jh+m.
-$$
-Suppose $Z$ is constant. Every coefficient of $Q$ is divisible
-by $q$ by monic division. If $W=\sum_j|w_j|<2q/B$, then
-$$
-             q\mid Q(1)=(B-1)\sum_{c_j=B}w_j
-$$
-forces the signed sum on the right to vanish, since $B-1$ is
-odd and $W<q$. Hence $Q(1)=0$.
+Write $q=2^{m-1}$, $b=m-L$, $B=2^b$ and $h_0=2\Pi$.
+Every step is $h_j=p_j h_0$ with an odd prime
+$p_j\in[m^3,2m^3]$. Suppose $Z$ is constant and
+$W=\sum |w_j|<2q/B$. The polynomial $F=P/q$ has integer
+coefficients by Sections 1–2. We show $F=0$.
 
-Fix any cut $l$. With $A=B/(2(B-1))$, put $f(n)=A$ for $n\le l$
-and $f(n)=A-1$ afterwards. For $a<b$ and $c\in\{1,B\}$,
+View the coefficient list of $x^{u+h_j}-x^u$ as an edge in
+the residue class of $u$ modulo $h_0$. Each trial contributes
+two such edges, of signed weights $w_j 2^{m-K_j}/q$ at the
+remote end and $-w_j/q$ at the reference. The total absolute
+weight of the edges before combining them is at most
 $$
-                       |c f(b)-f(a)|\le B/2 .
+                       (B+1)W/q<3 .
 $$
-For $c=1$ the difference has magnitude at most one. For $c=B$
-the three possible values are $B/2,-B/2,1-B/2$.
-Writing $Q_n=[x^n]Q$ now gives
+Each residue class has coefficient sum zero. Within a class
+the sum of the positive coefficients of $F$ is bounded by the
+absolute edge weight there. It is an integer, so if $F\ne0$
+it is supported on at most two classes.
+
+In a class where $F$ is nonzero and the absolute edge weight
+is below two, the list must consist of a single $+1,-1$ pair.
+Its indices must differ by an allowed edge length $p_j h_0$.
+Otherwise the two indices cannot be incident to the same edge,
+and each needs incident absolute weight at least one.
+
+For a single occupied class the edge weight there is at most
+$BW/q<2$. Indeed the two edges of an $L$ trial lie in different
+classes since $0<b<h_0$, and those of an $m$ trial together
+cost $2|w_j|/q\le B|w_j|/q$. With two occupied classes, each
+uses weight at least one, leaving less than two for the other.
+Thus in **every** occupied class there must be just one such pair.
+
+For $0\le a<h_0$ put
 $$
-           \left|\sum_{n\le l} Q_n\right|
-             =\left|\sum_n f(n)Q_n\right|\le BW/2<q .
+ H_a=\sum_{u\equiv a\bmod h_0}\frac{u-a}{h_0}[x^u]F,\qquad
+ T_a=\sum_{\substack{K_j=L\\ d_j+L\equiv a\bmod h_0}}w_j p_j.
 $$
-Each prefix is divisible by $q$, so $Q=0$. For variable steps
-one still has $|[x^n]P|\le BW$ because the four exponents of
-each trial are distinct. Thus $W<q/B$ suffices in general.
+Each nonzero $H_a$ is an odd signed prime, with exactly one
+such entry per occupied class. Taking the first moment of the
+edges within each class gives
+$$
+                         B T_a-T_{a-b}=q H_a                      \tag{2}
+$$
+with subscripts modulo $h_0$. The $m$ trials give zero here
+because their two edges have equal lengths and opposite weights.
+
+Every cycle of subtraction by $b$ has length
+$l=h_0/\gcd(b,h_0)\gg h_0/m$. Since at most two $H_a$ are
+nonzero, each cycle contains $2m$ consecutive zeros eventually.
+Along these zeros (2) multiplies $T_a$ by $B$ at every step.
+Since $|T_a|\le 2m^3 W<2^{2m}$, integrality gives $T_{a_0}=0$
+at the beginning of such a run. Iterating around the entire
+cycle gives
+$$
+                \sum_{s=0}^{l-1} B^{l-1-s} H_{a_0-sb}=0 .
+$$
+If any term were nonzero the last nonzero one would have
+strictly smaller two-adic valuation than the others. Hence
+there are no occupied classes.
 
 The [affine cancellation](paired-disjoint.md#2-disjointness-and-exact-cancellation)
 gives the exact comparison
@@ -188,3 +216,20 @@ $$
 This gives $Z=1$ with $P(2)\ne0$. The unknown $S$ still enters
 the omitted product. No separation at this weight follows from
 the polynomial alone.
+
+## 5. Testing constancy on the omitted side
+
+Even without rationality, $Z_o(t+1)/Z_o(t)^2=Z(t+1)/Z(t)^2$
+by the exact comparison. If $Z_o$ is constant then the
+right side is constant, so the proof in Sections 1–2 again
+forces every coefficient of $P$ to be divisible by $q$. Thus
+$Z=1$. The exact comparison then gives $Z_o(t+1)=Z_o(t)^2$,
+so the constant must itself be one. This proves the reverse
+implication below the weight threshold.
+
+Above or at that threshold, when $q$ divides $P$ and $P(2)\ne0$,
+constancy of $Z_o$ at even a single scale with at least two
+consecutive starts forces rationality of $S$. Conversely under
+rationality all such products are constant at every sufficiently
+large scale by the gap divisibility. Thus the classification
+isolates a case in which the comparison is still unresolved.
