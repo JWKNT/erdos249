@@ -16,6 +16,8 @@ $$
 | Rationality | $C_i=\rho+o(1)$ uniformly. |
 | Irrationality | At unbounded scales each reference has a minimum at most $500/\ln m$. |
 
+[Averaging over starts and every original row](paired-intact-radial.md) gives **less than $.847849$** for reference zero and for any mixture giving it at least $6.5\%$ weight, uniformly in the step and gap when $Nh=o(|I|)$. This is a bound on the unrotated signed mean. It uses the actual interval of row displacements and a [checked inequality for joint doubling](experiments/paired_intact_radial.py). The bound remains above $\rho$.
+
 [On the unchanged lists at frequency one](paired-intact-row-signs.md), every $2h+2$ consecutive starts contain a start where **the same $10^{-7}N/\sqrt{\ln m}$ or more rows** give both cosine gains at least $.28$ times the respective circular discrepancies between the actual and omitted phases. This holds at every legal gap and step. The proof follows the same remote point at two different reference pairs. Other rows can have negative gains, and the lower bound allows exact agreement.
 
 [The joint angle law at two neighboring starts](paired-intact-opposite-signs.md) improves the common row count at gain factor $.28$ to **$.000410 N/\sqrt{\ln m}$**. At gain factor one the lower bound is $.00000579 N/\sqrt{\ln m}$. The proof measures the pairs of omitted angles produced by a prime leaving the omitted tail.

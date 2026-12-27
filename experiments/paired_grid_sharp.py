@@ -135,7 +135,7 @@ def initial_table(cos):
     return (table + reflect(table) + 1) // 2
 
 
-def candidate():
+def candidate(*, directed=False):
     """Adjust a trial table using a few coefficient directions.
 
     These iterations are used to produce a witness only. The verifier
@@ -188,10 +188,17 @@ def candidate():
             a, b, c, f = v
 
             def linear(re, im):
+                if directed:
+                    return (re * cos + im * sine) // (500 * Q)
                 return (247 * (re * cos + im * sine)) // (1250 * Q)
 
-            H = d + linear(a, b)[x] + linear(c, f)[y]
-            base = 247 * (Q * Q + int(v @ v)) // (2500 * Q)
+            if directed:
+                H = (d + linear(100*a + 13*c, 100*b + 13*f)[x]
+                       + linear(100*c + 13*a, 100*f + 13*b)[y])
+                base = (50*(Q*Q + int(v @ v)) + 13*(a*c + b*f)) // (500*Q)
+            else:
+                H = d + linear(a, b)[x] + linear(c, f)[y]
+                base = 247 * (Q * Q + int(v @ v)) // (2500 * Q)
             t, lo, hi = 0, 0, 256
             for _ in range(8):
                 values = 256 * H + t * e
@@ -234,19 +241,25 @@ def candidate():
         (70, 60, 0, -5),
         (50, 70, 0, 20),
     ]
-    clip(300)
-    for _ in range(70):
+    if directed:
+        starts[1:1] = [
+            (0, 60, 0, 60), (25, 55, 20, 55), (45, 35, 45, 35),
+            (70, 30, 20, 20), (80, 45, 0, 10), (10, 30, 70, 35),
+        ]
+    target = -2600 if directed else -8000
+    clip(120 if directed else 300)
+    for _ in range(50 if directed else 70):
         for direction in starts:
             score, k, t = search(direction)
-            if score > -8000:
-                adjust(k, t, score + 8000)
+            if score > target:
+                adjust(k, t, score - target)
         clip(12)
-    clip(700)
+    clip(24 if directed else 700)
     return table
 
 
-def verify_near(table):
-    """Check D <= psi with the interpolation margins at every fine vertex."""
+def grid_bounds(table):
+    """Upper bound for D and exact E at every fine vertex."""
     check(table.shape == (ROWS // 2, M) and table.dtype == np.int64, "table format")
     check(np.all((-3 * Q <= table) & (table <= 3 * Q)), "table size")
     check(np.array_equal(table, reflect(table)), "central symmetry")
@@ -269,19 +282,33 @@ def verify_near(table):
     E = b[j] - b[swap]
     check(abs(D).max() <= 11 * Q and abs(E).max() <= 6 * Q, "difference range")
     D[:, 0] = 0
-    for i in range(1, N):
-        check(F(int(D[:, i].max()), Q) + margin(i) <= psi_lower(cos[i]), "near vertex")
-    print("Near check passed", flush=True)
     return D.astype(np.int32), E.astype(np.int32), cos
 
 
-def verify_far(D, E, cos):
-    """Cover the coefficient ball by certified rational cubes."""
+def verify_near(table):
+    """Check D <= psi with the interpolation margins at every fine vertex."""
+    D, E, cos = grid_bounds(table)
+    for i in range(1, N):
+        check(F(int(D[:, i].max()), Q) + margin(i) <= psi_lower(cos[i]), "near vertex")
+    print("Near check passed", flush=True)
+    return D, E, cos
+
+
+def verify_far(D, E, cos, *, directed=False):
+    """Cover the coefficient ball by certified rational cubes.
+
+    The directed case in paired_intact_radial uses the whole ball
+    and adds a mixed term to the quadratic. Units are 1/Q.
+    """
+    diagonal, mixed = (100000, 26000) if directed else (98800, 0)
+    bound = 215 if directed else -730
     idx = (np.arange(N)[None, :] + np.arange(ROWS)[:, None]) % N
     sine = np.roll(cos, N // 4)
 
     @lru_cache(None)
     def contribution(a, b):
+        if directed:
+            return ((a * cos + b * sine) // (500 * S)).astype(np.int32)
         return ((247 * (a * cos + b * sine)) // (1250 * S)).astype(np.int32)
 
     cache = {}
@@ -293,8 +320,12 @@ def verify_far(D, E, cos):
         key = (a, b, c, d)
         if cache.get(key, 10**9) <= required:
             return cache[key]
-        H = D + contribution(a, b) + contribution(c, d)[idx]
-        base = 98800 * (S * S + a * a + b * b + c * c + d * d) // (S * S)
+        if directed:
+            H = (D + contribution(100*a + 13*c, 100*b + 13*d)
+                   + contribution(100*c + 13*a, 100*d + 13*b)[idx])
+        else:
+            H = D + contribution(a, b) + contribution(c, d)[idx]
+        base = (diagonal*(S*S + a*a + b*b + c*c + d*d) + mixed*(a*c + b*d)) // (S*S)
         best = 10**9
         pos = 0
         for h in [32, 16, 8, 4, 2, 1]:
@@ -321,9 +352,9 @@ def verify_far(D, E, cos):
         dist = sum(
             max((v - t) ** 2, (w - t) ** 2) for v, w, t in zip(lo, hi, [S, 0, 0, 0])
         )
-        if 10**6 * dist <= 38416 * S * S:
+        if not directed and 10**6 * dist <= 38416 * S * S:
             return 0
-        required = -730 - (98800 * length**2 + S * S - 1) // (S * S)
+        required = bound - (diagonal * length**2 + S * S - 1) // (S * S)
 
         def shift(k, r):
             return tuple(v + j * r for v, j in zip(lo, k))
@@ -335,7 +366,8 @@ def verify_far(D, E, cos):
         return sum(verify_box(shift(k, half), half) for k in corners)
 
     leaves = sum(verify_box(lo, S) for lo in product((-S, 0), (0,), (-S, 0), (-S, 0)))
-    print("Far check passed", leaves, "cubes and", len(cache), "corners")
+    label = "Full ball passed" if directed else "Far check passed"
+    print(label, leaves, "cubes and", len(cache), "corners")
 
 
 if __name__ == "__main__":
