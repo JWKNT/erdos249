@@ -10,6 +10,13 @@ to one. It uses just the finite divisor lists near the two
 references. The original odd pairing, frequency one, signs,
 cutoffs, rows and equal row weights are unchanged.
 
+[Keeping the sign in the transfer](#8-a-larger-coefficient-from-the-signed-transfer)
+raises the coefficient to **$1.424$** with a modified common
+weight between $.60$ and $2.76$. The improvement also applies
+to all the row progressions in §1. It uses an
+[integer certificate](experiments/paired_intact_transfer.py)
+for two angles advancing by doubling.
+
 Draw two independent rows. Given the sum of their displacements,
 the middle vertex usually still moves on a long arithmetic
 progression. At a middle vertex with a large omission we can
@@ -501,3 +508,236 @@ assert a_lo > F(".50") and 1+c*F(".764") < F("2.60")
 assert F("3.394")*r*r*a_lo > F("1.192")
 assert F("3.394")*r*r*(c-F("1.462")/r) > F("1.192")*F(".67")
 ```
+
+## 8. A larger coefficient from the signed transfer
+
+In §4 we paid the length of a chord to move the complete unit
+from $u$ to $v$. Its contribution to the signed gain depends on
+its direction. We keep track of this direction under doubling.
+At vertices where the omission fails to square accurately we
+retain the earlier bound and increase the weight of comparisons
+starting there.
+
+### The modified weight
+
+Put
+$$
+ \begin{aligned}
+ k_*&=1.066,\qquad \lambda_0=1-\rho^{3/2},\\
+ a_*&=\frac{1-k_*\lambda_0/\rho}{1+(2\rho-1)\lambda_0},\qquad
+ c_* = k_*/\rho+(2\rho-1)a_*,\qquad
+ c_{\rm e}=\frac{1.462-k_*}{\rho}.
+ \end{aligned}
+$$
+In addition to $Q,D$ of §1 use the finite unit
+$W_0(s)=e(D_L(s)-D_m(s))$ and put
+$$
+ \begin{aligned}
+ S_0(s)&=\frac1J\sum_{j=1}^J
+   \mathbf1_{\max_{|d|\le j}|W_0(s+d+1)-W_0(s+d)^2|\le\eta},\\
+ \omega_*(t)&=a_*+\max_{s\in\{t,t+h\}}
+         D(s)\big[c_*+c_{\rm e}(1-S_0(s))\big].
+ \end{aligned}                                                  \tag{8}
+$$
+As in §1, both references use the same weight. This requires
+just one more ordinary advance in the neighboring lists. The
+checks below give
+$$
+           .60<a_*\le\omega_*\le a_*+c_*+c_{\rm e}<2.76 .
+$$
+
+**Theorem.** With the same choices of trials and row progressions
+as in §1, for sufficiently large $C,J$ and sufficiently small
+$\eta>0$, we have
+$$
+ \boxed{\displaystyle
+ \sum_{t\in I}\lambda(t)\omega_*(t)g_i(t)
+      \ \ge\ 1.424\sum_{t\in I}\lambda(t)H_i(t)
+                      -O\left(T e^{-R/(CT)}\right)
+                                  \qquad(i=0,1).}             \tag{9}
+$$
+This holds simultaneously on the full row interval and on
+all the progressions in §1. The normalized version, dividing
+by $\sum_I\lambda\omega_*$ on the left and $\sum_I\lambda$
+on the right, holds with the same coefficient. For the
+central interval of §6 both estimates hold without the error
+at unbounded scales simultaneously for every legal gap, step
+and allowed row progression. All the discrepancies can still
+vanish.
+
+The nested tests give $|S_0(s+1)-S_0(s)|\le1/J$.
+On the progressions in §2, $\mathbb E S_0=1-o(1)$ for fixed
+$J,\eta$, by the same entering-slot estimates there through
+$2J+1$ advances. In particular the primes dividing the row
+stride above $P$ still cost $o(1)$ pointwise at every one
+of these finitely many translates. Thus the correction with
+$c_{\rm e}$ costs $o(1)$ in the mean of (8). Since
+$a_*+c_*\lambda_0=1$, we retain (2) and its normalization
+conclusion with $\omega_*$ in place of $\omega$.
+Also $\omega_*$ varies by $O(1/J)$ on an ordinary advance.
+At every point with $S_0(s)>0$ we have
+$$
+               |W(s+1)-W(s)^2|\le\eta+O(1/B)
+$$
+by the uniform reference estimate of §2.
+
+### Controlling the direction
+
+There is a real function $\mathcal V$ on pairs of units
+such that for every $\xi,\zeta$
+$$
+ \Re\big[\zeta(1-\xi)\big]\le k_*(1-\Re\xi)
+       +\mathcal V(\xi^2,\zeta^2)-\mathcal V(\xi,\zeta).
+                                                               \tag{10}
+$$
+We will verify this below with the bounds
+$$
+ \begin{aligned}
+ |\mathcal V(\xi,\zeta)|&\ll |1-\xi|,\\
+ |\mathcal V(\xi,\zeta)-\mathcal V(\xi,\zeta')|
+         &\ll |1-\xi|\,|\zeta-\zeta'|.
+ \end{aligned}                                                 \tag{11}
+$$
+The factor $|1-\xi|$ in the second bound is important when
+the total discrepancy is small.
+
+Use the notation and error convention (4) of §3 with
+$\Omega_*(s)=\omega_*(s-ih)$ and $M_{i,*}=\sum_I\lambda\omega_*g_i$.
+The conditioning argument in §4 up to the last term applies
+unchanged, since $\Omega_*(s)$ is bounded and independent of
+the two displacements at fixed $s$. Put
+$$
+        \xi=\overline{z(u)}z(v),\qquad
+        \zeta=W(u)\overline{z(s)}z(u).
+$$
+The last term there uses
+$W(u)\overline{z(s)}(z(v)-z(u))=-\zeta(1-\xi)$, giving
+$$
+ M_{i,*}=\langle\Omega_*(s)Q(u)d(s,u)\rangle
+     -\rho^{-1}\left\langle
+       \Omega_*(s)D(u)Q(v)\Re\big[\zeta(1-\xi)\big]
+                       \right\rangle+\mathcal E .             \tag{12}
+$$
+
+Split the subtracted term by $S_0(u)+(1-S_0(u))$.
+
+* In the first part apply (10). On an ordinary advance $\xi$
+  squares exactly. Wherever $S_0(u)>0$, the second unit
+  $\zeta$ squares with error at most $\eta+O(1/B)$. Thus
+  by (11) and $|1-\xi^2|\le2|1-\xi|$, replacing the terminal
+  potential by its value on the actual next two units costs
+  $O(\eta+1/B)l(u,v)$ pointwise. The difference of potentials
+  now costs $\mathcal E$ in the bracket. Indeed shift the root
+  by one, using (11), the $O(1/J)$ variation of
+  $\Omega_*(s)D(u)Q(v)S_0(u)$ and the translation estimates in
+  §3. The remaining angular cost is $k_*d(u,v)$.
+* In the second part bound the real term above by $l(u,v)$.
+  Apply (5) on this edge with the full factor
+  $\Omega_*(s)D(u)Q(v)(1-S_0(u))$. The same proof applies
+  with both displacements fixed when translating by one,
+  since the factor lies in $[0,3]$, varies by $O(1/J)$ and
+  $\langle l(u,v)\rangle\ll P_1+B_\partial$. This costs
+  at most $1.462d(u,v)$ under that weight, up to $\mathcal E$.
+
+For these two bounds translate $s$ to $u$ and average
+$\Omega_*(u-\delta)$ over $\delta$ with $u,\delta'$ fixed.
+This gives $1+O(\eta)+o(1)$ by (2). Relabeling $u,v$ as
+$s,u$, the total subtracted term in (12) is bounded above by
+$$
+  \left\langle D(s)Q(u)
+        \left[k_*/\rho+c_{\rm e}(1-S_0(s))\right]d(s,u)
+  \right\rangle +\mathcal E.
+$$
+The first term of (12) pays the entire $c_{\rm e}$ correction
+since $\Omega_*(s)\ge a_*+D(s)[c_*+c_{\rm e}(1-S_0(s))]$ for
+both references. Consequently
+$$
+ \begin{aligned}
+ M_{i,*}
+    &\ge a_* L_Q+(c_*-k_*/\rho)L_D+\mathcal E\\
+    &=a_*[L_Q+(2\rho-1)L_D]+\mathcal E\\
+    &\ge (a_*/k_n)[P_Q+(2\rho-1)P_D]+\mathcal E\\
+    &\ge (a_*\rho^2/k_n)P_1+\mathcal E,
+ \end{aligned}
+$$
+using (5) and (7). Below we check
+$a_*\rho^2/k_n>1.4244$. Thus after choosing $C,J$ sufficiently
+large and $\eta,\epsilon$ sufficiently small, we obtain (9)
+with $1.4242$ in place of $1.424$, including after normalization.
+The remaining slack allows the endpoint argument of §6 for
+both versions on the same sequence of scales.
+
+### Verifying the two-angle inequality
+
+Run the [integer verifier](experiments/paired_intact_transfer.py)
+with NumPy and assertions enabled from the repository root.
+
+~~~sh
+python3 -B experiments/paired_intact_transfer.py
+~~~
+
+Write $\xi=e(x),\zeta=e(y)$ and
+$$
+ R_*(x,y)=\cos(2\pi y)-\cos(2\pi(y+x))-k_*(1-\cos(2\pi x)).
+$$
+Use $M=256$ locally. Divide the integer array produced by
+the verifier by $10^9$ and interpolate bilinearly on the
+periodic square mesh of side $1/M$. This defines
+$\mathcal V(e(x),e(y))$. The row at $x=0$ vanishes, giving
+the first bound in (11) by Lipschitz continuity. On each
+strip between consecutive grid values of $y$, the slope
+in $y$ varies piecewise linearly and continuously in $x$.
+It vanishes at $x=0$ and hence has magnitude $O(\|x\|)$,
+uniformly over the finitely many strips. This gives the
+second bound in (11) since circular distances and chord
+lengths are comparable.
+
+On each cell of the finer mesh of side $h_*=1/(2M)$, both
+potential terms in (10) are bilinear. At every fine vertex
+with $x\ne0$ modulo one the verifier checks (10) with an
+extra margin $30/M^2$ added to $R_*$. On the line $x=0$
+there is equality. On cells disjoint from this line the
+error in interpolating $R_*$ is at most
+$(3+k_*)(2\pi)^2/(32M^2)$ by the two separate second
+derivative bounds. For a cell touching the line take signed
+$x$ with $|x|\le h_*$. Since
+$$
+          R_*(x,y)=x\int_0^1 \partial_x R_*(tx,y)\,dt,
+$$
+compare the integral with its values at the two vertices
+on the opposite edge $x'=\pm h_*$. The interpolated
+$R_*$ uses those values multiplied by $x$, because the
+zero vertices vanish. The second derivatives in $x,x$
+and $x,y$ bound the difference from $R_*(x,y)$ by
+$$
+ |x|(2\pi)^2\big[(1+k_*)h_*/2+h_*\big]
+     \le (|x|/h_*)30/M^2 .
+$$
+The right side is exactly the interpolated margin. This
+proves (10) on the whole torus.
+
+For the integer checks the verifier bounds $\pi$ within
+$10^{-18}$ of its lower truncation using 40 terms of each
+arctangent in §7. The degree-30 cosine polynomial has error
+at most $\pi^{32}/32!$ on $[0,\pi]$. Including argument
+and rounding errors, each entry of the cosine table is
+accurate to within two units of $10^{-9}$. Seven added
+units cover the three cosine coefficients since
+$2(2+k_*)<7$. Each midpoint or cell-center interpolation
+rounds up, as does the margin. The 40 iterations only
+construct the array. The final check compares the rounded
+upper bound on $R_*$ plus the interpolated initial array
+with the terminal array at every fine vertex, reducing
+the two fine indices modulo $M$ to double the angles.
+The resulting array has minimum zero and maximum
+$850950406$. The range checks keep all products below
+$2\cdot10^{12}$ in absolute value in signed 64-bit arithmetic.
+
+Finally the verifier uses the logarithm and exponential
+bounds of §7 and the first twelve terms in $1/k_n$, with
+the degree-32 upper cosine polynomial, to check
+$$
+   .83498887<\rho<.83498888,\qquad 1/k_n>3.39464 .
+$$
+These suffice by rational interval arithmetic for the
+bounds on (8) and $a_*\rho^2/k_n$ used above.
