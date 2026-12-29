@@ -78,10 +78,15 @@ that start** and both references. In fact both (1) and (2)
 apply also with any fixed nonzero harmonic on the deletion
 in place of one, using the same set.
 
-Sections 6–7 prove the reciprocal budget threshold
-and the joint conditional law, including the lower bound
-on the first harmonic for bounded budgets throughout
-$f=o(B)$.
+Sections 6–7 prove the reciprocal budget threshold and the
+joint law at the critical scale. Sections 8–10 extend to
+**every fixed mask** throughout $f=o(B)$. In particular
+the remote deletion has conditional first harmonic tending
+to zero in mean absolute value exactly when its reciprocal
+sum diverges, even given the full late divisibility report.
+This conclusion for arbitrary masks concerns their own
+harmonics. The existence result (2) also controls the
+correlation with the intact arithmetic.
 
 For the set in (2) both ordinary signed gains after
 deletion with the true omitted angles satisfy
@@ -322,13 +327,13 @@ sense of bounds valid for any one such mask, with no mask
 allowed to vary with $t$.
 
 Conversely, given $f/\sqrt B\to\infty$ and *any*
-$R_*\to\infty$, one can impose $R\le R_*$ in (2).
+$R_{\max}\to\infty$, one can impose $R\le R_{\max}$ in (2).
 Indeed in §4 replace $\theta$ by
 $$
-      \theta=\min\{\sqrt B/w,\ \sqrt{R_*}\, B/w^2\}.
+      \theta=\min\{\sqrt B/w,\ \sqrt{R_{\max}}\, B/w^2\}.
 $$
 Then $\theta w^2/B\to\infty$ and $\mathbb E R\ll
-\theta w^2/B=o(R_*)$. This and (4) give a necessary
+\theta w^2/B=o(R_{\max})$. This and (4) give a necessary
 and sufficient divergence threshold on a reciprocal
 budget for cancellation of the deleted units.
 
@@ -838,3 +843,258 @@ step prime, and counting $O(m)$ distinct prime
 factors beyond $m^6$. The remote tail beyond this
 and the fixed reference omissions are handled as before.
 This gives the asserted uniform row-mean approximation.
+
+## 10. The complete late report and indices it already detects
+
+Here is an explicit formula without a restriction on the
+width or masses in §9, giving **every** late hit through
+$\lceil10B\rceil$ and $m^6$. The conditional mean has a known
+rotation from the reported early hits. The reciprocal
+budget for cancellation is still sharp.
+
+Keep $f=o(B)$ and the masks and fixed integer multipliers
+of (9). Write $k(d)=\sum_{j:\,d\in\mathcal A_j}k_j$,
+$\mathcal S=\{d:k(d)\ne0\}$ and $d=sp$ as before.
+Use $J=\lceil6B\rceil$, $J_0=\lfloor\log_2 P\rfloor$.
+At column $\sigma=uh+vG$ and slot $1\le j\le J$
+a prime $p$ is **reported** if
+$$
+       p\mid \sigma'-\sigma+L+\ell-j
+$$
+for some column $\sigma'$ and $1\le\ell\le\lceil10B\rceil$.
+Use $Z_*$ for the sum of the pulses of the combined
+deletion $\sum_j k_j Z_{\mathcal A_j}$ through slot $J$
+at all reported prime occurrences. This is an explicit
+function of $t$ and the full record. The late hit determines
+the corresponding early hit, and the disclosed smooth
+residue gives the required smooth factor.
+
+For each $d=sp\in\mathcal S$ let $n(d)$ count the pairs
+$(\sigma,j)$ with $p$ unreported and
+$$
+                   v_2(\varphi(s))<j\le\log_2 d.
+$$
+Define
+$$
+            R_*=\sum_{d\in\mathcal S}\frac{n(d)}{4J_0 d}.
+$$
+Then for the full record,
+$$
+ \boxed{\displaystyle
+ \mathbb E_{t,r}\left|
+ \mathbb E\left[e\left(\sum_j k_j Z_{\mathcal A_j}\right)
+                         \mid t,\mathcal R\right]
+                       - e(Z_*)\exp(-aR_*)\right|=o(1).}        \tag{13}
+$$
+In particular cancellation in mean absolute conditional
+bias holds if and only if $R_*\to\infty$. Formula (13)
+requires no choice of a subset of the original rows.
+
+### Splitting the primes
+
+As in §9 keep the reported pulses exactly and replace
+the other early hit variables by a process independent
+of the late report, at mean bounded-test cost $o(1)$.
+Compute its exponent separately on primes $p>m B^6$
+and $P<p\le m B^6$. The logarithmic quadratic error is
+$o(1)$ as in §6.2.
+
+For the larger primes let $R'$ be the reciprocal mass of
+the corresponding indices in $\mathcal S$. Reported
+pulses cost $o(1)$ in the exponent by the product bound
+in §9. The exponent is thus $-aR'+o_{L^1}(1+R')$ by
+§§6–9. The larger primes contribute
+$R'+o(1+R')$ to $R_*$, since the endpoints in $n(d)$
+cost $O(1+f)$ slots per column relative to $J_0$ and
+the primes with any report overlap have total reciprocal
+mass $O(B^{-6})$ before summing the $s$ weight.
+
+For the remaining primes write $R''$ for their
+contribution to $R_*$ and $R_0$ for their full reciprocal
+mass in $\mathcal S$. We have
+$$
+  R_0\ll(1+f)(\ln B)/B=O(\ln B).
+$$
+Keep only slots in the definition of $n(d)$. The lower
+discard contributes only integers, and for each $d$
+the sum over $j>\log_2 d$ of the absolute individual
+turns when present is $O(1)$, uniformly for the fixed
+multipliers. Thus the upper discard costs $O(R_0/B)=o(1)$
+in mean by $\Pr_t(s(n)=s)\ll1/(sB)$ and the $1/p$
+hit probability. This step can be applied inside the
+one-prime expected factor even at coincident hits.
+
+When adding the remaining pulses individually in the
+complex exponent, the proof in §6.2 works with these
+slot restrictions. The exceptional offsets have cost
+$O((1+f)/B)$ as before, and the other offsets have cost
+$O(e^{-.4T_1}R'')$ by summing just the $n(d)$ eligible
+pairs at each $d$. Thus the total coincidence error is
+$o_{L^1}(1+R'')$.
+
+### A fixed partition of the early slots
+
+Partition $[1,J]$ into consecutive blocks $I$ of at most
+$H_0=\lceil B^{.95}\rceil$ slots, with all but the last
+of length $H_0$. For each $d=sp$ and column keep only
+whole blocks in the conditions for $n(d)$ with the extra
+restrictions
+$$
+ v_2(k(d)\varphi(s))<j,\qquad
+                j\le\log_2 d-20\log_2 B.
+$$
+Per $d$ this discards $O(H_0)$ slots, since for each pair
+of columns the report overlap for fixed $p$ is an interval
+in $j$ as $p>J+\lceil10B\rceil$. Thus the change in the
+exponent has expected modulus
+$O(H_0 R_0/B)=o(1)$.
+
+On each block and column the remaining terms are now
+a fixed subset of indices for all its slots. The negative
+part of (7), over all these blocks and columns, has mean
+$$
+     -\frac{\varphi(\Pi)}{\Pi}\,4J_0 R''+o(1).
+$$
+Indeed this counts the retained slots with their exact
+smooth part probabilities and the expected discard bound.
+Apply [Divisor Variance](paired-intact-divisor-variance.md)
+on each block to its nonnegative weights
+$F(s)=\sum_{p:\,sp\ {\rm kept}}1/p\ll(\ln B)/B$.
+Their expected block sums are $O(\ln B)$ even by
+the full reciprocal bound. With $\epsilon=1/4$ there,
+the sum of standard deviations over $O(B^{.05})$ blocks
+and columns tends to zero. The exponentially small
+residue-model errors are harmless. By Mertens the
+negative part is therefore $-aR''+o_{L^1}(1+R'')$.
+
+### Oscillatory sum through a varying upper endpoint
+
+Fix a multiplier class $k\ne0$, one column, a block $I$,
+a smooth part $s$ and a dyad $Y<p\le 2Y$ doubling from
+$P$. Write $r_{s,Y,I}$ for the reciprocal sum over the
+retained primes there. Just as in (8),
+$$
+ \sum_{j\in I}
+  \left|\sum_{p\ {\rm retained}}
+    \frac{e(k\varphi(s)(p-1)2^{-j})}{p}\right|
+                 \ll \sqrt B\, r_{s,Y,I}^{7/8}.                 \tag{14}
+$$
+For $j\le\log_2 Y$ the proof of (8) applies verbatim
+with denominator through $2^{\lfloor\log_2 Y\rfloor}$.
+For the larger $j$, assume the retained set is nonempty
+and let $j_*$ be the last slot in the block. Put
+$\xi=k\varphi(s)2^{-j_*}$. Then
+$$
+    Y|\xi|\gg B^{19},\qquad
+    \max_{j\in I,\ j>\log_2 Y}|k|\varphi(s)2^{-j}
+                                  \le m^{-1+o(1)}.
+$$
+The first inequality uses the upper endpoint restriction,
+one retained prime $p\le 2Y$, and $\varphi(s)/s\gg1/B$
+by Mertens.
+
+For any aligning coefficients of modulus one, the
+eighth power of the modulus of the sum
+$\sum_{j\in I,\ j>\log_2 Y} c_j e(2^{j_*-j}\xi x)$
+has derivative $O(B^8m^{-1+o(1)})$. Its normalized
+sum on the integers $x=p-1$ of the entire dyad thus
+differs by $o(1)$ from its normalized integral.
+For uniform $\xi x\bmod1$ the integral is $O(B^4)$
+by the same martingale estimate as (8), or by taking
+limits of finer dyadic grids there. The integration
+range covers many periods by the first inequality, so
+the same upper bound holds on the dyad by nonnegativity.
+Hölder proves (14) also on this part.
+
+Finally
+$$
+   \sum_{s,Y,I}r_{s,Y,I}/s\ll B^{.05}\ln B,
+   \qquad\sum_{s,Y,I}1/s\ll B^{1.05}\ln B .
+$$
+Use (14) with $\Pr_t(s(n)=s)\ll1/(sB)$ and Hölder
+as in §6.3. The resulting mean absolute contribution
+is $O(B^{-.325}\ln B)=o(1)$. This holds for every
+column and each of the fixed multiplier classes.
+Together the exponents give $-aR_*+o_{L^1}(1+R_*)$.
+Exponentiating as in §8 and restoring the known unit
+$e(Z_*)$ proves (13).
+
+### A free column for nearly every prime
+
+In fact uniformly, writing $R=R(\mathcal S)$,
+$$
+                      R_*\ge R/4-o(1+R).                        \tag{15}
+$$
+To see this, for a given $p$ draw an edge from $\sigma$ to
+$\sigma'$ if that column pair gives any report overlap
+through slot $J$. If each of the four columns has an
+outgoing edge, a directed cycle of length $1\le k\le4$
+gives
+$$
+                       p\mid kL+b,\qquad |b|\le 80B .
+$$
+All these integers are nonzero of size $O(m)$. Hence among
+$p>P$ there are only $O(B)$ exceptional primes with any
+such cycle. Their total reciprocal contribution even after
+summing $1/s$ is $O(B(1+f)/m)=o(1)$. For each remaining
+$p$ at least one entire column is unreported. On it the
+count in $n(d)$ includes $J_0-O(1+f)$ slots for every
+applicable $d$, proving (15).
+
+Consequently $R\to\infty$ is necessary and sufficient
+for cancellation even given the entire late report.
+For a precise measure of how much is disclosed, put
+$X_*=e(\sum_j k_j Z_{\mathcal A_j})$. Then
+$$
+       \mathbb E\left|\mathbb E(X_*\mid t,\mathcal R)
+                   -\exp(-aR)\right|^2
+                 =e^{-2aR_*}-e^{-2aR}+o(1).
+$$
+Indeed (13) evaluates the second moment of the predictor,
+and §9 gives the unconditional mean of the target.
+This permits clock loss from shared hits at bounded
+mass, without assuming the existence of a trial with
+a nonvanishing loss.
+
+## 11. A uniform test of the intact gain
+
+Use the central taper, $[g_i]_\omega$ and $\bar H_i$ of
+[Four Advances](paired-intact-four-advances.md#1-setup).
+Denote expectation over this taper and the unaltered
+uniform rows by $\mathbb E_c$. For the full record in §10 let
+$$
+   F_i(\mathcal A)=\mathbb E[e(A_i-Z_{\mathcal A})\mid t,\mathcal R],
+$$
+as in §7, writing $Z_*(\mathcal A),R_*(\mathcal A)$ for the
+quantities of (13) with just $\mathcal A$ and multiplier one.
+Let $\mathcal P_f$ contain all indices through $me^f$ that
+are neither $P$-smooth nor prime powers. For $f=o(B)$
+**both intact signed gains** satisfy
+$$
+ \boxed{\displaystyle
+ [g_i]_\omega\ge\frac{2.57}{2\pi}
+     \sup_{\mathcal A\subseteq\mathcal P_f}\mathbb E_c
+   \left| F_i(\mathcal A)-
+           e(U_i-Z_*(\mathcal A))\exp(-aR_*(\mathcal A))\right|
+                -o(1).}                                         \tag{16}
+$$
+Indeed replacing the intact turn in $F_i$ by $U_i$ costs
+at most $2\pi\bar H_i$ in this mean, uniformly in the mask.
+The unit of $U_i$ is known from the full record to $o(1)$.
+Equation (13) therefore evaluates the resulting response
+to error $o(1)$ in mean, uniformly over all individual
+choices of the mask. The central taper has bounded density.
+Use $[g_i]_\omega\ge2.57\bar H_i-o(1)$.
+
+Consequently whenever $[g_i]_\omega=o(1)$, the family with
+$\mathbb E_c|F_i(\mathcal A)|>\delta$, for any fixed
+$0<\delta<1$, lies between the two sets
+$$
+     \left\{\mathcal A\subseteq\mathcal P_f:
+       R_*(\mathcal A)<\frac{\ln(1/\delta)}a\pm o(1)\right\},
+$$
+using the minus sign for the inner bound and the plus sign
+for the outer. This follows by the reverse triangle inequality
+and continuity at $\delta$. The supremum in (16) is outside
+the mean. No gain is forced by these estimates if the intact
+and omitted units agree.
