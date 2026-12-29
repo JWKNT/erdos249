@@ -16,6 +16,8 @@ $$
 | Rationality | $C_i=\rho+o(1)$ uniformly. |
 | Irrationality | At unbounded scales each reference has a minimum at most $500/\ln m$. |
 
+[The small-divisor law](paired-intact-small-divisor-law.md) describes the exact first-harmonic response of the **removed terms** at deterministic cutoffs. Keep prime powers and $P$-smooth divisors. Delete every other divisor through $m\exp(c\sqrt{\ln m})$ from the four remote columns. The changes converge modulo one to independent uniform jumps at Poisson times on the clock $2e^{-\gamma_E}c^2/\ln 2$, even given the omitted prime hits. This gives a simultaneous bound on the remaining actual harmonics across cutoffs. It still allows agreement of the intact and omitted phases.
+
 [Marking many complete inputs in one column](paired-intact-many-cofactors.md) allows any nonempty subset of $\lfloor\sqrt m/\ln m\rfloor$ interior marks to be deleted at once on a positive fraction of rows. The marks depend on the row and stay fixed in physical space through a block of starts. Their signed sums have vanishing first harmonic on average even after the positions and cofactors are revealed. A fixed entropy deficit in one word read from the remaining actual inputs would force both intact gains positive.
 
 [Counting equal sums of real frequencies](paired-intact-many-energy.md) gives a conditional entropy of $w-o(w)$ bits on a whole block of $w$ advances, even when the same single mark is tested throughout. It allows an adaptive choice of linear row phases from a menu of $\lfloor\sqrt m/(\ln m)^7\rfloor$ frequencies at each advance.
