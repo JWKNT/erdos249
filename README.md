@@ -16,6 +16,8 @@ $$
 | Rationality | $C_i=\rho+o(1)$ uniformly. |
 | Irrationality | At unbounded scales each reference has a minimum at most $500/\ln m$. |
 
+[How small can an effective deletion be?](paired-intact-real-band.md) On the original rows the sum of $1-\cos(2\pi u)$ over individual terms of a remote column is $\gg m^2/\ln m$ with probability tending to one. For the true omitted terms the expectation is bounded. Removing any subset of remote terms of individual real size $o((\ln m)/m)$ has a vanishing effect on the mean. At $.28(\ln m)/m$ one can already choose deletions that give opposite quarter turns. The individual angles can still cancel in the intact sum.
+
 [Changing at most one totient at a prescribed slot](paired-intact-single-term.md) gives both modified gains above $.007$ at one of **every two adjacent starts**, for each legal gap and step. In a chosen remote column the rule removes a single term determined by the smooth part of the input and its least prime above a specified cutoff. Every other term stays, and the mean modulus on every growing interval of starts is at most $.686+o(1)$. The one removed term could still account for the entire gain.
 
 [Two long windows at a single scale](paired-intact-equal-totients.md) have average modulus at most $2/\pi+\eta$ and average squared modulus at most $1/2+\eta$ for any fixed small $\eta>0$. The construction uses distinct multipliers with equal totients and works for every legal gap and step. At a prescribed terminal slot $j$ it compares windows of equal length $>j-\eta m$ displaced by one slot. All common terms may stay, leaving only the choice of **which of two endpoints to omit** in one column.
