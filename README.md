@@ -16,6 +16,8 @@ $$
 | Rationality | $C_i=\rho+o(1)$ uniformly. |
 | Irrationality | At unbounded scales each reference has a minimum at most $500/\ln m$. |
 
+[A Möbius cutoff near $\sqrt X$](paired-intact-aggregate-precision.md) gives a rational part and an integer remainder at every fixed trial. With total absolute coefficient budget $X$, one can combine at most $5m+1$ original starts to annul the first $5m$ remainder slots modulo one. For almost every squarefree cutoff in the tested band, the surviving rational part reaches at least $1-O(X^{-1/8})$ times the full tail bound for that budget. A strict excess would rule out exact agreement.
+
 [The small-divisor law](paired-intact-small-divisor-law.md) describes the exact first-harmonic response of the **removed terms** at deterministic cutoffs. Keep prime powers and $P$-smooth divisors. Delete every other divisor through $m\exp(c\sqrt{\ln m})$ from the four remote columns. The changes converge modulo one to independent uniform jumps at Poisson times on the clock $2e^{-\gamma_E}c^2/\ln 2$, even given the omitted prime hits. This gives a simultaneous bound on the remaining actual harmonics across cutoffs. It still allows agreement of the intact and omitted phases.
 
 [At the first slots where the totient can contribute a nonintegral turn](paired-intact-active-clock.md), a larger divisor cutoff gives a second Poisson law. At a selected address, one actual summand and the rest of that input become independent and uniform modulo one, even given the omitted prime record. Deleting either piece or both gives a choice with mean signed gains above $.310$ at both references.
