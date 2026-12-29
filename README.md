@@ -20,6 +20,8 @@ $$
 
 [A least squares test with fourteen functions](paired-intact-fourteen.md) gives each original signed gain at least $.82675$ times the mean squared fitting error up to $o(1)$, with one bounded weight. Fitting just two functions gives $.81065$. The same $.82675$ applies to [the total squared projections on a family of Möbius sums](paired-intact-mobius-projections.md) at every gap and step, including [tests with many linear phases](paired-intact-torus.md) at boundedly many cutoffs. The true omissions have vanishing residuals and projected energy.
 
+[Fitting a single multiple of the terminal slots](paired-intact-single-fit.md) bounds both signed gains below by $.6546$ times the **excess squared error over the true omissions**, up to a boundary term. The coefficient is $.7263$ on a growing number of pieces. [The same comparison for fourteen functions](paired-intact-fourteen-excess.md) gives an explicit prime sum for the omitted error, of order $1/(m^2\ln m)$. Both errors are measurable to within $O(X^{-3})$ using $4m$ slots. A positive excess above these costs remains open.
+
 [Any selection sparse in each row average](paired-intact-remote-reference.md) can carry at most half the intact discrepancy up to taper and boundary errors. With sparsity at both ends the fraction tends to zero. A common bounded weight can give any fixed extra coefficient on the discrepancy at selected rows.
 
 [Two adjacent integer bits](paired-intact-parity.md) of the actual comparison after a short correction determine the mean circular discrepancy to within a factor three. Consecutive tests recover it with vanishing relative error up to the scan boundary. A single unequal bit pair at unbounded scales would suffice.
