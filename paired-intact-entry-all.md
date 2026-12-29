@@ -8,6 +8,13 @@ translation by an even number of lower steps. A conditional
 estimate holds simultaneously for all these choices at almost
 all starts.
 
+At each prescribed remote row this gives a signed gap of
+order at least $1/\ln m$ between the actual and omitted
+autocorrelations on the entire central interval, unless
+both signed gains at the lower scale already exceed a
+bound of this order. See §7 for the full alternative.
+The same comparison holds for each finite reference.
+
 The proof uses two old primes dividing one of the arguments
 in the exact Euler product. The larger prime ensures separation
 of the binary words obtained by varying the smaller prime.
@@ -248,6 +255,21 @@ of (2), taking a polynomial union since $j,j'$ matter only
 modulo p. Averaging over $\tau$ and using translation invariance
 proves (1).
 
+### Larger individual multipliers
+
+For every fixed $A>0$, (1) holds even for any individual
+integer $1\le |k|\le 2^{A m}$ with a constant depending only
+on A. Truncate $C$ at $m+\lceil\log_2|k|\rceil$ and translate
+the interval for n in §2 by $\log_2|k|$ before taking its
+integer points. Then $|K|2^{-n}$ still lies between $q$ and
+$q2^{cm}$. There are $O_A(1)$ labels and index differences
+modulo p lifted to this longer interval. The discards in §2
+cost $O_A(1)$ primes and the largest class has size
+$\gg_A m/B$. Choose c sufficiently small in terms of A.
+Every estimate in §§3–4 follows with constants depending
+on A, including exponential truncation error and binary
+separation. This does not need a union over the multipliers.
+
 ## 5. Finding independent coefficients at short distances
 
 For the last bound in (2) we cannot shift the start. We instead
@@ -442,3 +464,191 @@ By bounded differences a deviation greater than $B^{-1}$
 has probability at most $\exp(-\Omega(B^8))$.
 Now (3) and the concentration in §3, followed by the
 polynomial union as in §4, prove the last bound of (2).
+
+## 7. Full-scan autocorrelations for individual rows
+
+Use [Entry Shift §1](paired-intact-entry-shift.md) on its whole
+central interval I, at every common legal prime q. Take the
+upper readings and corresponding omissions from the roster
+$$
+           (A(\cdot,r),U(\cdot,r))\quad (N\le r<2N),\qquad
+           (T_i,U_i^*)\quad (i=0,1).
+$$
+These are the unaltered odd differences. The remote points are
+$t+2rh_+$ at cutoff L and the reference points $t+ih_+$ at
+cutoff m. The omission is the indicated reading less its
+complete version. Choose **any** two members $(F_0,O_0)$ and
+$(F_1,O_1)$, allowing repetitions. No average over the chosen
+rows is used. Put
+$$
+ \begin{gathered}
+     1\le a<p,\qquad s=2a h_-,\qquad
+     z(t)=e(q(C(t+s)-C(t))),\\
+     \delta_a=1-\Re\mathbb E_{t\bmod\Pi_+}z(t),\qquad
+     R_a(F)=\mathbb E_{t\in I} e(F_1(t+s)-F_0(t))
+ \end{gathered}
+$$
+and similarly $R_a(O)$. Thus
+$\delta_a\ge \tfrac12\mathbb E_\tau D_q(\tau)\gg1/B$ by
+(1) at $j=a,j'=0,k=1$. Let d count the remote members with
+multiplicity. With the central tapers at the respective scales,
+let $\eta_{\pm,i}$ be the full-row mean discrepancy of
+[Entry Rows §1](paired-intact-entry-rows.md), and put
+$\eta_-=\min_i\eta_{-,i}$. Define an upper cost H by
+$$
+ H=\begin{cases}
+   0&\text{identical members},\\
+   6\eta_{+,i}&\text{one remote and reference }i,\\
+   12\min_i\eta_{+,i}&\text{distinct remotes},\\
+   \eta_{+,0}+\eta_{+,1}&\text{distinct references}.
+ \end{cases}
+$$
+Then, uniformly, for $\rho=\exp(-1/(8\ln2))$,
+$$
+ \boxed{\begin{aligned}
+    R_a(O)&=\rho^d+o(1),\\
+    \Re(R_a(O)-R_a(F))
+          &\ge(\rho^d-o(1))\delta_a-8\pi a\eta_- -2\pi H .
+ \end{aligned}}                                                 \tag{6}
+$$
+In particular at $a=1$ either both lower signed gains with
+the [Four Advances](paired-intact-four-advances.md) weight
+exceed $\delta_1/100$ or the real autocorrelation of **each**
+upper reading, at every remote row and both references,
+is smaller than its omission autocorrelation by at least
+$\delta_1/2$. Indeed if the gain alternative fails then
+$\eta_-\le\delta_1/200$ and $\rho^2-8\pi/200>.56$.
+
+For the mixed pair the comparison is the original signed
+comparison with a displacement of **just one endpoint** by
+$s$. The condition $p\nmid a$ excludes zero displacement.
+The same phase rotation can occur at both endpoints and
+cancel in the undisplaced comparison.
+
+### Complete turns
+
+At any upper point, the mean chord cost of replacing the
+ratio of the complete units at lag s by $z(t)$ is at most
+$8\pi a\eta_-+O(a X^{-.05})$, by telescoping
+[Entry Shift (6)](paired-intact-entry-shift.md) and using
+periodicity of C. This holds also with $t$ restricted to
+one old residue $\tau\bmod\Pi_-$ if all discrepancies are
+evaluated conditionally on that residue. Indeed all
+translations preserve it and the endpoint costs on this
+progression remain $O(X^{-.05})$, as in Entry Rows §3.
+
+At zero lag the mean distance in turns between different
+complete readings is at most $H+O(X^{-.05})$.
+For a remote and reference i use the overlap argument of
+[One Sign §6](paired-intact-one-sign.md). Within $N/2$ of
+the prescribed row some row has discrepancy at most
+$2\eta_{+,i}$. Comparing the two rows costs at most
+$4\eta_{+,i}+O(X^{-.05})$ by averaging over their translated
+copies within the row range, then translating the start
+back. For distinct remotes compare through a common reference,
+and for distinct references compare through a uniform remote
+row. These comparisons also apply on every old residue.
+Hence up to an error in mean chord at most
+$8\pi a\eta_-+2\pi H+O(m X^{-.05})$, the measured unit is
+$$
+                    z(t)e(O_1(t+s)-O_0(t)).                    \tag{7}
+$$
+
+### Averaging the omissions
+
+In (7) and in the omission unit alone drop reference omissions
+at cost $O(1/(mB))$ in mean chord also on every old residue,
+as in Entry Rows §3. Denote the remaining omission unit by
+$W(t)$. In either mean average over translations
+$t\mapsto t+2u h_+$ with $0\le u<J=\lceil\exp(B^3)\rceil$.
+This fixes $z(t)$ exactly and costs $O(Jh_+/X)$ by counting
+endpoints. Uniformly at each t we have
+$$
+         \mathbb E_{0\le u<J}W(t+2u h_+)=\rho^d+o(1).          \tag{8}
+$$
+
+Indeed apply [Poisson §§2–4](paired-poisson.md) to d copies
+of the four-column list. For any retained slot n the offsets
+have the form
+$$
+          (2r_b+i)h_+ + b s+vG+n,\qquad i,v,b=0,1,
+$$
+with b indexing the remote members. Distinct labels give
+different offsets. Across v this follows by
+$q\nmid G+j$ for $|j|\le3m$, and for equal v we use
+$p\nmid2a$, $h_+=p h_-$ and $h_->3m$. Thus for K slots
+there are $O(K)$ distinct differences, bounded by $O(X)$.
+Each coefficient still has its smooth product independent
+of u and i, and the row step is invertible at all primes
+above p except q. These are the same hypotheses used in
+[Entry Shift §5](paired-intact-entry-shift.md). Even if a
+row index exceeds $2N-1$ in this averaging, the upper size
+bound and freezing error are unchanged up to constants.
+The collision and CRT estimates apply unchanged and the
+logarithm of the model mean is multiplied by d up to $o(1)$.
+For $d=0$ the formula is immediate.
+
+We have $z(t+1)=z(t)^2$. Since $|1-z^2|\ge2|1-z|-|1-z|^2$,
+averaging over the period gives
+$$
+               \mathbb E_{t\bmod\Pi_+}|1-z(t)|
+                                    \le2\delta_a .
+$$
+Consequently in $\mathbb E_t(1-z(t)) W(t)$ the uniform
+$o(1)$ error in (8) costs only $o(\delta_a)$, by the same
+translation averaging followed by periodic replacement at
+cost $O(\Pi_+/X)$. Taking real parts and applying (7) proves
+(6), absorbing $O(1/(mB)+m X^{-.05})$ into $o(\delta_a)$.
+
+## 8. Modulus separation on individual old residues
+
+Compute the means in §7 on one old residue $\tau$ instead,
+using conditional discrepancies and $D_q(\tau)$ at $j=a$,
+$j'=0$, $k=1$. We have uniformly
+$$
+ \boxed{
+  |R_a(O)|-|R_a(F)|
+   \ge (\rho^d-o(1))D_q(\tau)/2-8\pi a\eta_- -2\pi H
+                                     -m^{-1+o(1)} .}            \tag{9}
+$$
+By (2) the first term on the right is $\ge B^{-1-o(1)}$
+simultaneously for all the indicated choices outside one
+exceptional set of old residues of probability $\le\exp(-B^5)$.
+
+To see this, the left side of (8) has form
+$$
+          b(\tau,\lfloor t/X^{.2}\rfloor)+O(m^{-1+o(1)}),
+              \qquad b=\rho^d+o(1),
+$$
+as in [Entry Rows (5)](paired-intact-entry-rows.md).
+Use both lists together for two remotes. In the linearization
+through $\lceil10B\rceil$ slots and primes up to $m^6$,
+the only change in the smooth product relative to old data
+comes from p. This costs at most $1/p$ there, hence in
+expected turns at most a constant times
+$$
+       \frac{X2^{-L}}p\sum_{\substack{p<l\le m^6\\
+                                   l\ne q,\ l\ \mathrm{prime}}}
+                  \frac1l\left(\frac1l+\frac1J\right)
+                     \le m^{-1+o(1)}.
+$$
+The independent prime model for the remaining hit classes
+is invariant under translating t, since all classes at
+each prime move by the same residue. The table comparison
+in [One Sign §6](paired-intact-one-sign.md) still uses
+$O(B)$ labels and hence has the same error bound. Freezing
+the size factors on the stated coarse cell costs a power
+saving. This proves the claimed form.
+
+On each full cell and fixed old residue, the residue modulo
+p is uniform with error $O(\Pi_+ X^{-.2})$ by counting.
+The partial cells at the ends of I together have negligible
+mass. Thus writing $\bar b$ for the mean of b, we get
+$$
+ \begin{aligned}
+     |R_a(O)-\bar b|&\le m^{-1+o(1)},\\
+     |R_a(F)-M_q(\tau)\bar b|&\le
+                8\pi a\eta_-+2\pi H+m^{-1+o(1)}
+ \end{aligned}
+$$
+by (7). This gives (9) by $1-|M_q|\ge D_q/2$.
