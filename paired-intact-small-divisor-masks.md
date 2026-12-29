@@ -716,3 +716,125 @@ also when this total reciprocal mass diverges.
 
 The threshold concerns deletion phases. It gives no
 cancellation of the intact phase at the empty mask.
+
+## 9. All sublinear logarithmic widths and short late reports
+
+The [divisor variance estimate §5](paired-intact-divisor-variance.md#5-small-proper-divisors-in-the-actual-lists)
+gives
+$$
+              W=aR+o_{L^2_{t,r}}(1+R)
+$$
+for every $0\le f=o(B)$. Hence by the exponent calculation
+in §8 the unconditional conclusion (5) holds **throughout**
+this range for all fixed global masks of arbitrary reciprocal
+mass. In particular $R\to\infty$ is necessary and sufficient
+for cancellation of their own nonzero fixed harmonics in
+mean absolute row bias over starts. We next give a version
+including the true omitted turns.
+
+Take the conditional comparison in (9) for an arbitrary fixed finite
+number of masks in the range $d\le me^f$, $f=o(B)$.
+That conclusion holds with the following record.
+
+* Give $r$ modulo any prescribed $P$-smooth $D\le X^{.7}$,
+  enlarged by taking the least common multiple with $D_y$
+  of §6.1 for $y=10e^f$.
+* Give all divisibilities through $m^6$ on the four columns
+  in slots $L+1,\ldots,L+K$, where
+  $3\sqrt B\le K\le\lceil10B\rceil$ and
+  $K(1+f)(\ln B)/B^2=o(1)$.
+* One can retain the entire $\lceil10B\rceil$ late
+  report of [Small Divisor Law §1](paired-intact-small-divisor-law.md#1-statements) with just a deletion
+  from that report at primes in $(P,m B^6]$ after
+  the first $K$ late slots.
+
+Here $K=\lceil3\sqrt B\rceil$ always works and suffices
+to read the true omitted units to $o(1)$ in row mean at
+**every** start. Thus this conditional result applies to
+tests of the true omitted units, even if some entries
+in the long raw list are withheld. When
+$(1+f)\ln B=o(B(1+R(\mathcal S)))$, the entire raw
+record works even without withholding any entries.
+
+### Proof of the conditional result
+
+Use the prime residue model from [Small Divisor Law §3](paired-intact-small-divisor-law.md#3-separating-early-and-late-divisibilities),
+now with smooth modulus enlarged as above. All rounding
+and factorial bounds persist, because $\ln D_y=o(m)$
+and there are $O(B)$ tested slots in the early and late
+parts together. Given the residue and $t$, the needed
+smooth factors of early inputs are determined. Use the
+single-pulse notation and the multiplier classes of
+§§6.1,7. Only the nonzero classes
+are used.
+
+First consider a single early and late column pair.
+Coincidence of an early hit with a late hit at $p>P$
+requires
+$$
+         p\mid \Delta+L+b,\qquad |b|\le 20B
+$$
+where $\Delta$ is their column difference. All these
+integers are nonzero by legality. There are only $O(m)$
+possible primes, by counting prime factors of the product
+of absolute logarithmic size $O(Bm)$. Their reciprocal
+sum is $O((\ln B)/B)$ by Mertens through $m B^6$ and
+direct estimation above.
+
+Each prime through $m B^6$ has at most $K$ eligible early
+slots in that column colliding with a retained late slot,
+one per retained late slot since $p\gg B$. For each such
+early slot the averaged probability of a needed smooth
+part is $O((1+f)/B)$ by complete periods modulo $\Pi$.
+Thus the total reciprocal mass of shared hit classes
+on eligible early sites, in expectation over starts and
+smooth residue, is
+$$
+    O\left(K(1+f)(\ln B)/B^2+B/B^6\right).
+$$
+For the stated short record this is $o(1)$, and hence
+all these pulses can be dropped from the model with mean
+error $o(1)$ even in the presence of a bounded test of
+the report. Subsequent independent replacement of the
+early hit vector relative to the late report costs
+$O(B^2\sum_{p>P}p^{-2})=o(1)$ as in Small Divisor Law.
+This replacement treats the early hit vector at a given
+prime as one categorical variable, keeping early-early
+coincidences together. All remaining steps now apply as
+in §§6.1–6.3, 7–8. Replace the
+shared-pulse omissions in the resulting exponent by the
+same reciprocal mass estimate. The exponent is
+$-aR(\mathcal S)+o_{L^1}(1+R(\mathcal S))$ as required.
+
+For the optional long record with $R(\mathcal S)\to\infty$
+the same shared mass estimate is $o(R(\mathcal S))$ under
+the stated condition. Here **keep** the early coincident
+pulses as a function of the late record in the independent
+model, instead of dropping them. Their unit product
+has no effect on the conditional modulus. Use the
+independent replacement only between the remaining
+early categorical variable and the entire late record,
+again with error $O(B^2\sum_{p>P}p^{-2})$. Ignoring
+the shared pulses in the exponent then costs
+$o_{L^1}(R(\mathcal S))$, which still forces the real
+part to tend to $-\infty$ in probability. This proves
+the full-record claim. Bounded mass under the optional
+condition is already covered by the short-record proof
+with every slot retained.
+
+### Reading the true omitted units
+
+On the first $K$ late slots freeze the size factors and
+ignore primes beyond $m^6$ as in Small Divisor Law §1.
+The later slots through $L+\lceil10B\rceil$ have expected
+absolute total contribution
+$$
+   \ll X 2^{-L-K}\left(\frac1{m B}+\frac1{p_*}
+                           +m^{-5}+B/N\right)=o(1),
+$$
+using $V(n)\le n\sum_{p>P,\ p\mid n}1/p$ and
+$\Pr_r(p\mid n)\le 1/p+1/N$ through $m^6$ off the
+step prime, and counting $O(m)$ distinct prime
+factors beyond $m^6$. The remote tail beyond this
+and the fixed reference omissions are handled as before.
+This gives the asserted uniform row-mean approximation.
