@@ -32,6 +32,10 @@ $$
 
 [One common nested family of deletions](paired-intact-literal-process.md) at this reciprocal scale multiplies the intact mean by $e^{-c}$ up to $o(1)$, with $2c+o(1)$ terms removed in mean. At $c=1/2$ both gains exceed $.22845$ on $1-o(1)$ of the starts and in the start average at every fixed row. The same family works for all gaps and steps. The estimate also allows prescribed tests of the intact units and omissions.
 
+[At every physical start](paired-intact-literal-rows.md) the first two hit moments and the joint digit estimates reach divisor size $X^{.4}$. [Allowing reports about the rows](paired-intact-literal-reports.md) gives the sharp sizes of the reports for the conditional attenuation law below $\sqrt X$.
+
+[Using divisor indices from $(2^L,2^{L+1}]$](paired-intact-literal-high.md), one deletion in mean gives both modified gains above $.46710$ in the start average at each fixed row. Conditional on exactly one deletion the two gains tend to $\rho$. The same set works for every trial.
+
 [One prime index for **every gap and step**](paired-intact-universal-prime.md) suffices if a deletion is allowed. For almost every prime $d\in[X/m,2X/m]$, deleting $\varphi(d)$ at every remote occurrence gives both modified weighted gains at least $1.47\bar H_i+.14p$, $p=4L/(d\ln m)$. Only $O(m^2/\ln m)$ starts per row change. [The omitted unit at those sites](paired-intact-prime-quiet.md) is close to one at more than $81\%$ of the hits. This leaves the case of no deletion open.
 
 [Removing one divisor index](paired-intact-one-index.md) at every remote occurrence already gives positive weighted gains for both references. For each trial this works at almost every index $d$ in a band below $\sqrt X$, adding $(\rho+o(1))p_d$ to $(1-p_d)$ times the original weighted gain, where $p_d$ is the early incidence rate. [Two incidence estimates](paired-intact-literal-orders.md) control this response against arbitrary common tests. The original gain can still vanish.
