@@ -16,6 +16,8 @@ $$
 | Rationality | $C_i=\rho+o(1)$ uniformly. |
 | Irrationality | At unbounded scales each reference has a minimum at most $500/\ln m$. |
 
+[At one of every two consecutive starts](paired-intact-wiener.md), the sum of absolute row Fourier coefficients of the **intact actual** list is at least $N^{(1/12-o(1))/\sqrt{\ln m}}$. For the true omission at **every** start the exponent is $(1/4+o(1))/\sqrt{\ln m}$, with a second-order formula depending on the initial small-prime factors. The proof uses mixed differences at products of many primes. The lower bound on the actual list still allows exact agreement.
+
 [Products of consecutive complete trials](paired-intact-critical-products.md) let one test all signed combinations of nearby starts with net harmonic one, with no loss in the gain coefficient. Two starts already allow every limiting omitted mass between zero and $\rho^2$ in the first frequency band. The bounds use an explicit prime model and include a separate test at each individual rational frequency. The factors still use all original rows and both members of the odd pair.
 
 [Sorting at each denominator](paired-intact-critical-ranks.md) gives a binomial law inside each fixed degree of the omitted spectrum. For example, the top $\lfloor p/(\ln m)^{1/4}\rfloor$ frequencies near fractions of denominator $p$ together capture half the prime energy, after summing over primes. The proof resolves the second-order shift in the overall rank transitions. [A joint bound on consecutive prefixes](paired-intact-critical-increments.md) adds the energies of the centered last $C\sqrt{\ln m}$ changes, allowing separate frequency sets at every depth. A positive limiting departure in either test would suffice for a weighted intact gain.
