@@ -851,3 +851,238 @@ report, with one private site at the first missing depth.
 By the frozen Euler products of §5 the revealed data
 approximate the individual turns of all these later slots
 with total error $o(1)$, uniformly on rows.
+
+## 9. Bounded Fourier tests with all later reports
+
+Use §§5, 6 and 8 and put $w=\min(s,m/s)\to\infty$. There is a constant
+$\kappa>0$, for the prescribed asymptotic ranges, for which the left side of (10) remains
+below $.67946$ when the factor
+$g(\mathcal R_t)e(\theta(\mathcal R_t)r)$ is replaced by
+any test
+$$
+       P_{\mathcal R_t}(r)=\sum_\nu c_\nu e(\theta_\nu r),
+       \qquad \sum_\nu |c_\nu|\le\exp(\kappa w),\quad
+            |P_{\mathcal R_t}(r)|\le1.                         \tag{12}
+$$
+Each report may choose all coefficients and real frequencies.
+The unit bound is required on every row for each report
+separately. Allow all the changes of §8, revealing all later
+remote slot reports, and $c<\sqrt{2/15}$. This includes
+the complete actual prefix ending just before $m-s$.
+The exact intact gain remains open.
+
+### Transfer with exponentially many coefficients
+
+First replace $\exp(\kappa w)$ by $\exp(o(w))$. We show
+that (8) in §5, with §8's stronger budget,
+remains $o(1)$ with (12) in place of its test.
+Fix $0<\epsilon<1/4$ as in the private prime erasure.
+Restrict on the actual rows to at least one private hit
+in that interval. This costs at most
+$\epsilon/(1-\epsilon)+o(1)$ directly by row boundedness
+and the actual report transfer applied to the indicator.
+The same argument discards the excessive hit count
+$>m^3$. Include the restrictions in the full table.
+
+Use the §8 expansion on actual rows before splitting into
+individual frequencies. Its mean absolute error is $o(1)$
+since each candidate report gives a bounded test. For the
+retained terms compare frequency by frequency with the
+independent model. Candidate choices at fixed $A,a_0$ use
+the same list of frequencies. Thus the power savings from
+§8 absorb the additional factor $\exp(o(w))$.
+
+The model table after this comparison can have size
+$\exp(o(w))$. To undo the expansion, we need its model
+mean absolute error on unit tests to be $\exp(-\Omega(w))$.
+Here are the details. The total log product $Z$ of large
+positive hits is a sum of independent terms in $[0,Cs]$
+for fixed $C$, with mean $\le(c_0+o(1))\ln X$. For any
+subfamily the tail
+$$
+                   \Pr(Z>\delta\ln X)\le\exp(-\Omega(m/s))
+$$
+follows by applying the exponential moment of parameter
+$\lambda/s$ for sufficiently small fixed $\lambda>0$.
+Indeed the log moment is at most
+$(\lambda/s)(1+O_C(\lambda))\mathbb E Z$.
+Consequently the independent means of the squares in
+Affine Budget §4 have relative error $\exp(-\Omega(w))$
+compared with the exact pattern probabilities, uniformly
+over all listed patterns. The unlisted mass has the
+same bound. The aggregate absolute error on unit tests
+therefore has this bound by positivity. The hidden hit
+product bound of §8 may use $X^{\delta'}$ for
+fixed sufficiently small $\delta'>0$ inside the available
+slack. Its log expectation is $O(s)=o(m)$, so the
+independent tail above $\delta'\ln X$ has the same
+exponential bound, and its actual tail is $o(1)$ as
+required. When discarding terms by active prime count
+in §5 take $k\ge m^{.7}$ in addition to the stated
+conditions. The exponential-series tail then costs
+$\exp(-\Omega(k))$ and $k\gg w$.
+This justifies undoing the expansion in the model on
+the combined table.
+
+Now erase in each model term as in §8. Given the visible
+reports every frequency and coefficient is fixed, and
+terms with a private prime dividing the corresponding
+denominator cost $O(m2^{-\epsilon s})$ per unit coefficient
+in conditional mean. In the remaining terms Carry Density
+gives a saving $\exp(-\Omega_\epsilon(s))$ on restoration,
+since all polynomial losses are $\exp(o(s))$.
+The visible assignments are unchanged by erasure, hence
+the bound on the coefficient sum applies at each erased
+state. The aggregate error is $o(1)$. Send
+$\epsilon\downarrow0$ to prove the extension of (8).
+
+### Unit rotations without revealing earlier reports
+
+Choose witnesses on consecutive starts and absorb
+aligning constants into the polynomials. For every actual
+row and each time in the fixed block independently,
+replace the polynomial value $z$ by a random unit
+$\zeta$ with
+$$
+                 \mathbb E[\zeta^k\mid z]=z^k,\quad k\ge1.
+$$
+Use the point mass for $|z|=1$, otherwise the Poisson
+density $(1-|z|^2)/|\zeta-z|^2$ against Haar.
+This preserves the objective on averaging. In every
+joint Fourier moment of the rotations times the change
+units one now gets factors $P^k$ or $\bar P^k$ at its
+nonzero indices, and **no** factor at a zero index.
+Thus the first active index in §8 is still
+private. Products of fixed powers of these tests are
+bounded by one on every row and have coefficient sum
+$\exp(o(w))$. Apply the preceding transfer to obtain the same independent
+Haar limit. The same Bellman optimization yields
+$\mathcal C(0)+o(1)$ in (10). Therefore a sufficiently
+small positive fixed $\kappa$ works in (12) with the
+threshold $.67946$. Otherwise take counterexamples
+along an increasing sequence of scales with
+$\kappa\downarrow0$, contradicting the strict margin.
+All little-oh hypotheses are understood with prescribed
+rates for this last uniform assertion.
+
+### A true mean-square constraint in place of a pointwise bound
+
+For the same (10) in §§6 and 8 let the test (12)
+instead satisfy
+$$
+             \sum_\nu|c_\nu|\le\kappa w,
+                  \qquad \mathbb E_r |P_{\mathcal R_t}(r)|^2\le 1,
+                                                               \tag{13}
+$$
+where the coefficient condition holds at every report,
+but the second bound is only in the actual row law at
+each start. Then for some sufficiently small fixed
+$\kappa>0$ the left side of (10) is below **$.75336$**.
+In particular, for the changed unit $F_t=e(A_i+Z_t)$,
+the combination of tests on translated Fourier grids
+gives
+$$
+ \mathbb E_{t\in\mathcal I}\sup_{\xi,\ |J|\le\kappa^2 w^2}
+         \left(\sum_{k\in J}|\widehat{F_t e(\xi r)}(k)|^2
+          \right)^{1/2}<.75336 ,                              \tag{14}
+$$
+where $J$ is any subset of the $N$-point grid and
+$\widehat F(k)=\mathbb E_r F(r)e(-kr/N)$. This
+follows by duality and Cauchy. The frequency sets and
+translations may be chosen separately at every start.
+No omission of exceptional cutoffs is needed.
+
+#### Independence of a single rotation from the future
+
+As before first take coefficient bound $o(w)$.
+Align the real parts on each start of a fixed block
+of length $n$, including any fixed reference rotations
+in the tests. At offset $a$ put
+$$
+       Z'_a=e(Z_{t+a}) P_{\mathcal R_{t+a}}(r).
+$$
+Take any subsequential limiting law of the complex
+vector in the actual row measure. This is legitimate
+by tightness and each coordinate has second moment at
+most one. Then, in this limiting law,
+$$
+   (Z'_a,Z'_{a+1},\ldots,Z'_{n-1})
+   \ \stackrel{\rm law}=\ (e(v)Z'_a,Z'_{a+1},\ldots,Z'_{n-1})
+                                                               \tag{15}
+$$
+for each deterministic $v$. This does not assert
+independence of the magnitudes.
+
+To prove (15) it suffices to test products of smooth
+compactly supported functions $f_k$ of the complex
+coordinates with prescribed angular characters
+$f_k(e(u)z)=e(ku)f_k(z)$, with a nonzero character at
+$a$. Indeed smooth products determine the law and
+their angular Fourier expansions converge absolutely
+by bounded angular derivatives on compact supports.
+In each such product take the changes $e(kZ_{t+j})$
+outside the functions. Each remaining factor is of
+the form $f_k(P_{\mathcal R_{t+j}}(r))$.
+
+Use Fourier inversion on the plane, first cutting off
+the integrable transform of $f_k$ on a fixed large disk,
+with arbitrarily small uniform error. At fixed frequencies
+the product is a unit exponential of a real linear
+combination of real and imaginary parts of the $P$'s.
+It is bounded by one on every row for every report, and
+has an absolutely summable real Fourier expansion with
+coefficient sum $\exp(o(w))$ by the exponential series
+and convolution of coefficients. The expansions can be
+truncated uniformly if finite sums are required. Thus the transfer above
+applies by exactly the earliest active argument of
+§8, since there are no factors from times before
+$a$. Integrating the uniform $o(1)$ and removing the
+cutoffs proves (15).
+
+#### An exponential moment bound with weights chosen from the future
+
+The unchanged remote turn doubles up to $o(1)$ in mean
+chord as in §6. This approximation costs $o(1)$
+even against (13) by Cauchy, since the chord is bounded.
+Consequently the limiting upper bound on the sum of
+the $n$ aligned real means is
+$$
+             \mathbb E\max_x
+                    \sum_{a<n}\Re(e(2^a x) Z'_a).
+$$
+The maximum is continuous of linear growth so the
+second moment bounds justify this passage to the
+limiting law.
+
+Take $\lambda>0$. Let $G(z)=I_0(\lambda\sqrt z)$ for
+$z\ge0$, where $I_0(v)=\int_0^1\exp(v\cos(2\pi y))dy$.
+Then $\ln G$ is concave. Indeed
+$G(z)=\sum_{k\ge0}(\lambda^2 z/4)^k/(k!)^2$ and
+$G'(z)/G(z)$ is $\lambda^2/4$ times the weighted mean
+of $1/(k+1)$ with those weights. This decreases with
+$z$ as the relative weight of larger $k$ increases.
+Put $D=G'(1)/G(1)$. For each fixed $x$, integrating
+rotations in (15) successively at $a=0,1,\ldots,n-1$
+gives
+$$
+ \mathbb E\exp\left(\sum_{a<n}
+       [\lambda\Re(e(2^a x) Z'_a)-D|Z'_a|^2]\right)
+                     \le (e^{-D}G(1))^n.                      \tag{16}
+$$
+Indeed the first remaining factor is replaced under
+rotation by $e^{-Dz}G(z)\le e^{-D}G(1)$ at $z=|Z'_a|^2$.
+
+Replace $x$ by a point of the $2^n$-grid at expected
+cost $O(\sum_{a<n}2^{a-n}\mathbb E |Z'_a|)=O(1)$
+in the sum. Bound the penalized maximum by the log of
+the sum of its exponentials over the grid and use
+Jensen and (16). Returning the penalty costs at most
+$nD$. Dividing by $\lambda n$ and then letting $n$
+increase gives the bound
+$$
+            \frac{\ln(2I_0(\lambda))}{\lambda}.
+$$
+At $\lambda=2.4$ this is below $.75336$ by the displayed
+series through degree ten and a geometric tail.
+The same diagonal argument as above gives the result
+with small fixed $\kappa$.

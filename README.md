@@ -54,6 +54,10 @@ $$
 
 [Uniform bounds for small-divisor masks](paired-intact-mask-attenuation.md) give modulus below $.8349$ for both modified comparisons whenever the two masks differ by at least $.0063$ in reciprocal mass. The signed bound at reference zero takes only $.0055$. At the empty masks it gives $.847372$, still above $\rho$.
 
+[Revealing the small-prime components of every input](paired-intact-smooth-report.md) leaves a conditional modulus below $.848604$ over starts on all but boundedly many rows at each trial. This permits all valuations through $cm$, $c<\ln 2$, and keeps the two-window bounds.
+
+[A single test at every start](paired-intact-slot-contrast.md) gives response at least $1.661$ for the omission and at most $1.560$ for the two outer blocks with any one extra input. [Keeping many whole inputs](paired-intact-many-slots.md) gives modified signed gains above $.8347$ on most starts of a chosen progression at typical pairs. Both results leave interior terms to restore.
+
 [Shortening any nonempty subset of the eight columns](paired-intact-bellman.md) to a common depth $m-s$, $\ln m=o(s)$, $s=o(m)$, gives modulus below $.67946$ over starts at each fixed row. Shortening all eight to $s\ge1.086\log_2 m$, $s=o(m)$ still gives modulus below $.83486$. The original remote cutoff has $s/\log_2 m\to1$.
 
 [Counting deletions that preserve a large first harmonic](paired-intact-mask-entropy.md) gives two sharp thresholds in the exponent of the entropy loss. One holds for arbitrary targets and one for the true omission. Weighting two neighboring starts in the ratio $2:1$ strictly improves the first bound when the target is the actual finite harmonic. Exact intact agreement would force the second threshold.
