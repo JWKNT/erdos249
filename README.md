@@ -24,6 +24,8 @@ $$
 
 [When a new prime enters the sieve](paired-intact-raw-covariance.md), either both weighted gains exceed $.05$ at every lower step, or each upper step has both gains above $.05$ or a **covariance gap above $.37$** between the two actual readings and their omissions given the terminal report. With just the start given the gap exceeds $.21$. This uses common legal gaps coprime to the entering prime. High covariance still allows exact agreement of the odd difference.
 
+[At consecutive original scales](paired-intact-entry-shift.md) where $p=m/10$ enters and $p\nmid G$, use the same legal step prime. For at least $95\%$ of these primes, either both lower weighted gains exceed $c/\ln m$ or the **entire remote odd difference** and its omission have translation autocorrelations separated by more than $.64$ on a specified set of starts of density $\asymp1/\ln m$. Small gains at both scales also force [positive signed covariance](paired-intact-one-sign.md) of order at least $1/\ln m$ over all central starts, even without any report. The reference can still cancel the change.
+
 [The entire remote odd difference and its reference](paired-intact-odd-covariance.md) also admit a signed covariance comparison. For typical gaps, if the mean discrepancy at an auxiliary half-size sieve is at most $.004$, then at each original reference the ordinary tapered gain exceeds $.05$ or the signed covariance exceeds $.33$. The covariance for their omissions tends to zero.
 
 [The full single columns](paired-intact-unmarked-profile.md) at depths $m,L$ have a joint bound for all quadratic Fourier tests on short progressions. A positive mean deviation from the predicted profile would give simultaneous gains for most pairs and steps.
