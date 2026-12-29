@@ -24,6 +24,8 @@ $$
 
 [When a new prime enters the sieve](paired-intact-raw-covariance.md), either both weighted gains exceed $.05$ at every lower step, or each upper step has both gains above $.05$ or a **covariance gap above $.37$** between the two actual readings and their omissions given the terminal report. With just the start given the gap exceeds $.21$. This uses common legal gaps coprime to the entering prime. High covariance still allows exact agreement of the odd difference.
 
+[The entire remote odd difference and its reference](paired-intact-odd-covariance.md) also admit a signed covariance comparison. For typical gaps, if the mean discrepancy at an auxiliary half-size sieve is at most $.004$, then at each original reference the ordinary tapered gain exceeds $.05$ or the signed covariance exceeds $.33$. The covariance for their omissions tends to zero.
+
 [The full single columns](paired-intact-unmarked-profile.md) at depths $m,L$ have a joint bound for all quadratic Fourier tests on short progressions. A positive mean deviation from the predicted profile would give simultaneous gains for most pairs and steps.
 
 [For small real changes in frequency](paired-intact-opposite-detunings.md), the frequencies at which the intact Fourier energies can agree with those of their own omissions lie in a short interval. On a positive fraction of starts at unbounded scales its length is arbitrarily small in units $m\exp(\sqrt{\ln m}/4)/X$. It can still contain frequency one.
@@ -49,6 +51,8 @@ $$
 [The real remainder variance](paired-intact-aggregate-concentration.md) concentrates on a fraction $m^{1-2\ln2+o(1)}$ of the starts. [Large absolute values](paired-intact-aggregate-large.md) of size at least $X/(500D)$ have frequency $m^{-.08607133\ldots+o(1)}$, including all eight shifts with their original signs. [Joint congruences at neighboring cutoffs](paired-intact-aggregate-joint.md) allow a block of order $\sqrt X/\log X$ with common binary coefficients.
 
 [Counting one or two hits](paired-intact-two-hits.md) bounds the mean modulus over square-root cutoffs by $.7562+o(1)$ at each fixed row, for either of the two parts of this Möbius decomposition. The [integer certificate](experiments/paired_intact_two_hits.py) checks the bound. The two parts may still cancel.
+
+[At the first active depth](paired-intact-aggregate-onset.md) the genuine equal-depth prefix and its large-divisor Möbius component have jointly uniform turns in the limit. The first active address is the same across the entire square-root cutoff band with probability tending to one.
 
 [The small-divisor law](paired-intact-small-divisor-law.md) describes the exact first-harmonic response of the **removed terms** at deterministic cutoffs. Keep prime powers and $P$-smooth divisors. Delete every other divisor through $m\exp(c\sqrt{\ln m})$ from the four remote columns. The changes converge modulo one to independent uniform jumps at Poisson times on the clock $2e^{-\gamma_E}c^2/\ln 2$, even given the omitted prime hits. This gives a simultaneous bound on the remaining actual harmonics across cutoffs. It still allows agreement of the intact and omitted phases.
 
