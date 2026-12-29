@@ -287,3 +287,30 @@ $$
 Average over $I$ and translate each term back. Since
 $J_0R_*/N=1-o(1)$, the desired bound follows on sending
 $J_0$ to infinity. The last inequality in (5) is (1).
+
+## 6. Using the squared loss directly
+
+With the common weight of [Cosine Loss](paired-intact-cosine-loss.md),
+bounded between $.58$ and $4.42$, one has the stronger form
+$$
+  \boxed{\displaystyle
+  \left\langle\frac{g_0+g_1}2\right\rangle_\omega
+   \ge .48455\left\langle1-s(F_0)^2\right\rangle-o(1)
+   \ge .48455\langle\mathcal B\rangle-o(1).}                    \tag{6}
+$$
+The averaging step here applies to the complete comparison itself.
+In fact, for each reference,
+$$
+  \left|\left\langle\mathbb E_r e(Y_i)\right\rangle\right|
+      \le \langle s(F_0)^2\rangle+o(1).
+$$
+Repeat §5 with $z$ in both positions of the correlation,
+replacing $b$ by $\mathbb E_r z(t+2rh)$. The same translation
+bounds hold under the central taper since its variation is
+bounded and its mass is $\gg X$. Thus the left side is at most
+$\langle|Pz|^2\rangle+O(1/J_0)+o(1)$. In the projection argument
+keep only the second vector for each interval. They are
+orthonormal and their squared correlations against $a$ sum to
+at most $s(F_0)^2+o(1)$. Translate back and send $J_0$ to
+infinity as before. Now apply Cosine Loss (1) and then (1)
+above to obtain (6).
