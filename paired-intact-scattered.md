@@ -429,3 +429,104 @@ This proves both progression estimates of §2 and hence
 (2). The argument uses real variation at full terminal
 inputs. It gives no bound of this size after inserting
 the unrestricted earlier residuals with their true signs.
+
+## 6. Full prime powers in the three-column estimate
+
+The [progression theorem](paired-intact-progressions.md#1-the-progression-and-record-tests)
+permits a different set of reports and sublists on every
+progression. We can also give it the logarithmic budget (1)
+above. In this application **three whole columns** remain
+unchanged. We do not use a designated extra input.
+
+Use $x$ in place of $X$, with the entire range
+$.1\le a<.1+.8\ln2$ and the partitions, moduli, normalization
+and $\epsilon$ of that theorem. On each progression $\mathcal P$
+allow the following additional reports, specified before reading
+the row.
+
+* On all four remote columns at all $j\le L-W$ allow full
+  prime powers through $am$ and further prime powers through
+  $Y$ subject to (1), with $\delta$ there replaced by a
+  sufficiently small constant $\delta_*$ depending on $\epsilon$.
+  This is per progression, summed over all four columns.
+* The original reports of the progression theorem remain
+  available, including those in the terminal region with its
+  original exclusion. The original early and designated middle
+  reports through $Y$ on $O(W)$ inputs can be granted separately
+  at cost $O(W^2)$.
+
+In the fourth column at $j\le L-W$ we can now retain (3),
+or any of the group choices of §1, on the basis of the
+cell's disclosed data. For a choice using only some reports,
+require the powers used to specify $D$ to have been requested
+on that progression. Take full $V_P$ at the last $W$ positions.
+This includes the option of restoring every input whose
+rough part for the selected prime set is prime or one.
+
+**Claim.** The bound (5) of Progressions, including its
+exception count, holds for this enlarged family after
+taking $c,\kappa$ sufficiently small. In particular at
+more than $21\%$ of starts, for each pair outside the
+power-saving exceptional fraction, one orientation works
+for every legal prime. On these starts the modified gains
+on the original rows exceed $.034$ for both references,
+simultaneously for all the allowed choices on that orientation.
+
+To prove the claim it suffices to verify the separated
+four-test estimate used in
+[Progressions §2](paired-intact-progressions.md#2-the-diagonal-and-the-intersection-of-four-progressions).
+The extraction of the three full columns, the cell norm
+bound and the exceptional-gap count do not involve the
+structure of the reports. Fix the four starts, intervals
+and residue classes as in that argument. On a long
+progression there are at least $x^{\epsilon/2}$ terms,
+all label sets are fixed, and each physical input is $y$
+plus its offset, with common slope divisible by every
+prime through $am$. The four modified column bases are
+distinct from one another and from all five unmodified
+bases. The nine offsets have separations greater than $3m$.
+
+Use the union of the four record systems, merging identical
+physical addresses. For the proof we may refine the record
+at all $j\le L-W$ to the requested powers, including all
+the primes through $am$, without changing the tests. Conditions
+on late slots are exactly those of Progressions. In particular
+none of the other copies discloses a test at a protected
+fourth-column address. The full patterns used to evaluate
+the frozen terminal and true omitted turns include also the
+protected reports. With products of four adjusted tests
+the total further cost (4) is $O(\delta_*\ln x+W^2)$.
+For (5) there are at most $16((m+W)/q+2)$ candidate
+extra roots per prime already dividing the common slope,
+by consecutiveness. Use the preliminary splits, pattern
+majorants and argument of §§3–4 with
+$T_0=x^{\min(\epsilon/100,10^{-5})}$. The same length
+conditions follow by taking $\delta_*,c$ small. Each
+selected earlier sum is affine on the refined record,
+so the total slope can indeed be chosen at that stage.
+Each terminal replacement is as in §2, also for the
+allowed real omission coefficients in Progressions.
+
+For §5 use the protected slots of the first modified
+column. Their multipliers are all $1$ or $-1$. In the
+pool the disclosed *terminal* reports are divisibilities
+only, so a miss still excludes one residue per distinct
+test. Earlier power requests also only exclude residues
+on a miss. Any disclosed hits at pool primes can be
+removed from the pool as before. Its remaining primes
+give the same independent contraction, unaffected by
+the other three copies. This proves the required
+$e^{-\Omega(W)}$ bound. In particular it applies after
+the randomized expansion of a linear combination in
+Progressions §2.
+
+Finally use (5) there with $\Lambda=1$ and tolerance
+$e^{-\kappa W}$. At a fraction at least
+$1-1/(2\cdot.8^2)-o(1)$ of starts, at most one signed
+prime has local squared energy greater than $.8^2$.
+Choose the orientation avoiding it. Cauchy with the
+cell weights gives modulus at most $.8$ for the
+unconditional row mean on that orientation, proving
+the gain assertion by the true omitted mean. The
+unselected terms at composite rough parts can still
+destroy this gain.
