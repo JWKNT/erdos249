@@ -28,6 +28,8 @@ $$
 
 [Deleting individual divisor terms](paired-intact-literal-marks.md) gives a different result on the four remote columns together. For any fixed $\ln2<\gamma<1$, one may choose $m^{\gamma+o(1)}$ separate terms in each of four inputs, one per column. On almost every trajectory over $\lfloor .01m\rfloor$ consecutive starts, all but at most one fixed deletion mask give both signed gains above $.3331$. The intact mask can still be exceptional.
 
+[A denser supply of complete inputs](paired-intact-linear-density.md) gives a constant times $\sqrt m$ marks on a $1-o(1)$ fraction of trials. [Following the same inputs through a fixed fraction of the bit length](paired-intact-linear-marks.md) works for every fraction below $.9342695$ with the original residue allowance, provided each advance sees only its own omitted prime hits. Sharing all those hits through the block reduces the attainable length to order $m/\ln m$.
+
 [On longer blocks](paired-intact-long-marks.md), one can track a constant times $\sqrt m$ complete inputs of one column over $\lfloor m/(\ln m)^2\rfloor$ consecutive starts. A separate large prime in each cofactor allows the tested integer vectors to change at every start, including vectors with every entry even.
 
 [Exact Fourier support and Hankel rank](paired-intact-exact-support.md) are both $N^{1-o(1)}$ for the intact first harmonic at **every** start, step and gap. The argument uses the terminal bits of the actual integer labels and many progressions with prescribed prime divisors. The lower thresholds on magnitudes are too small to force a difference from the true omissions.
