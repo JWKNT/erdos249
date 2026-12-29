@@ -18,6 +18,12 @@ $$
 
 [At the original frequency and step](paired-intact-reference-tails.md), almost every legal step prime at each gap gives one start for both true comparisons and for a prescribed menu of finite reference tails. The finite gains have a strictly positive extra margin $2^{-d}m^{-3}$ at added depth $d$. On unbounded windows the true gains are at least $1.101/N$ at that start if either discrepancy is nonzero. The nonzero condition is open.
 
+[Any selection sparse in each row average](paired-intact-remote-reference.md) can carry at most half the intact discrepancy up to taper and boundary errors. With sparsity at both ends the fraction tends to zero. A common bounded weight can give any fixed extra coefficient on the discrepancy at selected rows.
+
+[The rounded finite comparison](paired-intact-rounded.md) gives a signed lower bound from the mass of its largest nonzero residue class modulo a specified power of two. A sequence of small residues at one row can also certify positive gain. No such witness is proved to occur.
+
+[A prediction from smaller totients](paired-intact-prime-triangle.md) at the original frequency recovers $\varphi(d)$ on a set of order $X/m$ odd targets from indices with odd part below $.79d$, with the number of mistakes bounded by a quantile of summed intact gains up to a constant factor. It remains open whether the prediction makes any mistakes.
+
 [At least $X^{.08}$ distinct starts](paired-intact-abundant-menus.md) satisfy the two original inequalities $g_i\ge X^{-.05}H_i$ at every strict gap and almost every legal step. The same starts allow an additional $2^{-d}m^{-3}$ margin when retaining any of the first $.9m^{.25}$ finite reference tails. Here $H_i$ is the mean circular distance between the intact and omitted phases. It could vanish identically.
 
 [A single occurrence in one row](paired-intact-one-cell.md) can add the optimal margin $(2-o(1))/N$ to the simultaneous lower bounds above with a factor $1-1/m$ on the distance terms. At each such start choose any remote column and almost any depth between $\sqrt m\ln m$ and $2\sqrt m\ln m$. One prescribed divisor gives an exact half turn on $N^{1-o(1)}$ candidate rows. Only the selected occurrence changes.
