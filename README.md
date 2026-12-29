@@ -38,6 +38,8 @@ $$
 
 [Longer exact rotations](paired-intact-block-rotation.md) hold for every legal gap and step. Through $\asymp\sqrt{m/\ln m}$ full initial slots a half-turn occurs on all but $Nm^{-1+o(1)}$ rows at the central placement. At least $X^{1-\epsilon}$ centers also give small true tails at three placements for any prescribed set of up to $\exp((\ln m)^{1/5})$ rows. The intervening sum remains uncontrolled.
 
+[Prescribing the numerator and the active slot](paired-intact-prime-rotation.md) gives two controlled intervals of length $\asymp\sqrt m$ at the same starts. The initial block realizes the prescribed rotations exactly. The true tails are at most $e^{-W}$ beginning $W$ slots before the smallest short cutoff in the cell, where $W=\lfloor c\sqrt m\rfloor$. The statements hold on a prescribed row and at least $N^{1-\epsilon}$ rows at all three placements.
+
 [One or two starts at every legal gap and step](paired-intact-shared-reference.md) give a common average gain above $.034$ at each reference on arbitrarily late cells, **unless the complete discrepancies all vanish**. A single start works, or the gains satisfy $g_0(t)>.86$ and $g_1(t-h)>.34$ at exactly the same physical reference. In the latter case at least $29\%$ of the row indices give both individual gains above $.015$. The witness for each trial persists through the cell, including a change of cutoff.
 
 [A positive proportion of common rows](paired-intact-shared-rows.md) works in both alternatives, with unspecified absolute constants. At a common start both row gains are bounded below by a fixed multiple of their respective circular discrepancies. At a common reference the two row gains have a fixed positive lower bound. The same exception for complete agreement remains.
