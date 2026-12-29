@@ -329,7 +329,7 @@ $a$ the base class modulo $D_0'$. The sum of the norm
 products is bounded by
 $$
  \sum_w\left(\sum_{\ell\nmid d,\ a}U_{w,\ell,a}\right)^2
- &\le D_0'\Big(\sum_\ell\lambda_\ell\Big)
+ \le D_0'\Big(\sum_\ell\lambda_\ell\Big)
         \sum_{\ell\nmid d}\lambda_\ell^{-1}
                           \sum_{w,a}U_{w,\ell,a}^2
  \ll W/d .                                                     \tag{7}
