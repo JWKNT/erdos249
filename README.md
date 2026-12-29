@@ -24,9 +24,11 @@ $$
 
 [Any selection sparse in each row average](paired-intact-remote-reference.md) can carry at most half the intact discrepancy up to taper and boundary errors. With sparsity at both ends the fraction tends to zero. A common bounded weight can give any fixed extra coefficient on the discrepancy at selected rows.
 
-[Two adjacent integer bits](paired-intact-parity.md) of the actual comparison after a short correction determine the mean circular discrepancy to within a factor three. Consecutive tests recover it with vanishing relative error up to the scan boundary. A single unequal bit pair at unbounded scales would suffice.
+[Two adjacent integer bits](paired-intact-parity.md) of the actual comparison after a short correction determine the mean circular discrepancy to within a factor three. Consecutive tests recover it with vanishing relative error up to the scan boundary. The unequal bit is exactly the error in [a prediction of $\varphi(n)/2\bmod 2$ using only later inputs](paired-intact-parity.md#4-predicting-a-prime-power-from-later-inputs). One error at unbounded scales would suffice.
 
 [The rounded finite comparison](paired-intact-rounded.md) gives a signed lower bound from the mass of its largest nonzero residue class modulo a specified power of two. A sequence of small residues at one row can also certify positive gain. No such witness is proved to occur.
+
+[A primality test using a bit from each row mean](paired-intact-prime-test.md) covers every $50X/m\le d\le100X/m$ using only totients below $.8d$. Each mistake costs at least a constant times $m\ln m$ in summed original discrepancy. There is also a single-row test hiding every multiple of the target for almost all smaller targets.
 
 [A prediction from smaller totients](paired-intact-prime-triangle.md) at the original frequency recovers $\varphi(d)$ on a set of order $X/m$ odd targets from indices with odd part below $.79d$, with the number of mistakes bounded by a quantile of summed intact gains up to a constant factor. It remains open whether the prediction makes any mistakes.
 

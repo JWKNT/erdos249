@@ -206,3 +206,76 @@ before the end a value $\ge1/4$ would send the next
 value above $1/3$. Hence the distances double at each
 step and $z(t)\le2^{t-\max I}$, giving
 $\bar z=O(\mathcal B/T)$ and the assertion about one bit.
+
+## 4. Predicting a prime power from later inputs
+
+For every row, reference and start take $n=t+ih+2$.
+At these large arguments the bit
+$$
+             \lambda(n)=\varphi(n)/2\bmod2
+$$
+equals one precisely at $p^a$ and $2p^a$ for primes
+$p\equiv3\bmod4$, by the totient product formula.
+In particular on $n\equiv3\bmod4$ it indicates all
+prime powers, including primes.
+
+We give a prediction with the **exact error identity**
+$$
+     \boxed{\displaystyle
+        \mathbf1_{\widehat\lambda(n)\ne\lambda(n)}
+                            =\xi(t).}                           \tag{4}
+$$
+It needs $O(m)$ numerical readings of $V$ at strictly
+larger inputs, with no value or residue of $n$ supplied.
+It uses the original finite turn at $t+1+q$.
+
+Calculate $M(t+1)$ from (1) leaving out just $V(n)$
+in its first correction input
+$$
+    F(t+1)=\Delta_h\Delta_G V(n)
+                    -\Delta_h\Delta_G V(n+(2r-i)h).
+$$
+Call the result $M^\circ$. Thus
+$M^\circ=M(t+1)+2^{q-1}V(n)$. Every other argument
+exceeds $n$, since $G,h,(2r-i)h>0$ and the first
+reference input of the finite turn is $n+q$.
+
+Fix a prime $m/10<p_1<m/4$. Let $w$ be the second
+largest of the residues $V(n+2bh)\bmod4$, counting
+repetitions, for $1\le b\le3p_1$. With residues in
+$\{0,1,2,3\}$ we have
+$$
+       w=W(n),\qquad W(y)=
+       \big(yF_P(y)-\mathbf1_{(y,\Pi)=1}\big)\bmod4,
+       \qquad F_P(y)=\prod_{p\mid (y,\Pi)}(1-1/p).
+$$
+Indeed $W$ is constant on this list and at $n$, since
+$4\Pi\mid2h$, and $V(y)\equiv W(y)-2\lambda(y)\bmod4$
+by [Disjoint (2)](paired-disjoint.md). Three indices
+satisfy $p_1\mid n+2bh$ since $p_1\nmid2h$.
+At most one of these inputs has $\lambda=1$, as they
+have the same parity and span a ratio less than two.
+Thus at least two residues equal $W(n)$.
+
+If $W(n)\ge2$ all other residue values are smaller.
+If $W(n)<2$, any occurrence of $\lambda(y)=1$ in
+the list requires $p>m/10$ and even $a$. Indeed at
+$p\le m/10$ we would have $W(y)=\varphi(y)\bmod4=2$.
+For larger $p$ and odd $a$ we would have $W(y)=2$
+at $p^a$ and $W(y)=3$ at $2p^a$. So such occurrences
+are squares or twice squares, just one family by parity.
+There is at most one since $6p_1h=o(\sqrt X)$.
+This proves the rule for $w$.
+
+Now predict
+$$
+    \widehat\lambda(n)=
+           \lfloor 2^{-q}M^\circ-w/2+1/2\rfloor\bmod2 .
+$$
+Since $(V(n)-w)/2$ is an integer of parity $\lambda(n)$,
+the rounding in this formula differs from that defining
+$R(t+1)$ by exactly this integer, including at ties.
+This proves (4). All original terms are present in the
+comparison on the right of (4). Thus (2) applies directly
+to the prediction errors. It remains open to force even
+one such error at unbounded scales.
