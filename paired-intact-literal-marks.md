@@ -26,6 +26,11 @@ signs and coefficients of all remaining terms.
   $m^{\gamma+o(1)}$ terms per column for any
   $\ln2<\gamma<\mathrm e\ln2$. This upper endpoint is optimal
   as a fixed exponent for one input.
+* Sections 14–15 attain the endpoint up to powers of
+  $\ln m$. The two versions use different cofactor sizes.
+  With the smaller cofactors every nonempty binary deletion
+  is allowed adaptively. With the larger ones we get at
+  least $\kappa m$ independent fixed choices in each column.
 
 The intact trial can still be exceptional. Section 7 explains the
 obstruction to using the same cofactor information for much more
@@ -335,8 +340,8 @@ most $O(m/B^2)$ classes per prime since the chunk advances
 are consecutive. Their independent total hit mass is
 $O((m/B^2)\ln B)$ by Mertens. Put $J=\lceil m/B^{3/2}\rceil$.
 Discard rows with more than $J$ variable hit primes on the
-line. This costs $o(1)$ jointly over the genuine tuples:
-each variable prime hit also occurs on the original rows
+line. This costs $o(1)$ jointly over the genuine tuples
+since each variable prime hit also occurs on the original rows
 at a prime coprime to $Q$. Thus the original probability
 is at most
 $$
@@ -350,8 +355,8 @@ For patterns with $\le J$ hit primes, impose the hits and
 use the nonnegative even Bonferroni majorant through $2J$
 for the other primes. All pattern expansions have total
 cost $(1+Cm^7)^{3J+O(1)}=X^{o(1)}$ per line and residue.
-The sum of model means of these majorants is at most two:
-the tail for a given pattern on the remaining primes costs
+To bound the sum of model means of these majorants by two,
+observe that the tail for a given pattern on the remaining primes costs
 at most $(O(m\ln B/B^2))^{2J}/(2J)!$ times the probability
 of its specified positive hits, and the sum of the latter
 probabilities is at most $\exp(O(m\ln B/B^2))$. The product
@@ -823,7 +828,6 @@ hold with this requirement. The first option covers all
 the binary masks stated above since
 $\varphi(a_i/d)\gg a_i/(md)$ by Mertens.
 
-
 ### The larger supply
 
 Put $\eta=\delta/100$ and $Z=X^\eta$. Use §8 with this
@@ -916,7 +920,6 @@ These alternatives compare each admissible change to
 the intact trial. Two different masks may have identical
 subtotals. In particular the difference of two adaptive
 masks need not meet (9).
-
 
 ## 11. A linearly large family with distinct subset sums
 
@@ -1018,7 +1021,6 @@ Thus at least $\kappa m$ terms as claimed survive.
 All tests and choices used in this construction depend
 only on the selected cofactor.
 
-
 ## 12. Simultaneous fixed masks classified by the four subtotals
 
 Use the supply of §§10–11 with sufficiently small fixed
@@ -1104,8 +1106,9 @@ on every successful row.
 
 We give a second construction. It increases the range
 of exponents and removes (9) altogether. It uses smaller
-cofactors, so §11's *linear* size of a dissociated family
-is specific to the previous construction.
+cofactors, so we cannot have linearly many dissociated
+terms per site in this version. Indeed their subset sums
+are integers in $[0,a_i]$ after removing $p_i-1$.
 
 Take constants
 $$
@@ -1155,7 +1158,6 @@ uses only primes above $P$, the number of terms at
 each input is at most $2^{\Omega_{>P}(z)}$.
 Thus no larger fixed exponent than $\mathrm e\ln 2$
 can occur on a positive fraction of these trials.
-
 
 ### The short-window estimate
 
@@ -1214,7 +1216,6 @@ new $\alpha$ and the following one change to its (3).
 Replace $w\delta_0$ there by $w\delta_0\mu$.
 The implicit constants may depend on $c,\beta$.
 
-
 Here are details justifying the use of those estimates.
 
 * In the cofactor moment calculation the extra factor
@@ -1268,7 +1269,6 @@ low-frequency formula with the new $\alpha$.
 The Plancherel argument of that section now gives total
 weight at least $R\alpha/2$ in all but $o(X)$ windows.
 
-
 ### Removing the exceptional cofactors
 
 The support of the prime weight already gives
@@ -1301,3 +1301,239 @@ positive weights force $v(a)=k_*$ and meet the required
 count bound since $|k_*-cB|=O(\ln B)$.
 This proves supply in each translated window as in §2
 and completes the construction.
+
+## 14. Combining the linear family and the maximal exponent
+
+The linearly many independent choices of §11 can in fact
+coexist with the full range $1/\ln2<c<\mathrm e$ in §13.
+In this variant use $w=\lfloor\sigma m\rfloor$ for a
+sufficiently small fixed $0<\sigma<10^{-5}$. Keep the
+window length $R$, the test on $\omega(b_i)$ and all
+other supply conditions in §13 with this new $w$.
+Require also a dissociated family of at least $\kappa m$
+terms in each input, with some fixed $\kappa>0$.
+Then all the **fixed** conclusions of §12 hold, taking
+$3\sigma$ in place of the small parameter $\delta$ there.
+For adaptive masks use (9) as in §10, instead of §13's
+unrestricted version. We may require the count of marks
+with $d\le2^{R_0/2}$ in §10 still to be $m^{\gamma+o(1)}$.
+These assertions follow immediately from §§10–12 once
+the indicated supply is proved. Here are the details of
+the alterations to §13.
+
+### Large-prime requirements on the cofactor
+
+In §13 put $Z=\exp(w/B^2)$ and $Y_j=Z^{2^{-j}}$ for all
+$j\ge0$. A set of $k_*$ primes from $\mathcal P$ is good
+if its number of primes above $Y_j$ is at least $j-L_0$
+for every $j$ with $Y_j\ge e^{B^2}$, for a sufficiently
+large fixed integer $L_0$. Replace $F$ in §13 by
+$$
+  F_*(\mathcal Q)=
+    \sum_{\substack{S\subseteq\mathcal Q,\ |S|=k_*\\ S\ {\rm good}}}
+    \ \sum_{j=0}^{J}(-1)^j\binom{|\mathcal Q\setminus S|}j
+$$
+where $\mathcal Q$ is the set of prime factors in
+$\mathcal P$. This lies between zero and $F(|\mathcal Q|)$
+by the same binomial identity. At $|\mathcal Q|=k_*$
+it requires precisely the goodness condition.
+It has the same bounds on support and absolute coefficients
+for the low-frequency expansion, since a divisor with
+$k_*+j$ prime factors receives the common sign $(-1)^j$
+times the number of good $k_*$-subsets of its factors.
+
+In the independent model of §13, conditional on exactly
+$k_*$ hits their positions are distributed like independent
+draws proportional to the odds, conditioned to be distinct.
+The latter conditioning costs $1+o(1)$ by (11). A draw
+lies above $Y_j$ with probability
+$(j\ln2+O(1))/(\lambda+o(1))$ by Mertens. The same
+$\theta$ and $a>0$ as in §11 therefore bound the
+probability of fewer than $j-L_0$ such draws, after
+conditioning, by
+$$
+       O(1)\exp(-\theta L_0-aj)
+$$
+since $k_*=\lfloor c\lambda\rfloor$. Hence the good sets
+retain at least half the exact-count probability by
+taking $L_0$ large enough. Redefine $\mu$ as the mean
+of $F_*$ with independent probabilities $1/p$.
+It remains comparable to the previous $\mu$, so the
+two moment upper bounds of §13 still hold.
+
+Next impose one further prime in each band
+$$
+       \mathcal T_j=(\exp(U_j),\exp(1.9U_j)],\qquad
+       U_j=2^j w/B^2,\quad j=0,\ldots,J_1 ,
+$$
+stopping at the last $U_j\le w/1024$. Here $J_1=O(\ln B)$.
+Use these as additional bands in the cofactor weight of
+Many Density §3, giving each prime the reciprocal of its
+band's reciprocal prime sum as coefficient. They are
+disjoint from each other, $\mathcal P$ and the earlier
+bands. The product of the added primes has logarithm
+at most $3.8w/1024<w/200$.
+
+### Checking the short-interval argument
+
+The extra bands multiply the Euler-model first moment
+in the modified (3) of Many Density by $1+o(1)$,
+since the first moment in each band is
+$1+O(\exp(-U_j))$. They multiply the second moment
+by at most $B^{C_0}$ for an absolute $C_0$.
+Each reciprocal prime sum is $\ln(1.9)+o(1)$, and the first
+two factorial moments of its prime count are bounded.
+This applies to $f$ and all $g$ there, with the
+extracted primes still from the original bands only.
+Use
+$$
+                  \alpha=\alpha_0\mu,\qquad
+                  \tau=R\alpha/B^{C_0}
+$$
+in the original band construction. We still have
+$\ln\tau\asymp B$. The diagonal term of (4) there
+and the term $V\alpha/M$ of (5) there acquire the
+same factor $B^{C_0}$, and the shift bound is unchanged.
+This gives exactly the same (6), since in the first
+small band $Z'\le\tau$ at each dyadic scale $Z'$.
+Thus $VB^{C_0}\alpha Z'/X\le VR\alpha^2/X$.
+For subsequent small bands the inserted prime powers give
+product scales $M\gg X$ as before. The remaining set of
+exceptional frequencies has the same bound since only
+the original bands enter the frequency tests.
+
+The larger $w$ requires the following further checks in
+Many Density §§4–7.
+
+* Every giant dyadic scale is now at least
+  $X^{1-2\sigma+o(1)}$ and the representation by such
+  a prime is still unique. All cofactor supports in the
+  moment bounds are below $e^{4w}$ since the scales of
+  the products before separating the giant are
+  $X\exp(o(w))$. The rounding error summed over pairs
+  of cofactors in (4) there costs at most
+  $X^{.03+8\sigma/\ln2+o(1)}$ per shift, negligible.
+  The extra coefficients are $X^{o(1)}$ by divisor
+  bounds and the number and sizes of the extra bands.
+* In §6 there the contribution of prime powers of
+  exponent at least two costs
+  $X^{-1/2+\sigma+o(1)}$ pointwise. Each retained product
+  box has scale between $X^{.999}$ and $O(X)$. Thus the
+  longest factor still has scale at least $X^{.24}$,
+  and if it has scale at most $X^{.56}$ the remaining
+  product still exceeds $X^{.43}$. The kernel and
+  derivative bounds and the small-value estimate for
+  Dirichlet polynomials in that section apply unchanged.
+* In §7 there, remove the additional marked primes before
+  the integral comparison and use the expansion of $F_*$
+  as in §13 above. The remaining length is at least
+  $2^{w-o(w)}\exp(-w/200)$, sufficient for all the
+  exponentially small errors. The additional marked
+  primes have normalized total reciprocal mass one per
+  band, so the main constant remains $\alpha$.
+
+Thus the same weighted short-interval conclusion holds.
+To the bad cofactor tests of §13 add a test excluding
+$>B^{3/4}/2$ prime factors above $X^{1/B^9}$.
+Their reciprocal mass up to $e^{4w}$ is $O(\ln B)$,
+so the harmonic cost of this new exclusion is
+$o(wm^{-100})$ as there. Also exclude failure of
+the dissociation algorithm of §11 on **any subset**
+of primes of $a$ above $e^{B^2}$, processing that subset
+in increasing order. The same first-failure argument,
+with ordinary harmonic weight on $a\le e^{4w}$,
+bounds this last harmonic cost by
+$$
+   \ll w\sum_{Y\ge e^{B^2}\ {\rm dyadic}}
+                        Y^{-1+2\epsilon\ln3}\ln(2Y)
+                      =o(wm^{-100}).
+$$
+Here the dyads start at $e^{B^2}$, $\epsilon=1/10$,
+and the product $d$ of earlier primes in §11 already
+runs over every possible preceding subset. A divisibility
+$dq\mid a$ costs $O(w/(dq))$ in harmonic weight.
+
+Consequently the same Cauchy argument removes all bad
+cofactors, since the factor $B^{C_0}$ in the second
+moment is absorbed by $I(c)<1$ and the fixed power
+margin. On surviving positive weights the primes from
+$\mathcal P$ meet the goodness condition. The new count
+test gives $cB+O(B^{3/4})$ primes above $P$ but at most
+$X^{1/B^9}$. All divisors of their product meet the
+upper cutoff of §10 by its size estimate.
+
+Finally run the algorithm of §11 on the primes from
+$\mathcal P$ followed by one prime from each $\mathcal T_j$.
+After the first group the recurrence gives length
+$\gg\ln Z=w/B^2$ by the same proof using goodness and
+$2^{k_*}=m^{\gamma+o(1)}\gg m$.
+At the additional stages the logarithms of the primes
+are at least $2^j w/B^2$. Thus the recurrence gives
+final length $\gg 2^{J_1}w/B^2\gg w\gg m$.
+This supplies the required dissociated family after
+removing at most one index as in §11.
+
+## 15. An endpoint estimate up to powers of $\ln m$
+
+One can make the exponents in §§13–14 explicit up to
+logarithmic losses. In either construction take
+$$
+    R=\lceil m/B\rceil,\qquad
+    k_*=\lfloor\mathrm e B-32\ln B\rfloor .
+$$
+Use the count test
+$|\omega(b_i)-k_*|\le B^{3/4}$ together with
+$\omega(b_i)\ge k_*$. Then each selected site has at least
+$$
+               \frac{m^{\mathrm e\ln2}}{3B^{32\ln2}}
+$$
+giant-prime terms. The fixed conclusions of those sections
+and their respective adaptive versions persist. The count
+test for the upper cutoff of §10 in the second construction
+can remain $m^{\mathrm e\ln2+o(1)}$.
+
+To verify the parameters, the two values of
+$\lambda$ are $B-D\ln B+O(1)$ with $D=11$ in §13 and
+$D=4$ in §14. By Stirling and the estimates in (11),
+$$
+      \mu\asymp m^{-1} B^{32-D(\mathrm e-1)-1/2}.
+$$
+Indeed the exponent $-x+y+y\ln(x/y)$ has derivatives
+$\mathrm e-1,-1$ at $(x,y)=(B,\mathrm e B)$.
+The quadratic error is $O((\ln B)^2/B)$.
+The good-set argument in §14 still holds with any
+fixed $c$ strictly between $1/\ln2$ and $\mathrm e$
+as a lower bound for $k_*/\lambda$.
+There one may take $C_0=5$ for the extra band moments,
+since each normalized second moment is at most
+$1+1/\ln(1.9)+o(1)<3$ and there are at most
+$2(\ln B)/\ln2+O(1)$ bands. Thus the factor $B^{C_0}$
+is absorbed in the Cauchy bound for bad cofactors since
+in both versions $B^{C_0}/m=o(\delta_0\mu)$, using
+$C_0=0$ for §13.
+
+Now $\alpha_0\asymp B^{-8}$ in §13 and
+$\alpha_0\asymp B^{-1}$ in §14. Hence
+$\tau=R\alpha_0\mu/B^{C_0}\to\infty$ in both cases.
+Here $\ln\tau\asymp\ln B$ in place of $\asymp B$.
+The band argument of Many Density §§3–5 requires only
+$\tau\to\infty$ for the lower growth rate. More explicitly,
+the first log endpoint still tends to infinity, the
+stopping rule still gives a sum of log endpoints at
+most $B^{1+o(1)}$, and the comparisons with the first
+band use only its bound by $\tau$. The proof is otherwise
+unchanged. In particular the last count in the surviving
+cofactors is at least $k_*$ from the selected primes
+in $\mathcal P$, so the claimed lower bound follows.
+
+For comparison the upper argument of §13 can use
+$$
+      \mathbb E\,\exp(\omega_{>P}(z))\ll(m/B)^{\mathrm e-1}
+$$
+by Mertens. Thus with probability $1-o(1)$ on the scan
+none of the $4m$ inputs has more than $\mathrm e B-\ln B$
+distinct prime divisors above $P$, by the union bound
+$O(B^{2-\mathrm e})$. Including the possible two extra
+factors with multiplicity, the maximum number of literal
+terms per site is then at most
+$4m^{\mathrm e\ln2}/B^{\ln2}$.

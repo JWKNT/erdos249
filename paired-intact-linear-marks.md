@@ -695,3 +695,245 @@ odd-modulus argument shows that such rows have probability
 $o(1)$. Thus success forces all marks into two intervals
 of length $2\eta m$ outside $o(1)$ of rows. The last
 sieve bound of §8 and $\eta\to0$ finish the proof.
+
+## 10. Extra residue range on arbitrarily long windows
+
+The second range for local hits in §1, with
+$\theta<.8+\gamma-\delta_2$, extends to
+$$
+             \delta<.4-\gamma/4=.36393\ldots
+$$
+on arbitrarily large intervals of bit lengths
+$[m_0,(1+\kappa)m_0]$, with $\kappa>0$ fixed.
+These windows work simultaneously for all admissible trials.
+The obstructions of §8 still apply, since their proofs did
+not use $\delta<(.8-\gamma)/2$.
+
+Here is a useful fact about the primorial
+$P_m'=\prod_{2<p\le m/10}p=2^{(\gamma+o(1))m}$.
+Fix $0<a<b$ with $2(b-a)<\gamma$. Call $m$ bad if there
+are nonzero integers $u,v$ and an integer $L'\ge0$ with
+$$
+       |u|\le2^{bm-L'},\qquad |v|\le2^{L'-am},\qquad
+                    P'_m\mid 2^{L'}u-v.                       \tag{6}
+$$
+Then for some fixed $\kappa>0$ infinitely many intervals
+$[m_0,(1+\kappa)m_0]$ contain no bad bit length.
+
+Indeed fix $\kappa>0$ with
+$2(b(1+2\kappa)-a)<\gamma$. For two bad lengths in
+$[m,(1+2\kappa)m]$ index the witnesses by $1,2$ with
+$L'_1\ge L'_2$. Since the odd $P'_m$ divides the two
+primorials it divides
+$$
+                 2^{L'_1-L'_2}u_1 v_2-u_2v_1 .
+$$
+The absolute value of the first term is at most
+$2^{(b(1+2\kappa)-a)m}$. The second is at most the
+square of this bound, since $am\le L'_i\le b(1+2\kappa)m$.
+Thus the expression vanishes for large $m$. Consequently
+the rational $2^{L'}u/v$ is identical at all nearby bad
+lengths. If every sufficiently late interval of the
+asserted size contained a bad length, consecutive bad
+lengths would have ratio at most $1+2\kappa$ eventually.
+This would make the rational constant throughout the
+tail, impossible as its absolute value is at least $2^{am}$.
+
+It suffices to handle $\delta\ge(.8-\gamma)/2$. Take
+$\tau>0$ so small that
+$$
+ a=.8-\delta-6\tau>0,\quad b=\gamma+\delta+6\tau,\qquad
+ 2(b-a)<\gamma,\qquad 8\tau<.8+\gamma-\delta_2-\theta .
+$$
+Use $2\epsilon<\tau$ and the endpoints $j_-,j_+$ of
+the second range in §3. Partition the advances into a
+bounded number of consecutive intervals of length at most
+$\tau m$. Apply §4 separately on each interval instead of
+the two parts used there. It remains to prove the geometric
+sum bound of §3 on each interval, with $m$ outside the bad
+set (6).
+
+Write $s'$ for the first advance of the interval and
+$L'=j_*-s'$. For each nonzero $\alpha$ under consideration
+the integer $Z'=2^{L'}R_0\alpha$ is nonzero with
+$$
+        |Z'|\le2^{(2\tau+2\epsilon+o(1))m}.
+$$
+This uses $j_*-j_-\le\tau m$ and the interval length.
+As before $HN|\alpha|\ge X^\tau$ by the common denominator,
+and $HQ\alpha$ is nonintegral by the valuation bound of §3,
+which applies unchanged to sums in any part.
+
+Suppose $(N/Q)\|HQ\alpha\|<X^\tau$. Choose the nearest
+integer $n$ to $HQ\alpha$. It is nonzero by the last real
+lower bound. Put
+$$
+        u=n R_0,\qquad
+        v=2^{L'}u-HQZ'\ne0 .
+$$
+We have $P'_m\mid 2^{L'}u-v$ since $P'_m\mid H$, and
+$$
+ \begin{aligned}
+      |u|&\le 2HQ|Z'|2^{-L'}\le 2^{bm-L'},\\
+      |v|&< 2^{L'}R_0 X^\tau Q/N\le 2^{L'-am}.
+ \end{aligned}
+$$
+Indeed $Q\le X^{\delta+2\epsilon+o(1)}$, so the first
+exponent before subtracting $L'$ is at most
+$(\gamma+\delta+2\tau+4\epsilon+o(1))m$, and the second
+after subtracting $L'$ is at most
+$(\delta-.8+\tau+4\epsilon+o(1))m$. This gives (6), a
+contradiction. The bounded number of intervals leaves
+the moment and message bounds of §4 unchanged.
+
+## 11. Four nearby approximants
+
+In §10 one can take $\delta\le .379$.
+We give the stronger primorial lemma that proves this.
+
+Put $\gamma=.1/\ln2$, $w_0=b-a$, and assume
+$$
+        \gamma<a<b,\quad 0<2w_0<a,\quad 4w_0<3\gamma .
+$$
+We require a real $\lambda>1$ satisfying
+$$
+       a\lambda>\frac{b-\gamma}{\lambda}+w_0,\qquad
+                      b\lambda-a<\gamma,
+$$
+
+$$
+  3w_0-2\gamma<
+      (1-1/\lambda)\min(b-\gamma,a-w_0).                       \tag{7}
+$$
+For $a=.8-\delta$, $b=\gamma+\delta$ these conditions hold
+throughout $(.8-\gamma)/2<\delta\le .379$ with
+$\lambda=1.079$, using $.1442695<\gamma<.1442696$. At the
+lower endpoint only the strict requirement $w_0>0$ needs
+a small enlargement. Thus we may take $a,b$ with the small
+fixed losses as in §10, retaining $8\tau<.8+\gamma-\delta_2-\theta$
+and using (7) in place of $2(b-a)<\gamma$.
+
+Use the notation of (6). We show there are
+infinitely many intervals $[m_0,(1+\kappa)m_0]$ without
+bad lengths for some fixed $\kappa>0$. Suppose otherwise.
+At each sufficiently large integer $m$ one can find
+a solution of (6) with exponents $a-o(1),b+o(1)$
+and the original $P'_m$. Indeed under the negation, take the
+first bad length $n\ge m$. Then $n/m\to1$, $P'_m\mid P'_n$,
+giving the assertion. A fixed small enlargement of $b$ alone
+suffices, since
+$L'-an\le L'-am$. Choose this enlargement preserving all
+strict inequalities. We may thus assume every large
+integer is bad.
+
+Write each rational arising in (6) uniquely as
+$2^k x/y$ with coprime odd $x,y$ and $y>0$. For this rational
+let
+$$
+      d_m=P'_m/\gcd(P'_m,2^k x-y),
+       \qquad \alpha_m=\log_2(d_m|x|),\quad
+                     \beta_m=\log_2(d_m y).
+$$
+The rational occurs at $m$ exactly when
+$$
+           k+\alpha_m\le bm,\qquad k-\beta_m\ge am.             \tag{8}
+$$
+Indeed $k=L'+v_2(u)-v_2(v)\ge am$ and $d_m$ divides the
+odd part of $\gcd(u,v)$. Removing powers of two from $v$
+only decreases $k+\alpha_m$ relative to $L'+\log_2|u|$,
+and removing them from $u$ only increases $k-\beta_m$
+relative to $L'-\log_2|v|$. Conversely set
+$L'=k$, $u=d_m x$ and $v=d_m y$.
+
+Take the interval $[e,f]$ given by the earliest and latest
+appearance of a rational. Both endpoints are finite since
+$am\le k\le bm$ on each appearance. At every integer
+$m\in[e,f+1]$ the inequalities (8) hold with additive
+$o(m)$ slack. In fact
+$$
+        0\le \log_2(d_j/d_i)\le \gamma(j-i)+o(j)\qquad(i\le j)
+$$
+uniformly by the prime number theorem. Apply this to the
+first inequality at $e$, using $b>\gamma$, and monotonicity
+to the second at $f$, paying $o(m)$ from $f$ to $f+1$.
+
+Since these intervals cover every sufficiently large integer,
+there is an infinite chain of distinct rationals with strictly
+increasing first appearances $e_i$ and strictly increasing
+last appearances $f_i$ such that $e_{i+1}\le f_i+1$.
+Take one with largest $f$ among $e\le m_0$ for an initial
+large $m_0$, and then at every step maximize $f$ among
+$e\le f_i+1$. Each choice is over a finite set by the
+height bounds, and the next maximum is strictly larger by
+the covering hypothesis.
+
+Compare the two consecutive rationals $i,i+1$ at $m=e_{i+1}$.
+Both meet (8) up to $o(m)$. Order them by exponents with
+$k_1\le k_2$ and denote their $d_m x,d_m y$ by $u_j,v_j$,
+and their $\alpha_m,\beta_m$ by $\alpha_j,\beta_j$.
+The nonzero determinant
+$$
+            2^{k_2-k_1} u_2 v_1-u_1 v_2
+$$
+is divisible by $P'_m$. Its first term has magnitude at
+most $2^{w_0m+o(m)}$, so necessarily
+$$
+                 \alpha_1+\beta_2\ge\gamma m-o(m).
+$$
+Put $n=e_{i+2}$. At $m$ the previous rational contributes
+$$
+ \alpha_m+\beta_m\le b e_i+\gamma(m-e_i)-a m+o(m)
+$$
+by (8) at $e_i$ and the bound for $d_m/d_{e_i}$. The
+current rational contributes
+$$
+                   \alpha_m+\beta_m\le b m-a n+o(n)
+$$
+by (8) at $m,n$ and monotonicity of $\beta_m$.
+In particular $n=O(m)$. The determinant bound now yields
+$$
+            a n\le (b-\gamma)e_i+w_0m+o(m).
+$$
+Hence infinitely often $e_{i+2}/e_{i+1}<\lambda$, since
+otherwise $e_{i+1}/e_i\ge\lambda$ as well and (7) fails.
+
+For these indices compare rationals $i,i+1,i+2$ all modulo
+$P'_m$. For the first two use the same representatives as
+before, and for the last use its representatives at $n$.
+These also satisfy the congruence modulo $P'_m$ by nesting.
+Order all three by increasing $k$. In each determinant
+between neighbors in this order, the first term is at most
+$$
+               2^{(b\lambda-a)m+o(m)}
+$$
+since $n<\lambda m$. By (7) we again have
+$\alpha_1+\beta_2,\alpha_2+\beta_3\ge\gamma m-o(m)$.
+Adding and using the bounds for both earlier rationals,
+$$
+ \begin{aligned}
+ 2\gamma m-o(m)
+      &\le \sum_{j=1}^3(\alpha_j+\beta_j)\\
+      &\le w_0m-(b-\gamma)(m-e_i)+(bm-an)+w_0n+o(m)\\
+      &= 3w_0m-(b-\gamma)(m-e_i)-(a-w_0)(n-m)+o(m).
+ \end{aligned}
+$$
+Thus $n<\lambda e_i$ eventually by (7). Indeed if
+$n\ge\lambda e_i$ then $n-e_i\ge(1-1/\lambda)m$,
+contradicting the last inequality.
+
+Finally compare all four rationals $i-1,i,i+1,i+2$ modulo
+$P'_{e_i}$. Use their representatives respectively at
+$e_i,e_i,m,n$. Since $n<\lambda e_i$, the same determinant
+argument in order of increasing $k$ now gives
+$$
+ \begin{aligned}
+  3\gamma e_i-o(e_i)
+      &\le \sum_{j=1}^4(\alpha_j+\beta_j)\\
+      &\le w_0 e_i+(be_i-am)+(bm-an)+w_0 n+o(e_i)\\
+      &=4w_0 e_i+w_0(m-e_i)-(a-w_0)(n-e_i)+o(e_i)\\
+      &\le4w_0 e_i+o(e_i).
+ \end{aligned}
+$$
+The two middle contributions use monotonicity up to
+the next first appearance as before. This contradicts
+$4w_0<3\gamma$ and proves the claim.
