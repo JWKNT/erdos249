@@ -96,6 +96,8 @@ $$
 
 [All odd numerators at one complete input](paired-intact-odd-numerators.md) give cancellation with arbitrary real linear row twists up to the sharp first-order depth $(1-\log_X g)m$, where $g$ is the gcd of the input with the stride. The common selection loses at most $.000109+o(1)$ in the limiting estimate. For proper divisors with rational twists of subpower denominator, the full rows give cancellation through $\max(1/4,8/35+(4/7)\log_X g)m$. The proof includes adaptive observations of several bits at one input.
 
+[After a positive logarithmic information budget](paired-intact-positive-budget.md), one may still choose a real row twist from the observed valuation record at one complete input. The bound on the full rows is $.000109+o(1)$ for numerator one at depths $.04m$ through $.941m$, with larger families of harmonics in the theorem.
+
 [Probing the same input](paired-intact-log-probes.md) allows $o(m)$ adaptive digit queries of its dyadic logarithm, including positions up to $j+o(m)$, while retaining cancellation for every odd numerator through $j/m=.25+.55G$. This holds on the full rows at every start for depths bounded away from zero, with $G$ the base-$X$ logarithm of the input gcd with the stride.
 
 [Beyond one quarter](paired-intact-quarter-extension.md) gives cancellation on the full rows for all odd numerators at one proper-divisor input, through $j/m=.8G+(1-G)869/3430$ with $G=\log_X g$ for the gcd $g$ of the input with the stride. For $G\ge107/835$ the range includes $j/m=1/3$. The estimate keeps the valuation records and allows rational row twists of subpower denominator.
