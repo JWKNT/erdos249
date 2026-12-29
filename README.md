@@ -22,6 +22,8 @@ $$
 
 [Any selection sparse in each row average](paired-intact-remote-reference.md) can carry at most half the intact discrepancy up to taper and boundary errors. With sparsity at both ends the fraction tends to zero. A common bounded weight can give any fixed extra coefficient on the discrepancy at selected rows.
 
+[Two adjacent integer bits](paired-intact-parity.md) of the actual comparison after a short correction determine the mean circular discrepancy to within a factor three. Consecutive tests recover it with vanishing relative error up to the scan boundary. A single unequal bit pair at unbounded scales would suffice.
+
 [The rounded finite comparison](paired-intact-rounded.md) gives a signed lower bound from the mass of its largest nonzero residue class modulo a specified power of two. A sequence of small residues at one row can also certify positive gain. No such witness is proved to occur.
 
 [A prediction from smaller totients](paired-intact-prime-triangle.md) at the original frequency recovers $\varphi(d)$ on a set of order $X/m$ odd targets from indices with odd part below $.79d$, with the number of mistakes bounded by a quantile of summed intact gains up to a constant factor. It remains open whether the prediction makes any mistakes.
@@ -30,7 +32,11 @@ $$
 
 [A single occurrence in one row](paired-intact-one-cell.md) can add the optimal margin $(2-o(1))/N$ to the simultaneous lower bounds above with a factor $1-1/m$ on the distance terms. At each such start choose any remote column and almost any depth between $\sqrt m\ln m$ and $2\sqrt m\ln m$. One prescribed divisor gives an exact half turn on $N^{1-o(1)}$ candidate rows. Only the selected occurrence changes.
 
+[Deleting whole indices everywhere](paired-intact-whole-indices.md), including in the reference and omission, can add $(2-o(1))s/N$ at $X^{.08}$ common starts while retaining a factor $1-1/m$ on the distance bound. There are $s$ changed rows per start, at a prescribed column and almost any depth and prime quotient in the indicated ranges.
+
 [When a new prime enters the sieve](paired-intact-raw-covariance.md), either both weighted gains exceed $.05$ at every lower step, or each upper step has both gains above $.05$ or a **covariance gap above $.37$** between the two actual readings and their omissions given the terminal report. With just the start given the gap exceeds $.21$. This uses common legal gaps coprime to the entering prime. High covariance still allows exact agreement of the odd difference.
+
+[Crossing the two original step sizes](paired-intact-crossed-steps.md) gives a strict comparison at every common legal step prime when $p=m/10$ enters and $p\nmid G$. Near almost every tested product of two primes, four individual odd differences have mean real first harmonic at most $.83265$ against omission mean $.83498887\ldots+o(1)$. These are whole four-column differences. Their references can still cancel the change.
 
 [At consecutive original scales](paired-intact-entry-shift.md) where $p=m/10$ enters and $p\nmid G$, use the same legal step prime. For at least $95\%$ of these primes, either both lower weighted gains exceed $c/\ln m$ or the **entire remote odd difference** and its omission have translation autocorrelations separated by more than $.64$ on a specified set of starts of density $\asymp1/\ln m$. Small gains at both scales also force [positive signed covariance](paired-intact-one-sign.md) of order at least $1/\ln m$ over all central starts, even without any report. The reference can still cancel the change.
 
@@ -39,6 +45,8 @@ $$
 [The entire remote odd difference and its reference](paired-intact-odd-covariance.md) also admit a signed covariance comparison. For typical gaps, if the mean discrepancy at an auxiliary half-size sieve is at most $.004$, then at each original reference the ordinary tapered gain exceeds $.05$ or the signed covariance exceeds $.33$. The covariance for their omissions tends to zero.
 
 [The full single columns](paired-intact-unmarked-profile.md) at depths $m,L$ have a joint bound for all quadratic Fourier tests on short progressions. A positive mean deviation from the predicted profile would give simultaneous gains for most pairs and steps.
+
+[The signed comparison at nearby real frequencies](paired-intact-critical-detunings.md) has a positive quadratic term after subtraction of the exact linear term. For most tested pairs and steps on a density-one set of bit lengths, both gains are positive at all distances from $C/(X\ln m)$ through $\delta m/X$ from one. This does not settle the center.
 
 [For small real changes in frequency](paired-intact-opposite-detunings.md), the frequencies at which the intact Fourier energies can agree with those of their own omissions lie in a short interval. On a positive fraction of starts at unbounded scales its length is arbitrarily small in units $m\exp(\sqrt{\ln m}/4)/X$. It can still contain frequency one.
 
