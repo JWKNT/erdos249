@@ -38,6 +38,8 @@ This holds at $cm^3/\ln m$ starts separated by $h_0$ for all but any prescribed 
 
 [Many separated starts](paired-intact-fixed-count.md) satisfy the same fixed bounds. With $T=m^3\lfloor X^{.8}\rfloor h_0$, we obtain at least $c_{\eta,\delta}X/T$ such starts at mutual distances at least $\lfloor T^2/X\rfloor$. The proof recovers a periodic approximation before taking the gap difference, then transfers it across changes of $h_0$ using an [exact recurrence](experiments/paired_intact_fixed_count.py).
 
+[Common rows with a discrete margin](paired-intact-joint-margin.md) combines the two conclusions. At every counted start in the 3% and 0.5% prime estimates and in the smaller-margin estimate for almost all primes, at least $N(\ln m)^{1-o(1)}/m$ rows also satisfy both individual signed bounds. The proof transfers an initial bound from two coprime steps to every step, then follows the signs between large changes.
+
 [A common set of rows at the same start](paired-intact-row-set.md) satisfies both individual signed inequalities on at least $N(\ln m)^{1-o(1)}/m$ of the original rows. Each reference earns at least $c\Lambda_{\rm a}(t)\|Y_{r,i}(t)\|$ on every one of these rows, in addition to the full signed bounds on the two means. The common rows are also available at **each** counted start in Fixed Count and Centered, with adjusted constants. The [integer certificates](experiments/paired_intact_row_set.py) check the angular and spatial inequalities. All these comparisons allow equality at zero.
 
 [Both signed gains over all rows](paired-intact-signed-mean.md) at a common start are at least
