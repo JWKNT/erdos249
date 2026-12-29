@@ -18,6 +18,8 @@ $$
 
 [At the original frequency and step](paired-intact-reference-tails.md), almost every legal step prime at each gap gives one start for both true comparisons and for a prescribed menu of finite reference tails. The finite gains have a strictly positive extra margin $2^{-d}m^{-3}$ at added depth $d$. On unbounded windows the true gains are at least $1.101/N$ at that start if either discrepancy is nonzero. The nonzero condition is open.
 
+[At least $X^{.08}$ distinct starts](paired-intact-abundant-menus.md) satisfy the two original inequalities $g_i\ge X^{-.05}H_i$ at every strict gap and almost every legal step. The same starts allow an additional $2^{-d}m^{-3}$ margin when retaining any of the first $.9m^{.25}$ finite reference tails. Here $H_i$ is the mean circular distance between the intact and omitted phases. It could vanish identically.
+
 [When a new prime enters the sieve](paired-intact-raw-covariance.md), either both weighted gains exceed $.05$ at every lower step, or each upper step has both gains above $.05$ or a **covariance gap above $.37$** between the two actual readings and their omissions given the terminal report. With just the start given the gap exceeds $.21$. This uses common legal gaps coprime to the entering prime. High covariance still allows exact agreement of the odd difference.
 
 [The full single columns](paired-intact-unmarked-profile.md) at depths $m,L$ have a joint bound for all quadratic Fourier tests on short progressions. A positive mean deviation from the predicted profile would give simultaneous gains for most pairs and steps.
