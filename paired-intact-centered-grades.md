@@ -42,7 +42,8 @@ $$
  z(s)=e(D_\infty(s)),\quad z^0(s)=e(D_m(s)),\quad
  W(s)=e(D_L(s))\overline{z(s)},\quad W_0(s)=e(D_L(s))\overline{z^0(s)} .
 $$
-The units $z^0,W_0$ approximate $z,W$ within $O(1/B)$ by
+The units $z^0,W_0$ approximate $z,W$ within $O(1/B)$,
+where $B=\ln m$ as in Routes, by
 [Weighted §2](paired-intact-weighted.md#2-the-omission-on-a-moving-progression).
 Write $d(s,v)=|z(s)-z(v)|^2/2$ and
 $n(s,v)=\|D_\infty(s)-D_\infty(v)\|$. Put $\ell_p(r)=(2r-p)h$
@@ -171,7 +172,7 @@ $$
  E_{ABp}&\le E_{JAa}+E_{JKb}+E_{KBc}+\mathcal E .
  \end{aligned}
 $$
-It applies to the new labels by §1. We also use
+These inequalities apply to the new labels by §1. We also use
 $$
  \begin{aligned}
  E_{ABp}&\le E_{AJa}+E_{KJb}+E_{KBc}+\mathcal E,
@@ -299,7 +300,7 @@ $$
  \frac{|x_i-z_v|^2}{\sum_{j=0}^1|x_j-m|^2+2V}
    \le 1+\frac{|z_v-m|^2}{2V}
 $$
-by weighted Cauchy. The denominator is twice the summed mean
+by the Cauchy–Schwarz inequality. The denominator is twice the summed mean
 distance $d$. For $V^0\ge B^{-2/3}$ use the weights
 $\nu(v) f_i(v)(1+|z_v^0-m^0|^2/(2V^0))$ at $z_v^0$.
 Here $m^0,V^0$ denote the mean and variance computed from the
@@ -355,7 +356,8 @@ $$
 Here both intersections use the full allowed row intervals
 and have size $N-|I_\ell|+1$. On $V_\ell$ use probability
 weights proportional to $Q(v)$ and apply (7) to $x_p=z(u_p)$,
-$z_v=z(v)$ and $z_v^0=z^0(v)$. Take the available function $f_{A,p}=F_{A,p}/Q$, zero where $Q=0$, separately for
+$z_v=z(v)$ and $z_v^0=z^0(v)$. Take the available function
+$f_{A,p}=F_{A,p}/Q$, zero where $Q=0$, separately for
 each $A\in\mathcal D$ and $p$. Obtain a measure
 $\sigma_{A,p}$ of mass at most $m_{A,p}+O(\eta)+o(1)$ where
 $$
@@ -376,8 +378,8 @@ $$
            \qquad \omega=\omega_0+\Theta .
  \end{aligned}
 $$
-All rotations except $W_0(u_p)$ are
-fixed throughout the block. By (2) the mean is
+The measures $\sigma_{A,p}$ and all rotations except $W_0(u_p)$
+are fixed throughout the block. By (2) the mean is
 $\mu_A\bar H+O(\eta)+o(1)$ for $L_A H(W_0\alpha)$ on any
 full block, uniformly in unit $\alpha$. Also
 $N^{-1}\sum_{y\in S_{\ell,p}}\omega_0(y)\le1+O(\eta)+o(1)$
@@ -389,7 +391,8 @@ $$
                 +O(\eta+\theta)+o(1)<\delta_0,                   \tag{8}
 $$
 using the table bound below. The same holds in tapered mean
-by taking the taper constant sufficiently large.
+by splitting each lattice into $N$-site blocks and taking
+$C_0$ sufficiently large, as in Weighted §2.
 
 ## 7. Paying the angular cost
 
@@ -496,8 +499,8 @@ bounds $\beta$ by alternating Taylor sums. It enumerates all
 64 bit patterns, checks the two label lists, verifies that each
 $\mu_A>.00005$ and computes interval bounds for the normalizing
 factors in (3). The weights $w_j$ and normalizers $\Lambda_A$
-are positive and the insertion coefficients are nonnegative. The checker verifies positivity
-of $v_{ABp}$ for $B\in\mathcal Q$.
+are positive and the insertion coefficients are nonnegative.
+The checker verifies positivity of $v_{ABp}$ for $B\in\mathcal Q$.
 
 In the angular case it also verifies
 $$
