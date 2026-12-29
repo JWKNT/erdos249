@@ -32,6 +32,8 @@ $$
 
 [At consecutive original scales](paired-intact-entry-shift.md) where $p=m/10$ enters and $p\nmid G$, use the same legal step prime. For at least $95\%$ of these primes, either both lower weighted gains exceed $c/\ln m$ or the **entire remote odd difference** and its omission have translation autocorrelations separated by more than $.64$ on a specified set of starts of density $\asymp1/\ln m$. Small gains at both scales also force [positive signed covariance](paired-intact-one-sign.md) of order at least $1/\ln m$ over all central starts, even without any report. The reference can still cancel the change.
 
+[A two-prime argument](paired-intact-entry-all.md) gives the signed covariance alternative at **every common legal step prime and every prescribed row**. Under the same gap condition, unless an original weighted gain exceeds $c/\ln m$, the signed covariance exceeds $c/\ln m$ while its omission counterpart is $O(1/(m\ln m))$. [The bound survives disclosure of full starts](paired-intact-entry-rows.md) on up to $40\%$ of rows at each start under the uniform row law.
+
 [The entire remote odd difference and its reference](paired-intact-odd-covariance.md) also admit a signed covariance comparison. For typical gaps, if the mean discrepancy at an auxiliary half-size sieve is at most $.004$, then at each original reference the ordinary tapered gain exceeds $.05$ or the signed covariance exceeds $.33$. The covariance for their omissions tends to zero.
 
 [The full single columns](paired-intact-unmarked-profile.md) at depths $m,L$ have a joint bound for all quadratic Fourier tests on short progressions. A positive mean deviation from the predicted profile would give simultaneous gains for most pairs and steps.
