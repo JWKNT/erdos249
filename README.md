@@ -20,6 +20,8 @@ $$
 
 [At least $X^{.08}$ distinct starts](paired-intact-abundant-menus.md) satisfy the two original inequalities $g_i\ge X^{-.05}H_i$ at every strict gap and almost every legal step. The same starts allow an additional $2^{-d}m^{-3}$ margin when retaining any of the first $.9m^{.25}$ finite reference tails. Here $H_i$ is the mean circular distance between the intact and omitted phases. It could vanish identically.
 
+[A single occurrence in one row](paired-intact-one-cell.md) can add the optimal margin $(2-o(1))/N$ to the simultaneous lower bounds above with a factor $1-1/m$ on the distance terms. At each such start choose any remote column and almost any depth between $\sqrt m\ln m$ and $2\sqrt m\ln m$. One prescribed divisor gives an exact half turn on $N^{1-o(1)}$ candidate rows. Only the selected occurrence changes.
+
 [When a new prime enters the sieve](paired-intact-raw-covariance.md), either both weighted gains exceed $.05$ at every lower step, or each upper step has both gains above $.05$ or a **covariance gap above $.37$** between the two actual readings and their omissions given the terminal report. With just the start given the gap exceeds $.21$. This uses common legal gaps coprime to the entering prime. High covariance still allows exact agreement of the odd difference.
 
 [The full single columns](paired-intact-unmarked-profile.md) at depths $m,L$ have a joint bound for all quadratic Fourier tests on short progressions. A positive mean deviation from the predicted profile would give simultaneous gains for most pairs and steps.
