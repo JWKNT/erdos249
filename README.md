@@ -16,6 +16,8 @@ $$
 | Rationality | $C_i=\rho+o(1)$ uniformly. |
 | Irrationality | At unbounded scales each reference has a minimum at most $500/\ln m$. |
 
+[A weighted comparison at every gap and step](paired-intact-weighted.md) gives both signed gains, averaged over physical starts, at least **1.19 times** their respective mean circular discrepancies. For the gains the weight is computed from the finite divisor lists at the two references and lies between $.50$ and $2.60$ before tapering. The discrepancy mean uses just the taper. The original rows keep equal weights. The boundary error is exponentially small on the central interval and drops out on an unbounded sequence of scales simultaneously for every legal strict gap and step. Exact agreement is still possible.
+
 [Fixed linear gains for strict pairs](paired-intact-fixed-linear.md) give, at one common start,
 $$
        g_{0,p},g_{1,p}\ \ge\ c_{\eta,\delta}
