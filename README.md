@@ -20,6 +20,8 @@ $$
 
 [Selecting arbitrary subsets of the small divisors](paired-intact-small-divisor-masks.md) gives a clock proportional to $\sum_{d\ \mathrm{deleted}}1/d$ in the same range. Above the transition one fixed set of divisors makes both modified signed gains $\rho+o(1)$ at almost every start simultaneously over legal steps and gaps. The reciprocal sum can diverge arbitrarily slowly.
 
+[A uniform variance bound](paired-intact-divisor-variance.md) controls sums of arbitrary nonnegative weights on $\gcd(n+j,M)$ over short intervals, even with a different cutoff for each divisor. With maximum weight $v$ and mean sum $\Lambda$, the variance is $O_\epsilon(v\Lambda+v^{1-\epsilon}\Lambda^{1+\epsilon})$ for every period $M$. The proof applies the pair estimates of Koukoulopoulos, Maynard and Yang to complementary divisors of the period.
+
 [Marking many complete inputs in one column](paired-intact-many-cofactors.md) allows any nonempty subset of $\lfloor\sqrt m/\ln m\rfloor$ interior marks to be deleted at once on a positive fraction of rows. The marks depend on the row and stay fixed in physical space through a block of starts. Their signed sums have vanishing first harmonic on average even after the positions and cofactors are revealed. A fixed entropy deficit in one word read from the remaining actual inputs would force both intact gains positive.
 
 [Counting equal sums of real frequencies](paired-intact-many-energy.md) gives a conditional entropy of $w-o(w)$ bits on a whole block of $w$ advances, even when the same single mark is tested throughout. It allows an adaptive choice of linear row phases from a menu of $\lfloor\sqrt m/(\ln m)^7\rfloor$ frequencies at each advance.
