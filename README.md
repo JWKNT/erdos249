@@ -16,6 +16,10 @@ $$
 | Rationality | $C_i=\rho+o(1)$ uniformly. |
 | Irrationality | At unbounded scales each reference has a minimum at most $500/\ln m$. |
 
+[At the original frequency and step](paired-intact-reference-tails.md), almost every legal step prime at each gap gives one start for both true comparisons and for a prescribed menu of finite reference tails. The finite gains have a strictly positive extra margin $2^{-d}m^{-3}$ at added depth $d$. On unbounded windows the true gains are at least $1.101/N$ at that start if either discrepancy is nonzero. The nonzero condition is open.
+
+[For small real changes in frequency](paired-intact-opposite-detunings.md), the frequencies at which the intact Fourier energies can agree with those of their own omissions lie in a short interval. On a positive fraction of starts at unbounded scales its length is arbitrarily small in units $m\exp(\sqrt{\ln m}/4)/X$. It can still contain frequency one.
+
 [A Möbius cutoff near $\sqrt X$](paired-intact-aggregate-precision.md) gives a rational part and an integer remainder at every fixed trial. With total absolute coefficient budget $X$, one can combine at most $5m+1$ original starts to annul the first $5m$ remainder slots modulo one. For almost every squarefree cutoff in the tested band, the surviving rational part reaches at least $1-O(X^{-1/8})$ times the full tail bound for that budget. A strict excess would rule out exact agreement.
 
 [A local probability law for the same congruence](paired-intact-aggregate-law.md) uses independent fair bits as coefficients on consecutive starts in any one row. For almost every squarefree cutoff in the band, even given **any** value of the congruence, the rational part after subtracting that value has the distribution of the unconditioned intact discrepancy sum plus an independent normal variable, to vanishing error on arcs down to any inverse polynomial length. The variance is the actual residual tail variance $X^{-8+o(1)}$. A [single-row inverse estimate](paired-intact-aggregate-inverse.md) and three nearby cutoffs eliminate all but the diagonal Fourier terms carrying the actual discrepancy.
