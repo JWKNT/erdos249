@@ -16,6 +16,8 @@ $$
 | Rationality | $C_i=\rho+o(1)$ uniformly. |
 | Irrationality | At unbounded scales each reference has a minimum at most $500/\ln m$. |
 
+[A sharp Fourier norm formula](paired-intact-wiener-constant.md) determines $B\log_N\|\widehat w\|_1$ to $o(1)$ for each true omission $w$, with $B=\ln m$. After the two universal terms the correction depends only on the gap and initial small-prime factors. A fixed violation by the intact list in either direction gives a quantitative gain at both references. The proof uses [a bound in terms of the slot coefficients](paired-intact-wiener-profile.md). [At every fixed polynomial rank](paired-intact-wiener-energy.md), one of two consecutive intact lists also has a growing sum of the Fourier energies remaining after deleting the leading coefficients at each smaller rank.
+
 [At one of every two consecutive starts](paired-intact-wiener.md), the sum of absolute row Fourier coefficients of the **intact actual** list is at least $N^{(1/12-o(1))/\sqrt{\ln m}}$. For the true omission at **every** start the exponent is $(1/4+o(1))/\sqrt{\ln m}$, with a second-order formula depending on the initial small-prime factors. The proof uses mixed differences at products of many primes. The lower bound on the actual list still allows exact agreement.
 
 [Products of consecutive complete trials](paired-intact-critical-products.md) let one test all signed combinations of nearby starts with net harmonic one, with no loss in the gain coefficient. Two starts already allow every limiting omitted mass between zero and $\rho^2$ in the first frequency band. The bounds use an explicit prime model and include a separate test at each individual rational frequency. The factors still use all original rows and both members of the odd pair.
