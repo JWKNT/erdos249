@@ -24,6 +24,8 @@ $$
 
 [Marking many complete inputs in one column](paired-intact-many-cofactors.md) allows any nonempty subset of $\lfloor\sqrt m/\ln m\rfloor$ interior marks to be deleted at once on a positive fraction of rows. The marks depend on the row and stay fixed in physical space through a block of starts. Their signed sums have vanishing first harmonic on average even after the positions and cofactors are revealed. A fixed entropy deficit in one word read from the remaining actual inputs would force both intact gains positive.
 
+[Observing whole-input deletions one bit at a time](paired-intact-boolean-recovery.md) reveals $.8m-o(m)$ bits about the row, even with an adaptive basis of binary deletion masks at each advance. This leaves only $o(m)$ bits of uncertainty about the row. With $.47m$ extra bits disclosed, the average gain of the modified trials still exceeds $.0005$.
+
 [Counting equal sums of real frequencies](paired-intact-many-energy.md) gives a conditional entropy of $w-o(w)$ bits on a whole block of $w$ advances, even when the same single mark is tested throughout. It allows an adaptive choice of linear row phases from a menu of $\lfloor\sqrt m/(\ln m)^7\rfloor$ frequencies at each advance.
 
 [On short blocks of consecutive starts](paired-intact-burst.md) we can instead follow any individual interior input in any of the four remote columns. On almost every block of $\lceil(\ln m)^2\rceil$ starts, for each reference at most one of these deletions and the intact list fails to give a gain above $.0213$. The same alternative holds on both inputs of any prescribed pair, allowing all four subsets. This estimate works at every legal step and gap.
