@@ -18,6 +18,10 @@ $$
 
 [At the original frequency and step](paired-intact-reference-tails.md), almost every legal step prime at each gap gives one start for both true comparisons and for a prescribed menu of finite reference tails. The finite gains have a strictly positive extra margin $2^{-d}m^{-3}$ at added depth $d$. On unbounded windows the true gains are at least $1.101/N$ at that start if either discrepancy is nonzero. The nonzero condition is open.
 
+[When a new prime enters the sieve](paired-intact-raw-covariance.md), either both weighted gains exceed $.05$ at every lower step, or each upper step has both gains above $.05$ or a **covariance gap above $.37$** between the two actual readings and their omissions given the terminal report. With just the start given the gap exceeds $.21$. This uses common legal gaps coprime to the entering prime. High covariance still allows exact agreement of the odd difference.
+
+[The full single columns](paired-intact-unmarked-profile.md) at depths $m,L$ have a joint bound for all quadratic Fourier tests on short progressions. A positive mean deviation from the predicted profile would give simultaneous gains for most pairs and steps.
+
 [For small real changes in frequency](paired-intact-opposite-detunings.md), the frequencies at which the intact Fourier energies can agree with those of their own omissions lie in a short interval. On a positive fraction of starts at unbounded scales its length is arbitrarily small in units $m\exp(\sqrt{\ln m}/4)/X$. It can still contain frequency one.
 
 [A fixed interval of proper divisors just below $\sqrt X$](paired-intact-literal-band.md) gives a change with mean first harmonic of modulus at most $1/2+o(1)$ on **every individual row**, while its omission changes by at most $X^{-1/2+o(1)}$. The reciprocal sum of the deleted indices is of order $(\ln m)/m$, the smallest possible order for a fixed change over the scan. In a deterministic family of such sets all but at most two give both gains above $.08408$. The proof combines [two-input counts](paired-intact-literal-incidence.md) and [joint totient digits](paired-intact-literal-digits.md). The empty choice can still be exceptional.
