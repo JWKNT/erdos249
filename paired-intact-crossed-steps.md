@@ -561,3 +561,93 @@ is for the individual remote or reference units.
 In the original signed reading the two complete factors
 can have a common rotation, which cancels when
 subtracting the reference.
+
+## 7. Separation even after choosing a constant rotation
+
+With an additional integer polynomial certificate one can
+strengthen the first bound of (1) and obtain an absolute
+value estimate. In the same probability sense, for either
+choice of finite cutoffs,
+$$
+  \boxed{\displaystyle
+    \frac14\sum_{s,y}\Re\langle F_{s,y}\rangle
+         \le \frac{341}{441}+o(1),\qquad
+    \min_{s,y}|\langle F_{s,y}\rangle|
+         \le \frac{21}{\sqrt{641}}+o(1)<.82946.}               \tag{12}
+$$
+Thus for one individual remote reading the signed gap
+exceeds $.0055$ even if the actual unit is multiplied by
+any unit constant over the depths $j\in J$.
+A reference depending on $j$ is still outside this result.
+
+### A pointwise polynomial certificate
+
+We improve $11/9$ in (11) to $21/20$. In the same
+variables $c,z$ let $T_n$ denote the Chebyshev polynomial
+$T_n(\cos t)=\cos(nt)$ and put
+$$
+ \begin{aligned}
+      A_i&=1-T_{2^i}(c)T_{2^i}(z)
+             =\tfrac12(d_0(U^{2^i})+d_0(V^{2^i})),\\
+      B_i&=(1-T_{2^{i+1}}(c))/2
+             =\tfrac12 d_0((U/V)^{2^i}).
+ \end{aligned}
+$$
+The simultaneous change of signs of $c,z$ does not
+change these expressions. On $[0,1]\times[-1,1]$ use
+$$
+ \begin{gathered}
+  10500 A_0-10000 B_0+\sum_{i=1}^5
+        \big(a_i(A_i-A_0)+b_i(B_i-B_0)\big)\ \ge\ 0,           \tag{13}\\
+ (a_1,\ldots,a_5)=(3171,1937,883,386,192),\\
+ (b_1,\ldots,b_5)=(-3137,-1855,-783,-307,-18).
+ \end{gathered}
+$$
+
+
+Here is a finite integer check of (13). Run the
+[verifier](experiments/paired_intact_crossed_steps.py)
+with
+
+    python3 -B experiments/paired_intact_crossed_steps.py
+
+It certifies 69 rectangles, with maximum subdivision
+depth 19. To explain the certificate, put $z=2w-1$.
+Use the tensor product Bernstein basis of degrees 64
+in $c$ and 32 in $w$. For powers on the unit interval,
+the coefficient of $x^j$ at index $k$ of degree $n$
+is $\binom{k}{j}/\binom{n}{j}$, interpreted as zero
+for $k<j$, by the binomial identity. Multiply coefficients
+in that variable by $n!$ for integrality. The verifier
+uses $T_{2n}=2T_n^2-1$ and forms all tensor coefficients
+of (13) with the common factor $2\cdot64!\cdot32!$.
+
+If every coefficient is nonnegative, the polynomial is
+nonnegative on the rectangle by nonnegativity of the
+Bernstein basis. Otherwise bisect one variable at its
+midpoint, alternating variables starting with $w$.
+The two new lists of coefficients in one variable
+are the left and reversed right edges of the triangle of
+successive adjacent averages, by the Bernstein subdivision
+identity. Equivalently, on the left half the new entry
+at index $k$ is the mean of the original entries with
+index distributed as $\mathrm{Binomial}(k,1/2)$, obtained
+by substituting $x/2$ in the basis. The right half follows
+by reflection. The code uses sums and powers of two
+to clear denominators at each subdivision, and fails if
+any rectangle at depth 19 remains uncertified.
+
+Averaging (13) under simultaneous squaring gives the
+claimed improvement to (11). Only finitely many powers
+are used so the proof in §6 still applies with vanishing
+errors. Applying the new inequality twice gives the
+first bound in (12) since $1-1/(4(21/20)^2)=341/441$.
+Finally write $\mu=\langle F_{s,y}\rangle$. Squaring
+invariance and the variance identity give
+$$
+   |\mu-\mu^2|\le\langle|F_{s,y}-\mu|^2\rangle+o(1)
+                     =1-|\mu|^2+o(1),
+   \qquad |\mu|^2(3-2\Re\mu)\le1+o(1).
+$$
+Take a reading with smallest real part of its mean.
+This proves the second bound in (12).
