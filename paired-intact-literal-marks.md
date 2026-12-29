@@ -9,7 +9,7 @@ signs and coefficients of all remaining terms.
 
 * With a fixed mask over the block, all but at most one mask give
   signed gain above $.3331$ at both references on each typical
-  trajectory. The empty mask is included.
+  trajectory in §§1–9. The empty mask is included.
 * The masks can also vary with the start, the cofactors and a
   record of the true omissions. Either both weighted intact gains
   exceed $.242$ or all these nonempty adaptive deletions have
@@ -17,6 +17,15 @@ signs and coefficients of all remaining terms.
 * Sections 1–6 give $m^{\ln 2+o(1)}$ individually removable terms
   per column. Sections 8–9 raise the exponent to any fixed
   $\gamma<1$ above $\ln2$.
+* Sections 10–12 give a version above exponent one.
+  Different subsets can now give identical subtotals. We prove
+  the fixed-mask estimate between distinct subtotal vectors,
+  and find at least $\kappa m$ independent binary choices in
+  each column, for some constant $\kappa>0$.
+* Section 13 allows all nonempty adaptive binary masks on
+  $m^{\gamma+o(1)}$ terms per column for any
+  $\ln2<\gamma<\mathrm e\ln2$. This upper endpoint is optimal
+  as a fixed exponent for one input.
 
 The intact trial can still be exceptional. Section 7 explains the
 obstruction to using the same cofactor information for much more
@@ -131,8 +140,8 @@ $$
 $$
 The same bound holds after multiplying inside by
 $e(\pm U_{i,k})$ and with any fixed nonzero integer harmonic
-on $P_k$. Fix the message functions and the selection rule before taking the average and
-supremum. In particular the supremum over masks can be
+on $P_k$. Fix the message functions and the selection rule
+before taking the average and supremum. In particular the supremum over masks can be
 taken separately at every advance and on every record.
 
 Use the central taper and weights of [Adaptive Pair §1](paired-intact-adaptive-pair.md#1-statement),
@@ -761,3 +770,534 @@ bound, restricting back to $\exp(o(T))$ alphabet sizes.
 Alignment and the true omission transfer are as in §4.
 Thus (2), (3) and all their consequences hold for one
 selection through each block with the enlarged support.
+
+## 10. Adaptive deletions on more than linearly many terms
+
+There is another regime in which the sums of different
+masks need not be distinct. We first treat adaptive changes
+against the intact trial. For any fixed
+$$
+    1/\ln2<c<2,\qquad \gamma=c\ln2,\qquad
+    (c-1)^2<\beta<1 ,
+$$
+take $W=\lceil m^\beta\rceil$ in the windows of §1.
+Use $c$ for the parameter as in §8. Require now
+$p_i>X^{1-\delta}$ for a sufficiently small fixed
+$0<\delta\le .005$. Define
+$$
+              R_0=\lfloor m/B^6\rfloor .
+$$
+In each column mark all the terms in §1 whose complementary
+divisor $d$ satisfies $1<d\le2^{R_0/2}$. Each selected site
+has $m^{\gamma+o(1)}$ such terms, so **more than linearly
+many in each column**. The other terms in §1 containing
+$p_i$ are also available for deletion.
+
+There is a supply as in §1 with the following property.
+For **every** selection of eligible inputs fixed through
+a block, (2) and (3) and the two adaptive alternatives
+with constants $.242$ and $.1983$ hold for all the
+following changes. At each advance remove **any nonempty
+subset** of these marks. Also remove any of the remaining
+terms of the four inputs. In particular we may delete
+the four complete inputs. Use the record of §1, now allowing
+a message with $\exp(o(B^4))$ possible values common to
+the chunk. The message can even be separate for each
+class of advances modulo $4R_0$ in that chunk.
+
+More generally in the notation of §1, for an arbitrary
+signed mask on all the terms containing the giant primes,
+define the four integer subtotals
+$$
+       C_i(\ell)=\sum_{d\mid b_i,\ d>1}\ell_{i,d}\varphi(a_i/d).
+                                                               \tag{8}
+$$
+Require at least one column with $C_i\ne0$ and
+$$
+           |C_i|\ge a_i 2^{-R_0}
+                 \qquad\text{or}\qquad
+           \nu_2(C_i)\le R_0 .                                 \tag{9}
+$$
+The same adaptive conclusions against the intact trial
+hold with this requirement. The first option covers all
+the binary masks stated above since
+$\varphi(a_i/d)\gg a_i/(md)$ by Mertens.
+
+
+### The larger supply
+
+Put $\eta=\delta/100$ and $Z=X^\eta$. Use §8 with this
+$Z$ and the new $c,W$ and giant threshold. Here test 1
+remains, and test 2 requires the count in each of
+$$
+   (P,4X],\qquad (P,Z],\qquad (P,X^{1/B^9}]
+$$
+for the prime factors of the cofactor to be within
+$B^{3/4}$ of $cB$. Omit tests 3 and 4. All eligibility
+conditions are now individual. The product of the primes
+in the last interval belonging to a candidate is at most
+$X^{2/B^8}<2^{R_0/2}$, which gives the claimed count of
+marks by taking all nontrivial divisors of that product.
+Test 2 on the first interval gives the matching upper bound.
+
+In detail, the two Mangerel estimates still apply since
+the variance parameter is $m^{(c-1)^2+o(1)}=o(W)$ and
+the two prime weights remain between one and two.
+For the lower bound on the difference of long means
+use primes between $X^{1-.8\delta}$ and $X^{1-.7\delta}$
+and keep $d\le X^{\delta/4}$ in the expansion of §8.
+This retains at least half the harmonic weight $R$ since
+the expected log divisor under those weights is
+$$
+     \sum_{P<p\le Z}\frac{(c-1)\ln p}{p+c-1}
+        \le \eta\ln X+O(1).
+$$
+Counting multiples of the resulting products works as
+before. The weighted tests of §8 work for all three
+counts since changing the upper endpoint in that proof
+changes the prime reciprocal sum by $O(\ln B)$.
+Thus for some $\xi>0$ the total weight of eligible sites
+in each window is $\ge \xi WR$ except at $o(X)$ starts
+for each fixed row. Each column can be chosen separately.
+Section 11 imposes one further individual test with
+the same supply, reducing $\xi$ if necessary.
+
+### The adaptive estimate
+
+Unlike the shorter products of §4, we can use crude
+polynomial-in-$m$ upper bounds for the mass before the
+product. Repeat §5's sum over the cofactor lines, using
+no unit tests or sieve square. In particular shared
+prime factors are allowed. Include the exact residue
+modulo $D$ and the hit patterns by the same positive
+expansion as in §4. Thus the constant term over all
+lines costs only $m^{O(1)}$. As in §4 discard the
+original-row excess in the number of hit primes.
+
+Within a chunk restrict the advances to any class
+modulo $4R_0$. Its length in advances is $\asymp B^4$.
+For each formal record and advance classify the chosen
+mask by **one** witness of (9), specifying the column
+and which option. There are eight types. Apply the
+positive product of §4 separately for each type,
+replacing its test by zero at all advances of other
+types. Classification takes place before expanding
+the positive majorant for the reported hits. Thus each
+nonconstant term with nonzero coefficient uses a
+nonempty subset $S$ of advances all of the designated
+type. In the corresponding slope the four numerators
+in (5), now with the exponents given by the actual
+advances $k$, are
+$$
+          N_i=\sum_{k\in S}\pm 2^k C_i(\ell(k)).
+$$
+The designated column has $N_i\ne0$. With the first
+option of (9) the term with largest $k$ dominates all
+others by spacing and $|C_i|\le a_i$. With the second
+option the term with smallest $k$ has strictly least
+two-adic valuation.
+
+Take the earliest column with nonzero **aggregate**
+$N_i$, whether or not it is the designated column.
+The bounds $1\le |N_i|\le 2^K a_i$ there and the
+spacing of windows keep the total slope in the range
+$[X^{-.56},X^{-.26}]$ in absolute value, using $k_0=0$
+in (5). Thus §4 still gives a power saving on all
+nonconstant terms, since even the product cost
+$3^{O(B^4)}$ is subpower. The constant term over
+all messages is $\exp(o(B^4))$. The positive product
+argument gives $o(1)$ mean upper bound after dividing
+by the length of the class, for each of the eight
+masked real tests. Sum over types, average the residue
+classes and use alignment as there. This proves (2)
+and hence (3) and the asserted alternatives.
+
+These alternatives compare each admissible change to
+the intact trial. Two different masks may have identical
+subtotals. In particular the difference of two adaptive
+masks need not meet (9).
+
+
+## 11. A linearly large family with distinct subset sums
+
+At every chosen input in §10 we may require a set of
+$\ge \kappa m$ marked coordinates from §1 on which the
+integers $\varphi(a_i/d)$ have distinct binary subset
+sums, with $\kappa>0$ fixed. The indices here range
+over all nontrivial divisors of $b_i$, including those
+above the cutoff of §10. Equivalently these integers
+form a dissociated set, meaning that no nonzero
+relation with coefficients $0,\pm1$ vanishes.
+We prove the necessary supply.
+
+Write $q_1<\dots<q_l$ for the primes of an integer $n$
+in $(P,Z]$, using §10. Start with the single number
+one. At each successive prime $q_j$, append to the
+current list its copy multiplied by $q_j-1$. Retain
+the first
+$$
+      t_j=\min(2t_{j-1},\lfloor \epsilon\ln q_j\rfloor),
+             \qquad t_0=1,\qquad \epsilon=1/10
+$$
+entries. These are indexed by distinct divisors $r$
+of $q_1\cdots q_j$ and have values $\varphi(r)$.
+
+The construction fails to be dissociated at some stage
+only on a set of $f$-weighted mass $o(R)$ on the full
+interval. Indeed consider the first failed prime $q$
+in a dyad $(Y,2Y]$, $Y\ge P$. With $d$ the product
+of the previous primes, their list is fixed, and has
+length at most $\epsilon\ln(2Y)$ for large $X$.
+A nonzero relation in the enlarged list has the form
+$C+(q-1)D=0$, where $D\ne0$ by dissociation before this
+step. Each of at most $3^{2\epsilon\ln(2Y)}$ assignments
+of coefficients determines at most one $q$. By (6)
+the mass on $dq\mid n$ is $O(R c^{\omega(d)+1}/(dY))$.
+The sum of $c^{\omega(d)}/d$ over squarefree $d$ with
+primes in $(P,2Y]$ is $O((\ln(2Y)/\ln P)^c)$.
+Thus the dyadic sum is $o(R)$ since
+$2\epsilon\ln3<1$. This exclusion transfers to the
+short intervals by averaging.
+
+To bound $t_l$ from below write
+$$
+ Y_j=Z^{2^{-j}},\qquad
+ M_j(n)=\#\{p\mid n:Y_j<p\le Z\}
+$$
+where $Y_j$ is defined for all $j\ge0$ and the counts
+are used when $Y_j\ge P$. We claim we may
+require for one sufficiently large **fixed** $L_0$
+$$
+                         M_j(n)\ge j-L_0
+                         \qquad\text{for every such }j.        \tag{10}
+$$
+Choose a small fixed $\theta>0$ with $ce^{-\theta}>1$
+and $a=c(1-e^{-\theta})\ln2-\theta>0$.
+The positive divisor expansion of $f(n)e^{-\theta M_j(n)}$
+and Mertens give
+$$
+  \mathbb E_n f(n)e^{-\theta M_j(n)}
+        \ll R\exp(-j c(1-e^{-\theta})\ln2).
+$$
+For each fixed $j$ the same upper bound, up to $o(R)$,
+holds in almost every window by Mangerel as in §8,
+since all prime weights remain between one and two
+and the variance factor has only decreased. Thus the
+mean weight excluded by (10) for $0\le j\le J$, any
+fixed $J$, is at most
+$$
+          C R e^{-\theta L_0}\sum_{j\ge0}e^{-aj}+o(R)
+$$
+in almost every window, for some $C$ independent of
+$J,L_0$. Choose $L_0$ so the first term is below
+$\xi R/4$. For the remaining $j>J$ the global bound
+gives total excluded mean $O(R e^{-aJ})$.
+By Markov the proportion of windows where this costs
+more than $\xi R/4$ has upper limit $O_\xi(e^{-aJ})$.
+Letting $J$ tend to infinity proves the claim, with
+positive weight left in almost every window.
+
+For each $q_s$ choose $j$ with $Y_{j+1}<q_s\le Y_j$.
+Then $l-s\ge M_j(n)$, and
+$$
+       2^{l-s}\lfloor\epsilon\ln q_s\rfloor
+               \ge 2^{-L_0-2}\epsilon\eta\ln X .
+$$
+Also $2^l=m^{\gamma+o(1)}$ by the revised test 2,
+hence $2^l/m\to\infty$. The recurrence for $t_l$
+gives $t_l\gg m$ since its value is the minimum of
+$2^l$ and the displayed quantities over $s$.
+
+At a genuine input $n=z_i$ take the literal indices
+$d=b_i/r$ from this final list, discarding $d=1$ if
+present. Test 1 gives
+$$
+           \varphi(a_i/d)=\varphi(a_i/b_i)\varphi(r).
+$$
+Thus at least $\kappa m$ terms as claimed survive.
+All tests and choices used in this construction depend
+only on the selected cofactor.
+
+
+## 12. Simultaneous fixed masks classified by the four subtotals
+
+Use the supply of §§10–11 with sufficiently small fixed
+$\delta>0$. On almost every trajectory, (1) holds for
+**every pair of masks** on the full $m^{\gamma+o(1)}$
+terms per column of §1 whose four subtotals (8) differ
+in at least one coordinate. No restriction (9) is needed.
+Thus at most one class of masks, specified by the four
+subtotals, can fail to have gain above $.3331$ at both
+references. Distinct masks within such a class have
+identical contributions from the giant terms. Other
+terms at the four sites contribute uniformly $o(1)$
+as in §1.
+
+In particular one may vary **at least $\kappa m$ independent
+binary choices in every column**, while keeping any common
+mask on the rest. There is then at most one exceptional
+choice on that family. Even among *all* binary masks,
+the fraction exceptional is at most $2^{-4\kappa m}$,
+since fixing every coordinate outside the four
+dissociated families gives at most one choice realizing a
+prescribed vector of subtotals. The empty mask is the
+only one with all four subtotals zero, so if the intact
+gain tends to zero at either reference, **every nonempty
+binary mask** on the giant terms has both gains above
+$.666$.
+
+For the proof, by compactness and [Haar Cap (1)](paired-intact-haar-cap.md)
+there exist a fixed integer $H_*$ and fixed $0<\zeta<1/2$
+with the following property. A probability law on pairs
+of angles gives cosine sum at most $1.003605$ if
+its first $H_*$ nonzero positive harmonics of the difference
+have magnitude $\le\zeta$ and it is within $\zeta$ of its
+simultaneous doubling image in bounded Lipschitz distance.
+Otherwise a sequence with bounds $H_*\to\infty$ and
+$\zeta\to0$ would have a weak limit invariant under
+simultaneous doubling, with Haar difference and cosine
+sum at least $1.003605$, contradicting that result.
+
+Fix a tuple and cofactor line in §5. For any difference
+of the two masks, the part of the difference turn from
+giant terms is specified by a vector
+$$
+      (C_i)_{i=1}^4,\qquad |C_i|\le a_i,
+$$
+by taking (8) on the signed difference. It suffices to
+control the at most $X^{4\delta+o(1)}$ nonzero integer
+vectors in this box. For each use the product over $K$
+as in §5, including the reference rotations and any
+harmonic through $H_*$. The earlier slope bounds use
+only the magnitude bound and that some $C_i$ is a
+nonzero integer, since all advances have the same vector.
+Thus, for each of the four additional constant rotations
+$1,-1,\mathrm i,-\mathrm i$, this product still has
+integral at most $m^{O(1)}$ after summing the cofactor
+lines for any one assignment of vectors to them.
+
+If the tested complex harmonic has magnitude above
+$\zeta$, one of the rotations has real average above
+$\zeta/2$. The corresponding product with
+$\lambda=\zeta/6$ is then at least
+$\exp(\zeta^2K/20)$ by $\ln(1+u)\ge u-u^2$.
+Take $\delta$ so small that
+$$
+                4\delta\ln2<.01\zeta^2/20 .
+$$
+Summing over all the vector choices, including the
+fixed number of tests and references, the exceptional
+probability is $o(1)$ at every anchor. Rows failing
+the omission or mean chord estimate of §5 still have
+probability $o(1)$, independently of the vector.
+On the remaining rows the bounded Lipschitz distance
+for each empirical pair is $o(1)$ by the mean chord
+estimate and the endpoint loss $O(1/K)$. Apply the
+compactness bound to the giant terms alone in the
+changes, then allow the optional small terms. This
+proves the asserted simultaneous bound. As in §5,
+the pairwise inequality survives averaging all the
+rows at a typical anchor if the two vectors differ
+on every successful row.
+
+## 13. All masks under one cofactor cutoff, up to the maximal exponent
+
+We give a second construction. It increases the range
+of exponents and removes (9) altogether. It uses smaller
+cofactors, so §11's *linear* size of a dissociated family
+is specific to the previous construction.
+
+Take constants
+$$
+  1<c<\mathrm e,\qquad \gamma=c\ln2,\qquad
+  I(c)=c\ln c-c+1,\qquad I(c)<\beta<1 .
+$$
+Use the windows of §1 of length $R=\lceil m^\beta\rceil$.
+Put $w=\lfloor m/B^7\rfloor$. We show the following
+simultaneous results on the same supply of mass $1-o(1)$.
+
+* Select one physical input $z_i=a_i p_i$ in each window
+  with $2^w\le a_i\le 2^{2w}$ and $p_i$ prime. Use test 1
+  and require $|\omega(b_i)-cB|\le B^{3/4}$.
+  Shared prime factors are allowed.
+* All $m^{\gamma+o(1)}$ terms per column of §1 are now
+  available, with any eligible choice of the four inputs
+  fixed through the block. All fixed masks with distinct
+  four-subtotal vectors satisfy (1).
+* For adaptive masks use the record of §10. The only
+  requirement on any signed mask is that its subtotal
+  vector be nonzero. Thus (2), (3) and the two adaptive
+  alternatives hold for **every nonempty binary deletion**
+  among these terms. At all but $o(X)$ individual starts
+  two adaptive masks that have different subtotal vectors
+  at every successful row cannot both have gain at most
+  $.1983$ at some reference each.
+
+Given supply, the fixed assertion follows from §5 since
+now the number of vectors in §12 is $\exp(O(w))=\exp(o(K))$,
+so every fixed nonzero harmonic can be controlled to
+$o(1)$. The adaptive assertions follow from §10 since
+$1\ge a_i 2^{-R_0}$, applying §6 also to differences
+of masks for the last comparison.
+
+The exponent approaches the highest possible for any
+one physical site. Indeed over the consecutive scan at
+each fixed row the chance that **any** of $4m$ remote
+inputs has more than $(\mathrm e+\epsilon)B$ distinct
+prime factors is $o(1)$ for any fixed $\epsilon>0$.
+Expand $\mathrm e^{\omega(z)}$ as in §8 to bound its
+mean by $O(m^{\mathrm e-1})$ and use Markov and the
+union bound. If $\Omega_{>P}(z)-\omega_{>P}(z)\ge 3$,
+then either $p^4\mid z$ for some $p>P$, or $p^2q^2\mid z$
+for two different $p,q>P$. The union over the $4m$ sites
+costs $O(m/P^2)=o(1)$. Since the complementary divisor
+uses only primes above $P$, the number of terms at
+each input is at most $2^{\Omega_{>P}(z)}$.
+Thus no larger fixed exponent than $\mathrm e\ln 2$
+can occur on a positive fraction of these trials.
+
+
+### The short-window estimate
+
+We adapt [Many Density §§3–7](paired-intact-many-density.md).
+Use its $A=\ln X$, $\mathcal L,D_0,\delta_0$, and
+the prime weight $W(p)$ with the present $w$.
+Denote its $\alpha$ before the following modification
+by $\alpha_0\asymp w/(mB)$. Add an extra set of primes
+$$
+        \mathcal P=\{p:e^{B^2}<p\le \exp(w/B^2)\},
+        \quad \lambda=\sum_{p\in\mathcal P}1/p=B+O(\ln B).
+$$
+Let $k_*=\lfloor c\lambda\rfloor$,
+$J=2\lceil50B\rceil$ and define the nonnegative weight
+$$
+   F(v)=\sum_{j=0}^J (-1)^j\binom{k_*+j}{k_*}\binom v{k_*+j}.
+$$
+It is one at $v=k_*$ and zero at all other
+$v\le k_*+J$. At larger $v$ it equals
+$\binom v{k_*}\binom{v-k_*-1}J\le3^v$ by the
+partial alternating binomial identity.
+
+For $v$ the number of independent hits at $\mathcal P$
+with hit probabilities $1/p$, let $\mu=\mathbb E F(v)$.
+Then
+$$
+   \mu\sim e^{-\lambda}\lambda^{k_*}/k_*!
+        =m^{-I(c)+o(1)},\qquad
+   \mathbb E F(v)^2\ll\mu .                                    \tag{11}
+$$
+The same estimates hold if the hit probabilities are
+$1/p+O(1/p^2)$. Indeed the probability of no hit is
+$(1+o(1))e^{-\lambda}$. The sum of the odds is
+$\lambda+O(e^{-B^2})$, and the elementary symmetric
+function of order $k_*$ in the odds is asymptotic to
+$\lambda^{k_*}/k_*!$ by excluding repeated indices
+in the power expansion. The relative cost of those
+indices is $O(k_*^2 e^{-B^2}/\lambda)$. Finally the
+tail of the second moment costs at most
+$\sum_{v\ge J}(9(\lambda+o(1)))^v/v!\ll m^{-100}$.
+This proves (11) by Stirling.
+
+Use
+$$
+            \alpha=\alpha_0\mu,\qquad \tau=R\alpha
+                                      =m^{\beta-I(c)+o(1)}
+$$
+in defining the auxiliary bands of Many Density §3.
+They are disjoint from $\mathcal P$ since the largest
+log endpoint there is $B^{1+o(1)}$. Multiply the
+cofactor weight $f(a)$ there by $F(v(a))$ where
+$v(a)$ counts distinct prime factors of $a$ in
+$\mathcal P$. Use this new weight in $c_n$.
+All estimates (3)–(6) of Many Density hold with the
+new $\alpha$ and the following one change to its (3).
+Replace $w\delta_0$ there by $w\delta_0\mu$.
+The implicit constants may depend on $c,\beta$.
+
+
+Here are details justifying the use of those estimates.
+
+* In the cofactor moment calculation the extra factor
+  remains $F(v(a))$ also in $f_i$ and in $g$ since every
+  extracted prime lies outside $\mathcal P$. In the
+  normalized Euler model the prime indicators in
+  $\mathcal P$ are independent of the band and exclusion
+  conditions. Their probabilities are $1/p+O(1/p^2)$,
+  so (11) supplies the required factor $\mu$ in both
+  moments. This proves the modified (3) there.
+* The first estimate of (4) there uses this second
+  moment once. The shifted bound uses the first moment
+  separately at the two cofactors, thus retaining $\mu^2$.
+  The rounding errors remain negligible since on the
+  cofactor support $F(v(a))\le3^{\omega(a)}=X^{o(1)}$.
+  This proves (4) and hence (5) there.
+* The band extraction in §5 there remains exact. All
+  the conditions used in the high-frequency argument
+  persist. In particular $\tau\to\infty$, the first
+  band has upper endpoint at most $\tau=R\alpha$,
+  $\ln\tau\asymp B$ and the sum of the band log
+  endpoints is $B^{1+o(1)}=o(w)$. Thus the first small
+  band and the preceding large-value calculation use
+  precisely the modified (5) with the new $\alpha$.
+  In §6 there the giant weights are unchanged and the
+  cofactor reciprocal sum still costs $O(w)$ by the
+  modified (3). The exceptional-set error
+  $O_C(A^{-C})$ is negligible for $C$ sufficiently
+  large since $\alpha=m^{-I(c)+o(1)}$. This proves
+  (6) of Many Density.
+
+At low frequencies in §7 there the remaining multiplier
+$d$ also carries the factor $F(v(d))$. Expand it before
+the small-prime exclusions. Its exact divisor expansion
+uses squarefree divisors $r\mid d$ supported on $\mathcal P$
+with at most $k_*+J$ prime factors, and coefficients
+$(-1)^{\omega(r)-k_*}\binom{\omega(r)}{k_*}$.
+In particular $r\le\exp(O(w/B))$ and the absolute sum
+of all coefficients is $\exp(o(w))$.
+The case $\omega(r)<k_*$ has coefficient zero.
+These divisors are coprime to $D_0$.
+After imposing $r\mid d$, the reciprocal-weighted
+integral comparison in §7 there has the extra factor
+$1/r$ and the length is still at least $2^{w-o(w)}$.
+The same small-prime expansion therefore gives error
+exponentially small in $w$, even summing the absolute
+cost of the extra expansion. The main factor from the
+sum of coefficients divided by $r$ is **exactly** $\mu$
+by independent residues. This proves the required
+low-frequency formula with the new $\alpha$.
+The Plancherel argument of that section now gives total
+weight at least $R\alpha/2$ in all but $o(X)$ windows.
+
+
+### Removing the exceptional cofactors
+
+The support of the prime weight already gives
+$2^w\le a\le2^{2w}$. Call such an $a$ bad if it is
+divisible by $p^2$ for a prime $p>P$, if $p_*\mid a$,
+if $v(a)>k_*+J$, or if the number of distinct prime factors
+above $P$ outside $\mathcal P$ exceeds $B^{3/4}/2$.
+Then
+$$
+             \sum_{a\le e^{4w},\,a\ {\rm bad}}1/a
+                      \ll w/m=o(w\delta_0\mu).
+$$
+Indeed in the unrestricted harmonic Euler model through
+$e^{4w}$ the square and $p_*$ tests cost $O(1/m)$ by
+summing reciprocals. The upper tail of $v$ costs
+$O(m^{-100})$ by the binomial bound in (11).
+The remaining primes above $P$ outside $\mathcal P$
+have total reciprocal sum $O(\ln B)$, so the last test
+costs $o(m^{-100})$ by the factorial moment bound.
+The last comparison uses $I(c)<1$.
+
+Cauchy and the second moment in the modified (3)
+of Many Density show the sum with our cofactor weight
+on these bad $a$ is $o(w\delta_0\mu)$.
+There are $O(X/(am))$ prime choices per such cofactor.
+Thus the bad contribution to the global mean of $c_n$
+is $o(\alpha)$, and by averaging it is below
+$\alpha/4$ in mean on almost every window. The remaining
+positive weights force $v(a)=k_*$ and meet the required
+count bound since $|k_*-cB|=O(\ln B)$.
+This proves supply in each translated window as in §2
+and completes the construction.

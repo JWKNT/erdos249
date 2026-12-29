@@ -200,7 +200,7 @@ $$
 $$
 Here $D$ is the denominator of the sampled target $\xi^*$.
 Use the reverse recovery of
-[Full Incidence §1](paired-intact-incidence-full.md)
+[Full Incidence §3](paired-intact-incidence-full.md)
 with $W$ in place of $N$. We include the details for
 the coset tags and the entropy estimate without
 restricting to dyadic intervals.
