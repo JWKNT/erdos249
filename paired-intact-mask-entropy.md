@@ -211,3 +211,135 @@ positive fraction of the family works, proving
 $-\ln p_{\max}\le D_0\ln2+O(1)$. This gives (1).
 The extremizer uses the deletion phases themselves and
 need not be the intact proper-divisor harmonic.
+
+## 6. A strict improvement for the actual finite harmonic
+
+At the intact target $F_i=e(A_i)$ the first constant in
+(1) can be reduced. For $\lambda>0$ put
+$$
+ \begin{aligned}
+     p&=1/\pi,\qquad q=3(1-\sqrt3/2)/\pi,\\
+     P_\lambda&=e^{-(1-p-q)\lambda},\qquad Q_\lambda=e^{-(1-p+q)\lambda},\\
+     B_2(\lambda)
+       &=e^{-(1-2/\pi)\lambda}-P_\lambda+\tfrac12\sqrt{3P_\lambda^2+Q_\lambda^2}.
+ \end{aligned}
+$$
+Let $\mathcal H$ be any family of entropy loss
+$o(D\exp(-h_0 B/f))$ as in §4. Keep the same residue
+modulus through the scan. We claim
+$$
+   \boxed{\displaystyle
+    \mathbb E_{A\in\mathcal H} b_{F_i}(A)
+          \le B_2(a h_0)+o(1) \qquad(i=0,1).}                   \tag{5}
+$$
+In particular take any $h_0$ with $B_2(a h_0)<\delta$.
+Then $-\ln p_{F_i}\gg D\exp(-h_0 B/f)$, including the case
+of an empty exceptional family with infinite entropy loss.
+By continuity and $q>0$ we can take $h_0$ strictly below
+$\ln(1/\delta)/(a(1-2/\pi))$.
+The estimate is still consistent with the omission line
+in (1). It uses the original measured phases at exact
+frequency one and the relation between consecutive starts.
+
+### Two measurements of the same direction
+
+At $t,t+1$ use the two aligning multipliers $g_{A,0},g_{A,1}$
+from §5. Their joint report is contained in the report
+at $t$ with $K$ increased by one. Write the actual units as
+$F_i(t,r)$. We have
+$$
+  F_i(t+1,r)=F_i(t,r)^2\,\zeta_i(t,r)+o(1),
+  \qquad
+  e(-Z_A(t+1,r))=e(-2Z_A(t,r))+o(1)
+$$
+uniformly, with $\zeta_i$ a unit read from the enlarged
+report. In fact the exiting terms are integral, the entering
+remote terms in slot $L+1$ with weight $2^{-L}$ are given to
+$o(1)$ by the prime hits as in
+[Small Divisor Law §1](paired-intact-small-divisor-law.md),
+and the reference is deterministic. The entering deletion
+costs only $O(2^{-L}D^2)$.
+
+Absorb $\zeta_i$ into $g_{A,1}$ and put
+$$
+  M_l=\mathbb E_{A\in\mathcal H}g_{A,l}\, e(-2^l Z_A(t,r))
+       \qquad(l=0,1),\qquad
+  T(x,y)=\max_{|z|=1}\tfrac13\Re(2zx+z^2 y).
+$$
+Shifting the scan by one costs $o(1)$ at the endpoints.
+Averaging the aligned tests with weights $2/3,1/3$ gives
+$$
+      \mathbb E_{A\in\mathcal H} b_{F_i}(A)
+                     \le \mathbb E T(M_0,M_1)+o(1).             \tag{6}
+$$
+
+The transfer of §3 applies to $T$, by uniform approximation
+on two unit disks by polynomials in the two variables and
+their conjugates. Conditional on the report and model
+directions outside $E$, apply §4 with four signs for the two
+complex weights. The same entropy proof adds at most $\ln16$
+to $H$. Thus for fixed $k$ we need only bound
+$$
+  \mathbb E_{x_1,\ldots,x_k} T(c_0 W_0,c_1 W_1),\qquad
+  W_l=\prod_{j=1}^k (1+e(-2^l x_j))/2,
+$$
+where $|c_0|,|c_1|\le1$ are the means of the respective
+modified weights over the family, independent of the
+sampled turns. This replacement costs $o(1)$ by the
+Lipschitz bound for $T$. The Poisson average of these
+expectations is convex in the two complex coefficients, so
+we can maximize it over $|c_0|=|c_1|=1$ with a common pair
+for every $k$.
+
+### The sign conflict
+
+For $\alpha,\beta$ the unit directions of $x,y$, let
+$\theta=|\arg(\beta\bar\alpha^2)|\in[0,\pi]$ in radians. Then
+$$
+    T(x,y)\le\frac{2|x|+|y|}3
+      -\min(|x|,|y|)(1-\cos(\theta/3)).
+$$
+Indeed keep just the common magnitude when estimating the
+loss from the triangle inequality. After rotation and if
+necessary conjugation we maximize
+$(2\cos u+\cos(2u+\theta))/3$. Stationary points have
+$3u+\theta=0\bmod 2\pi$, giving at most $\cos(\theta/3)$,
+or $u+\theta=\pi\bmod 2\pi$, giving at most $1/3$.
+Zero entries need no angle convention since their loss
+bound is zero.
+
+For $x=c_0 W_0,y=c_1 W_1$, almost surely
+$$
+  \beta\bar\alpha^2=c_1\bar c_0^2
+         \prod_j\operatorname{sgn}\cos(2\pi x_j),
+   \qquad
+   \min(|x|,|y|)\ge\prod_j\min(|\cos(\pi x_j)|,|\cos(2\pi x_j)|).
+$$
+The single-factor integral of this minimum over the
+positive sign is $p$, and over the negative sign it is $q$.
+In fact by reflection these are respectively
+$$
+ \frac2\pi\int_0^{\pi/4}\cos(2u)\,du,\qquad
+ \frac2\pi\left(\int_{\pi/4}^{\pi/3}-\cos(2u)\,du+
+                        \int_{\pi/3}^{\pi/2}\cos u\,du\right).
+$$
+At fixed $k$ the integrals of the product of the minima
+on the two sign classes are $((p+q)^k\pm(p-q)^k)/2$.
+The directions $c_0,c_1$ are independent of $k$ as well
+as of the sampled turns, since we conditioned only on
+the report and the model outside $E$. Thus we may first
+average over Poisson $k$ of mean $\lambda=aR(E)$.
+The resulting integrals are $P_\pm=(P_\lambda\pm Q_\lambda)/2$.
+The replacement errors above still tend to zero by truncating
+$k$ at any fixed bound and then letting it grow.
+
+If the angle for the positive sign is $\theta$, for the
+negative sign it is $\pi-\theta$. By projection at angle
+$\theta/3$, the expected loss is therefore at least
+$$
+  P_++P_- - |P_++e^{\mathrm i\pi/3}P_-|
+       =P_\lambda-\tfrac12\sqrt{3P_\lambda^2+Q_\lambda^2}.
+$$
+The triangle estimate itself has expectation
+$\mathbb E (2/\pi)^k=e^{-(1-2/\pi)\lambda}$.
+Since $\lambda=a h_0+o(1)$, this gives (5) by (6).
