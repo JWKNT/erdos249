@@ -44,6 +44,10 @@ $$
 
 [Selecting arbitrary subsets of the small divisors](paired-intact-small-divisor-masks.md) gives a clock proportional to $\sum_{d\ \mathrm{deleted}}1/d$ throughout $d\le m^{1+o(1)}$. In this range a diverging reciprocal sum is necessary and sufficient for the deleted terms to have vanishing first harmonic in mean absolute row bias, even with a record of the true omissions to vanishing error. Above the transition one fixed set of divisors makes both modified signed gains $\rho+o(1)$ at almost every start simultaneously over legal steps and gaps. The reciprocal sum can diverge arbitrarily slowly.
 
+[Uniform bounds for small-divisor masks](paired-intact-mask-attenuation.md) give modulus below $.8349$ for both modified comparisons whenever the two masks differ by at least $.0063$ in reciprocal mass. The signed bound at reference zero takes only $.0055$. At the empty masks it gives $.847372$, still above $\rho$.
+
+[Shortening any nonempty subset of the eight columns](paired-intact-bellman.md) to a common depth $m-s$, $\ln m=o(s)$, $s=o(m)$, gives modulus below $.67946$ over starts at each fixed row. Shortening all eight to $s\ge1.086\log_2 m$, $s=o(m)$ still gives modulus below $.83486$. The original remote cutoff has $s/\log_2 m\to1$.
+
 [Counting deletions that preserve a large first harmonic](paired-intact-mask-entropy.md) gives two sharp thresholds in the exponent of the entropy loss. One holds for arbitrary targets and one for the true omission. Weighting two neighboring starts in the ratio $2:1$ strictly improves the first bound when the target is the actual finite harmonic. Exact intact agreement would force the second threshold.
 
 [Following the signed averages over consecutive starts](paired-intact-mask-orbits.md) gives the sharp bound among targets that square at each advance up to vanishing mean error. For reciprocal mass $\lambda/a$ in the range where the mask is free, where $a=4e^{-\gamma_E}/\ln2$, the initial loss rate in $\lambda$ lies between $.4982$ and $.4982148$. Exact agreement would give rate $1/2$ for the quotient of the actual and omitted units. The proof uses the [two-angle optimization](paired-intact-haar-cap.md).
