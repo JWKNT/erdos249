@@ -18,6 +18,8 @@ $$
 
 [At the original frequency and step](paired-intact-reference-tails.md), almost every legal step prime at each gap gives one start for both true comparisons and for a prescribed menu of finite reference tails. The finite gains have a strictly positive extra margin $2^{-d}m^{-3}$ at added depth $d$. On unbounded windows the true gains are at least $1.101/N$ at that start if either discrepancy is nonzero. The nonzero condition is open.
 
+[A least squares test with fourteen functions](paired-intact-fourteen.md) gives each original signed gain at least $.82675$ times the mean squared fitting error up to $o(1)$, with one bounded weight. Fitting just two functions gives $.81065$. The same $.82675$ applies to [the total squared projections on a family of Möbius sums](paired-intact-mobius-projections.md) at every gap and step, including [tests with many linear phases](paired-intact-torus.md) at boundedly many cutoffs. The true omissions have vanishing residuals and projected energy.
+
 [Any selection sparse in each row average](paired-intact-remote-reference.md) can carry at most half the intact discrepancy up to taper and boundary errors. With sparsity at both ends the fraction tends to zero. A common bounded weight can give any fixed extra coefficient on the discrepancy at selected rows.
 
 [The rounded finite comparison](paired-intact-rounded.md) gives a signed lower bound from the mass of its largest nonzero residue class modulo a specified power of two. A sequence of small residues at one row can also certify positive gain. No such witness is proved to occur.
